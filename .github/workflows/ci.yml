@@ -76,12 +76,14 @@ jobs:
           # Ubuntu's own archive and security hosts over HTTPS; without them a slow mirror fails `playwright
           # install-deps` ("Unable to fetch some archives") and Harden-Runner reports the blocked calls. Both are
           # Canonical's official hosts and apt verifies every package against the Ubuntu archive key.
+          # On GitHub's AWS runners apt tries the region's EC2 mirror first instead, so the wildcard covers any region.
           allowed-endpoints: >
             github.com:443
             api.github.com:443
             objects.githubusercontent.com:443
             release-assets.githubusercontent.com:443
             azure.archive.ubuntu.com:80
+            *.ec2.archive.ubuntu.com:80
             archive.ubuntu.com:443
             security.ubuntu.com:443
             esm.ubuntu.com:443
@@ -531,6 +533,9 @@ jobs:
             objects.githubusercontent.com:443
             release-assets.githubusercontent.com:443
             azure.archive.ubuntu.com:80
+            *.ec2.archive.ubuntu.com:80
+            archive.ubuntu.com:443
+            security.ubuntu.com:443
             esm.ubuntu.com:443
             motd.ubuntu.com:443
             packages.microsoft.com:443
