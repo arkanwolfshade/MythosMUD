@@ -2,9 +2,10 @@
 The core part of a PlayerAggregate: the ``players`` row and its ``stats`` jsonb (ADR-029 §3.2).
 
 It is read through ``get_player_by_id``, the same row the inventory part reads, and written through
-``update_player_row``, which sets only the columns and ``stats`` keys a unit changed (steps 5c and 6a). Players are
-still saved outside the registry (movement, logout), so a write must never put back this part's copy of anything it
-did not change. Changes are lazy unless a mutator says otherwise (corruption, DP and MP are sync).
+``update_player_row``, which sets only the columns and ``stats`` keys a unit changed (steps 5c and 6a). A write must
+never put back this part's copy of anything it did not change: other units of work, and character creation's
+``upsert_player``, write the same row. Changes are lazy unless a mutator says otherwise (corruption, DP, MP and admin
+status are sync).
 
 Carried and equipped stacks are the inventory part (player_inventory.py), written on their own (step 4). Status
 effects and lucidity are not here either: they live in ``player_effects`` (step 3b) and ``player_lucidity`` (step 3a).
@@ -248,6 +249,10 @@ class PlayerRowPart(Part):
         """Set XP and level (lazy, unless ``sync``)."""
         self._set_column("experience_points", experience_points, sync=sync)
         self._set_column("level", level, sync=sync)
+
+    def set_admin(self, admin: bool) -> None:
+        """Grant or revoke admin status (sync: a grant must not be lost to a crash)."""
+        self._set_column("is_admin", 1 if admin else 0, sync=True)
 
     def touch_last_active(self, when: datetime) -> None:
         """Record activity (lazy)."""

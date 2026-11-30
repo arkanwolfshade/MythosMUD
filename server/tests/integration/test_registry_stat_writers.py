@@ -1,5 +1,6 @@
 """
-Integration tests: fear, occult knowledge and admin-set stats are written by the registry (ADR-029 step 8c).
+Integration tests: fear, occult knowledge, admin-set stats and the players row are written by the registry
+(ADR-029 step 8c).
 
 They used to be an atomic SQL update (``update_player_stat_field``) and a whole-row ``save_player``. Against a real
 database these pin that the registry's units reach the stored ``stats``, and that a ``save_player`` of a copy loaded
@@ -7,6 +8,7 @@ before a fear or occult change cannot write the old value back.
 """
 
 import uuid
+from datetime import UTC, datetime
 from typing import cast
 
 import pytest
@@ -103,3 +105,37 @@ async def test_a_save_of_a_copy_loaded_before_the_change_keeps_it(
     await persistence.save_player(stale_copy)
 
     assert await _stat(session_factory, player_row, key) == 4
+
+
+@pytest.mark.asyncio
+@pytest.mark.usefixtures("fresh_database_manager")
+async def test_a_save_of_a_stale_copy_keeps_every_registry_owned_row_value(
+    session_factory: async_sessionmaker[AsyncSession], player_row: uuid.UUID
+) -> None:
+    """Step 8c-ii: upsert_player no longer writes room, respawn room, admin, last_active, tutorial instance or posture."""
+    persistence = AsyncPersistenceLayer(_skip_room_cache=True)
+    stale_copy = await persistence.get_player_by_id(player_row)  # loaded before the registry's changes
+    assert stale_copy is not None
+    ward = "earth_arkhamcity_sanitarium_room_ward_001"
+    when = datetime(2026, 11, 30, 12, 0, tzinfo=UTC)
+
+    async with _registry(session_factory).mutate(player_row, sync=True) as player:  # pylint: disable=contextmanager-generator-missing-cleanup  # Reason: @asynccontextmanager always drives this generator to completion; pylint cannot see through the wrapper
+        player.row.set_current_room_id(ward, sync=True)
+        player.row.set_respawn_room_id(ward, sync=True)
+        player.row.set_admin(True)
+        player.row.set_tutorial_instance_id("instance-8c")
+        player.row.touch_last_active(when)
+        player.row.set_stat("position", "lying", sync=True)
+    await persistence.save_player(stale_copy)
+
+    async with session_factory() as session:
+        row = (
+            await session.execute(
+                text(
+                    "SELECT current_room_id, respawn_room_id, is_admin, tutorial_instance_id, last_active, "
+                    + "stats ->> 'position' FROM players WHERE player_id = :id"
+                ),
+                {"id": str(player_row)},
+            )
+        ).one()
+    assert tuple(cast(tuple[object, ...], tuple(row))) == (ward, ward, 1, "instance-8c", when, "lying")

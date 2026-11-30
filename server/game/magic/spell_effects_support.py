@@ -83,20 +83,20 @@ async def _apply_stat_modify_to_player(
     """Apply stat modifications (and optional BUFF status) to a player."""
     try:
         target_id = uuid.UUID(target.target_id)
-        player = await engine.player_service.persistence.get_player_by_id(target_id)
-        if not player:
+        registry = cast("PlayerRegistry | None", engine.player_registry)
+        if registry is None:
+            logger.error("No player registry; cannot modify stats", spell_id=spell.spell_id)
+            return {"success": False, "message": "Failed to modify stats", "effect_applied": False}
+        # One sync registry unit writing only the changed stats keys (ADR-029 step 8c-ii); it used to save the row.
+        try:
+            async with registry.mutate(target_id, sync=True) as player:  # pylint: disable=contextmanager-generator-missing-cleanup  # Reason: @asynccontextmanager always drives this generator to completion; pylint cannot see through the wrapper
+                stats, stat_changes, modified_stats = apply_stat_modifications(
+                    dict(player.row.stats), stat_modifications, mastery_modifier, spell.spell_id
+                )
+                for key in stat_changes:
+                    player.row.set_stat(key, stats[key], sync=True)
+        except PlayerNotFoundError:
             return {"success": False, "message": "Target player not found", "effect_applied": False}
-
-        stats = player.get_stats()
-        stats, stat_changes, modified_stats = apply_stat_modifications(
-            stats,
-            stat_modifications,
-            mastery_modifier,
-            spell.spell_id,
-        )
-
-        player.set_stats(stats)
-        await engine.player_service.persistence.save_player(player)
         if duration > 0:
             await _add_buff_marker(cast(SpellEffectsEngineEffectPort, engine), target_id, duration, spell)
 

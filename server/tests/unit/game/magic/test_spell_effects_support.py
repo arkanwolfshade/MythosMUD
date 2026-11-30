@@ -216,24 +216,43 @@ async def test_a_failed_power_drain_commit_changes_neither_player() -> None:
         assert view is None or view.row.stats["magic_points"] == 12
 
 
+def _stat_engine(harness: LucidityHarness, add_effect: AsyncMock) -> SimpleNamespace:
+    """A spell engine whose registry is the harness's, and whose persistence only adds the buff marker."""
+    persistence = SimpleNamespace(add_player_effect=add_effect)
+    return SimpleNamespace(player_registry=harness.registry, player_service=SimpleNamespace(persistence=persistence))
+
+
 @pytest.mark.asyncio
-async def test_process_stat_modify_success() -> None:
-    spell = _spell(stat_modifications={"strength": 5}, duration=3)
-    target = _target()
-    player = MagicMock()
-    player.get_stats.return_value = {"strength": 50}
-    save = AsyncMock()
+async def test_process_stat_modify_writes_the_stat_in_one_registry_unit() -> None:
+    """ADR-029 step 8c-ii: one sync unit writes the changed stats key; there is no whole-row save_player."""
+    target = uuid.uuid4()
+    harness = lucidity_registry({target: None}, stats={"strength": 50, "current_dp": 20})
     add_effect = AsyncMock(return_value="effect-id")
-    persistence = MagicMock(get_player_by_id=AsyncMock(return_value=player), save_player=save)
-    persistence.add_player_effect = add_effect
-    engine = MagicMock(player_service=MagicMock(persistence=persistence))
-    result = await support.process_stat_modify_effect(engine, spell, target, 1.0)
-    assert result["success"] is True
-    save.assert_awaited_once()
-    # The buff marker is a player_effects row (ADR-029 step 3b-i), lasting the spell's duration in game seconds.
-    add_effect.assert_awaited_once_with(
-        uuid.UUID(target.target_id), "buff", "spell", 3, {"intensity": 1, "source": "spell:buff_str"}
+    spell = _spell(stat_modifications={"strength": 5}, duration=3)
+
+    result = await support.process_stat_modify_effect(
+        _stat_engine(harness, add_effect), spell, _target(target_id=str(target)), 1.0
     )
+
+    assert result["success"] is True and result["stat_changes"] == {"strength": 5}
+    assert harness.stats(target)["strength"] == 55
+    assert harness.db.commits == 1
+    # The buff marker is a player_effects row (ADR-029 step 3b-i), lasting the spell's duration in game seconds.
+    add_effect.assert_awaited_once_with(target, "buff", "spell", 3, {"intensity": 1, "source": "spell:buff_str"})
+
+
+@pytest.mark.asyncio
+async def test_process_stat_modify_reports_a_missing_target_and_writes_nothing() -> None:
+    harness = lucidity_registry({})
+    add_effect = AsyncMock()
+
+    result = await support.process_stat_modify_effect(
+        _stat_engine(harness, add_effect), _spell(stat_modifications={"strength": 5}, duration=3), _target(), 1.0
+    )
+
+    assert result == {"success": False, "message": "Target player not found", "effect_applied": False}
+    assert harness.db.commits == 0
+    add_effect.assert_not_awaited()
 
 
 @pytest.mark.asyncio

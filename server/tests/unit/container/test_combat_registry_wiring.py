@@ -29,6 +29,7 @@ class RecordingPersistence:
         self.effects_service: PlayerEffectsWriting | None = None
         self.wired_lucidity: bool = False
         self.wired_stats: bool = False
+        self.wired_last_active: bool = False
 
     def get_room_by_id(self, room_id: str) -> None:  # bound by the bundle as the respawn room lookup
         _ = room_id
@@ -42,6 +43,9 @@ class RecordingPersistence:
 
     def set_stat_adjuster(self, adjuster: object) -> None:
         self.wired_stats = adjuster is not None
+
+    def set_last_active_toucher(self, toucher: object) -> None:
+        self.wired_last_active = toucher is not None
 
     def set_corruption_service(self, service: CorruptionAdjusting | None) -> None:
         self.corruption_service = service
@@ -93,6 +97,7 @@ async def test_corruption_is_wired_onto_the_player_registry(monkeypatch: pytest.
 
     assert persistence.wired_lucidity
     assert persistence.wired_stats  # fear and occult knowledge (step 8c)
+    assert persistence.wired_last_active  # connect and the seen-mark (step 8c-ii)
     assert isinstance(persistence.corruption_service, CorruptionService)
     assert isinstance(persistence.health_service, PlayerHealthService)  # DP from ticks and mechanics (step 6a)
     assert isinstance(persistence.effects_service, PlayerEffects)  # effects spells and the ward add (step 6d)

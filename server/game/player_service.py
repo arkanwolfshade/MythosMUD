@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     # Removed: from ..persistence import PersistenceLayer - now using async_persistence parameter
     from ..async_persistence import AsyncPersistenceLayer
     from ..services.player_respawn_service import PlayerRespawnService
+    from .player_registry import PlayerRegistry
 from ..config import get_config
 from ..exceptions import DatabaseError, ValidationError
 from ..models import Stats
@@ -43,9 +44,11 @@ class PlayerService:  # pylint: disable=too-many-instance-attributes,too-many-pu
         combat_service: Any = None,
         player_combat_service: Any = None,
         item_prototype_registry: Any = None,
+        player_registry: PlayerRegistry | None = None,
     ) -> None:
         """Initialize the player service with a persistence layer and optional combat service and prototype registry."""
         self.persistence = persistence
+        self.player_registry: PlayerRegistry | None = player_registry
         self.combat_service = combat_service
         self.player_combat_service = player_combat_service
         # Initialize sub-services (order matters - schema_converter needed by creation_service)
@@ -460,8 +463,7 @@ class PlayerService:  # pylint: disable=too-many-instance-attributes,too-many-pu
             )
             raise TemplateRoomEntryError(new_room_id)
         try:
-            # Get the raw SQLAlchemy player object for modification
-            player = await self.persistence.get_player_by_name(player_name)
+            player = await rooms.get_player_by_name(player_name)
             if not player:
                 logger.warning("Cannot update location - player not found", player_name=player_name)
                 log_and_raise_enhanced(
@@ -474,12 +476,12 @@ class PlayerService:  # pylint: disable=too-many-instance-attributes,too-many-pu
                     user_friendly="Player not found",
                 )
 
-            # Update location
-            old_room = player.current_room_id
-            player.current_room_id = new_room_id
-
-            # Save to database
-            await self.persistence.save_player(player)
+            # One sync registry unit (ADR-029 step 8c-ii): it used to save the whole loaded row.
+            if self.player_registry is None:
+                raise RuntimeError("Player registry not wired; cannot move the player")
+            async with self.player_registry.mutate(uuid.UUID(str(player.player_id)), sync=True) as aggregate:  # pylint: disable=contextmanager-generator-missing-cleanup  # Reason: @asynccontextmanager always drives this generator to completion; pylint cannot see through the wrapper
+                old_room = aggregate.row.current_room_id
+                aggregate.row.set_current_room_id(new_room_id, sync=True)
 
             logger.info("Player location updated", player_name=player_name, from_room=old_room, to_room=new_room_id)
             return True

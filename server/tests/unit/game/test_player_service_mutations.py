@@ -13,7 +13,6 @@ import pytest
 
 from server.game.instance_manager import TemplateRoomEntryError
 from server.game.player_service import PlayerService
-from server.models.player import Player
 from server.models.room import Room
 
 
@@ -59,18 +58,6 @@ async def test_delete_player_not_found(player_service, mock_persistence):
     mock_persistence.get_player_by_id = AsyncMock(return_value=None)
     with pytest.raises(ValidationError, match="Player not found"):
         await player_service.delete_player(player_id)
-
-
-@pytest.mark.asyncio
-async def test_update_player_location_success(player_service, mock_persistence):
-    """Test update_player_location() successfully updates location."""
-    mock_player = MagicMock()
-    mock_player.current_room_id = "room_001"
-    mock_persistence.get_player_by_name = AsyncMock(return_value=mock_player)
-    mock_persistence.save_player = AsyncMock()
-    result = await player_service.update_player_location("TestPlayer", "room_002")
-    assert result is True
-    assert mock_player.current_room_id == "room_002"
 
 
 @pytest.mark.asyncio
@@ -495,21 +482,3 @@ async def test_update_player_location_refuses_instance_template(
 
     get_player.assert_not_awaited()
     save_player.assert_not_awaited()
-
-
-@pytest.mark.asyncio
-async def test_update_player_location_allows_instance_clone(
-    player_service: PlayerService, mock_persistence: AsyncMock
-) -> None:
-    """A clone of the template (instance_ room id) is a normal destination."""
-    clone_id = f"instance_{uuid.uuid4()}_{BEDROOM_ID}"
-    clone = Room({"id": clone_id, "attributes": {"instance_template_id": "tutorial_sanitarium"}})
-    player = Player(name="TestPlayer", current_room_id=FOYER_ID)
-    mock_persistence.configure_mock(
-        get_room_by_id=MagicMock(return_value=clone),
-        get_player_by_name=AsyncMock(return_value=player),
-        save_player=AsyncMock(),
-    )
-
-    assert await player_service.update_player_location("TestPlayer", clone_id) is True
-    assert player.current_room_id == clone_id

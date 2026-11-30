@@ -1,6 +1,6 @@
 # ADR-029: Authoritative In-Memory Player Registry
 
-**Version 1.0.21** · MythosMUD · 2026-11-19
+**Version 1.0.22** · MythosMUD · 2026-11-30
 
 ---
 
@@ -398,15 +398,27 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
        corruption and lucidity as the one `stats` key in a unit, instead of saving the loaded copy whole. On the
        way, the effects API's occult-knowledge path called a method that does not exist
        (`async_gain_occult_knowledge`) and so always failed; it now calls the real one.
+     - 8c-ii: the last `players`-row writers outside the registry. `last_active` (connect and the connection's
+       seen-mark) is a lazy unit through a toucher the combat bundle injects into the persistence layer, so the two
+       realtime callers are unchanged; the stored function `update_player_last_active` and its repository method are
+       gone. Teleport, goto and the teleport spell (`PlayerService.update_player_location`) write the room as a sync
+       unit, and admin grant and revoke (`UserManager`) write `is_admin` through a new sync row setter, which
+       `update_player_row` now accepts; both services take the registry from the game bundle. The stat-modify spell
+       writes its changed stats keys in a sync unit through `SpellEffects.player_registry`. The pose command no
+       longer saves: players have no pose column, so that save stored nothing new and only risked writing a stale
+       row back (the pose itself is still not kept, as before). Only character creation, an insert, still calls
+       `upsert_player`, so on update it now keeps the room, respawn room, admin status, `last_active`, tutorial
+       instance and posture (`stats.position`) as stored.
    - 8d: pin on connect and unpin when the grace period ends; raise `player_registry_idle_ttl_seconds` above 0 once
      every writer is a unit, and make the effects countdown lazy.
 9. Gate: privatise the player repositories, delete the ORM runtime paths, and add the lint rule.
 
 ## 7. Open Items
 
-**[?]**
+**[SPEC]**
 
-- Whether `player.pose` is a persisted column (the survey did not confirm it) decides which part owns it.
+- `player.pose` is not a persisted column (checked in step 8c-ii): the pose command sets it on a loaded copy only, so
+  no part owns it. Keeping poses is a feature to design, not a registry migration.
 
 ## 8. Changelog
 
@@ -418,6 +430,7 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
 | 1.0.1 | 2026-10-26 | §6: step 2 ships the machinery plus the `players`-row part; other parts land with their callers |
 | 1.0.2 | 2026-10-26 | §6: step 3 splits into 3a (lucidity) and 3b (effects). §7: K and N were set in step 2 (4 and 5); lucidity's drift was measured (2 of 4 dev characters disagreed) and resolved by backfilling missing `player_lucidity` rows from `stats.lucidity` |
 | 1.0.3 | 2026-10-27 | §6: step 3b splits into 3b-i (move to `player_effects`) and 3b-ii (drop `players.status_effects`). §7: no data migration was needed; the column held only short-lived tick state, which 3b-i stopped reading |
+| 1.0.22 | 2026-11-30 | §6: step 8c-ii as shipped (`last_active`, teleport, admin status and the stat-modify spell are registry units; `update_player_last_active` removed; `update_player_row` takes `is_admin`; the pose command stops saving; `upsert_player` keeps every registry-owned column and posture on update). §7: `player.pose` is not persisted |
 | 1.0.21 | 2026-11-19 | §6: step 8c is split in two. 8c-i as shipped (fear and occult knowledge are registry units, `update_player_stat_field` and `ExperienceRepository` removed, `upsert_player` keeps stored fear and occult knowledge; admin set stat writes one stats key in a unit) |
 | 1.0.20 | 2026-11-11 | §6: step 8a as shipped (logout and quit stamp `last_active` through the registry and stop copying the connection manager's cached position; the tutorial reconnect commits room and instance as one unit; the admin shutdown flushes the registry instead of re-saving players). Pin and unpin move from 8a to 8d, since pinning is equivalent to a non-zero idle TTL |
 | 1.0.19 | 2026-11-11 | §6: step 8 is sliced into 8a to 8d, with lazy DP and MP out of it (#1202). Step 8b as shipped (test-only `/v1/admin/test` endpoints on the e2e server replace `e2e_reset_players.py`, `e2e_player_state.py` and `e2e_place_player.py`; resets are registry units, `PlayerQuestsPart.clear()` and `delete_quest_instances_by_player` are new, the state read is the registry's view) |

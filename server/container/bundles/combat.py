@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import uuid as uuid_lib
 from collections.abc import Awaitable
+from datetime import datetime
 from typing import TYPE_CHECKING, Any, cast
 
 from anyio import sleep
@@ -20,7 +21,13 @@ from anyio import sleep
 from server.structured_logging.enhanced_logging_config import get_logger
 
 if TYPE_CHECKING:
-    from server.async_persistence import AsyncPersistenceLayer, LucidityAdjuster, LucidityReader, StatAdjuster
+    from server.async_persistence import (
+        AsyncPersistenceLayer,
+        LastActiveToucher,
+        LucidityAdjuster,
+        LucidityReader,
+        StatAdjuster,
+    )
     from server.container.main import ApplicationContainer
     from server.game.player_registry import PlayerRegistry
     from server.services.lucidity_helpers import CatatoniaObserverProtocol
@@ -68,6 +75,19 @@ def make_stat_adjuster(registry: PlayerRegistry) -> StatAdjuster:
         logger.info("Player stat adjusted", player_id=str(player_id), stat=key, delta=delta, reason=reason)
 
     return adjust
+
+
+def make_last_active_toucher(registry: PlayerRegistry) -> LastActiveToucher:
+    """Record a player's activity as a lazy player registry unit (ADR-029 step 8c-ii); the sweep writes it.
+
+    Connect and the periodic seen-mark used to write ``last_active`` with their own SQL update, beside the registry.
+    """
+
+    async def touch(player_id: uuid_lib.UUID, when: datetime) -> None:
+        async with registry.mutate(player_id) as player:  # pylint: disable=contextmanager-generator-missing-cleanup  # Reason: @asynccontextmanager always drives this generator to completion; pylint cannot see through the wrapper
+            player.row.touch_last_active(when)
+
+    return touch
 
 
 def make_lucidity_reader(registry: PlayerRegistry) -> LucidityReader:
@@ -188,6 +208,8 @@ class CombatBundle:
             persistence.set_lucidity_reader(make_lucidity_reader(player_registry))
             # Fear and occult knowledge, which mechanics and the effects API add to (step 8c).
             persistence.set_stat_adjuster(make_stat_adjuster(player_registry))
+            # last_active, which connect and the connection's seen-mark record (step 8c-ii).
+            persistence.set_last_active_toucher(make_last_active_toucher(player_registry))
             # Corruption changed through the persistence layer (spells, mechanics) too (step 5c).
             from server.game.effect_store import PlayerEffects
             from server.services.corruption_service import CorruptionService

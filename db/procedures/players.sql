@@ -452,21 +452,8 @@ BEGIN
 END;
 $$;
 
--- update_player_last_active: update last_active timestamp
-CREATE OR REPLACE FUNCTION :schema_name.update_player_last_active(
-    p_id UUID,
-    p_ts timestamp with time zone DEFAULT NULL
-)
-RETURNS VOID
-LANGUAGE plpgsql
-AS $$
-DECLARE
-    v_ts timestamp with time zone;
-BEGIN
-    v_ts := COALESCE(p_ts, now());
-    UPDATE players SET last_active = v_ts WHERE player_id = p_id;
-END;
-$$;
+-- update_player_last_active was last_active's own write; the player registry writes it since ADR-029 step 8c-ii.
+DROP FUNCTION IF EXISTS :schema_name.update_player_last_active(uuid, timestamp with time zone); -- noqa: PRS
 
 -- soft_delete_player: set is_deleted=true, deleted_at=now()
 -- Idempotent: a repeat call against an already-deleted row no-ops (returns false) rather
@@ -552,7 +539,9 @@ $$;
 -- copy loaded before a registry inventory commit cannot write the old stacks back. Likewise the stats keys only the
 -- registry writes (corruption since step 5c; DP and the death room since step 6a; MP since step 6b): a save keeps
 -- the stored values, and never brings back a key the registry removed. XP and level are the registry's too (step 7b):
--- an update leaves experience_points and level as stored. Fear and occult knowledge too (step 8c).
+-- an update leaves experience_points and level as stored. Fear and occult knowledge too (step 8c-i). Since step
+-- 8c-ii every column the registry writes is kept on update too (room, respawn room, admin status, last_active,
+-- tutorial instance) as is posture (the stats key position): only character creation still calls this.
 CREATE OR REPLACE PROCEDURE :schema_name.upsert_player(
     p_player_id UUID,
     p_user_id UUID,
@@ -590,15 +579,11 @@ BEGIN
     ON CONFLICT (player_id) DO UPDATE SET
         user_id = EXCLUDED.user_id,
         name = EXCLUDED.name,
-        current_room_id = EXCLUDED.current_room_id,
-        respawn_room_id = EXCLUDED.respawn_room_id,
-        is_admin = EXCLUDED.is_admin,
         profession_id = EXCLUDED.profession_id,
-        last_active = EXCLUDED.last_active,
         stats = (
             EXCLUDED.stats - ARRAY[
                 'corruption', 'current_dp', 'magic_points', 'death_room_id', 'death_location', 'fear',
-                'occult_knowledge'
+                'occult_knowledge', 'position'
             ]
         )
         || jsonb_strip_nulls(jsonb_build_object(
@@ -608,12 +593,12 @@ BEGIN
             'death_room_id', players.stats -> 'death_room_id',
             'death_location', players.stats -> 'death_location',
             'fear', players.stats -> 'fear',
-            'occult_knowledge', players.stats -> 'occult_knowledge'
+            'occult_knowledge', players.stats -> 'occult_knowledge',
+            'position', players.stats -> 'position'
         )),
         -- A soft delete is one-way: a save of a copy loaded before the delete committed must not undo it.
         is_deleted = players.is_deleted OR EXCLUDED.is_deleted,
-        deleted_at = CASE WHEN players.is_deleted THEN players.deleted_at ELSE EXCLUDED.deleted_at END,
-        tutorial_instance_id = EXCLUDED.tutorial_instance_id;
+        deleted_at = CASE WHEN players.is_deleted THEN players.deleted_at ELSE EXCLUDED.deleted_at END;
 
     INSERT INTO player_inventories (player_id, inventory_json, equipped_json)
     VALUES (p_player_id, p_inventory_json, p_equipped_json)
@@ -646,8 +631,8 @@ $$;
 
 -- update_player_row: the player registry's players-row write (ADR-029 step 4). It sets only what a unit changed
 -- (step 6a): p_changes holds the changed columns (current_room_id, respawn_room_id, experience_points, level,
--- last_active, tutorial_instance_id) and p_stats_changes the changed stats keys, merged in. Other writers still
--- save players outside the registry, so a write must never put back the aggregate's copy of anything it did not
+-- is_admin, last_active, tutorial_instance_id) and p_stats_changes the changed stats keys, merged in. Other writers
+-- still save players outside the registry, so a write must never put back the aggregate's copy of anything it did not
 -- change. The registry only writes players it loaded, so this is an UPDATE, never an insert.
 CREATE OR REPLACE PROCEDURE :schema_name.update_player_row(
     p_player_id UUID,
@@ -669,6 +654,7 @@ BEGIN
             ELSE experience_points
         END,
         level = CASE WHEN p_changes ? 'level' THEN (p_changes ->> 'level')::INT ELSE level END,
+        is_admin = CASE WHEN p_changes ? 'is_admin' THEN (p_changes ->> 'is_admin')::INT ELSE is_admin END,
         last_active = CASE
             WHEN p_changes ? 'last_active' THEN (p_changes ->> 'last_active')::TIMESTAMPTZ ELSE last_active
         END,

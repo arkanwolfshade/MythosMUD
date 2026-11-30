@@ -677,47 +677,6 @@ async def test_delete_player_not_found(player_repository):
 
 
 @pytest.mark.asyncio
-async def test_update_player_last_active_success(player_repository):
-    """Test update_player_last_active successfully updates timestamp."""
-    player_id = uuid.uuid4()
-
-    mock_session = AsyncMock()
-    mock_session.execute = AsyncMock()
-    mock_session.commit = AsyncMock()
-
-    with patch("server.persistence.repositories.player_repository.get_session_maker") as mock_get_session:
-        mock_get_session.return_value = MagicMock()
-        mock_get_session.return_value.return_value.__aenter__ = AsyncMock(return_value=mock_session)
-        mock_get_session.return_value.return_value.__aexit__ = AsyncMock(return_value=None)
-
-        await player_repository.update_player_last_active(player_id)
-
-        mock_session.execute.assert_awaited_once()
-        mock_session.commit.assert_awaited_once()
-
-
-@pytest.mark.asyncio
-async def test_update_player_last_active_with_timestamp(player_repository):
-    """Test update_player_last_active with provided timestamp."""
-    player_id = uuid.uuid4()
-    last_active = datetime.now(UTC)
-
-    mock_session = AsyncMock()
-    mock_session.execute = AsyncMock()
-    mock_session.commit = AsyncMock()
-
-    with patch("server.persistence.repositories.player_repository.get_session_maker") as mock_get_session:
-        mock_get_session.return_value = MagicMock()
-        mock_get_session.return_value.return_value.__aenter__ = AsyncMock(return_value=mock_session)
-        mock_get_session.return_value.return_value.__aexit__ = AsyncMock(return_value=None)
-
-        await player_repository.update_player_last_active(player_id, last_active)
-
-        mock_session.execute.assert_awaited_once()
-        mock_session.commit.assert_awaited_once()
-
-
-@pytest.mark.asyncio
 async def test_get_players_batch_success(player_repository):
     """Test get_players_batch successfully retrieves multiple players."""
     player_ids = [uuid.uuid4(), uuid.uuid4()]
