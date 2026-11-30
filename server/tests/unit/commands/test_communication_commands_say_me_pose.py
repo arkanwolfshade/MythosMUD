@@ -211,7 +211,7 @@ async def test_handle_pose_command_clear_pose():
 
     assert "pose has been cleared" in result["result"]
     assert cast(object | None, mock_player.pose) is None
-    save_player.assert_awaited_once()
+    save_player.assert_not_awaited()  # no whole-row save: pose has no column (ADR-029 step 8c-ii)
 
 
 @pytest.mark.asyncio
@@ -235,7 +235,7 @@ async def test_handle_pose_command_set_pose():
 
     assert "Your pose is now: standing tall" in result["result"]
     assert cast(object, mock_player.pose) == "standing tall"
-    save_player.assert_awaited_once()
+    save_player.assert_not_awaited()  # no whole-row save: pose has no column (ADR-029 step 8c-ii)
 
 
 @pytest.mark.asyncio

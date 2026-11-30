@@ -41,11 +41,9 @@ class UserManagerProtocol(Protocol):  # pylint: disable=too-few-public-methods
 
 
 class AsyncPersistenceForPose(Protocol):  # pylint: disable=too-few-public-methods
-    """Minimal persistence for pose read/write in emote/pose flows."""
+    """Minimal persistence for the pose command's player lookup."""
 
     async def get_player_by_name(self, name: str) -> object | None: ...
-
-    async def save_player(self, player: object) -> object: ...
 
 
 class PlayerWithPose(Protocol):  # pylint: disable=too-few-public-methods

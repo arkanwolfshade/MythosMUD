@@ -51,9 +51,6 @@ class _StubPlayerRepo:
     async def delete_player(self, player_id: uuid.UUID) -> bool:
         return True
 
-    async def update_player_last_active(self, player_id: uuid.UUID, last_active: object | None = None) -> None:
-        return None
-
     def validate_and_fix_player_room(self, player: object) -> bool:
         return True
 
@@ -84,7 +81,6 @@ async def test_player_repository_protocol_stub() -> None:
     assert await repo.get_players_batch([player_id]) == []
     assert await repo.soft_delete_player(player_id) is True
     assert await repo.delete_player(player_id) is True
-    await repo.update_player_last_active(player_id)
     assert repo.validate_and_fix_player_room(object()) is True
 
 
@@ -113,7 +109,6 @@ async def test_protocol_ellipsis_bodies_via_unbound_methods() -> None:
     await PlayerRepositoryProtocol.get_players_batch(self, [player_id])  # type: ignore[arg-type]
     await PlayerRepositoryProtocol.soft_delete_player(self, player_id)  # type: ignore[arg-type]
     await PlayerRepositoryProtocol.delete_player(self, player_id)  # type: ignore[arg-type]
-    await PlayerRepositoryProtocol.update_player_last_active(self, player_id)  # type: ignore[arg-type]
     PlayerRepositoryProtocol.validate_and_fix_player_room(self, object())  # type: ignore[arg-type]
     RoomRepositoryProtocol.get_room_by_id(self, "r")  # type: ignore[arg-type]
     RoomRepositoryProtocol.list_rooms(self)  # type: ignore[arg-type]

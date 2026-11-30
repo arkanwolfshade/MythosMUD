@@ -19,7 +19,7 @@ from __future__ import annotations
 import asyncio
 import uuid
 from collections.abc import Awaitable, Callable, Sequence
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import TYPE_CHECKING, Unpack, cast
 
 from structlog.stdlib import BoundLogger
@@ -64,6 +64,8 @@ if TYPE_CHECKING:
 LucidityAdjuster = Callable[[uuid.UUID, int, str], Awaitable[None]]
 # (player_id, stats key, delta, reason): add delta to one numeric stats key and commit it (ADR-029 step 8c).
 StatAdjuster = Callable[[uuid.UUID, str, int, str], Awaitable[None]]
+# (player_id, when): record the player's activity as a registry unit (ADR-029 step 8c-ii).
+LastActiveToucher = Callable[[uuid.UUID, datetime], Awaitable[None]]
 # Reads a player's LCD from the player registry (ADR-029 step 5b-i).
 LucidityReader = Callable[[uuid.UUID], Awaitable[int]]
 
@@ -88,6 +90,7 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade):  # pylint: disable=too-
     _player_repo: PlayerRepositoryProtocol
     _profession_repo: ProfessionRepository
     _stat_adjuster: StatAdjuster | None
+    _last_active_toucher: LastActiveToucher | None
     _health_service: DpAdjusting | None
     _effects_service: PlayerEffectsWriting | None
     _container_repo: ContainerRepository
@@ -126,6 +129,7 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade):  # pylint: disable=too-
         self._player_repo = PlayerRepository(self._room_cache, event_bus)
         self._profession_repo = ProfessionRepository()
         self._stat_adjuster = None
+        self._last_active_toucher = None
         self._health_service = None
         self._effects_service = None
         self._container_repo = ContainerRepository()
@@ -160,6 +164,10 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade):  # pylint: disable=too-
     def set_stat_adjuster(self, adjuster: StatAdjuster | None) -> None:
         """Set how fear and occult knowledge change (a player registry unit); injected like the lucidity adjuster."""
         self._stat_adjuster = adjuster
+
+    def set_last_active_toucher(self, toucher: LastActiveToucher | None) -> None:
+        """Set how ``last_active`` is recorded (a player registry unit); injected like the stat adjuster."""
+        self._last_active_toucher = toucher
 
     def set_effects_service(self, service: PlayerEffectsWriting | None) -> None:
         """Set the PlayerEffects (on the player registry) that adding and removing effects run; injected likewise."""
@@ -313,8 +321,11 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade):  # pylint: disable=too-
         return await self._player_repo.delete_player(player_id)
 
     async def update_player_last_active(self, player_id: uuid.UUID, last_active: datetime | None = None) -> None:
-        """Update the last_active timestamp for a player. Delegates to PlayerRepository."""
-        await self._player_repo.update_player_last_active(player_id, last_active)
+        """Record a player's activity (now, unless given) as a player registry unit; the sweep writes it."""
+        if self._last_active_toucher is None:
+            # Wiring is missing (the combat bundle sets it at startup): never fall back to writing the row directly.
+            raise RuntimeError("Last-active toucher not wired; cannot record player activity")
+        await self._last_active_toucher(player_id, last_active or datetime.now(UTC))
 
     async def get_professions(self) -> list[Profession]:
         """Get all available professions using SQLAlchemy ORM."""

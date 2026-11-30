@@ -10,7 +10,6 @@ and inventory management using PostgreSQL stored procedures.
 
 import traceback
 import uuid
-from datetime import UTC, datetime
 from typing import TYPE_CHECKING, Any, cast
 
 from sqlalchemy import text
@@ -540,43 +539,6 @@ class PlayerRepository:
                 player_id=player_id,
                 details={"player_id": player_id, "error": str(e)},
                 user_friendly="Failed to delete player",
-            )
-
-    async def update_player_last_active(self, player_id: uuid.UUID, last_active: datetime | None = None) -> None:
-        """
-        Update the last_active timestamp for a player.
-
-        Args:
-            player_id: Player UUID
-            last_active: Timestamp to set (defaults to current UTC time)
-
-        Raises:
-            DatabaseError: If database operation fails
-        """
-        try:
-            if last_active is None:
-                last_active = datetime.now(UTC)
-            if last_active.tzinfo is None:
-                last_active = last_active.replace(tzinfo=UTC)
-            else:
-                last_active = last_active.astimezone(UTC)
-
-            session_maker = get_session_maker()
-            async with session_maker() as session:
-                await session.execute(
-                    text("SELECT update_player_last_active(:id, :ts)"),
-                    {"id": str(player_id), "ts": last_active},
-                )
-                await session.commit()
-                self._logger.debug("Updated player last_active", player_id=player_id, last_active=last_active)
-        except (DatabaseError, SQLAlchemyError) as e:
-            log_and_raise(
-                DatabaseError,
-                f"Database error updating last_active for player '{player_id}': {e}",
-                operation="update_player_last_active",
-                player_id=player_id,
-                details={"player_id": player_id, "error": str(e)},
-                user_friendly="Failed to update player activity",
             )
 
     async def get_players_batch(self, player_ids: list[uuid.UUID]) -> list[Player]:
