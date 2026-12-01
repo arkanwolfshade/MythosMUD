@@ -145,6 +145,15 @@ class PlayerQuestsPart(Part):
             self.mark_dirty(sync=True)
         return removed
 
+    def remove(self, quest_id: str) -> bool:
+        """Forget one quest instance (the e2e reset); True if the player had it."""
+        if quest_id not in self._instances:
+            return False
+        del self._instances[quest_id]
+        self._cleared = True  # the write deletes the player's rows, then upserts the ones that remain
+        self.mark_dirty(sync=True)
+        return True
+
     def write_params(self) -> list[dict[str, object]]:
         """``upsert_quest_instance`` parameters for every instance."""
         return [

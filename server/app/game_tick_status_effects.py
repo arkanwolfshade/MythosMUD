@@ -4,8 +4,10 @@ Every player status effect is a player_effects row, held by the player registry 
 game second, each online player who has an effect gets one registry unit of work: every active effect runs its
 per-second action (heal over time, damage over time, the lucidity drain), a finished effect ends, a changed one (the
 drain's ``elapsed``) has its payload written back, and then the timed effects lose one second, the ones that run out
-ending (a login ward among them). The DP and lucidity an effect moved and the effect rows commit together, so a
-second is all there or not at all. Effects pause while a player is offline: only online players are processed.
+ending (a login ward among them). The DP and lucidity an effect moved and the effect rows are written together, so a
+second is all there or not at all: at once when DP moved or an effect ended or started, else by the registry's sweep
+(the countdown, payloads and lucidity are lazy). Effects pause while a player is offline: only online players are
+processed.
 """
 
 from __future__ import annotations
@@ -209,7 +211,7 @@ async def _process_player_status_effects(
         for action in second.after:
             try:
                 await action()
-            except _PLAYER_SECOND_ERRORS as e:  # the second has committed; a failed notification must not undo it
+            except _PLAYER_SECOND_ERRORS as e:  # the second has happened; a failed notification must not undo it
                 logger.warning("Status effect follow-up failed", player_id=str(player_id), error=str(e))
     return applied_any, expired
 

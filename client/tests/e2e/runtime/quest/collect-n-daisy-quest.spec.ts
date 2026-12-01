@@ -10,6 +10,7 @@ import { spawnSync } from 'child_process';
 import { join } from 'path';
 import { E2E_PROJECT_ROOT, loadE2eEnv } from '../../../../src/test/e2e-bootstrap';
 import { ensurePlayableConnection, executeCommand, getMessages, loginPlayer, waitForMessage } from '../fixtures/auth';
+import { resetSharedE2eQuest } from '../fixtures/e2e-test-api';
 import { resetE2ePlayerRoomsInDatabase } from '../fixtures/multiplayer';
 import { ensureStanding } from '../fixtures/player';
 import { EASTERN_HALLWAY_LOOK_CUE, TEST_TIMEOUTS } from '../fixtures/test-data';
@@ -17,7 +18,7 @@ import { EASTERN_HALLWAY_LOOK_CUE, TEST_TIMEOUTS } from '../fixtures/test-data';
 const MORGAN_NAME = 'Dr. Francis Morgan';
 const DAISY_PROTOTYPE = 'misc.herb.sanitarium_daisy';
 
-function resetDaisyQuestInstances(): void {
+async function resetDaisyQuestInstances(): Promise<void> {
   loadE2eEnv();
   const scriptPath = join(E2E_PROJECT_ROOT, 'scripts', 'e2e_reset_collect_n_quest.py');
   const result = spawnSync('uv', ['run', '--no-sync', 'python', scriptPath], {
@@ -30,6 +31,7 @@ function resetDaisyQuestInstances(): void {
       `e2e_reset_collect_n_quest.py failed (status ${result.status}): ${result.stdout ?? ''}\n${result.stderr ?? ''}`
     );
   }
+  await resetSharedE2eQuest('gather_sanitarium_daisies');
 }
 
 async function assertMorganVisible(page: import('@playwright/test').Page): Promise<void> {
@@ -82,8 +84,8 @@ async function spawnMorgan(page: import('@playwright/test').Page): Promise<void>
 test.describe('collect_n daisy quest ask/turnin', () => {
   test.describe.configure({ mode: 'serial' });
 
-  test.beforeAll(() => {
-    resetDaisyQuestInstances();
+  test.beforeAll(async () => {
+    await resetDaisyQuestInstances();
   });
 
   test.beforeEach(async () => {
@@ -122,7 +124,7 @@ test.describe('collect_n daisy quest ask/turnin', () => {
 
   test('ask Morgan, collect daisies, turn in', async ({ page }) => {
     test.setTimeout(180_000);
-    resetDaisyQuestInstances();
+    await resetDaisyQuestInstances();
 
     await loginPlayer(page, 'ArkanWolfshade', 'Cthulhu1');
     await page.getByTestId('command-input').waitFor({ state: 'visible', timeout: TEST_TIMEOUTS.GAME_LOAD });

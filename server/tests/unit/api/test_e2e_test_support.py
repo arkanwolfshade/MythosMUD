@@ -18,6 +18,7 @@ from server.api.admin.e2e_test_support import (
     player_state,
     require_e2e_admin,
     reset_shared_players,
+    reset_shared_quest,
     reset_tutorial_character,
 )
 from server.models.user import User
@@ -51,6 +52,9 @@ class _FakeSupport:  # stands in for E2ePlayerSupport
 
     async def reset_shared_players(self) -> None:
         self.calls.append(("reset",))
+
+    async def reset_shared_quest(self, quest_id: str) -> None:
+        self.calls.append(("reset-quest", quest_id))
 
     async def reset_tutorial_character(self, name: str) -> None:
         if name == "Nobody":
@@ -129,7 +133,7 @@ def test_the_admin_check_is_not_rate_limited() -> None:
 def test_every_route_requires_the_admin_check() -> None:
     routes = [route for route in e2e_test_support_router.routes if isinstance(route, APIRoute)]
 
-    assert len(routes) == 4
+    assert len(routes) == 5
     for route in routes:
         assert require_e2e_admin in [dependency.call for dependency in route.dependant.dependencies], route.path
 
@@ -143,6 +147,15 @@ async def test_reset_endpoints_call_the_support_and_answer_no_content() -> None:
 
     assert shared.status_code == 204 and tutorial.status_code == 204
     assert fake.calls == [("reset",), ("reset-tutorial", "E2ETutorial")]
+
+
+async def test_reset_quest_endpoint_calls_the_support() -> None:
+    fake, support = _support()
+
+    response = await reset_shared_quest("gather_sanitarium_daisies", _user(admin=True), support)
+
+    assert response.status_code == 204
+    assert fake.calls == [("reset-quest", "gather_sanitarium_daisies")]
 
 
 async def test_place_moves_the_character() -> None:

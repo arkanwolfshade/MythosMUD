@@ -216,6 +216,8 @@ async def test_a_drain_second_commits_the_lcd_loss_with_its_own_elapsed() -> Non
 
     assert rig.harness.lucidity(rig.pid).lcd == 47
     assert [effect.payload for effect in rig.harness.effects(rig.pid).effects] == [{"rate": 3, "elapsed": 5}]
+    assert rig.harness.db.commits == 0  # both are lazy
+    assert await rig.harness.flush() == 1
     assert rig.ran(UPSERT_LUCIDITY_SQL) and rig.ran(UPDATE_PAYLOAD_SQL)
     assert rig.harness.db.commits == 1  # LCD and elapsed land together, so a retry cannot drain one second twice
     [adjustment] = announced

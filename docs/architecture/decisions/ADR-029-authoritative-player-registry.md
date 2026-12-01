@@ -1,6 +1,6 @@
 # ADR-029: Authoritative In-Memory Player Registry
 
-**Version 1.0.22** · MythosMUD · 2026-11-30
+**Version 1.0.23** · MythosMUD · 2026-12-01
 
 ---
 
@@ -65,8 +65,8 @@ saves player-keyed rows.
 | Concern | Rule |
 | --- | --- |
 | Scope | Every player that is touched, online or offline. An offline player is loaded on first use. |
-| Pinning | Online and disconnect-grace players are pinned. When grace ends: checkpoint flush, then evictable. |
-| Eviction | An evictable aggregate with no lock holder and nothing dirty is dropped after 60 s idle. A deleted character is flushed and evicted at once. A dirty aggregate is never evicted. Until every writer of a part goes through the registry (step 4c, and step 8 for the e2e resets), the idle TTL is 0: each unit ends by dropping its unpinned, clean players, so the next unit reads the database fresh. A part kept between units would miss what the other writers change, and its next write would put that stale copy back. |
+| Pinning | Online and disconnect-grace players are pinned: the registry reads the connection manager's online roster, so no connect or disconnect path pins or unpins. A player who leaves the roster is flushed by the sweep if dirty, and evictable one idle TTL later. |
+| Eviction | An evictable aggregate with no lock holder and nothing dirty is dropped after 60 s idle (`player_registry_idle_ttl_seconds`). A character delete runs under the player's lock: pending changes are written first, and the player is dropped afterwards, pinned or not. A dirty aggregate is never evicted. During the migration the idle TTL was 0 (until step 8d), because a part kept between units would miss what a writer outside the registry changed. |
 | Load | The first acquire loads every part in one session (per-part procedures run concurrently), so reads never await. |
 | Summary read | Account character lists (character select, `api/tutorial_skip.py`) use a read-only summary query, served from the registry when the player is loaded. It is the only sanctioned non-registry read and never writes. |
 | Out-of-band writes | Not handled. No reload on login and no row-version check; the registry is trusted. |
@@ -142,8 +142,8 @@ view = registry.peek(player_id)   # live object, read-only Protocol type; no loc
 
 | Mode | Parts / operations | Behaviour |
 | --- | --- | --- |
-| Sync | inventory, equipped, owned items and containers (including the bank), currency, every quest change (start, progress, complete, abandon), cooldowns, encounter counts, corruption, effects and their countdown (until step 8), DP and MP (until step 8), death and respawn, character delete | Commits before the command returns. On failure the in-memory change is rolled back and the command fails. |
-| Lazy | DP and MP (from step 8), lucidity, effect counters (from step 8), position and posture, XP | Marked dirty; written by the sweep. |
+| Sync | inventory, equipped, owned items and containers (including the bank), currency, every quest change (start, progress, complete, abandon), cooldowns, encounter counts, corruption, adding and removing effects, DP and MP (until step 8), death and respawn, character delete | Commits before the command returns. On failure the in-memory change is rolled back and the command fails. |
+| Lazy | DP and MP (from step 8), lucidity, effect counters (the countdown and payloads), position and posture, XP | Marked dirty; written by the sweep. |
 
 - A mutator can force sync (`mutate(pid, sync=True)`, for example admin set). A sync part is never written lazily.
 - **Flush unit:** one transaction per player, calling only the dirty parts' procedures, then one commit. A sync
@@ -174,8 +174,7 @@ view = registry.peek(player_id)   # live object, read-only Protocol type; no loc
 **[SPEC]**
 
 - **Combat:** DP has one home, the aggregate. A hit on a player runs as one unit on the live DP, and a player's
-  `CombatParticipant` holds a copy refreshed each round: unpinned aggregates can be evicted until step 8, so it cannot
-  hold a reference. `persist_player_dp_background`, the player side of `combat_persistence_handler.py`, and the dead
+  `CombatParticipant` holds a copy refreshed each round, never a reference to the aggregate. `persist_player_dp_background`, the player side of `combat_persistence_handler.py`, and the dead
   `combat_hp_sync.py` are deleted.
 - **Ticks** (status effects, MP regeneration, DP decay, catatonia, corruption and lucidity flux) iterate pinned
   aggregates through lazy `mutate()`. No per-tick loads or full saves.
@@ -409,8 +408,15 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
        row back (the pose itself is still not kept, as before). Only character creation, an insert, still calls
        `upsert_player`, so on update it now keeps the room, respawn room, admin status, `last_active`, tutorial
        instance and posture (`stats.position`) as stored.
-   - 8d: pin on connect and unpin when the grace period ends; raise `player_registry_idle_ttl_seconds` above 0 once
-     every writer is a unit, and make the effects countdown lazy.
+   - 8d: pinning, the idle TTL and the lazy countdown. The registry takes a provider of pinned players, wired to
+     the connection manager's online roster, which already keeps a player through disconnect grace; `pin`, `unpin`
+     and `evict` are gone, and `deleting()` wraps both character deletes. `player_registry_idle_ttl_seconds` now
+     defaults to 60. An effect's countdown and payload are lazy writes, still applied in the order made and in one
+     transaction with the lucidity the same second moved. The last writers outside the registry are closed first:
+     a room that no longer exists was repaired and saved by every repository read, so the registry's loader now
+     repairs it as a lazy change and the repository only fixes the copy it returns (`update_player_current_room`
+     removed); and the collect_n quest specs deleted quest rows with a script, so they call a new test endpoint
+     that removes the quest through the shared players' registry units.
 9. Gate: privatise the player repositories, delete the ORM runtime paths, and add the lint rule.
 
 ## 7. Open Items
@@ -419,6 +425,10 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
 
 - `player.pose` is not a persisted column (checked in step 8c-ii): the pose command sets it on a loaded copy only, so
   no part owns it. Keeping poses is a feature to design, not a registry migration.
+- The status-effect tick still asks the database which online players have an effect
+  (`get_player_ids_with_effects`), and the DP checks still select candidates with SQL. Both could read the pinned
+  aggregates instead; until then the effects query trails a lazy countdown by up to one sweep.
+- `clear_player_inventory`, `save_players` and `update_player_health` have no runtime callers; step 9 removes them.
 
 ## 8. Changelog
 
@@ -430,6 +440,7 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
 | 1.0.1 | 2026-10-26 | §6: step 2 ships the machinery plus the `players`-row part; other parts land with their callers |
 | 1.0.2 | 2026-10-26 | §6: step 3 splits into 3a (lucidity) and 3b (effects). §7: K and N were set in step 2 (4 and 5); lucidity's drift was measured (2 of 4 dev characters disagreed) and resolved by backfilling missing `player_lucidity` rows from `stats.lucidity` |
 | 1.0.3 | 2026-10-27 | §6: step 3b splits into 3b-i (move to `player_effects`) and 3b-ii (drop `players.status_effects`). §7: no data migration was needed; the column held only short-lived tick state, which 3b-i stopped reading |
+| 1.0.23 | 2026-12-01 | §3.1: pinning reads the online roster; delete runs under the player's lock; the idle TTL is 60 s. §3.4: effect counters are lazy. §6: step 8d as shipped (the room repair and the quest e2e reset moved onto the registry; `update_player_current_room` removed). §7: SQL candidate queries and the uncalled player writers |
 | 1.0.22 | 2026-11-30 | §6: step 8c-ii as shipped (`last_active`, teleport, admin status and the stat-modify spell are registry units; `update_player_last_active` removed; `update_player_row` takes `is_admin`; the pose command stops saving; `upsert_player` keeps every registry-owned column and posture on update). §7: `player.pose` is not persisted |
 | 1.0.21 | 2026-11-19 | §6: step 8c is split in two. 8c-i as shipped (fear and occult knowledge are registry units, `update_player_stat_field` and `ExperienceRepository` removed, `upsert_player` keeps stored fear and occult knowledge; admin set stat writes one stats key in a unit) |
 | 1.0.20 | 2026-11-11 | §6: step 8a as shipped (logout and quit stamp `last_active` through the registry and stop copying the connection manager's cached position; the tutorial reconnect commits room and instance as one unit; the admin shutdown flushes the registry instead of re-saving players). Pin and unpin move from 8a to 8d, since pinning is equivalent to a non-zero idle TTL |

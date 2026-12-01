@@ -69,7 +69,7 @@ async def _cleanup(session_factory: async_sessionmaker[AsyncSession], player_id:
 
 
 def _registry(session_factory: async_sessionmaker[AsyncSession]) -> PlayerRegistry:
-    """As in production for now: no idle TTL, so every unit loads the player fresh from the database."""
+    """No idle TTL, so a clean player is dropped and the next read loads from the database."""
     return PlayerRegistry(cast(SessionFactory, session_factory), settings=RegistrySettings(idle_ttl_seconds=0))
 
 
@@ -107,6 +107,7 @@ async def test_effects_round_trip_through_the_real_procedures(
             assert player.effects.set_payload(drain.id, {"rate": 1, "elapsed": 1})
             assert player.effects.advance_second() == []  # the ward has a second left
 
+        assert await registry.flush_dirty() == 1  # the counters are lazy; the sweep writes them and drops the player
         assert await _effects(registry, player_id) == [
             ("login_warded", 1, {}),
             ("lucidity_drain_over_time", None, {"rate": 1, "elapsed": 1}),
@@ -116,6 +117,7 @@ async def test_effects_round_trip_through_the_real_procedures(
             ended = player.effects.advance_second()
             assert [effect.effect_type for effect in ended] == ["login_warded"]
 
+        assert await registry.flush_dirty() == 1
         assert [kind for kind, _left, _payload in await _effects(registry, player_id)] == ["lucidity_drain_over_time"]
 
         async with registry.mutate(player_id) as player:  # pylint: disable=contextmanager-generator-missing-cleanup  # Reason: @asynccontextmanager always drives this generator to completion; pylint cannot see through the wrapper

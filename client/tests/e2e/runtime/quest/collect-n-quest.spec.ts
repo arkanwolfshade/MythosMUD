@@ -16,6 +16,7 @@ import {
   loginPlayer,
   waitForMessage,
 } from '../fixtures/auth';
+import { resetSharedE2eQuest } from '../fixtures/e2e-test-api';
 import { resetE2ePlayerRoomsInDatabase } from '../fixtures/multiplayer';
 import { ensureStanding } from '../fixtures/player';
 import { TEST_TIMEOUTS } from '../fixtures/test-data';
@@ -62,7 +63,7 @@ async function despawnQuestGiverInstances(page: Page): Promise<void> {
   await new Promise(r => setTimeout(r, 1500));
 }
 
-function resetCollectNQuestInstances(): void {
+async function resetCollectNQuestInstances(): Promise<void> {
   loadE2eEnv();
   const scriptPath = join(E2E_PROJECT_ROOT, 'scripts', 'e2e_reset_collect_n_quest.py');
   const result = spawnSync('uv', ['run', 'python', scriptPath], {
@@ -75,6 +76,7 @@ function resetCollectNQuestInstances(): void {
       `e2e_reset_collect_n_quest.py failed (status ${result.status}): ${result.stdout ?? ''}\n${result.stderr ?? ''}`
     );
   }
+  await resetSharedE2eQuest(COLLECT_N.questId);
 }
 
 async function assertQuestGiverVisible(page: Page): Promise<void> {
@@ -199,8 +201,8 @@ async function turnInCollectNQuest(page: Page): Promise<void> {
 test.describe('collect_n quest ask/turnin', () => {
   test.describe.configure({ mode: 'serial' });
 
-  test.beforeAll(() => {
-    resetCollectNQuestInstances();
+  test.beforeAll(async () => {
+    await resetCollectNQuestInstances();
   });
 
   test.beforeEach(async () => {
@@ -223,7 +225,7 @@ test.describe('collect_n quest ask/turnin', () => {
 
   test('ask quest giver, collect items, turn in', async ({ page }) => {
     test.setTimeout(300_000);
-    resetCollectNQuestInstances();
+    await resetCollectNQuestInstances();
 
     let live = await loginAdminPlayable(page);
     await executeCommand(live, 'look');
