@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Ensure example collect_n quest + item prototype exist in E2E DB; clear player instances.
+"""Ensure the example collect_n quest and item prototype exist in the E2E DB (content only, no player rows).
+
+The specs clear the players' quest instances through the server (``resetSharedE2eQuest``): the player registry owns
+those rows (ADR-029).
 
 Seed IDs below are content (gather_sanitarium_daisies via NPC 54), not engine coupling.
 """
@@ -18,9 +21,7 @@ NPC_SPAWN_ID = "54"
 ITEM_PROTOTYPE_ID = "misc.herb.sanitarium_daisy"
 QUEST_DEFINITION = {
     "name": QUEST_ID,
-    "goals": [
-        {"type": "collect_n", "config": {"count": 3}, "target": ITEM_PROTOTYPE_ID}
-    ],
+    "goals": [{"type": "collect_n", "config": {"count": 3}, "target": ITEM_PROTOTYPE_ID}],
     "title": "Gather Sanitarium Daisies",
     "rewards": [{"type": "xp", "config": {"amount": 15}}],
     "triggers": [{"type": "npc", "entity_id": NPC_SPAWN_ID}],
@@ -93,22 +94,12 @@ async def _reset_collect_n_quest() -> None:
             QUEST_ID,
             NPC_SPAWN_ID,
         )
-        _ = await conn.execute(
-            """
-            DELETE FROM quest_instances
-            WHERE quest_id = $1
-              AND player_id IN (
-                SELECT player_id FROM players WHERE name IN ('ArkanWolfshade', 'Ithaqua')
-              )
-            """,
-            QUEST_ID,
-        )
     finally:
         await conn.close()
 
 
 def main() -> None:
-    """Entry point: ensure collect_n quest seed and clear instances via anyio."""
+    """Entry point: ensure the collect_n quest seed via anyio."""
     run(_reset_collect_n_quest)
 
 

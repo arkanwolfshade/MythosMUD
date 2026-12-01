@@ -146,6 +146,12 @@ class E2ePlayerSupport:
                 player.row.set_stat("position", "standing", sync=True)
                 _ = player.cooldowns.clear(FOLK_TONIC_COOLDOWN)
 
+    async def reset_shared_quest(self, quest_id: str) -> None:
+        """Forget one quest on ArkanWolfshade and Ithaqua, so a quest spec can start it again."""
+        for name in SHARED_PLAYERS:
+            async with self._registry.mutate(await self._player_id(name), sync=True) as player:
+                _ = player.quests.remove(quest_id)
+
     async def reset_tutorial_character(self, name: str) -> None:
         """Put a character back at the very start of First Exposure, as one who has not met it yet.
 

@@ -92,6 +92,11 @@ export async function resetSharedE2ePlayers(): Promise<void> {
   await call('POST', '/players/reset');
 }
 
+/** Forget one quest on ArkanWolfshade and Ithaqua, so a quest spec can start it again. */
+export async function resetSharedE2eQuest(questId: string): Promise<void> {
+  await call('POST', `/quests/${encodeURIComponent(questId)}/reset`);
+}
+
 /** Put a character back at the very start of First Exposure; empties the lost-and-found chest and their deposit box. */
 export async function resetE2eTutorialCharacter(name: string): Promise<void> {
   await call('POST', `/players/${encodeURIComponent(name)}/reset-tutorial`);

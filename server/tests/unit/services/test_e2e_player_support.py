@@ -223,3 +223,18 @@ async def test_state_leaves_missing_stats_null() -> None:
 
     assert state.magic_points is None and state.intelligence is None and state.corruption is None
     assert state.position is None
+
+
+async def test_reset_shared_quest_forgets_that_quest_for_the_shared_players_only() -> None:
+    support, registry, db, persistence, tutorial_id = _harness()
+    _ = await registry.get(tutorial_id)
+
+    await support.reset_shared_quest("leave_the_tutorial")
+
+    for name in ("Ithaqua", "ArkanWolfshade"):
+        view = registry.peek(persistence.ids[name])
+        assert view is not None and view.quests.get("leave_the_tutorial") is None
+    tutorial = registry.peek(tutorial_id)
+    assert tutorial is not None and tutorial.quests.get("leave_the_tutorial") is not None
+    assert db.statements.count(DELETE_QUEST_INSTANCES_SQL) == 2  # one synchronous delete per shared player
+    assert db.commits == 2

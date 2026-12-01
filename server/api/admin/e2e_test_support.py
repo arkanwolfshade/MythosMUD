@@ -69,6 +69,13 @@ async def reset_shared_players(_admin: AdminDep, support: SupportDep) -> Respons
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
+@e2e_test_support_router.post("/quests/{quest_id}/reset", status_code=status.HTTP_204_NO_CONTENT)
+async def reset_shared_quest(quest_id: str, _admin: AdminDep, support: SupportDep) -> Response:
+    """Forget one quest on ArkanWolfshade and Ithaqua."""
+    await support.reset_shared_quest(quest_id)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
 @e2e_test_support_router.post("/players/{name}/reset-tutorial", status_code=status.HTTP_204_NO_CONTENT)
 async def reset_tutorial_character(name: str, _admin: AdminDep, support: SupportDep) -> Response:
     """Put a character back at the very start of First Exposure and empty the chest and their deposit box."""

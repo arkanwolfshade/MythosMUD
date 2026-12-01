@@ -15,7 +15,8 @@ the documented Temporal bounded context (docs/BOUNDED_CONTEXTS_AND_SERVICE_BOUND
 from __future__ import annotations
 
 import uuid
-from typing import TYPE_CHECKING, Any, cast
+from collections.abc import Collection, Mapping
+from typing import TYPE_CHECKING, Any, Protocol, cast
 
 from pydantic import ValidationError
 
@@ -28,7 +29,13 @@ if TYPE_CHECKING:
     from server.events.event_bus import EventBus
     from server.game.items.item_factory import ItemFactory
     from server.game.items.item_grant import ItemGranter
-    from server.game.player_registry import PlayerRegistry
+    from server.game.player_registry import (
+        AggregateLoader,
+        DbSession,
+        PinnedPlayers,
+        PlayerAggregate,
+        PlayerRegistry,
+    )
     from server.game.skill_service import SkillService
     from server.realtime.connection_manager import ConnectionManager
     from server.services.instance_flush_service import InstanceFlushService
@@ -36,6 +43,49 @@ if TYPE_CHECKING:
     from server.services.user_manager import UserManager
 
 logger = get_logger(__name__)
+
+
+class _ConnectionRoster(Protocol):  # pylint: disable=too-few-public-methods  # Reason: Protocol stub
+    """The container, as the pinned-player provider reads it."""
+
+    connection_manager: object
+
+
+def make_pinned_players(container: _ConnectionRoster) -> PinnedPlayers:
+    """Who the player registry keeps in memory: the online roster, disconnect grace included (ADR-029 §3.1).
+
+    Read on every use, so no connect or disconnect path has to pin or unpin anyone.
+    """
+
+    def pinned() -> Collection[uuid.UUID]:
+        manager = cast("ConnectionManager | None", container.connection_manager)
+        return manager.online_players.keys() if manager is not None else ()
+
+    return pinned
+
+
+def make_room_checked_loader(room_cache: Mapping[str, object], loader: AggregateLoader) -> AggregateLoader:
+    """``loader``, moving a player whose saved room no longer exists to the Main Foyer (a lazy registry change)."""
+    from server.persistence.repositories.player_repository_room import orphaned_room_fallback
+
+    async def load(session: DbSession, player_id: uuid.UUID) -> PlayerAggregate | None:
+        aggregate = await loader(session, player_id)
+        if aggregate is None:
+            return None
+        row = aggregate.row
+        fallback = orphaned_room_fallback(room_cache, row.current_room_id, row.tutorial_instance_id)
+        if fallback is not None:
+            logger.info(
+                "Player in invalid room, moving to Main Foyer",
+                player_id=str(player_id),
+                invalid_room_id=row.current_room_id,
+                fallback_room_id=fallback,
+            )
+            row.set_current_room_id(fallback)
+        return aggregate
+
+    return load
+
 
 GAME_ATTRS = (
     "player_registry",
@@ -153,13 +203,17 @@ class GameBundle:  # pylint: disable=too-many-instance-attributes,too-few-public
             PlayerRegistry,
             RegistrySettings,
             SessionFactory,
+            load_player_aggregate,
         )
 
         game = get_config().game
         # pylint: disable=no-member  # Reason: Pydantic model fields are dynamically accessible; pylint sees FieldInfo
         event_bus = cast("EventBus | None", container.event_bus)
+        persistence = cast("AsyncPersistenceLayer", container.async_persistence)
         self.player_registry = PlayerRegistry(
             cast(SessionFactory, get_session_maker()),
+            loader=make_room_checked_loader(persistence.room_cache, load_player_aggregate),
+            pinned=make_pinned_players(container),
             publish=event_bus.publish if event_bus is not None else None,
             settings=RegistrySettings(
                 idle_ttl_seconds=game.player_registry_idle_ttl_seconds,

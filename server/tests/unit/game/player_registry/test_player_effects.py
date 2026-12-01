@@ -159,6 +159,17 @@ def test_a_second_passing_counts_timed_effects_down_and_ends_the_ones_that_run_o
         ("login_warded", 2),
         ("lucidity_drain_over_time", None),
     ]
+    assert part.dirty and not part.sync_required  # lazy: the sweep writes the countdown
+
+
+def test_a_payload_counter_is_lazy_and_a_new_effect_is_not() -> None:
+    drain = _effect("lucidity_drain_over_time", payload={"elapsed": 0})
+    part = PlayerEffectsPart(PLAYER, [drain])
+
+    _ = part.set_payload(drain.id, {"elapsed": 1})
+    assert part.dirty and not part.sync_required
+
+    _ = part.add("blinded", "spell", remaining_seconds=4)
     assert part.sync_required
 
 

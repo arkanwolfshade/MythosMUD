@@ -442,15 +442,8 @@ BEGIN
 END;
 $$;
 
--- update_player_current_room: update current_room_id (for room validation fix)
-CREATE OR REPLACE FUNCTION :schema_name.update_player_current_room(p_id UUID, p_room_id VARCHAR(255))
-RETURNS VOID
-LANGUAGE plpgsql
-AS $$
-BEGIN
-    UPDATE players SET current_room_id = p_room_id WHERE player_id = p_id;
-END;
-$$;
+-- update_player_current_room saved the room-validation fix; the player registry's loader repairs it since step 8d.
+DROP FUNCTION IF EXISTS :schema_name.update_player_current_room(uuid, character varying); -- noqa: PRS
 
 -- update_player_last_active was last_active's own write; the player registry writes it since ADR-029 step 8c-ii.
 DROP FUNCTION IF EXISTS :schema_name.update_player_last_active(uuid, timestamp with time zone); -- noqa: PRS

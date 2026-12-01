@@ -251,3 +251,25 @@ async def test_the_delete_is_written_once() -> None:
         await second(session)
 
     assert db.statements == [UPSERT_QUEST_INSTANCE_SQL]
+
+
+async def test_removing_one_quest_deletes_the_rows_and_writes_the_others_back() -> None:
+    part = PlayerQuestsPart(uuid.uuid4(), [_instance("kept"), _instance("gone")])
+
+    assert part.remove("gone") is True
+    assert [instance.quest_id for instance in part.all()] == ["kept"]
+    assert part.sync_required
+    database = FakeDatabase()
+    write = part.take_write()
+    assert write is not None
+    async with database.session() as session:
+        await write(session)
+    assert database.statements[0] == DELETE_QUEST_INSTANCES_SQL
+    assert [params["quest_id"] for params in database.executed[1:] if params is not None] == ["kept"]
+
+
+def test_removing_a_quest_the_player_does_not_have_changes_nothing() -> None:
+    part = PlayerQuestsPart(uuid.uuid4(), [_instance("kept")])
+
+    assert part.remove("gone") is False
+    assert not part.dirty

@@ -3,9 +3,10 @@ The effects part of a PlayerAggregate: the player's ``player_effects`` rows that
 step 6d).
 
 An effect is the login ward, a spell's status, or a scripted effect that acts every game second (heal or damage over
-time, the lucidity drain). The part holds the rows as they were when the aggregate loaded, and every change is
-synchronous: it is queued as one row-level write (add, delete, set the payload, count one second) and committed with
-the unit that made it, so a second's effects, the DP and lucidity they moved and the countdown land together.
+time, the lucidity drain). The part holds the rows as they were when the aggregate loaded, and every change is queued
+as one row-level write (add, delete, set the payload, count one second), applied in the order made. Adding and removing
+are synchronous; the counters (the countdown and a payload) are lazy since step 8d, written by the sweep or with the
+next synchronous unit, in the same transaction as the lucidity or DP that second moved.
 
 A write never replaces the whole set. ``remaining_seconds`` is written only when a row is added and by the
 countdown, which the part runs on its own copy exactly as ``advance_player_effects`` runs it in the database: the
@@ -87,7 +88,7 @@ class EffectData:
 
 
 class PlayerEffectsPart(Part):
-    """The player's running effects, oldest first, with synchronous row-level mutators."""
+    """The player's running effects, oldest first, with row-level mutators (synchronous, but for the counters)."""
 
     __slots__: tuple[str, ...] = ("_effects", "_in_flight", "_pending", "_player_id")
 
@@ -191,7 +192,8 @@ class PlayerEffectsPart(Part):
             if effect.payload == payload:
                 return False
             self._effects[index] = replace(effect, payload=dict(payload))
-            self._queue(UPDATE_PAYLOAD_SQL, {"effect_id": str(effect_id), "payload": json.dumps(dict(payload))})
+            params = {"effect_id": str(effect_id), "payload": json.dumps(dict(payload))}
+            self._queue(UPDATE_PAYLOAD_SQL, params, sync=False)
             return True
         return False
 
@@ -212,7 +214,7 @@ class PlayerEffectsPart(Part):
             else:
                 running.append(replace(effect, remaining_seconds=effect.remaining_seconds - 1))
         self._effects = running
-        self._queue(ADVANCE_EFFECTS_SQL, {"player_ids": [self._player_id]})
+        self._queue(ADVANCE_EFFECTS_SQL, {"player_ids": [self._player_id]}, sync=False)
         return ended
 
     def _drop(self, matches: Callable[[EffectData], bool]) -> int:
@@ -221,9 +223,9 @@ class PlayerEffectsPart(Part):
         self._effects = kept
         return dropped
 
-    def _queue(self, statement: TextClause, params: Mapping[str, object]) -> None:
+    def _queue(self, statement: TextClause, params: Mapping[str, object], *, sync: bool = True) -> None:
         self._pending.append((statement, params))
-        self.mark_dirty(sync=True)
+        self.mark_dirty(sync=sync)
 
     # ---- Part protocol ----
 

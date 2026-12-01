@@ -37,12 +37,19 @@ def _registry(
     rows: dict[uuid.UUID, Mapping[str, object]],
     db: FakeDatabase | None = None,
     settings: RegistrySettings | None = None,
+    online: set[uuid.UUID] | None = None,
 ) -> tuple[PlayerRegistry, FakeDatabase, list[BaseEvent], _Clock]:
     database = db or FakeDatabase()
     published: list[BaseEvent] = []
     clock = _Clock()
+    pinned: set[uuid.UUID] = set() if online is None else online
     registry = PlayerRegistry(
-        database.session, loader=FakeLoader(rows), publish=published.append, settings=settings, clock=clock
+        database.session,
+        loader=FakeLoader(rows),
+        publish=published.append,
+        settings=settings,
+        clock=clock,
+        pinned=lambda: pinned,
     )
     return registry, database, published, clock
 
@@ -582,13 +589,14 @@ async def test_an_idle_ttl_keeps_the_cached_copy_between_units() -> None:
 
 async def test_pinned_and_dirty_players_are_never_evicted() -> None:
     pinned, dirty = uuid.uuid4(), uuid.uuid4()
+    online: set[uuid.UUID] = {pinned}
     registry, _db, _events, clock = _registry(
         {pinned: raw_row(pinned), dirty: raw_row(dirty)},
         FakeDatabase(fail_commits=99),
         RegistrySettings(idle_ttl_seconds=1.0),
+        online=online,
     )
     _ = await registry.get(pinned)
-    registry.pin(pinned)
     async with registry.mutate(dirty) as player:
         player.row.set_stat("current_dp", 1)
 
@@ -598,19 +606,79 @@ async def test_pinned_and_dirty_players_are_never_evicted() -> None:
     assert registry.is_loaded(pinned)
     assert registry.is_loaded(dirty)
 
-    registry.unpin(pinned)
+
+async def test_a_player_who_goes_offline_keeps_the_idle_ttl_from_when_they_left() -> None:
+    """The grace period ends: the player leaves the online roster and is evictable one idle TTL later, not at once."""
+    pid, rows = _one()
+    online: set[uuid.UUID] = {pid}
+    registry, _db, _events, clock = _registry(rows, settings=RegistrySettings(idle_ttl_seconds=60.0), online=online)
+    _ = await registry.get(pid)
+
+    clock.now += 10_000.0  # a long session with no unit of work
+    _ = await registry.flush_dirty()
+    online.clear()
+    clock.now += 59.0
+    _ = await registry.flush_dirty()
+    assert registry.is_loaded(pid)
+
     clock.now += 2.0
     _ = await registry.flush_dirty()
-    assert not registry.is_loaded(pinned)
+    assert not registry.is_loaded(pid)
 
 
-async def test_evict_writes_a_dirty_player_then_drops_it() -> None:
+async def test_an_online_player_stays_loaded_even_with_no_idle_ttl() -> None:
     pid, rows = _one()
-    registry, db, _events, _clock = _registry(rows)
+    registry, _db, _events, _clock = _registry(rows, settings=RegistrySettings(idle_ttl_seconds=0.0), online={pid})
+
+    async with registry.mutate(pid):
+        pass
+
+    assert registry.is_loaded(pid)
+
+
+async def test_deleting_writes_what_is_pending_before_the_delete_and_then_forgets_the_player() -> None:
+    pid, rows = _one()
+    registry, db, _events, _clock = _registry(rows, online={pid})
     async with registry.mutate(pid) as player:
         player.row.set_stat("current_dp", 1)
 
-    await registry.evict(pid)
+    async with registry.deleting(pid):
+        assert db.commits == 1  # flushed before the caller deletes the row
+        assert registry.is_loaded(pid)
 
-    assert db.commits == 1
     assert not registry.is_loaded(pid)
+
+
+async def test_no_unit_runs_on_a_player_while_they_are_being_deleted() -> None:
+    pid, rows = _one()
+    registry, _db, _events, _clock = _registry(rows)
+    ran: list[str] = []
+
+    async def late_unit() -> None:
+        with pytest.raises(PlayerNotFoundError):
+            async with registry.mutate(pid):
+                ran.append("unit")
+
+    async with registry.deleting(pid):
+        waiting = asyncio.create_task(late_unit())
+        await asyncio.sleep(0)
+        assert not waiting.done()
+        del rows[pid]  # the delete
+    await waiting
+
+    assert not ran
+    assert not registry.is_loaded(pid)
+
+
+async def test_a_failed_flush_stops_the_delete_and_keeps_the_pending_change() -> None:
+    pid, rows = _one()
+    db = FakeDatabase(fail_commits=1)
+    registry, db, _events, _clock = _registry(rows, db, online={pid})
+    async with registry.mutate(pid) as player:
+        player.row.set_stat("current_dp", 1)
+
+    with pytest.raises(RuntimeError):
+        async with registry.deleting(pid):
+            pytest.fail("the delete must not run")
+
+    assert await registry.flush_dirty() == 1  # still dirty, so a later flush writes it

@@ -21,7 +21,9 @@ from .player_lucidity import LucidityData, PlayerLucidityPart
 from .player_quests import PlayerQuestsPart, QuestInstanceData
 from .player_row import PlayerRowData, PlayerRowPart, fetch_player_row
 from .registry import (
+    AggregateLoader,
     LockOrderError,
+    PinnedPlayers,
     PlayerNotFoundError,
     PlayerRegistry,
     RegistrySettings,
@@ -31,6 +33,7 @@ from .registry import (
 
 __all__ = [
     "REPLACE_CORRUPTION_COOLDOWNS_SQL",
+    "AggregateLoader",
     "DbSession",
     "EffectData",
     "Exposure",
@@ -39,6 +42,7 @@ __all__ = [
     "LucidityData",
     "Part",
     "PartWrite",
+    "PinnedPlayers",
     "PlayerAggregate",
     "PlayerCooldownsPart",
     "PlayerCooldownsView",

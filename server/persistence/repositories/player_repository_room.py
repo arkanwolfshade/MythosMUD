@@ -4,30 +4,46 @@ Player room validation helpers for PlayerRepository.
 Validates and fixes invalid player room assignments against the room cache.
 """
 
-from typing import Any
+from collections.abc import Mapping
 
-from sqlalchemy import text
+from structlog.stdlib import BoundLogger
 
 from server.constants.instance_rooms import is_instance_room_id
 from server.models.player import Player
 
+FALLBACK_ROOM_ID = "earth_arkhamcity_sanitarium_room_foyer_001"
 
-def should_skip_room_validation(room_cache: dict[str, Any], player: Player) -> bool:
-    """Return True if room validation should be skipped (cache empty, in an instance, or in the tutorial).
+
+def _is_exempt(room_cache: Mapping[str, object], room_id: str | None, tutorial_instance_id: object) -> bool:
+    """True if a saved room must not be judged: cache empty, an instance room, or a player in the tutorial.
 
     A tutorial player (tutorial_instance_id set) is placed by the reconnect path, so whatever room was
     saved for them (an instance room, a template room, or one since removed) must not relocate them here.
     """
     if not room_cache:
         return True
-    if player.current_room_id and is_instance_room_id(player.current_room_id):
+    if room_id and is_instance_room_id(room_id):
         return True
-    return bool(getattr(player, "tutorial_instance_id", None))
+    return bool(tutorial_instance_id)
 
 
-def validate_and_fix_player_room(room_cache: dict[str, Any], player: Player, logger: Any) -> bool:
+def orphaned_room_fallback(room_cache: Mapping[str, object], room_id: str, tutorial_instance_id: object) -> str | None:
+    """Where to move a player whose saved room no longer exists, or None to leave them where they are."""
+    if _is_exempt(room_cache, room_id, tutorial_instance_id) or room_id in room_cache:
+        return None
+    return FALLBACK_ROOM_ID if FALLBACK_ROOM_ID in room_cache else None
+
+
+def should_skip_room_validation(room_cache: Mapping[str, object], player: Player) -> bool:
+    """Return True if room validation should be skipped (cache empty, in an instance, or in the tutorial)."""
+    return _is_exempt(room_cache, player.current_room_id, getattr(player, "tutorial_instance_id", None))
+
+
+def validate_and_fix_player_room(room_cache: Mapping[str, object], player: Player, logger: BoundLogger) -> bool:
     """
-    Validate player's current room and fix if invalid.
+    Validate player's current room and fix it on this copy if invalid.
+
+    Nothing is saved here: the player registry owns the stored room and repairs it when it loads the player.
 
     Args:
         room_cache: Shared room cache for validation
@@ -37,59 +53,24 @@ def validate_and_fix_player_room(room_cache: dict[str, Any], player: Player, log
     Returns:
         bool: True if room was fixed, False if valid
     """
-    if should_skip_room_validation(room_cache, player):
+    if should_skip_room_validation(room_cache, player) or player.current_room_id in room_cache:
         return False
-    if player.current_room_id not in room_cache:
-        fallback_room_id = "earth_arkhamcity_sanitarium_room_foyer_001"
-        if fallback_room_id not in room_cache:
-            logger.debug(
-                "Player in invalid room and fallback room not in cache, skipping fix",
-                player_id=player.player_id,
-                player_name=player.name,
-                invalid_room_id=player.current_room_id,
-                fallback_room_id=fallback_room_id,
-            )
-            return False
-        if player.current_room_id == fallback_room_id:
-            return False
-        logger.info(
-            "Player in invalid room, moving to Main Foyer",
+    fallback = orphaned_room_fallback(room_cache, player.current_room_id, None)
+    if fallback is None:
+        logger.debug(
+            "Player in invalid room and fallback room not in cache, skipping fix",
             player_id=player.player_id,
             player_name=player.name,
             invalid_room_id=player.current_room_id,
-            fallback_room_id=fallback_room_id,
+            fallback_room_id=FALLBACK_ROOM_ID,
         )
-        player.current_room_id = fallback_room_id
-        return True
-    return False
-
-
-async def validate_and_fix_player_room_with_persistence(
-    room_cache: dict[str, Any], player: Player, session: Any, logger: Any
-) -> bool:
-    """
-    Validate and fix player room, persisting the fix if needed.
-
-    Args:
-        room_cache: Shared room cache for validation
-        player: Player to validate
-        session: SQLAlchemy session for persisting fixes
-        logger: Logger for debug messages
-
-    Returns:
-        bool: True if room was fixed and persisted, False if valid or not fixed
-    """
-    room_fixed = validate_and_fix_player_room(room_cache, player, logger)
-    if room_fixed:
-        await session.execute(
-            text("SELECT update_player_current_room(:id, :room_id)"),
-            {"id": str(player.player_id), "room_id": player.current_room_id},
-        )
-        await session.commit()
-        logger.debug(
-            "Fixed and persisted invalid room for player",
-            player_id=player.player_id,
-            player_name=player.name,
-            new_room_id=player.current_room_id,
-        )
-    return room_fixed
+        return False
+    logger.info(
+        "Player in invalid room, moving to Main Foyer",
+        player_id=player.player_id,
+        player_name=player.name,
+        invalid_room_id=player.current_room_id,
+        fallback_room_id=fallback,
+    )
+    player.current_room_id = fallback
+    return True

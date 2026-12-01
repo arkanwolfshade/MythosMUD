@@ -127,9 +127,9 @@ def drain_second(
 ) -> EffectSecond:
     """Run one second of a drain effect inside the player's unit of work (ADR-029 step 6d).
 
-    The LCD loss is made in the caller's unit, so it commits with the effect's own state (``elapsed``): a failed
-    commit rolls both back and the next second repeats the step, instead of draining twice for one ``elapsed``.
-    The notifications, narration and hallucination beats are in ``after``, for once the unit has committed. A
+    The LCD loss is made in the caller's unit, so it is written with the effect's own state (``elapsed``), in one
+    transaction (both lazy): a failed write keeps both pending, so one ``elapsed`` never drains twice.
+    The notifications, narration and hallucination beats are in ``after``, for once the unit has finished. A
     malformed effect is dropped.
     """
     try:

@@ -16,6 +16,8 @@ PlayerRegistry: the one place player state is read, changed and written (ADR-029
   published only after a successful unit.
 - ``schedule_sweep()`` (driven by the tick loop) writes dirty players in the background, at most ``flush_concurrency``
   at a time, and then evicts idle unpinned players. ``close()`` writes everything at shutdown.
+- A player is pinned while ``pinned()`` includes them (online, disconnect grace included): never evicted, and the
+  idle TTL starts when they leave. ``deleting(pid)`` wraps a character delete.
 """
 
 from __future__ import annotations
@@ -23,7 +25,7 @@ from __future__ import annotations
 import asyncio
 import time
 import uuid
-from collections.abc import AsyncGenerator, Awaitable, Callable, Iterable, Sequence
+from collections.abc import AsyncGenerator, Awaitable, Callable, Collection, Iterable, Sequence
 from contextlib import AbstractAsyncContextManager, asynccontextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass, field
@@ -46,6 +48,7 @@ logger = get_logger(__name__)
 SessionFactory = Callable[[], AbstractAsyncContextManager[DbSession]]
 AggregateLoader = Callable[[DbSession, uuid.UUID], Awaitable[PlayerAggregate | None]]
 EventPublisher = Callable[[BaseEvent], None]
+PinnedPlayers = Callable[[], Collection[uuid.UUID]]
 
 
 class PlayerNotFoundError(LookupError):
@@ -94,7 +97,6 @@ class RegistrySettings:
 class _Entry:
     aggregate: PlayerAggregate
     last_used: float
-    pinned: bool = False
     failures: int = 0
     retry_at: float = 0.0
 
@@ -114,6 +116,10 @@ class _Unit:
 _current_unit: ContextVar[_Unit | None] = ContextVar("player_registry_unit", default=None)
 
 
+def _nobody() -> Collection[uuid.UUID]:
+    return ()
+
+
 def _held_unit() -> _Unit | None:
     unit = _current_unit.get()
     return unit if unit is not None and unit.owner is asyncio.current_task() else None
@@ -127,6 +133,7 @@ class PlayerRegistry:  # pylint: disable=too-many-instance-attributes  # Reason:
     _publish: EventPublisher | None
     _clock: Callable[[], float]
     _settings: RegistrySettings
+    _pinned: PinnedPlayers
     _entries: dict[uuid.UUID, _Entry]
     # shortcut: one Lock per player (and per world container) ever touched, never deleted (deleting one while a waiter
     # holds it would let two tasks hold "the" lock); upgrade to refcounted locks if the number of distinct ids gets large.
@@ -142,12 +149,14 @@ class PlayerRegistry:  # pylint: disable=too-many-instance-attributes  # Reason:
         publish: EventPublisher | None = None,
         settings: RegistrySettings | None = None,
         clock: Callable[[], float] = time.monotonic,
+        pinned: PinnedPlayers = _nobody,
     ) -> None:
         self._session_factory = session_factory
         self._loader = loader
         self._publish = publish
         self._settings = settings or RegistrySettings()
         self._clock = clock
+        self._pinned = pinned
         self._entries = {}
         self._locks = {}
         self._container_locks = {}
@@ -346,31 +355,23 @@ class PlayerRegistry:  # pylint: disable=too-many-instance-attributes  # Reason:
 
     # ---- lifecycle ----
 
-    def pin(self, player_id: uuid.UUID) -> None:
-        """Keep a loaded player in memory (online or in disconnect grace)."""
-        entry = self._entries.get(player_id)
-        if entry is not None:
-            entry.pinned = True
+    @asynccontextmanager
+    async def deleting(self, player_id: uuid.UUID) -> AsyncGenerator[None]:
+        """Hold the player while the caller deletes the character, then drop it from memory, pinned or not.
 
-    def unpin(self, player_id: uuid.UUID) -> None:
-        """Let a player be evicted once idle (grace has ended)."""
-        entry = self._entries.get(player_id)
-        if entry is not None:
-            entry.pinned = False
-            entry.last_used = self._clock()
-
-    async def evict(self, player_id: uuid.UUID) -> None:
-        """Write the player if dirty, then drop it from memory (character deleted). Unpins it."""
+        Pending changes are written first (a failure there stops the delete), and no unit or sweep can run in between.
+        """
         if _held_unit() is not None:
-            raise LockOrderError("evict() inside a unit of work")
+            raise LockOrderError("deleting() inside a unit of work")
         async with self._lock(player_id):
             entry = self._entries.get(player_id)
-            if entry is None:
-                return
-            writes = entry.aggregate.take_writes()
-            if writes:
-                await self._write([write for _part, write in writes])
-            del self._entries[player_id]
+            if entry is not None:
+                _ = await self._write_pending(entry)
+            try:
+                yield
+            finally:
+                # Dropped even if the delete failed: nothing is pending, and the next unit reads what happened.
+                _ = self._entries.pop(player_id, None)
 
     def schedule_sweep(self) -> None:
         """Start a background lazy flush, unless one is still running."""
@@ -410,19 +411,28 @@ class PlayerRegistry:  # pylint: disable=too-many-instance-attributes  # Reason:
             entry = self._entries.get(player_id)
             if entry is None:
                 return False
-            writes = entry.aggregate.take_writes()
-            if not writes:
-                return False
             try:
-                await self._write([write for _part, write in writes])
+                if not await self._write_pending(entry):
+                    return False
             except Exception as error:  # pylint: disable=broad-exception-caught  # Reason: a failed lazy flush must not kill the sweep; the player stays dirty and is retried
-                for part, _write in writes:
-                    part.write_failed()
                 self._record_failure(entry, error)
                 return False
             entry.failures = 0
             entry.retry_at = 0.0
             return True
+
+    async def _write_pending(self, entry: _Entry) -> bool:
+        """Write the player's dirty parts (caller holds the lock); False if none were. On failure they stay dirty."""
+        writes = entry.aggregate.take_writes()
+        if not writes:
+            return False
+        try:
+            await self._write([write for _part, write in writes])
+        except BaseException:
+            for part, _write in writes:
+                part.write_failed()
+            raise
+        return True
 
     def _record_failure(self, entry: _Entry, error: Exception) -> None:
         entry.failures += 1
@@ -447,14 +457,19 @@ class PlayerRegistry:  # pylint: disable=too-many-instance-attributes  # Reason:
             )
 
     def _evict_idle(self) -> None:
-        cutoff = self._clock() - self._settings.idle_ttl_seconds
+        now = self._clock()
+        pinned = self._pinned()
+        for pid, entry in self._entries.items():
+            if pid in pinned:
+                entry.last_used = now  # the idle TTL counts from when the player stops being pinned
+        cutoff = now - self._settings.idle_ttl_seconds
         for pid in [pid for pid, entry in self._entries.items() if self._evictable(pid, entry, cutoff)]:
             del self._entries[pid]
 
     def _evictable(self, player_id: uuid.UUID, entry: _Entry, cutoff: float) -> bool:
         lock = self._locks.get(player_id)
         return (
-            not entry.pinned
+            player_id not in self._pinned()
             and not entry.aggregate.dirty
             and not (lock is not None and lock.locked())
             and entry.last_used <= cutoff
