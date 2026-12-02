@@ -1,6 +1,6 @@
 # ADR-029: Authoritative In-Memory Player Registry
 
-**Version 1.0.23** · MythosMUD · 2026-12-01
+**Version 1.0.24** · MythosMUD · 2026-12-02
 
 ---
 
@@ -417,7 +417,22 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
      repairs it as a lazy change and the repository only fixes the copy it returns (`update_player_current_room`
      removed); and the collect_n quest specs deleted quest rows with a script, so they call a new test endpoint
      that removes the quest through the shared players' registry units.
-9. Gate: privatise the player repositories, delete the ORM runtime paths, and add the lint rule.
+9. Gate: privatise the player repositories, delete the ORM runtime paths, and add the lint rule. Delivered in
+   slices. The write side was nearly done when step 9 began; the read side is the largest change of the migration:
+   about 180 production call sites in over 100 files load an ORM `Player` through `get_player_by_id`,
+   `get_player_by_name` and their kin (commands 54, game 83, services 17, api 12, realtime 11, npc 7, other 4), and 135
+   test files mock those methods. The registry has no name lookup yet, and `get_player_by_name` alone has 65 callers.
+   - 9a: the write-side gate. `clear_player_inventory`, `save_players` and the stored function `update_player_health`
+     had no callers and are removed (`health.sql` is deleted; procedures drop both functions when applied).
+     `scripts/lint_player_registry_writes.py`, in `make lint` and pre-commit, fails on a player write outside the
+     registry: it reads the write procedures the registry's parts call from the package's own source, so a new part
+     is covered without editing the script, and it confines `upsert_player`, `delete_player` and `soft_delete_player`
+     to the player repository, and the persistence layer's `save_player`, `delete_player` and `soft_delete_player` to
+     character creation and character delete.
+   - 9b to 9d: reads. A name-to-id lookup and the registry read API come first, then the readers move onto
+     `PlayerView` by area (commands, game, then the rest), each slice with its tests.
+   - 9e: privatise. The `get_player_*` loaders leave the persistence layer, the account character list stays as the
+     summary read of section 3.1, the ORM `Player` leaves the runtime paths, and the lint rule extends to reads.
 
 ## 7. Open Items
 
@@ -428,7 +443,8 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
 - The status-effect tick still asks the database which online players have an effect
   (`get_player_ids_with_effects`), and the DP checks still select candidates with SQL. Both could read the pinned
   aggregates instead; until then the effects query trails a lazy countdown by up to one sweep.
-- `clear_player_inventory`, `save_players` and `update_player_health` have no runtime callers; step 9 removes them.
+- Step 9b to 9e: how readers get a player by name, and what replaces the ORM `Player` in the 67 files that import it.
+  Both are design decisions to settle before the first reader slice.
 
 ## 8. Changelog
 
@@ -440,6 +456,7 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
 | 1.0.1 | 2026-10-26 | §6: step 2 ships the machinery plus the `players`-row part; other parts land with their callers |
 | 1.0.2 | 2026-10-26 | §6: step 3 splits into 3a (lucidity) and 3b (effects). §7: K and N were set in step 2 (4 and 5); lucidity's drift was measured (2 of 4 dev characters disagreed) and resolved by backfilling missing `player_lucidity` rows from `stats.lucidity` |
 | 1.0.3 | 2026-10-27 | §6: step 3b splits into 3b-i (move to `player_effects`) and 3b-ii (drop `players.status_effects`). §7: no data migration was needed; the column held only short-lived tick state, which 3b-i stopped reading |
+| 1.0.24 | 2026-12-02 | §6: step 9 is sliced (9a write gate, 9b to 9d readers, 9e privatise), and step 9a as shipped (the three uncalled writers removed; `lint_player_registry_writes.py`). §7: the reader design questions |
 | 1.0.23 | 2026-12-01 | §3.1: pinning reads the online roster; delete runs under the player's lock; the idle TTL is 60 s. §3.4: effect counters are lazy. §6: step 8d as shipped (the room repair and the quest e2e reset moved onto the registry; `update_player_current_room` removed). §7: SQL candidate queries and the uncalled player writers |
 | 1.0.22 | 2026-11-30 | §6: step 8c-ii as shipped (`last_active`, teleport, admin status and the stat-modify spell are registry units; `update_player_last_active` removed; `update_player_row` takes `is_admin`; the pose command stops saving; `upsert_player` keeps every registry-owned column and posture on update). §7: `player.pose` is not persisted |
 | 1.0.21 | 2026-11-19 | §6: step 8c is split in two. 8c-i as shipped (fear and occult knowledge are registry units, `update_player_stat_field` and `ExperienceRepository` removed, `upsert_player` keeps stored fear and occult knowledge; admin set stat writes one stats key in a unit) |

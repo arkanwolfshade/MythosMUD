@@ -273,30 +273,6 @@ async def test_get_players_in_room_delegates(async_persistence_layer):
 
 
 @pytest.mark.asyncio
-async def test_save_players_delegates(async_persistence_layer):
-    """Test save_players delegates to PlayerRepository."""
-    mock_players: list[Any] = [MagicMock(spec=Player), MagicMock(spec=Player)]
-    async_persistence_layer._player_repo.save_players = AsyncMock()
-
-    await async_persistence_layer.save_players(mock_players)
-
-    async_persistence_layer._player_repo.save_players.assert_awaited_once_with(mock_players)
-
-
-@pytest.mark.asyncio
-async def test_clear_player_inventory_delegates(async_persistence_layer: AsyncPersistenceLayer) -> None:
-    """clear_player_inventory delegates to PlayerRepository and passes its result through (#917)."""
-    player_id = uuid.uuid4()
-    repo_clear = AsyncMock(return_value=True)
-
-    with patch.object(async_persistence_layer._player_repo, "clear_player_inventory", new=repo_clear):
-        result = await async_persistence_layer.clear_player_inventory(player_id)
-
-    assert result is True
-    repo_clear.assert_awaited_once_with(player_id)
-
-
-@pytest.mark.asyncio
 async def test_delete_player_delegates(async_persistence_layer):
     """Test delete_player delegates to PlayerRepository."""
     player_id = uuid.uuid4()

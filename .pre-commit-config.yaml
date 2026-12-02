@@ -92,6 +92,14 @@ repos:
         pass_filenames: false
         always_run: true
         stages: [pre-commit]
+      - id: player-registry-writes-lint
+        name: Player Registry Writes Guard
+        entry: python scripts/lint_player_registry_writes.py
+        language: python
+        types: [python]
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit]
       - id: container-get-instance-lint
         name: Container get_instance() Guard
         entry: python scripts/lint_container_get_instance.py

@@ -29,13 +29,6 @@ class _StubPlayerRepo:
     async def save_player(self, player: object) -> None:
         return None
 
-    async def save_players(self, players: list[object]) -> None:
-        return None
-
-    async def clear_player_inventory(self, player_id: uuid.UUID) -> bool:
-        _ = player_id
-        return True
-
     async def list_players(self) -> list[object]:
         return []
 
@@ -75,7 +68,6 @@ async def test_player_repository_protocol_stub() -> None:
     assert await repo.get_active_players_by_user_id("u1") == []
     assert await repo.get_player_by_name("x") is None
     await repo.save_player(object())
-    await repo.save_players([])
     assert await repo.list_players() == []
     assert await repo.get_players_in_room("r1") == []
     assert await repo.get_players_batch([player_id]) == []
@@ -103,7 +95,6 @@ async def test_protocol_ellipsis_bodies_via_unbound_methods() -> None:
     await PlayerRepositoryProtocol.get_active_players_by_user_id(self, "u")  # type: ignore[arg-type]
     await PlayerRepositoryProtocol.get_player_by_name(self, "n")  # type: ignore[arg-type]
     await PlayerRepositoryProtocol.save_player(self, object())  # type: ignore[arg-type]
-    await PlayerRepositoryProtocol.save_players(self, [])  # type: ignore[arg-type]
     await PlayerRepositoryProtocol.list_players(self)  # type: ignore[arg-type]
     await PlayerRepositoryProtocol.get_players_in_room(self, "r")  # type: ignore[arg-type]
     await PlayerRepositoryProtocol.get_players_batch(self, [player_id])  # type: ignore[arg-type]
