@@ -7,7 +7,7 @@ Uses procedure-based persistence; mocks return rows compatible with row_to_playe
 
 import uuid
 from datetime import UTC, datetime
-from typing import Any, cast
+from typing import Any
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
@@ -323,47 +323,6 @@ async def test_save_player_database_error(player_repository, mock_player):
             await player_repository.save_player(mock_player)
 
 
-@pytest.mark.parametrize(("procedure_result", "expected"), [(True, True), (False, False), (None, False)])
-@pytest.mark.asyncio
-async def test_clear_player_inventory_calls_only_the_narrow_procedure(
-    player_repository: PlayerRepository, procedure_result: bool | None, expected: bool
-) -> None:
-    """Death clears gear via clear_player_inventory, never upsert_player: the upsert rewrote
-    stats from a stale Player and revived a dead player into a death loop (#917)."""
-    player_id = uuid.uuid4()
-    mock_execute = AsyncMock(return_value=_ScalarResult(procedure_result))
-    mock_commit = AsyncMock()
-    mock_session = AsyncMock()
-    mock_session.execute = mock_execute
-    mock_session.commit = mock_commit
-
-    with patch("server.persistence.repositories.player_repository.get_session_maker") as mock_get_session:
-        mock_get_session.return_value = _session_maker_double(mock_session)
-
-        cleared = await player_repository.clear_player_inventory(player_id)
-
-    assert cleared is expected
-    mock_execute.assert_awaited_once()
-    call = mock_execute.await_args
-    assert call is not None
-    statement, params = cast(tuple[object, object], call.args)
-    assert str(statement) == "SELECT clear_player_inventory(:id)"
-    assert params == {"id": str(player_id)}
-    mock_commit.assert_awaited_once()
-
-
-@pytest.mark.asyncio
-async def test_clear_player_inventory_database_error(player_repository: PlayerRepository) -> None:
-    mock_session = AsyncMock()
-    mock_session.execute = AsyncMock(side_effect=SQLAlchemyError("Database error"))
-
-    with patch("server.persistence.repositories.player_repository.get_session_maker") as mock_get_session:
-        mock_get_session.return_value = _session_maker_double(mock_session)
-
-        with pytest.raises(DatabaseError):
-            _ = await player_repository.clear_player_inventory(uuid.uuid4())
-
-
 @pytest.mark.asyncio
 async def test_list_players_success(player_repository):
     """Test list_players successfully retrieves players."""
@@ -548,46 +507,6 @@ async def test_get_players_in_room_success(player_repository):
         result = await player_repository.get_players_in_room(room_id)
 
         assert len(result) == 1
-
-
-@pytest.mark.asyncio
-async def test_save_players_success(player_repository, mock_player):
-    """Test save_players successfully saves multiple players."""
-    mock_player2 = MagicMock(spec=Player)
-    mock_player2.is_admin = False
-    mock_player2.player_id = str(uuid.uuid4())
-    mock_player2.user_id = str(uuid.uuid4())
-    mock_player2.name = "Player2"
-    mock_player2.inventory = "[]"
-    mock_player2.current_room_id = "arkham_square"
-    mock_player2.respawn_room_id = "arkham_square"
-    mock_player2.experience_points = 0
-    mock_player2.level = 1
-    mock_player2.profession_id = None
-    mock_player2.created_at = datetime.now(UTC)
-    mock_player2.last_active = datetime.now(UTC)
-    mock_player2.stats = {}
-    mock_player2.is_deleted = False
-    mock_player2.deleted_at = None
-    mock_player2.tutorial_instance_id = None
-    mock_player2.get_inventory.return_value = []
-    mock_player2.get_equipped_items.return_value = {}
-    mock_player2.get_stats.return_value = {}
-    players: list[Any] = [mock_player, mock_player2]
-
-    mock_session = AsyncMock()
-    mock_session.execute = AsyncMock()
-    mock_session.commit = AsyncMock()
-
-    with patch("server.persistence.repositories.player_repository.get_session_maker") as mock_get_session:
-        mock_get_session.return_value = MagicMock()
-        mock_get_session.return_value.return_value.__aenter__ = AsyncMock(return_value=mock_session)
-        mock_get_session.return_value.return_value.__aexit__ = AsyncMock(return_value=None)
-
-        await player_repository.save_players(players)
-
-        assert mock_session.execute.await_count == 2
-        mock_session.commit.assert_awaited_once()
 
 
 @pytest.mark.asyncio

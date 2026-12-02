@@ -319,39 +319,6 @@ class PlayerRepository:
                 user_friendly="Failed to save player",
             )
 
-    async def clear_player_inventory(self, player_id: uuid.UUID) -> bool:
-        """
-        Empty a player's carried and equipped items without touching any other column (#917).
-
-        Unlike save_player, this never rewrites stats, so it cannot race a concurrent DP write.
-
-        Returns:
-            bool: False if the player does not exist or is soft-deleted
-
-        Raises:
-            DatabaseError: If database operation fails
-        """
-        try:
-            session_maker = get_session_maker()
-            async with session_maker() as session:
-                cleared = cast(
-                    object,
-                    (
-                        await session.execute(text("SELECT clear_player_inventory(:id)"), {"id": str(player_id)})
-                    ).scalar(),
-                )
-                await session.commit()
-                return cleared is True
-        except (DatabaseError, SQLAlchemyError) as e:
-            log_and_raise(
-                DatabaseError,
-                f"Database error clearing player inventory: {e}",
-                operation="clear_player_inventory",
-                player_id=player_id,
-                details={"player_id": str(player_id), "error": str(e)},
-                user_friendly="Failed to clear player inventory",
-            )
-
     async def list_players(self) -> list[Player]:
         """
         List all players.
@@ -429,34 +396,6 @@ class PlayerRepository:
                 room_id=room_id,
                 details={"room_id": room_id, "error": str(e)},
                 user_friendly="Failed to retrieve players in room",
-            )
-
-    async def save_players(self, players: list[Player]) -> None:
-        """
-        Save multiple players in a single transaction.
-
-        Args:
-            players: List of players to save
-
-        Raises:
-            DatabaseError: If database operation fails
-        """
-        try:
-            session_maker = get_session_maker()
-            async with session_maker() as session:
-                for player in players:
-                    params = self._save_preparer.prepare(player)
-                    await self._save_preparer.execute(session, params)
-                await session.commit()
-                self._logger.debug("Batch saved players", player_count=len(players))
-        except (DatabaseError, SQLAlchemyError) as e:
-            log_and_raise(
-                DatabaseError,
-                f"Database error saving players: {e}",
-                operation="save_players",
-                player_count=len(players),
-                details={"player_count": len(players), "error": str(e)},
-                user_friendly="Failed to save players",
             )
 
     async def soft_delete_player(self, player_id: uuid.UUID) -> bool:

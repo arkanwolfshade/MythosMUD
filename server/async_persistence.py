@@ -227,10 +227,6 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade):  # pylint: disable=too-
         """Save a player. Delegates to PlayerRepository."""
         return await self._player_repo.save_player(player)
 
-    async def clear_player_inventory(self, player_id: uuid.UUID) -> bool:
-        """Empty a player's carried and equipped items only. Delegates to PlayerRepository."""
-        return await self._player_repo.clear_player_inventory(player_id)
-
     async def list_players(self) -> list[Player]:
         """List all players. Delegates to PlayerRepository."""
         # Ensure room cache is loaded before validation (validate_and_fix_player_room checks cache)
@@ -311,10 +307,6 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade):  # pylint: disable=too-
 
         # Convert list to dict keyed by UUID (Player.player_id is str type, convert to UUID for dict key)
         return {uuid.UUID(player.player_id): player for player in players_list}
-
-    async def save_players(self, players: list[Player]) -> None:
-        """Save multiple players in a single transaction. Delegates to PlayerRepository."""
-        return await self._player_repo.save_players(players)
 
     async def delete_player(self, player_id: uuid.UUID) -> bool:
         """Delete a player. Delegates to PlayerRepository."""

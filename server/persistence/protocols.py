@@ -50,14 +50,6 @@ class PlayerRepositoryProtocol(Protocol):
         """Save a player to the database."""
         ...
 
-    async def save_players(self, players: list[Player]) -> None:
-        """Save multiple players in a single transaction."""
-        ...
-
-    async def clear_player_inventory(self, player_id: uuid.UUID) -> bool:
-        """Empty a player's carried and equipped items without touching stats (#917)."""
-        ...
-
     async def list_players(self) -> list[Player]:
         """List all players."""
         ...
