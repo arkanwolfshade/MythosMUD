@@ -10,8 +10,7 @@ and inventory management using PostgreSQL stored procedures.
 
 import traceback
 import uuid
-from datetime import UTC, datetime
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, cast
 
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
@@ -22,7 +21,6 @@ from server.models.player import Player
 from server.persistence.repositories.player_repository_mappers import row_to_player
 from server.persistence.repositories.player_repository_room import (
     validate_and_fix_player_room,
-    validate_and_fix_player_room_with_persistence,
 )
 from server.persistence.repositories.player_repository_save import PlayerSavePreparer
 from server.structured_logging.enhanced_logging_config import get_logger
@@ -73,11 +71,6 @@ class PlayerRepository:
         """
         return validate_and_fix_player_room(self._room_cache, player, self._logger)
 
-    async def _validate_and_fix_player_room_with_persistence(self, player: Player, session: Any) -> bool:
-        """Validate and fix player room, persisting the fix if needed."""
-        return await validate_and_fix_player_room_with_persistence(self._room_cache, player, session, self._logger)
-
-    @retry_with_backoff(max_attempts=3, initial_delay=1.0, max_delay=10.0)
     async def get_player_by_name(self, name: str) -> Player | None:
         """
         Get an active player by name (case-insensitive, excludes deleted characters).
@@ -112,7 +105,7 @@ class PlayerRepository:
                 if not rows:
                     return None
                 player = row_to_player(rows[0])
-                await self._validate_and_fix_player_room_with_persistence(player, session)
+                _ = self.validate_and_fix_player_room(player)
                 return player
         except (DatabaseError, SQLAlchemyError) as e:
             log_and_raise(
@@ -156,7 +149,7 @@ class PlayerRepository:
                 if not rows:
                     return None
                 player = row_to_player(rows[0])
-                await self._validate_and_fix_player_room_with_persistence(player, session)
+                _ = self.validate_and_fix_player_room(player)
                 return player
         except (DatabaseError, SQLAlchemyError) as e:
             log_and_raise(
@@ -203,7 +196,7 @@ class PlayerRepository:
                 rows = result.fetchall()
                 players = [row_to_player(r) for r in rows]
                 for player in players:
-                    await self._validate_and_fix_player_room_with_persistence(player, session)
+                    _ = self.validate_and_fix_player_room(player)
                 return players
         except (DatabaseError, SQLAlchemyError) as e:
             log_and_raise(
@@ -249,7 +242,7 @@ class PlayerRepository:
                 rows = result.fetchall()
                 players = [row_to_player(r) for r in rows]
                 for player in players:
-                    await self._validate_and_fix_player_room_with_persistence(player, session)
+                    _ = self.validate_and_fix_player_room(player)
                 return players
         except (DatabaseError, SQLAlchemyError) as e:
             log_and_raise(
@@ -295,9 +288,8 @@ class PlayerRepository:
             params = self._save_preparer.prepare(player)
             session_maker = get_session_maker()
             async with session_maker() as session:
-                # Guard against resurrecting a soft-deleted character (#777): upsert_player's
-                # ON CONFLICT DO UPDATE writes is_deleted/deleted_at from this in-memory Player,
-                # so a stale object loaded before a delete would silently un-delete the row.
+                # Skip saving a soft-deleted character (#777). This check alone races a delete that
+                # commits before the upsert below, so upsert_player itself never clears is_deleted.
                 # NULL (not-yet-inserted player) must fall through to the upsert.
                 deleted = cast(
                     object,
@@ -386,7 +378,7 @@ class PlayerRepository:
                 rows = result.fetchall()
                 players = [row_to_player(r) for r in rows]
                 for player in players:
-                    await self._validate_and_fix_player_room_with_persistence(player, session)
+                    _ = self.validate_and_fix_player_room(player)
                 return players
         except (DatabaseError, SQLAlchemyError) as e:
             log_and_raise(
@@ -427,7 +419,7 @@ class PlayerRepository:
                 rows = result.fetchall()
                 players = [row_to_player(r) for r in rows]
                 for player in players:
-                    await self._validate_and_fix_player_room_with_persistence(player, session)
+                    _ = self.validate_and_fix_player_room(player)
                 return players
         except (DatabaseError, SQLAlchemyError) as e:
             log_and_raise(
@@ -543,43 +535,6 @@ class PlayerRepository:
                 user_friendly="Failed to delete player",
             )
 
-    async def update_player_last_active(self, player_id: uuid.UUID, last_active: datetime | None = None) -> None:
-        """
-        Update the last_active timestamp for a player.
-
-        Args:
-            player_id: Player UUID
-            last_active: Timestamp to set (defaults to current UTC time)
-
-        Raises:
-            DatabaseError: If database operation fails
-        """
-        try:
-            if last_active is None:
-                last_active = datetime.now(UTC)
-            if last_active.tzinfo is None:
-                last_active = last_active.replace(tzinfo=UTC)
-            else:
-                last_active = last_active.astimezone(UTC)
-
-            session_maker = get_session_maker()
-            async with session_maker() as session:
-                await session.execute(
-                    text("SELECT update_player_last_active(:id, :ts)"),
-                    {"id": str(player_id), "ts": last_active},
-                )
-                await session.commit()
-                self._logger.debug("Updated player last_active", player_id=player_id, last_active=last_active)
-        except (DatabaseError, SQLAlchemyError) as e:
-            log_and_raise(
-                DatabaseError,
-                f"Database error updating last_active for player '{player_id}': {e}",
-                operation="update_player_last_active",
-                player_id=player_id,
-                details={"player_id": player_id, "error": str(e)},
-                user_friendly="Failed to update player activity",
-            )
-
     async def get_players_batch(self, player_ids: list[uuid.UUID]) -> list[Player]:
         """
         Get multiple players by IDs in a single query.
@@ -612,7 +567,7 @@ class PlayerRepository:
                 rows = result.fetchall()
                 players = [row_to_player(r) for r in rows]
                 for player in players:
-                    await self._validate_and_fix_player_room_with_persistence(player, session)
+                    _ = self.validate_and_fix_player_room(player)
                 self._logger.debug(
                     "Batch loaded players",
                     requested_count=len(player_ids),

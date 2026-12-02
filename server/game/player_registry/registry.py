@@ -6,11 +6,18 @@ PlayerRegistry: the one place player state is read, changed and written (ADR-029
 - ``mutate(pid)`` / ``mutate_many(pids)`` run a unit of work under each player's ``asyncio.Lock`` (taken in sorted id
   order). A nested ``mutate`` of a player the current task already holds joins the open unit; asking for a player it
   does not hold raises LockOrderError, since taking a second lock mid-unit could deadlock.
-- On a successful exit, a unit that needs it (``sync=True``, or a sync part changed) commits every dirty part of its
-  players in one transaction before returning; on failure everything rolls back and the error propagates. Otherwise
-  the changes stay dirty for the lazy sweep. Queued events are published only after a successful unit.
+- ``containers=[cid, ...]`` also takes those world containers' locks, after the players' (sorted), so a unit can move
+  items between its players and the containers. ``write_container(cid, write)`` commits a container's write in the
+  unit's transaction, with its players' parts. ``write_new(write)`` does the same for rows the write itself creates
+  (a corpse): nothing can see them before the unit commits, so they need no lock.
+- On a successful exit, a unit that needs it (``sync=True``, a sync part changed, or a container write) commits every
+  dirty part of its players, and its container writes, in one transaction before returning; on failure everything
+  rolls back and the error propagates. Otherwise the changes stay dirty for the lazy sweep. Queued events are
+  published only after a successful unit.
 - ``schedule_sweep()`` (driven by the tick loop) writes dirty players in the background, at most ``flush_concurrency``
   at a time, and then evicts idle unpinned players. ``close()`` writes everything at shutdown.
+- A player is pinned while ``pinned()`` includes them (online, disconnect grace included): never evicted, and the
+  idle TTL starts when they leave. ``deleting(pid)`` wraps a character delete.
 """
 
 from __future__ import annotations
@@ -18,7 +25,7 @@ from __future__ import annotations
 import asyncio
 import time
 import uuid
-from collections.abc import AsyncGenerator, Awaitable, Callable, Iterable, Sequence
+from collections.abc import AsyncGenerator, Awaitable, Callable, Collection, Iterable, Sequence
 from contextlib import AbstractAsyncContextManager, asynccontextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass, field
@@ -27,8 +34,13 @@ from ...events.event_types import BaseEvent
 from ...monitoring.exception_tracker import track_exception
 from ...structured_logging.enhanced_logging_config import get_logger
 from .aggregate import PlayerAggregate, PlayerView
-from .part import DbSession, Part, PartWrite
+from .part import DbSession, PartWrite
+from .player_cooldowns import LOAD_CORRUPTION_COOLDOWNS_SQL, REPLACE_CORRUPTION_COOLDOWNS_SQL, PlayerCooldownsPart
+from .player_effects import PlayerEffectsPart
+from .player_exposure import PlayerExposurePart
 from .player_inventory import PlayerInventoryPart
+from .player_lucidity import LOAD_LUCIDITY_SQL, LucidityData, PlayerLucidityPart
+from .player_quests import LIST_QUEST_INSTANCES_SQL, PlayerQuestsPart
 from .player_row import PlayerRowData, PlayerRowPart, fetch_player_row
 
 logger = get_logger(__name__)
@@ -36,6 +48,7 @@ logger = get_logger(__name__)
 SessionFactory = Callable[[], AbstractAsyncContextManager[DbSession]]
 AggregateLoader = Callable[[DbSession, uuid.UUID], Awaitable[PlayerAggregate | None]]
 EventPublisher = Callable[[BaseEvent], None]
+PinnedPlayers = Callable[[], Collection[uuid.UUID]]
 
 
 class PlayerNotFoundError(LookupError):
@@ -47,11 +60,26 @@ class LockOrderError(RuntimeError):
 
 
 async def load_player_aggregate(session: DbSession, player_id: uuid.UUID) -> PlayerAggregate | None:
-    """The default loader: every part of one player, read in one session (both parts from one row today)."""
+    """The default loader: every part of one player, read in one session (row and inventory share one row)."""
     row = await fetch_player_row(session, player_id)
     if row is None:
         return None
-    return PlayerAggregate(PlayerRowPart(PlayerRowData.from_row(row)), PlayerInventoryPart.from_row(row))
+    quest_rows = await session.execute(LIST_QUEST_INSTANCES_SQL, {"id": str(player_id)})
+    quests = PlayerQuestsPart.from_rows(player_id, quest_rows.mappings().all())
+    state = (await session.execute(LOAD_LUCIDITY_SQL, {"id": str(player_id)})).mappings().first() or {}
+    corruption = (await session.execute(LOAD_CORRUPTION_COOLDOWNS_SQL, {"id": str(player_id)})).mappings().first() or {}
+    return PlayerAggregate(
+        PlayerRowPart(PlayerRowData.from_row(row)),
+        PlayerInventoryPart.from_row(row),
+        quests,
+        PlayerLucidityPart(player_id, LucidityData.from_row(state)),
+        PlayerCooldownsPart.from_json(player_id, state.get("cooldowns")),
+        PlayerExposurePart.from_json(player_id, state.get("exposures")),
+        PlayerCooldownsPart.from_json(
+            player_id, corruption.get("cooldowns"), write_sql=REPLACE_CORRUPTION_COOLDOWNS_SQL
+        ),
+        PlayerEffectsPart.from_json(player_id, state.get("effects")),
+    )
 
 
 @dataclass(slots=True)
@@ -69,7 +97,6 @@ class RegistrySettings:
 class _Entry:
     aggregate: PlayerAggregate
     last_used: float
-    pinned: bool = False
     failures: int = 0
     retry_at: float = 0.0
 
@@ -80,11 +107,17 @@ class _Unit:
 
     owner: asyncio.Task[object] | None
     aggregates: dict[uuid.UUID, PlayerAggregate] = field(default_factory=dict)
+    containers: frozenset[uuid.UUID] = frozenset()
+    container_writes: list[PartWrite] = field(default_factory=list)
     sync: bool = False
 
 
 # The unit the current task holds. Child tasks inherit this, so the owner check in _held_unit matters.
 _current_unit: ContextVar[_Unit | None] = ContextVar("player_registry_unit", default=None)
+
+
+def _nobody() -> Collection[uuid.UUID]:
+    return ()
 
 
 def _held_unit() -> _Unit | None:
@@ -100,10 +133,12 @@ class PlayerRegistry:  # pylint: disable=too-many-instance-attributes  # Reason:
     _publish: EventPublisher | None
     _clock: Callable[[], float]
     _settings: RegistrySettings
+    _pinned: PinnedPlayers
     _entries: dict[uuid.UUID, _Entry]
-    # shortcut: one Lock per player ever touched, never deleted (deleting one while a waiter holds it would let two
-    # tasks hold "the" lock); upgrade to refcounted locks if the number of distinct players gets large.
+    # shortcut: one Lock per player (and per world container) ever touched, never deleted (deleting one while a waiter
+    # holds it would let two tasks hold "the" lock); upgrade to refcounted locks if the number of distinct ids gets large.
     _locks: dict[uuid.UUID, asyncio.Lock]
+    _container_locks: dict[uuid.UUID, asyncio.Lock]
     _sweep_task: asyncio.Task[int] | None
 
     def __init__(
@@ -114,14 +149,17 @@ class PlayerRegistry:  # pylint: disable=too-many-instance-attributes  # Reason:
         publish: EventPublisher | None = None,
         settings: RegistrySettings | None = None,
         clock: Callable[[], float] = time.monotonic,
+        pinned: PinnedPlayers = _nobody,
     ) -> None:
         self._session_factory = session_factory
         self._loader = loader
         self._publish = publish
         self._settings = settings or RegistrySettings()
         self._clock = clock
+        self._pinned = pinned
         self._entries = {}
         self._locks = {}
+        self._container_locks = {}
         self._sweep_task = None
 
     # ---- reads ----
@@ -150,34 +188,64 @@ class PlayerRegistry:  # pylint: disable=too-many-instance-attributes  # Reason:
     # ---- writes ----
 
     @asynccontextmanager
-    async def mutate(self, player_id: uuid.UUID, *, sync: bool = False) -> AsyncGenerator[PlayerAggregate]:
+    async def mutate(
+        self, player_id: uuid.UUID, *, sync: bool = False, containers: Sequence[uuid.UUID] = ()
+    ) -> AsyncGenerator[PlayerAggregate]:
         """A unit of work on one player. Raises PlayerNotFoundError if there is no such player."""
-        async with self.mutate_many([player_id], sync=sync) as aggregates:  # pylint: disable=contextmanager-generator-missing-cleanup  # Reason: @asynccontextmanager always drives this generator to completion; pylint cannot see through the wrapper
+        async with self.mutate_many([player_id], sync=sync, containers=containers) as aggregates:  # pylint: disable=contextmanager-generator-missing-cleanup  # Reason: @asynccontextmanager always drives this generator to completion; pylint cannot see through the wrapper
             yield aggregates[0]
 
     @asynccontextmanager
     async def mutate_many(
-        self, player_ids: Sequence[uuid.UUID], *, sync: bool = False
+        self, player_ids: Sequence[uuid.UUID], *, sync: bool = False, containers: Sequence[uuid.UUID] = ()
     ) -> AsyncGenerator[list[PlayerAggregate]]:
         """A unit of work on several players at once, in one transaction if it commits synchronously.
 
-        The aggregates are returned in the order the ids were given.
+        ``containers`` are the world containers the unit may write (see ``write_container``). The aggregates are
+        returned in the order the ids were given.
         """
         held = _held_unit()
         if held is not None:
             missing = [pid for pid in player_ids if pid not in held.aggregates]
             if missing:
                 raise LockOrderError(f"unit of work does not hold players {missing}")
+            missing = [cid for cid in containers if cid not in held.containers]
+            if missing:
+                raise LockOrderError(f"unit of work does not hold containers {missing}")
             held.sync = held.sync or sync
             yield [held.aggregates[pid] for pid in player_ids]
             return
-        async with self._open_unit(player_ids, sync) as unit:  # pylint: disable=contextmanager-generator-missing-cleanup  # Reason: @asynccontextmanager always drives this generator to completion; pylint cannot see through the wrapper
+        async with self._open_unit(player_ids, sync, containers) as unit:  # pylint: disable=contextmanager-generator-missing-cleanup  # Reason: @asynccontextmanager always drives this generator to completion; pylint cannot see through the wrapper
             yield [unit.aggregates[pid] for pid in player_ids]
 
+    def write_container(self, container_id: uuid.UUID, write: PartWrite) -> None:
+        """Commit ``write`` (of a world container the current unit holds) in the unit's transaction, with its players.
+
+        The unit commits before it returns. If anything in it fails, the write is never applied.
+        """
+        unit = _held_unit()
+        if unit is None or container_id not in unit.containers:
+            raise LockOrderError(f"unit of work does not hold container {container_id}")
+        unit.container_writes.append(write)
+        unit.sync = True
+
+    def write_new(self, write: PartWrite) -> None:
+        """Commit ``write``, which only creates rows (a new corpse container), in the current unit's transaction.
+
+        Rows that do not exist until the unit commits cannot be seen by any other unit, so they take no lock.
+        """
+        unit = _held_unit()
+        if unit is None:
+            raise LockOrderError("write_new needs an open unit of work")
+        unit.container_writes.append(write)
+        unit.sync = True
+
     @asynccontextmanager
-    async def _open_unit(self, player_ids: Sequence[uuid.UUID], sync: bool) -> AsyncGenerator[_Unit]:
+    async def _open_unit(
+        self, player_ids: Sequence[uuid.UUID], sync: bool, containers: Sequence[uuid.UUID]
+    ) -> AsyncGenerator[_Unit]:
         """Lock (sorted ids), load, checkpoint; after the caller's block, commit if needed or roll back."""
-        unit = _Unit(owner=asyncio.current_task(), sync=sync)
+        unit = _Unit(owner=asyncio.current_task(), sync=sync, containers=frozenset(containers))
         pids = sorted(set(player_ids))
         acquired: list[asyncio.Lock] = []
         events: list[BaseEvent] = []
@@ -228,12 +296,19 @@ class PlayerRegistry:  # pylint: disable=too-many-instance-attributes  # Reason:
             if aggregate is None:
                 raise PlayerNotFoundError(str(pid))
             unit.aggregates[pid] = aggregate
+        # World containers always after players, each set sorted: two units can then never wait on each other.
+        for cid in sorted(unit.containers):
+            lock = self._container_lock(cid)
+            _ = await lock.acquire()
+            acquired.append(lock)
 
     async def _commit_if_needed(self, unit: _Unit, aggregates: Sequence[PlayerAggregate]) -> None:
-        """Commit every dirty part of the unit's players in one transaction, if the unit is synchronous."""
+        """Commit every dirty part of the unit's players, and its container writes, in one transaction, if the unit
+        is synchronous."""
         if not (unit.sync or any(aggregate.sync_required for aggregate in aggregates)):
             return
-        writes = [write for aggregate in aggregates for write in aggregate.take_writes()]
+        writes = [write for aggregate in aggregates for _part, write in aggregate.take_writes()]
+        writes.extend(unit.container_writes)
         if writes:
             await self._write(writes)
 
@@ -241,6 +316,12 @@ class PlayerRegistry:  # pylint: disable=too-many-instance-attributes  # Reason:
         lock = self._locks.get(player_id)
         if lock is None:
             lock = self._locks[player_id] = asyncio.Lock()
+        return lock
+
+    def _container_lock(self, container_id: uuid.UUID) -> asyncio.Lock:
+        lock = self._container_locks.get(container_id)
+        if lock is None:
+            lock = self._container_locks[container_id] = asyncio.Lock()
         return lock
 
     async def _load_if_needed(self, player_id: uuid.UUID) -> PlayerAggregate | None:
@@ -261,11 +342,11 @@ class PlayerRegistry:  # pylint: disable=too-many-instance-attributes  # Reason:
         for event in events:
             self._publish(event)
 
-    async def _write(self, writes: Sequence[tuple[Part, PartWrite]]) -> None:
+    async def _write(self, writes: Sequence[PartWrite]) -> None:
         """Apply captured writes in one transaction."""
         async with self._session_factory() as session:
             try:
-                for _part, write in writes:
+                for write in writes:
                     await write(session)
                 await session.commit()
             except BaseException:
@@ -274,31 +355,23 @@ class PlayerRegistry:  # pylint: disable=too-many-instance-attributes  # Reason:
 
     # ---- lifecycle ----
 
-    def pin(self, player_id: uuid.UUID) -> None:
-        """Keep a loaded player in memory (online or in disconnect grace)."""
-        entry = self._entries.get(player_id)
-        if entry is not None:
-            entry.pinned = True
+    @asynccontextmanager
+    async def deleting(self, player_id: uuid.UUID) -> AsyncGenerator[None]:
+        """Hold the player while the caller deletes the character, then drop it from memory, pinned or not.
 
-    def unpin(self, player_id: uuid.UUID) -> None:
-        """Let a player be evicted once idle (grace has ended)."""
-        entry = self._entries.get(player_id)
-        if entry is not None:
-            entry.pinned = False
-            entry.last_used = self._clock()
-
-    async def evict(self, player_id: uuid.UUID) -> None:
-        """Write the player if dirty, then drop it from memory (character deleted). Unpins it."""
+        Pending changes are written first (a failure there stops the delete), and no unit or sweep can run in between.
+        """
         if _held_unit() is not None:
-            raise LockOrderError("evict() inside a unit of work")
+            raise LockOrderError("deleting() inside a unit of work")
         async with self._lock(player_id):
             entry = self._entries.get(player_id)
-            if entry is None:
-                return
-            writes = entry.aggregate.take_writes()
-            if writes:
-                await self._write(writes)
-            del self._entries[player_id]
+            if entry is not None:
+                _ = await self._write_pending(entry)
+            try:
+                yield
+            finally:
+                # Dropped even if the delete failed: nothing is pending, and the next unit reads what happened.
+                _ = self._entries.pop(player_id, None)
 
     def schedule_sweep(self) -> None:
         """Start a background lazy flush, unless one is still running."""
@@ -338,19 +411,28 @@ class PlayerRegistry:  # pylint: disable=too-many-instance-attributes  # Reason:
             entry = self._entries.get(player_id)
             if entry is None:
                 return False
-            writes = entry.aggregate.take_writes()
-            if not writes:
-                return False
             try:
-                await self._write(writes)
+                if not await self._write_pending(entry):
+                    return False
             except Exception as error:  # pylint: disable=broad-exception-caught  # Reason: a failed lazy flush must not kill the sweep; the player stays dirty and is retried
-                for part, _write in writes:
-                    part.mark_dirty()
                 self._record_failure(entry, error)
                 return False
             entry.failures = 0
             entry.retry_at = 0.0
             return True
+
+    async def _write_pending(self, entry: _Entry) -> bool:
+        """Write the player's dirty parts (caller holds the lock); False if none were. On failure they stay dirty."""
+        writes = entry.aggregate.take_writes()
+        if not writes:
+            return False
+        try:
+            await self._write([write for _part, write in writes])
+        except BaseException:
+            for part, _write in writes:
+                part.write_failed()
+            raise
+        return True
 
     def _record_failure(self, entry: _Entry, error: Exception) -> None:
         entry.failures += 1
@@ -375,14 +457,19 @@ class PlayerRegistry:  # pylint: disable=too-many-instance-attributes  # Reason:
             )
 
     def _evict_idle(self) -> None:
-        cutoff = self._clock() - self._settings.idle_ttl_seconds
+        now = self._clock()
+        pinned = self._pinned()
+        for pid, entry in self._entries.items():
+            if pid in pinned:
+                entry.last_used = now  # the idle TTL counts from when the player stops being pinned
+        cutoff = now - self._settings.idle_ttl_seconds
         for pid in [pid for pid, entry in self._entries.items() if self._evictable(pid, entry, cutoff)]:
             del self._entries[pid]
 
     def _evictable(self, player_id: uuid.UUID, entry: _Entry, cutoff: float) -> bool:
         lock = self._locks.get(player_id)
         return (
-            not entry.pinned
+            player_id not in self._pinned()
             and not entry.aggregate.dirty
             and not (lock is not None and lock.locked())
             and entry.last_used <= cutoff

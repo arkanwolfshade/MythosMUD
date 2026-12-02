@@ -9,7 +9,7 @@ from __future__ import annotations
 import uuid
 from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Protocol
+from typing import TYPE_CHECKING, Protocol
 
 from ..models.player import Player
 from ..schemas.scripted_actions import (
@@ -21,13 +21,16 @@ from ..schemas.scripted_actions import (
     ScriptedAction,
     StartQuestAction,
 )
-from ..services.corruption_service import CorruptionPersistenceProtocol, CorruptionService
+from ..services.corruption_service import CorruptionPersistence
 from ..services.debrief_service import perform_debrief
 from ..services.lucidity_service import CatatoniaObserverProtocol
 from ..structured_logging.enhanced_logging_config import get_logger
 from ..utils.int_coercion import coerce_int
 from .chat_npc_system import deliver_personal_quest, deliver_personal_system
-from .effect_store import add_content_effect
+from .effect_store import PlayerEffects
+
+if TYPE_CHECKING:
+    from .player_registry import PlayerRegistry
 
 logger = get_logger(__name__)
 
@@ -48,32 +51,40 @@ class ScriptedActionContext:
     """Who the script acts on and the services it may touch."""
 
     player: Player
-    persistence: CorruptionPersistenceProtocol
+    persistence: CorruptionPersistence
     quest_service: QuestActionService | None = None
     catatonia_observer: CatatoniaObserverProtocol | None = None
+    player_registry: PlayerRegistry | None = None
 
 
 async def _apply_effect(action: ApplyEffectAction, ctx: ScriptedActionContext) -> None:
-    # A player_effects row (ADR-029 step 3b), not part of the players row, so no player save is needed.
-    _ = await add_content_effect(uuid.UUID(str(ctx.player.player_id)), action.effect)
+    if ctx.player_registry is None:
+        logger.warning("Apply-effect action skipped: no player registry", player_id=str(ctx.player.player_id))
+        return
+    _ = await PlayerEffects(ctx.player_registry).add_content(uuid.UUID(str(ctx.player.player_id)), action.effect)
 
 
 async def _corruption_at_least(action: CorruptionAtLeastAction, ctx: ScriptedActionContext) -> None:
     current = coerce_int(ctx.player.get_stats().get("corruption", 0), default=0)
     if current >= action.value:
         return
-    result = await CorruptionService(ctx.persistence).apply_corruption_adjustment(
+    result = await ctx.persistence.adjust_corruption(
         uuid.UUID(str(ctx.player.player_id)), action.value - current, reason_code=action.reason
     )
-    # The service edits and saves its own copy of the player; mirror the new value onto ours so a later save
-    # (apply_effect) does not write the old corruption back.
+    # The service changes the registry's copy of the player; mirror the new value onto ours so the rest of the
+    # script reads it.
     stats = ctx.player.get_stats()
     stats["corruption"] = result.new_value
     ctx.player.set_stats(stats)
 
 
 async def _debrief(action: DebriefAction, ctx: ScriptedActionContext) -> None:
-    outcome = await perform_debrief(ctx.player, wants_therapy=action.therapy, catatonia_observer=ctx.catatonia_observer)
+    if ctx.player_registry is None:
+        logger.warning("Debrief action skipped: no player registry", player_id=str(ctx.player.player_id))
+        return
+    outcome = await perform_debrief(
+        ctx.player, ctx.player_registry, wants_therapy=action.therapy, catatonia_observer=ctx.catatonia_observer
+    )
     _ = await deliver_personal_system(uuid.UUID(str(ctx.player.player_id)), outcome.message)
 
 

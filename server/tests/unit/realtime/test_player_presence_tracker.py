@@ -4,6 +4,7 @@ Unit tests for player presence tracker.
 Tests the player_presence_tracker module functions.
 """
 
+import json
 import uuid
 from collections.abc import Iterable
 from typing import cast
@@ -16,6 +17,7 @@ from server.exceptions import DatabaseError
 from server.game.instance_manager import InstanceManager
 from server.game.items.constants import INSTANCE_BOUND_FLAG
 from server.game.player_creation_service import TUTORIAL_TEMPLATE_ID
+from server.game.player_registry import DbSession, PlayerAggregate, PlayerRegistry
 from server.models.corruption import CorruptionTier
 from server.models.player import Player
 from server.models.room import Room
@@ -31,6 +33,8 @@ from server.realtime.player_presence_tracker import (
     track_player_disconnected_impl,
 )
 from server.services.corruption_tier_cache import corruption_tier_cache
+from server.tests.fixtures.shared.player_registry import FakeDatabase, aggregate, raw_row
+from server.tests.unit.game.player_registry.fakes import FakeLoader
 
 
 @pytest.fixture(autouse=True)
@@ -838,6 +842,7 @@ def _manager_with(
     save_player: AsyncMock,
     content: MagicMock | None = None,
     quests: object | None = None,
+    player_registry: PlayerRegistry | None = None,
 ) -> MagicMock:
     manager = MagicMock()
     manager.configure_mock(
@@ -847,9 +852,15 @@ def _manager_with(
             "app.state.container.instance_manager": instance_manager,
             "app.state.container.instance_content_service": content,
             "app.state.container.quest_service": quests,
+            "app.state.container.player_registry": player_registry,
         }
     )
     return manager
+
+
+def _row_changes(db: FakeDatabase) -> list[dict[str, object]]:
+    """The players-row columns each ``update_player_row`` call wrote, in order."""
+    return [cast(dict[str, object], json.loads(str(p["changes"]))) for p in db.executed if p and "changes" in p]
 
 
 @pytest.mark.asyncio
@@ -858,8 +869,11 @@ async def test_tutorial_reentry_gives_stranded_player_a_fresh_instance():
     rooms = {BEDROOM_ID: _template_bedroom(), FOYER_ID: _foyer()}
     instance_manager = InstanceManager(room_cache=rooms)
     save_player = AsyncMock()
-    manager = _manager_with(instance_manager, rooms, save_player)
-    player = Player(player_id=str(uuid.uuid4()), name="Stranded", current_room_id=BEDROOM_ID, tutorial_instance_id=None)
+    player_id = uuid.uuid4()
+    db = FakeDatabase()
+    registry = PlayerRegistry(db.session, loader=FakeLoader({player_id: raw_row(player_id)}))
+    manager = _manager_with(instance_manager, rooms, save_player, player_registry=registry)
+    player = Player(player_id=str(player_id), name="Stranded", current_room_id=BEDROOM_ID, tutorial_instance_id=None)
 
     room_id = await _resolve_room_id_for_tutorial_reconnect(player, manager)
 
@@ -869,7 +883,11 @@ async def test_tutorial_reentry_gives_stranded_player_a_fresh_instance():
     assert player.tutorial_instance_id is not None
     assert instance_manager.get_instance(player.tutorial_instance_id) is not None
     assert player.current_room_id == room_id
-    save_player.assert_awaited_once_with(player)
+    # ADR-029 step 8a: the room and the new instance are one registry unit, not a save of the whole copy.
+    save_player.assert_not_awaited()
+    assert _row_changes(db) == [{"current_room_id": room_id, "tutorial_instance_id": player.tutorial_instance_id}]
+    placed = registry.peek(player_id)
+    assert placed is not None and placed.row.current_room_id == room_id
 
 
 START_ID = "earth_demo_zone_room_square_001"
@@ -948,7 +966,25 @@ async def test_lost_instance_is_replaced_populated_and_its_leftovers_are_cleared
     instance_manager = InstanceManager(room_cache=rooms)
     content, populate = _content()
     quests = _RecordingQuests()
-    manager = _manager_with(instance_manager, rooms, AsyncMock(), content, quests)
+    carried: list[dict[str, object]] = [
+        {
+            "item_id": "jade_amulet",
+            "item_name": "Jade Amulet",
+            "slot_type": "inventory",
+            "quantity": 1,
+            "flags": [INSTANCE_BOUND_FLAG],
+        },
+        {"item_id": "lantern", "item_name": "Lantern", "slot_type": "inventory", "quantity": 1},
+    ]
+    db = FakeDatabase()
+
+    async def load(_session: DbSession, pid: uuid.UUID) -> PlayerAggregate:
+        return aggregate(raw_row(pid, inventory=json.dumps(carried)))
+
+    save_player = AsyncMock()
+    manager = _manager_with(
+        instance_manager, rooms, save_player, content, quests, PlayerRegistry(db.session, loader=load)
+    )
     player = Player(
         player_id=str(uuid.uuid4()),
         name="Restarted",
@@ -956,15 +992,10 @@ async def test_lost_instance_is_replaced_populated_and_its_leftovers_are_cleared
         tutorial_instance_id="instance_gone",
     )
     player.set_stats({"current_dp": 1, "max_dp": 100, "corruption": 2})
-    player.set_inventory(
-        [
-            {"item_id": "jade_amulet", "flags": [INSTANCE_BOUND_FLAG]},
-            {"item_id": "lantern"},
-        ]
-    )
+    player.set_inventory(carried)
 
     with (
-        patch("server.game.instance_state._reset_lucidity", new=AsyncMock()) as reset_lucidity,
+        patch("server.game.instance_state._reset_dp_and_lucidity", new=AsyncMock()) as reset_lucidity,
         patch(
             "server.realtime.player_presence_tracker.clear_instance_scoped_effects", new=AsyncMock(return_value=1)
         ) as clear_effects,
@@ -972,11 +1003,20 @@ async def test_lost_instance_is_replaced_populated_and_its_leftovers_are_cleared
         room_id = await _resolve_room_id_for_tutorial_reconnect(player, manager)
 
     assert room_id is not None and room_id.endswith(START_ID)
-    clear_effects.assert_awaited_once_with(uuid.UUID(str(player.player_id)))  # the lost run's drain goes too
+    clear_effects.assert_awaited_once()  # the lost run's drain goes too
+    assert clear_effects.await_args is not None and clear_effects.await_args.args[1] == uuid.UUID(str(player.player_id))
     assert player.tutorial_instance_id != "instance_gone"
     fresh = instance_manager.get_instance(cast(str, player.tutorial_instance_id))
     assert fresh is not None
     populate.assert_awaited_once_with(fresh)
+    # ADR-029 step 8a: placed through the registry (no full-row save); step 4c-i: the plot item is stripped through
+    # it too, then mirrored onto this copy.
+    save_player.assert_not_awaited()
+    assert {"current_room_id": room_id, "tutorial_instance_id": player.tutorial_instance_id} in _row_changes(db)
+    write = db.last_inventory_write()
+    assert write is not None
+    committed = cast(list[dict[str, object]], json.loads(str(write["inventory_json"])))
+    assert [stack["item_id"] for stack in committed] == ["lantern"]
     assert [stack["item_id"] for stack in player.get_inventory()] == ["lantern"]
     # The run starts over: full DP, starting lucidity, the template's (stable) rooms' quests reset; corruption stays.
     assert player.get_stats()["current_dp"] == 100

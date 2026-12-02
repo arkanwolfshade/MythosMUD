@@ -9,7 +9,7 @@ permissions, and user state tracking for the chat system.
 
 import uuid
 from datetime import UTC, datetime, timedelta
-from typing import Literal, cast
+from typing import TYPE_CHECKING, Literal, cast
 
 from structlog.stdlib import BoundLogger
 
@@ -17,6 +17,9 @@ from ..async_persistence import AsyncPersistenceLayer
 from ..persistence.repositories.player_mute_repository import MuteType, PlayerMute, PlayerMuteRepository
 from ..structured_logging.enhanced_logging_config import get_logger
 from .chat_logger import ChatLogger, chat_logger
+
+if TYPE_CHECKING:
+    from ..game.player_registry import PlayerRegistry
 
 logger: BoundLogger = get_logger("communications.user_manager")
 
@@ -31,12 +34,14 @@ class UserManager:  # pylint: disable=too-many-instance-attributes  # Reason: Us
 
     chat_logger: ChatLogger
     _async_persistence: AsyncPersistenceLayer | None
+    _player_registry: PlayerRegistry | None
     _mute_repository: PlayerMuteRepository
 
     def __init__(
         self,
         async_persistence: AsyncPersistenceLayer | None = None,
         mute_repository: PlayerMuteRepository | None = None,
+        player_registry: PlayerRegistry | None = None,
     ) -> None:
         """
         Initialize the user manager.
@@ -49,8 +54,10 @@ class UserManager:  # pylint: disable=too-many-instance-attributes  # Reason: Us
             async_persistence: Optional async persistence layer for admin-status lookups (#679:
                 injected by GameBundle instead of reached via ApplicationContainer.get_instance())
             mute_repository: Durable mute store (defaults to PlayerMuteRepository)
+            player_registry: Writes admin status (ADR-029 step 8c-ii); injected by GameBundle
         """
         self._async_persistence = async_persistence
+        self._player_registry = player_registry
         self._mute_repository = mute_repository or PlayerMuteRepository()
         # Player mute storage: {player_id: {target_id: mute_info}}
         # Using UUID objects as keys for type safety and consistency
@@ -93,6 +100,15 @@ class UserManager:  # pylint: disable=too-many-instance-attributes  # Reason: Us
         except (ValueError, AttributeError, TypeError) as e:
             raise ValueError(f"Invalid player_id format: {player_id}") from e
 
+    async def _write_admin_status(self, player_id: uuid.UUID, admin: bool) -> bool:
+        """Write admin status as one sync player registry unit; False if there is no registry to write it."""
+        if self._player_registry is None:
+            logger.error("Player registry not available; admin status not changed")
+            return False
+        async with self._player_registry.mutate(player_id, sync=True) as player:  # pylint: disable=contextmanager-generator-missing-cleanup  # Reason: @asynccontextmanager always drives this generator to completion; pylint cannot see through the wrapper
+            player.row.set_admin(admin)
+        return True
+
     async def add_admin(self, player_id: uuid.UUID | str, player_name: str | None = None) -> bool:
         """
         Add a player as an admin.
@@ -105,23 +121,9 @@ class UserManager:  # pylint: disable=too-many-instance-attributes  # Reason: Us
             # Normalize to UUID for dictionary operations
             player_id_uuid = self._normalize_to_uuid(player_id)
 
-            # Update database
-            ap_layer = self._async_persistence
-            if ap_layer:
-                persistence = ap_layer
-                player = await persistence.get_player_by_id(player_id_uuid)
-                if player:
-                    player.set_admin_status(True)
-                    await persistence.save_player(player)
-                logger.info(
-                    "Player added as admin in database",
-                    # Structlog handles UUID objects automatically, no need to convert to string
-                    player_id=player_id_uuid,
-                    player_name=player_name,
-                )
-            else:
-                logger.error("Player not found in database")
+            if not await self._write_admin_status(player_id_uuid, True):
                 return False
+            logger.info("Player added as admin in database", player_id=player_id_uuid, player_name=player_name)
 
             # Update in-memory cache (using UUID object as key)
             self._admin_players.add(player_id_uuid)
@@ -149,22 +151,9 @@ class UserManager:  # pylint: disable=too-many-instance-attributes  # Reason: Us
             # Normalize to UUID for dictionary operations
             player_id_uuid = self._normalize_to_uuid(player_id)
 
-            # Update database
-            ap_layer_rm = self._async_persistence
-            if ap_layer_rm:
-                persistence = ap_layer_rm
-                player = await persistence.get_player_by_id(player_id_uuid)
-                if player:
-                    player.set_admin_status(False)
-                    await persistence.save_player(player)
-                logger.info(
-                    "Player admin status removed from database",
-                    player_id=player_id_uuid,
-                    player_name=player_name,
-                )
-            else:
-                logger.error("Player not found in database")
+            if not await self._write_admin_status(player_id_uuid, False):
                 return False
+            logger.info("Player admin status removed from database", player_id=player_id_uuid, player_name=player_name)
 
             # Update in-memory cache (using UUID object as key)
             if player_id_uuid in self._admin_players:

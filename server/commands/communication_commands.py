@@ -81,15 +81,16 @@ async def handle_pose_command(
         logger.warning("Pose command failed - player not found", player_name=player_name)
         return {"result": "You cannot set your pose right now."}
     pose = command_data.get("pose")
+    # shortcut: players have no pose column, so the pose lives only on this loaded copy and is not kept; the
+    # save_player that was here stored nothing new (ADR-029 step 8c-ii). Store it (registry part or ChatService
+    # poses) when pose is meant to persist.
     if not pose:
         player.pose = None
-        await persistence.save_player(player)
         logger.info("Player cleared pose", player_name=player_name)
         return {"result": "Your pose has been cleared."}
     pose_description = pose if isinstance(pose, str) else str(pose)
     logger.debug("Player setting pose", player_name=player_name, pose_description=pose_description)
     player.pose = pose_description
-    await persistence.save_player(player)
     logger.info("Player pose set", player_name=player_name, pose_description=pose_description)
     return {"result": f"Your pose is now: {pose_description}"}
 

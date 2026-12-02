@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import json
 import uuid
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from types import SimpleNamespace
 from typing import cast
+from unittest.mock import patch
 
 import pytest
 
@@ -17,13 +20,17 @@ from server.game.first_exposure import (
     RESTORED_LCD,
     FirstExposureFinisher,
     apply_first_exposure_end_state,
+    restore_first_exposure_lucidity,
 )
+from server.game.instance_state import StrippedInventory
 from server.game.items.constants import INSTANCE_BOUND_FLAG
+from server.game.player_registry import LucidityData, PlayerAggregate, PlayerRegistry
 from server.game.scripted_actions import QuestActionService, ScriptedActionContext
-from server.models.lucidity import PlayerLucidity
+from server.models.corruption import CorruptionUpdateResult, compute_tier
 from server.models.player import Player
 from server.schemas.scripted_actions import CorruptionAtLeastAction, StartQuestAction, parse_scripted_actions
 from server.services.lucidity_service import resolve_tier
+from server.tests.fixtures.shared.player_registry import FakeDatabase, aggregate, lucidity_registry, raw_row
 
 
 def _stack(item_id: str, *flags: str) -> dict[str, object]:
@@ -33,61 +40,71 @@ def _stack(item_id: str, *flags: str) -> dict[str, object]:
     return stack
 
 
-def _tutorial_player(instance_id: str | None = "instance-abc") -> tuple[Player, PlayerLucidity]:
+def _tutorial_player(instance_id: str | None = "instance-abc") -> Player:
     player = Player(player_id=str(uuid.uuid4()), name="Tester")
     player.current_room_id = f"instance_{uuid.uuid4()}_vault"
     player.tutorial_instance_id = instance_id
     player.set_stats({"current_dp": 1, "max_dp": 100})
     player.set_inventory([_stack("lantern"), _stack("jade_amulet", INSTANCE_BOUND_FLAG)])
-    lucidity = PlayerLucidity(player_id=player.player_id, current_lcd=-10, current_tier="delirious", liabilities="[]")
-    return player, lucidity
+    return player
 
 
 # --- the in-session end state -----------------------------------------------------------------------------------
 
 
-def test_the_end_state_leaves_a_tutorial_player_whole_and_in_the_ward() -> None:
-    player, lucidity = _tutorial_player()
+def _tutorial_aggregate(instance_id: str | None = "instance-abc") -> PlayerAggregate:
+    """The tutorial player as the delirium respawn's registry unit holds them (ADR-029 step 6a)."""
+    return aggregate(
+        raw_row(
+            uuid.uuid4(),
+            current_room_id=f"instance_{uuid.uuid4()}_vault",
+            tutorial_instance_id=instance_id,
+            stats={"current_dp": 1, "max_dp": 100},
+            inventory=json.dumps([_stack("lantern"), _stack("jade_amulet", INSTANCE_BOUND_FLAG)]),
+        )
+    )
 
-    applied = apply_first_exposure_end_state(player, lucidity)
+
+def test_the_end_state_leaves_a_tutorial_player_whole_and_in_the_ward() -> None:
+    player = _tutorial_aggregate()
+
+    applied = apply_first_exposure_end_state(player)
 
     assert applied is True
-    assert player.current_room_id == RECOVERY_WARD_ROOM_ID
-    assert player.tutorial_instance_id is None
-    assert lucidity.current_lcd == RESTORED_LCD == 70
-    assert lucidity.current_tier == resolve_tier(70)
-    assert player.get_stats()["current_dp"] == player.get_stats()["max_dp"]
+    assert player.row.current_room_id == RECOVERY_WARD_ROOM_ID
+    assert player.row.tutorial_instance_id is None
+    assert player.row.stats["current_dp"] == player.row.stats["max_dp"]
+    assert player.row.sync_required  # it commits with the respawn
 
 
-def test_the_end_state_takes_the_amulet_but_keeps_everything_else() -> None:
-    """The drain is a player_effects row; the finisher clears it after the commit."""
-    player, lucidity = _tutorial_player()
+def test_the_end_state_leaves_the_inventory_to_the_finisher() -> None:
+    """The amulet is stripped by FirstExposureFinisher, after the respawn's unit has committed."""
+    player = _tutorial_aggregate()
 
-    _ = apply_first_exposure_end_state(player, lucidity)
+    _ = apply_first_exposure_end_state(player)
 
-    assert [stack["item_id"] for stack in player.get_inventory()] == ["lantern"]
+    assert [stack["item_id"] for stack in player.inventory.carried] == ["lantern", "jade_amulet"]
+    assert not player.inventory.dirty
 
 
 def test_the_end_state_does_nothing_for_a_player_who_is_not_in_the_tutorial() -> None:
-    player, lucidity = _tutorial_player(instance_id=None)
-    room_before = player.current_room_id
+    player = _tutorial_aggregate(instance_id=None)
+    room_before = player.row.current_room_id
 
-    applied = apply_first_exposure_end_state(player, lucidity)
+    applied = apply_first_exposure_end_state(player)
 
     assert applied is False
-    assert lucidity.current_lcd == -10
-    assert player.current_room_id == room_before
-    assert len(player.get_inventory()) == 2
+    assert player.row.current_room_id == room_before
+    assert not player.row.dirty
 
 
 def test_the_end_state_is_idempotent() -> None:
-    player, lucidity = _tutorial_player()
+    player = _tutorial_aggregate()
 
-    _ = apply_first_exposure_end_state(player, lucidity)
-    second = apply_first_exposure_end_state(player, lucidity)
+    _ = apply_first_exposure_end_state(player)
+    second = apply_first_exposure_end_state(player)
 
     assert second is False  # tutorial_instance_id is cleared, so a replay finds nothing to do
-    assert lucidity.current_lcd == 70
 
 
 # --- what runs after the commit ---------------------------------------------------------------------------------
@@ -113,6 +130,8 @@ class Rig:
     order: list[str] = field(default_factory=lambda: cast(list[str], []))
     actions_fail: bool = False
     clear_fails: bool = False
+    strip_fails: bool = False
+    stripped: list[uuid.UUID] = field(default_factory=lambda: cast(list[uuid.UUID], []))
     cleared: list[uuid.UUID] = field(default_factory=lambda: cast(list[uuid.UUID], []))
 
 
@@ -126,8 +145,18 @@ class FakePersistence:
         _ = player_id
         return self._rig.player
 
-    async def save_player(self, player: object) -> None:  # pragma: no cover - the runner is faked
-        _ = player
+    async def adjust_corruption(  # pragma: no cover - the runner (the corruption floor's caller) is faked
+        self,
+        player_id: uuid.UUID,
+        delta: int,
+        *,
+        reason_code: str,
+        metadata: Mapping[str, object] | str | None = None,
+        location_id: str | None = None,
+        bypass_permanence_floor: bool = False,
+    ) -> CorruptionUpdateResult:
+        _ = reason_code, metadata, location_id, bypass_permanence_floor
+        return CorruptionUpdateResult(player_id, 0, delta, compute_tier(0), compute_tier(delta), delta)
 
 
 class FakeFlush:
@@ -144,7 +173,7 @@ class FakeFlush:
 
 @pytest.fixture(name="rig")
 def _rig(monkeypatch: pytest.MonkeyPatch) -> Rig:
-    rig = Rig(_tutorial_player()[0])
+    rig = Rig(_tutorial_player())
 
     async def fake_run(actions: tuple[object, ...], ctx: object) -> None:
         rig.order.append("actions")
@@ -152,23 +181,32 @@ def _rig(monkeypatch: pytest.MonkeyPatch) -> Rig:
             raise RuntimeError("quest store down")
         rig.ran.append((tuple(actions), ctx))
 
-    async def fake_clear(player_id: uuid.UUID) -> int:
+    async def fake_clear(_registry: PlayerRegistry | None, player_id: uuid.UUID) -> int:
         rig.order.append("clear")
         if rig.clear_fails:
             raise RuntimeError("database down")
         rig.cleared.append(player_id)
         return 1
 
+    async def fake_strip(_registry: PlayerRegistry, player_id: uuid.UUID) -> StrippedInventory:
+        rig.order.append("strip")
+        if rig.strip_fails:
+            raise RuntimeError("database down")
+        rig.stripped.append(player_id)
+        return StrippedInventory(1, [], {})
+
     monkeypatch.setattr(module, "run_scripted_actions", fake_run)
     monkeypatch.setattr(module, "clear_instance_scoped_effects", fake_clear)
+    monkeypatch.setattr(module, "strip_instance_bound_items", fake_strip)
     return rig
 
 
-def _finisher(rig: Rig) -> FirstExposureFinisher:
+def _finisher(rig: Rig, *, with_registry: bool = True) -> FirstExposureFinisher:
     return FirstExposureFinisher(
         persistence=cast(module.FinishPersistence, FakePersistence(rig)),
         quest_service=cast(QuestActionService, cast(object, SimpleNamespace())),
         flush=cast(module.InstanceFlush, FakeFlush(rig)),
+        registry=PlayerRegistry(FakeDatabase().session) if with_registry else None,
     )
 
 
@@ -181,9 +219,26 @@ async def test_finishing_runs_the_finish_actions_clears_the_drain_then_flushes_t
     assert actions == tuple(FINISH_ACTIONS)
     assert isinstance(ctx, ScriptedActionContext)
     assert ctx.player is rig.player
-    assert rig.order == ["actions", "clear", "flush"]
+    assert rig.order == ["strip", "actions", "clear", "flush"]
+    assert rig.stripped == [player_id]  # the amulet does not leave the tutorial with them
     assert rig.cleared == [player_id]  # the instance-scoped drain row does not follow them out
     assert rig.flushed == ["instance-abc"]
+
+
+@pytest.mark.asyncio
+async def test_a_failing_strip_never_stops_the_rest_of_the_finish(rig: Rig) -> None:
+    rig.strip_fails = True
+
+    await _finisher(rig).finish(uuid.uuid4(), "instance-abc")
+
+    assert rig.order == ["strip", "actions", "clear", "flush"]
+
+
+@pytest.mark.asyncio
+async def test_without_a_registry_the_strip_is_skipped_and_the_finish_goes_on(rig: Rig) -> None:
+    await _finisher(rig, with_registry=False).finish(uuid.uuid4(), "instance-abc")
+
+    assert rig.order == ["actions", "clear", "flush"]
 
 
 @pytest.mark.asyncio
@@ -229,3 +284,33 @@ async def test_the_lazy_finish_resolves_its_services_from_the_container_when_cal
     container.instance_flush_service = FakeFlush(rig)
     await finish(uuid.uuid4(), "instance-abc")  # the same callable now finds them
     assert rig.flushed == ["instance-abc"]
+    assert rig.stripped == []  # no player registry on the container yet: the strip step is skipped
+
+
+@pytest.mark.asyncio
+async def test_the_lazy_finish_hands_the_containers_player_registry_to_the_finisher(rig: Rig) -> None:
+    container = SimpleNamespace(
+        async_persistence=FakePersistence(rig),
+        instance_flush_service=FakeFlush(rig),
+        quest_service=None,
+        player_registry=PlayerRegistry(FakeDatabase().session),
+    )
+    player_id = uuid.uuid4()
+
+    await module.make_first_exposure_finish(container)(player_id, "instance-abc")
+
+    assert rig.stripped == [player_id]
+    assert rig.order[0] == "strip"
+
+
+@pytest.mark.asyncio
+async def test_the_restored_lucidity_is_set_in_the_registry_and_the_tier_cache() -> None:
+    """The respawn sets lucidity after its commit: 70 and its tier, in the registry and the tier cache."""
+    player_id = uuid.uuid4()
+    harness = lucidity_registry({player_id: LucidityData(-10, "catatonic")})
+
+    with patch("server.services.lucidity_tier_cache.lucidity_tier_cache.set_tier") as set_tier:
+        await restore_first_exposure_lucidity(harness.registry, player_id)
+
+    assert (harness.lucidity(player_id).lcd, harness.lucidity(player_id).tier) == (RESTORED_LCD, resolve_tier(70))
+    set_tier.assert_called_once_with(player_id, resolve_tier(70))

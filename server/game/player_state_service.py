@@ -5,12 +5,17 @@ This module handles player state modifications including health, lucidity, fear,
 """
 
 import uuid
-from typing import Any, cast
+from typing import TYPE_CHECKING, Any, cast
 
 from ..exceptions import ValidationError
-from ..services.corruption_service import CorruptionPersistenceProtocol, CorruptionService
+from ..services.corruption_service import CorruptionPersistence
+from ..services.player_health_service import HealthPersistence
 from ..structured_logging.enhanced_logging_config import get_logger
 from ..utils.enhanced_error_logging import log_and_raise_enhanced
+
+if TYPE_CHECKING:
+    from ..async_persistence import AsyncPersistenceLayer
+    from ..models.player import Player
 
 logger = get_logger(__name__)
 
@@ -117,11 +122,11 @@ class PlayerStateService:
                 user_friendly="Player not found",
             )
 
-        # #804: route through CorruptionService, not persistence.apply_corruption directly --
-        # it clamps 0..100, logs the ledger row, and updates the tier cache. `self.persistence`
-        # is typed Any (pre-existing); cast() rather than a bare arg avoids reportAny.
-        persistence = cast(CorruptionPersistenceProtocol, self.persistence)
-        _ = await CorruptionService(persistence).apply_corruption_adjustment(player_id, amount, reason_code=source)
+        # #804: through CorruptionService (the layer's adjust_corruption, ADR-029 step 5c) -- it clamps 0..100,
+        # logs the ledger row, and updates the tier cache. `self.persistence` is typed Any (pre-existing); cast()
+        # rather than a bare call avoids reportAny.
+        persistence = cast(CorruptionPersistence, self.persistence)
+        _ = await persistence.adjust_corruption(player_id, amount, reason_code=source)
         logger.info("Corruption applied successfully", player_id=player_id, amount=amount, source=source)
         return {"message": f"Applied {amount} corruption to {player.name}"}
 
@@ -154,7 +159,8 @@ class PlayerStateService:
                 user_friendly="Player not found",
             )
 
-        await self.persistence.async_gain_occult_knowledge(player, amount, source)
+        persistence = cast("AsyncPersistenceLayer", self.persistence)
+        await persistence.gain_occult_knowledge(cast("Player", player), amount, source)
         logger.info("Occult knowledge gained successfully", player_id=player_id, amount=amount, source=source)
         return {"message": f"Gained {amount} occult knowledge for {player.name}"}
 
@@ -186,7 +192,7 @@ class PlayerStateService:
                 user_friendly="Player not found",
             )
 
-        await self.persistence.async_heal_player(player, amount)
+        await cast(HealthPersistence, self.persistence).heal_player(cast("Player", player), amount)
         logger.info("Player healed successfully", player_id=player_id, amount=amount)
         return {"message": f"Healed {player.name} for {amount} health"}
 
@@ -219,6 +225,6 @@ class PlayerStateService:
                 user_friendly="Player not found",
             )
 
-        await self.persistence.async_damage_player(player, amount, damage_type)
+        await cast(HealthPersistence, self.persistence).damage_player(cast("Player", player), amount, damage_type)
         logger.info("Player damaged successfully", player_id=player_id, amount=amount, damage_type=damage_type)
         return {"message": f"Damaged {player.name} for {amount} {damage_type} damage"}

@@ -7,17 +7,32 @@ Contains stat-modify and object-creation helpers, keeping the main engine focuse
 from __future__ import annotations
 
 import uuid
-from typing import Any, cast
+from typing import TYPE_CHECKING, Any, cast
 
+from sqlalchemy.exc import SQLAlchemyError
+
+from server.exceptions import DatabaseError
 from server.game.effect_store import SPELL_EFFECT_CATEGORY
+from server.game.items.item_factory import ItemFactoryError
+from server.game.items.item_giver import ItemGiver
 from server.game.magic.spell_effect_types import SpellEffectsEngineEffectPort
 from server.game.magic.spell_effects_stats import apply_stat_modifications
+from server.game.player_registry import PlayerNotFoundError
 from server.models.game import StatusEffectType
+from server.models.player_mp import MpChange
 from server.models.spell import Spell
-from server.schemas.shared import TargetMatch, TargetType
+from server.schemas.shared import InventorySchemaValidationError, TargetMatch, TargetType
+from server.services.inventory_service import InventoryCapacityError
+from server.services.player_mp_service import PlayerMpService, announce_mp
 from server.structured_logging.enhanced_logging_config import get_logger
 
+if TYPE_CHECKING:
+    from server.game.player_registry import PlayerRegistry
+
 logger = get_logger(__name__)
+
+# Effect data's names for magic points; MP has its own write path, PlayerMpService.
+_MP_STAT_NAMES = ("mp", "magic_points")
 
 
 def _build_stat_modifications(spell: Spell) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
@@ -68,20 +83,20 @@ async def _apply_stat_modify_to_player(
     """Apply stat modifications (and optional BUFF status) to a player."""
     try:
         target_id = uuid.UUID(target.target_id)
-        player = await engine.player_service.persistence.get_player_by_id(target_id)
-        if not player:
+        registry = cast("PlayerRegistry | None", engine.player_registry)
+        if registry is None:
+            logger.error("No player registry; cannot modify stats", spell_id=spell.spell_id)
+            return {"success": False, "message": "Failed to modify stats", "effect_applied": False}
+        # One sync registry unit writing only the changed stats keys (ADR-029 step 8c-ii); it used to save the row.
+        try:
+            async with registry.mutate(target_id, sync=True) as player:  # pylint: disable=contextmanager-generator-missing-cleanup  # Reason: @asynccontextmanager always drives this generator to completion; pylint cannot see through the wrapper
+                stats, stat_changes, modified_stats = apply_stat_modifications(
+                    dict(player.row.stats), stat_modifications, mastery_modifier, spell.spell_id
+                )
+                for key in stat_changes:
+                    player.row.set_stat(key, stats[key], sync=True)
+        except PlayerNotFoundError:
             return {"success": False, "message": "Target player not found", "effect_applied": False}
-
-        stats = player.get_stats()
-        stats, stat_changes, modified_stats = apply_stat_modifications(
-            stats,
-            stat_modifications,
-            mastery_modifier,
-            spell.spell_id,
-        )
-
-        player.set_stats(stats)
-        await engine.player_service.persistence.save_player(player)
         if duration > 0:
             await _add_buff_marker(cast(SpellEffectsEngineEffectPort, engine), target_id, duration, spell)
 
@@ -103,11 +118,70 @@ async def _apply_stat_modify_to_player(
         }
 
 
+async def _change_target_mp(
+    service: PlayerMpService, target_id: uuid.UUID, amount: int, receiver_id: uuid.UUID | None
+) -> tuple[MpChange, MpChange | None]:
+    """Add ``amount`` to the target's MP; a negative amount goes to ``receiver_id``, if any, in one transaction."""
+    if amount >= 0:
+        return await service.restore(target_id, amount), None
+    if receiver_id is None:
+        return await service.spend(target_id, -amount), None
+    return await service.drain(target_id, receiver_id, -amount)
+
+
+async def _apply_mp_modify(
+    registry: PlayerRegistry | None,
+    spell: Spell,
+    target: TargetMatch,
+    amount: int,
+    caster_id: uuid.UUID | None,
+) -> dict[str, object]:
+    """Change a player's MP (Power Drain); with ``transfer_to_caster``, what they lost goes to the caster."""
+    if registry is None:
+        logger.error("No player registry; cannot change MP", spell_id=spell.spell_id)
+        return {"success": False, "message": "Failed to modify magic points", "effect_applied": False}
+    target_id = uuid.UUID(target.target_id)
+    transfers = bool(spell.effect_data.get("transfer_to_caster")) and caster_id != target_id
+    try:
+        changed, received = await _change_target_mp(
+            PlayerMpService(registry), target_id, amount, caster_id if transfers else None
+        )
+    except PlayerNotFoundError:
+        return {"success": False, "message": "Target player not found", "effect_applied": False}
+    except (DatabaseError, SQLAlchemyError) as e:
+        logger.error("Error modifying MP", target_id=target.target_id, error=str(e))
+        return {"success": False, "message": "Failed to modify magic points", "effect_applied": False}
+
+    if not changed.gained:
+        return {
+            "success": True,
+            "message": f"{target.target_name}'s magic points are unchanged.",
+            "effect_applied": False,
+        }
+    await announce_mp(target_id, changed)
+    if received is not None and caster_id is not None:
+        await announce_mp(caster_id, received)
+    drained = changed.gained < 0
+    return {
+        "success": True,
+        "message": (
+            f"Drained {-changed.gained} magic points from {target.target_name}"
+            if drained
+            else f"Restored {changed.gained} magic points to {target.target_name}"
+        ),
+        "effect_applied": True,
+        "stat_changes": {"magic_points": changed.gained},
+        "mp_transferred": received.gained if received is not None else 0,
+    }
+
+
 async def process_stat_modify_effect(
     engine: Any,
     spell: Spell,
     target: TargetMatch,
     mastery_modifier: float,
+    *,
+    caster_id: uuid.UUID | None = None,
 ) -> dict[str, Any]:
     """
     Process stat modification effect for a player target.
@@ -128,6 +202,13 @@ async def process_stat_modify_effect(
             "message": "Invalid stat modifications configuration",
             "effect_applied": False,
         }
+
+    # shortcut: an effect that changes MP changes only MP (every seeded one does); split them if a spell ever mixes.
+    for name in _MP_STAT_NAMES:
+        if name in stat_modifications:
+            registry = cast("PlayerRegistry | None", engine.player_registry)
+            amount = int(cast(float, stat_modifications[name]) * mastery_modifier)
+            return await _apply_mp_modify(registry, spell, target, amount, caster_id)
 
     duration = int(spell.effect_data.get("duration", 0))
 
@@ -178,38 +259,32 @@ async def _create_object_for_player(
     prototype_id: str,
     quantity: int,
 ) -> dict[str, Any]:
-    """Create objects in a player's inventory."""
+    """Create a real item (ItemFactory) in a player's inventory, committed through the registry (ADR-029)."""
+    granter = cast(ItemGiver | None, engine.item_granter)
+    if granter is None:
+        return {"success": False, "message": "Object creation is not available", "effect_applied": False}
     try:
-        target_id = uuid.UUID(target.target_id)
-        player = await engine.player_service.persistence.get_player_by_id(target_id)
-        if not player:
-            return {"success": False, "message": "Target player not found", "effect_applied": False}
-
-        inventory = player.get_inventory()
-        new_item = {
-            "item_id": prototype_id,
-            "prototype_id": prototype_id,
-            "quantity": quantity,
-            "item_name": prototype_id,  # Would be resolved from prototype registry
-        }
-        inventory.append(new_item)
-        player.set_inventory(inventory)
-        await engine.player_service.persistence.save_player(player)
-
-        return {
-            "success": True,
-            "message": f"Created {quantity} {prototype_id} in {target.target_name}'s inventory",
-            "effect_applied": True,
-            "prototype_id": prototype_id,
-            "quantity": quantity,
-        }
-    except OSError as e:
+        await granter.grant(
+            uuid.UUID(target.target_id), prototype_id, quantity, origin={"source": "spell_create_object"}
+        )
+    except PlayerNotFoundError:
+        return {"success": False, "message": "Target player not found", "effect_applied": False}
+    except InventoryCapacityError:
+        return {"success": False, "message": f"{target.target_name}'s inventory is full", "effect_applied": False}
+    except (ItemFactoryError, InventorySchemaValidationError, SQLAlchemyError, OSError) as e:
         logger.error("Error creating object in inventory", target_id=target.target_id, error=str(e))
         return {
             "success": False,
             "message": f"Failed to create object: {str(e)}",
             "effect_applied": False,
         }
+    return {
+        "success": True,
+        "message": f"Created {quantity} {prototype_id} in {target.target_name}'s inventory",
+        "effect_applied": True,
+        "prototype_id": prototype_id,
+        "quantity": quantity,
+    }
 
 
 def _create_object_for_room(spell: Spell, target: TargetMatch) -> dict[str, Any]:

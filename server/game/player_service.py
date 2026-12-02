@@ -8,6 +8,7 @@ creation, retrieval, validation, and state management.
 # pylint: disable=wrong-import-position,too-many-lines  # Reason: Imports after TYPE_CHECKING block are intentional to avoid circular dependencies. Player service requires 650 lines to implement comprehensive player operations (CRUD, state management, combat integration, search, creation, validation); splitting would reduce cohesion and increase coupling between player-related concerns
 
 import uuid
+from contextlib import AbstractAsyncContextManager, nullcontext
 from typing import TYPE_CHECKING, Any, cast
 
 from ..alias_storage import AliasStorage
@@ -18,6 +19,7 @@ if TYPE_CHECKING:
     # Removed: from ..persistence import PersistenceLayer - now using async_persistence parameter
     from ..async_persistence import AsyncPersistenceLayer
     from ..services.player_respawn_service import PlayerRespawnService
+    from .player_registry import PlayerRegistry
 from ..config import get_config
 from ..exceptions import DatabaseError, ValidationError
 from ..models import Stats
@@ -43,9 +45,11 @@ class PlayerService:  # pylint: disable=too-many-instance-attributes,too-many-pu
         combat_service: Any = None,
         player_combat_service: Any = None,
         item_prototype_registry: Any = None,
+        player_registry: PlayerRegistry | None = None,
     ) -> None:
         """Initialize the player service with a persistence layer and optional combat service and prototype registry."""
         self.persistence = persistence
+        self.player_registry: PlayerRegistry | None = player_registry
         self.combat_service = combat_service
         self.player_combat_service = player_combat_service
         # Initialize sub-services (order matters - schema_converter needed by creation_service)
@@ -286,7 +290,8 @@ class PlayerService:  # pylint: disable=too-many-instance-attributes,too-many-pu
             )
 
         # Delete the player from the database
-        success = await self.persistence.delete_player(player_id)
+        async with self._deleting_from_registry(player_id):
+            success = await cast("AsyncPersistenceLayer", self.persistence).delete_player(player_id)
         if not success:
             logger.error("Failed to delete player from persistence", player_id=player_id)
             log_and_raise_enhanced(
@@ -363,6 +368,10 @@ class PlayerService:  # pylint: disable=too-many-instance-attributes,too-many-pu
         logger.debug("Character access validated successfully", character_id=character_id, user_id=user_id)
         return True, character, ""
 
+    def _deleting_from_registry(self, player_id: uuid.UUID) -> AbstractAsyncContextManager[None]:
+        """Wraps a character delete so the registry writes, then forgets, the player; nothing to forget without one."""
+        return self.player_registry.deleting(player_id) if self.player_registry is not None else nullcontext()
+
     async def soft_delete_character(self, player_id: uuid.UUID, user_id: uuid.UUID) -> tuple[bool, str]:
         """
         Soft delete a character (sets is_deleted=True, deleted_at=timestamp).
@@ -415,7 +424,8 @@ class PlayerService:  # pylint: disable=too-many-instance-attributes,too-many-pu
         # (soft_delete_player's WHERE ... AND is_deleted = false no-ops on a repeat call) --
         # the guard above should normally catch this first, but a concurrent delete can still
         # lose the race here. Treat it the same way: "already deleted", not a DB failure (#777).
-        success = await self.persistence.soft_delete_player(player_id)
+        async with self._deleting_from_registry(player_id):
+            success = await cast("AsyncPersistenceLayer", self.persistence).soft_delete_player(player_id)
         if not success:
             logger.warning("Character already deleted (lost delete race)", player_id=player_id)
             return False, "Character is already deleted"
@@ -460,8 +470,7 @@ class PlayerService:  # pylint: disable=too-many-instance-attributes,too-many-pu
             )
             raise TemplateRoomEntryError(new_room_id)
         try:
-            # Get the raw SQLAlchemy player object for modification
-            player = await self.persistence.get_player_by_name(player_name)
+            player = await rooms.get_player_by_name(player_name)
             if not player:
                 logger.warning("Cannot update location - player not found", player_name=player_name)
                 log_and_raise_enhanced(
@@ -474,12 +483,12 @@ class PlayerService:  # pylint: disable=too-many-instance-attributes,too-many-pu
                     user_friendly="Player not found",
                 )
 
-            # Update location
-            old_room = player.current_room_id
-            player.current_room_id = new_room_id
-
-            # Save to database
-            await self.persistence.save_player(player)
+            # One sync registry unit (ADR-029 step 8c-ii): it used to save the whole loaded row.
+            if self.player_registry is None:
+                raise RuntimeError("Player registry not wired; cannot move the player")
+            async with self.player_registry.mutate(uuid.UUID(str(player.player_id)), sync=True) as aggregate:  # pylint: disable=contextmanager-generator-missing-cleanup  # Reason: @asynccontextmanager always drives this generator to completion; pylint cannot see through the wrapper
+                old_room = aggregate.row.current_room_id
+                aggregate.row.set_current_room_id(new_room_id, sync=True)
 
             logger.info("Player location updated", player_name=player_name, from_room=old_room, to_room=new_room_id)
             return True

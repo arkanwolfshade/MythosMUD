@@ -11,7 +11,9 @@ import pytest
 
 from server.events.event_types import BaseEvent, PlayerEnteredRoom
 from server.game.player_registry import (
+    DbSession,
     LockOrderError,
+    PartWrite,
     PlayerNotFoundError,
     PlayerRegistry,
     RegistrySettings,
@@ -35,12 +37,19 @@ def _registry(
     rows: dict[uuid.UUID, Mapping[str, object]],
     db: FakeDatabase | None = None,
     settings: RegistrySettings | None = None,
+    online: set[uuid.UUID] | None = None,
 ) -> tuple[PlayerRegistry, FakeDatabase, list[BaseEvent], _Clock]:
     database = db or FakeDatabase()
     published: list[BaseEvent] = []
     clock = _Clock()
+    pinned: set[uuid.UUID] = set() if online is None else online
     registry = PlayerRegistry(
-        database.session, loader=FakeLoader(rows), publish=published.append, settings=settings, clock=clock
+        database.session,
+        loader=FakeLoader(rows),
+        publish=published.append,
+        settings=settings,
+        clock=clock,
+        pinned=lambda: pinned,
     )
     return registry, database, published, clock
 
@@ -102,7 +111,7 @@ async def test_lazy_change_is_written_by_the_sweep_not_the_unit() -> None:
     assert published and published[0].event_type == "PlayerEnteredRoom"  # published once the unit succeeded
     assert await registry.flush_dirty() == 1
     assert db.commits == 1
-    assert '"current_dp": 5' in str(_last_write(db)["stats"])
+    assert '"current_dp": 5' in str(_last_write(db)["stats_changes"])
     assert await registry.flush_dirty() == 0  # nothing left to write
 
 
@@ -273,6 +282,163 @@ async def test_opposite_order_mutate_many_does_not_deadlock() -> None:
     _ = await asyncio.wait_for(asyncio.gather(touch([a, b]), touch([b, a])), timeout=1)
 
 
+# ---- world containers ----
+
+
+def _container_write(cid: uuid.UUID) -> PartWrite:
+    """A container write that leaves a ``{"container": cid}`` row in the fake database's statement log."""
+
+    async def write(session: DbSession) -> None:
+        _ = await session.execute("container", {"container": cid})
+
+    return write
+
+
+async def test_a_container_write_commits_with_the_players_parts_in_one_transaction() -> None:
+    pid, rows = _one()
+    cid = uuid.uuid4()
+    registry, db, _events, _clock = _registry(rows)
+
+    async with registry.mutate(pid, containers=[cid]) as player:
+        player.inventory.set_carried([])
+        registry.write_container(cid, _container_write(cid))
+
+    assert db.commits == 1
+    assert "inventory_json" in (db.executed[0] or {})
+    assert db.executed[-1] == {"container": cid}  # after the player's parts, before the one commit
+
+
+async def test_a_container_write_alone_still_commits() -> None:
+    pid, rows = _one()
+    cid = uuid.uuid4()
+    registry, db, _events, _clock = _registry(rows)
+
+    async with registry.mutate(pid, containers=[cid]):
+        registry.write_container(cid, _container_write(cid))
+
+    assert db.commits == 1
+    assert db.executed == [{"container": cid}]
+
+
+async def test_a_failed_unit_never_applies_its_container_write() -> None:
+    pid, rows = _one()
+    cid = uuid.uuid4()
+    registry, db, _events, _clock = _registry(rows)
+
+    with pytest.raises(ValueError, match="boom"):
+        async with registry.mutate(pid, containers=[cid]) as player:
+            player.inventory.set_carried([])
+            registry.write_container(cid, _container_write(cid))
+            raise ValueError("boom")
+
+    assert db.executed == []
+    view = registry.peek(pid)
+    assert view is not None and view.inventory.carried[0]["item_id"] == "sling"
+
+
+async def test_a_failed_commit_rolls_back_the_player_and_the_container_together() -> None:
+    pid, rows = _one()
+    cid = uuid.uuid4()
+    registry, db, _events, _clock = _registry(rows, FakeDatabase(fail_commits=1))
+
+    with pytest.raises(RuntimeError, match="database unavailable"):
+        async with registry.mutate(pid, containers=[cid]) as player:
+            player.inventory.set_carried([])
+            registry.write_container(cid, _container_write(cid))
+
+    assert db.commits == 0 and db.rollbacks == 1
+    view = registry.peek(pid)
+    assert view is not None and view.inventory.carried[0]["item_id"] == "sling"
+
+
+async def test_a_container_write_needs_the_container_held() -> None:
+    pid, rows = _one()
+    held, other = uuid.uuid4(), uuid.uuid4()
+    registry, _db, _events, _clock = _registry(rows)
+
+    with pytest.raises(LockOrderError):
+        registry.write_container(held, _container_write(held))  # no unit at all
+    async with registry.mutate(pid, containers=[held]):
+        with pytest.raises(LockOrderError):
+            registry.write_container(other, _container_write(other))
+        with pytest.raises(LockOrderError):
+            async with registry.mutate(pid, containers=[other]):  # taking a container lock mid-unit could deadlock
+                pass
+        async with registry.mutate(pid, containers=[held]):  # one it holds joins the open unit
+            pass
+
+
+async def test_a_new_rows_write_commits_with_the_unit_and_needs_no_container_lock() -> None:
+    """A corpse is created in the death's unit: no lock (nothing can see it yet), but the same transaction."""
+    pid, rows = _one()
+    corpse = uuid.uuid4()
+    registry, db, _events, _clock = _registry(rows)
+
+    with pytest.raises(LockOrderError):
+        registry.write_new(_container_write(corpse))  # no unit at all
+    async with registry.mutate(pid) as player:
+        player.inventory.set_carried([])
+        registry.write_new(_container_write(corpse))
+
+    assert db.commits == 1
+    assert "inventory_json" in (db.executed[0] or {})
+    assert db.executed[-1] == {"container": corpse}
+
+
+async def test_a_failed_unit_never_creates_its_new_rows() -> None:
+    pid, rows = _one()
+    registry, db, _events, _clock = _registry(rows)
+
+    with pytest.raises(ValueError, match="boom"):
+        async with registry.mutate(pid):
+            registry.write_new(_container_write(uuid.uuid4()))
+            raise ValueError("boom")
+
+    assert db.executed == []
+
+
+async def test_two_players_on_one_container_are_serialized() -> None:
+    """Two players looting one corpse: the second waits for the first's commit, so it reads what that wrote."""
+    a, b = uuid.uuid4(), uuid.uuid4()
+    cid = uuid.uuid4()
+    registry, _db, _events, _clock = _registry({a: raw_row(a), b: raw_row(b)})
+    order: list[str] = []
+    a_inside = asyncio.Event()
+    release_a = asyncio.Event()
+
+    async def first() -> None:
+        async with registry.mutate(a, containers=[cid]):
+            order.append("a in")
+            a_inside.set()
+            _ = await release_a.wait()
+            order.append("a out")
+
+    async def second() -> None:
+        _ = await a_inside.wait()
+        async with registry.mutate(b, containers=[cid]):
+            order.append("b in")
+
+    tasks = [asyncio.create_task(first()), asyncio.create_task(second())]
+    _ = await a_inside.wait()
+    await asyncio.sleep(0)
+    release_a.set()
+    _ = await asyncio.gather(*tasks)
+
+    assert order == ["a in", "a out", "b in"]
+
+
+async def test_opposite_container_orders_do_not_deadlock() -> None:
+    a, b = uuid.uuid4(), uuid.uuid4()
+    c1, c2 = uuid.uuid4(), uuid.uuid4()
+    registry, _db, _events, _clock = _registry({a: raw_row(a), b: raw_row(b)})
+
+    async def touch(pid: uuid.UUID, containers: list[uuid.UUID]) -> None:
+        async with registry.mutate(pid, containers=containers):
+            await asyncio.sleep(0)
+
+    _ = await asyncio.wait_for(asyncio.gather(touch(a, [c1, c2]), touch(b, [c2, c1])), timeout=1)
+
+
 # ---- the lost update ADR-029 removes ----
 
 
@@ -300,8 +466,8 @@ async def test_a_tick_and_a_pickup_interleaved_keep_both_changes() -> None:
     # The two parts write separately, each its own columns: neither write carries a stale copy of the other's.
     writes = [params for params in db.executed if params is not None]
     assert any("Jade Amulet" in str(params.get("inventory_json")) for params in writes)
-    assert any('"current_dp": 25' in str(params.get("stats")) for params in writes)
-    assert all("stats" not in params for params in writes if "inventory_json" in params)
+    assert any('"current_dp": 25' in str(params.get("stats_changes")) for params in writes)
+    assert all("stats_changes" not in params for params in writes if "inventory_json" in params)
 
 
 # ---- the sweep ----
@@ -324,7 +490,7 @@ async def test_failed_lazy_flush_stays_dirty_backs_off_and_alerts() -> None:
         clock.now += 4.0
         assert await registry.flush_dirty() == 1
 
-    assert '"current_dp": 4' in str(_last_write(db)["stats"])
+    assert '"current_dp": 4' in str(_last_write(db)["stats_changes"])
 
 
 async def test_schedule_sweep_skips_while_one_is_running() -> None:
@@ -423,13 +589,14 @@ async def test_an_idle_ttl_keeps_the_cached_copy_between_units() -> None:
 
 async def test_pinned_and_dirty_players_are_never_evicted() -> None:
     pinned, dirty = uuid.uuid4(), uuid.uuid4()
+    online: set[uuid.UUID] = {pinned}
     registry, _db, _events, clock = _registry(
         {pinned: raw_row(pinned), dirty: raw_row(dirty)},
         FakeDatabase(fail_commits=99),
         RegistrySettings(idle_ttl_seconds=1.0),
+        online=online,
     )
     _ = await registry.get(pinned)
-    registry.pin(pinned)
     async with registry.mutate(dirty) as player:
         player.row.set_stat("current_dp", 1)
 
@@ -439,19 +606,79 @@ async def test_pinned_and_dirty_players_are_never_evicted() -> None:
     assert registry.is_loaded(pinned)
     assert registry.is_loaded(dirty)
 
-    registry.unpin(pinned)
+
+async def test_a_player_who_goes_offline_keeps_the_idle_ttl_from_when_they_left() -> None:
+    """The grace period ends: the player leaves the online roster and is evictable one idle TTL later, not at once."""
+    pid, rows = _one()
+    online: set[uuid.UUID] = {pid}
+    registry, _db, _events, clock = _registry(rows, settings=RegistrySettings(idle_ttl_seconds=60.0), online=online)
+    _ = await registry.get(pid)
+
+    clock.now += 10_000.0  # a long session with no unit of work
+    _ = await registry.flush_dirty()
+    online.clear()
+    clock.now += 59.0
+    _ = await registry.flush_dirty()
+    assert registry.is_loaded(pid)
+
     clock.now += 2.0
     _ = await registry.flush_dirty()
-    assert not registry.is_loaded(pinned)
+    assert not registry.is_loaded(pid)
 
 
-async def test_evict_writes_a_dirty_player_then_drops_it() -> None:
+async def test_an_online_player_stays_loaded_even_with_no_idle_ttl() -> None:
     pid, rows = _one()
-    registry, db, _events, _clock = _registry(rows)
+    registry, _db, _events, _clock = _registry(rows, settings=RegistrySettings(idle_ttl_seconds=0.0), online={pid})
+
+    async with registry.mutate(pid):
+        pass
+
+    assert registry.is_loaded(pid)
+
+
+async def test_deleting_writes_what_is_pending_before_the_delete_and_then_forgets_the_player() -> None:
+    pid, rows = _one()
+    registry, db, _events, _clock = _registry(rows, online={pid})
     async with registry.mutate(pid) as player:
         player.row.set_stat("current_dp", 1)
 
-    await registry.evict(pid)
+    async with registry.deleting(pid):
+        assert db.commits == 1  # flushed before the caller deletes the row
+        assert registry.is_loaded(pid)
 
-    assert db.commits == 1
     assert not registry.is_loaded(pid)
+
+
+async def test_no_unit_runs_on_a_player_while_they_are_being_deleted() -> None:
+    pid, rows = _one()
+    registry, _db, _events, _clock = _registry(rows)
+    ran: list[str] = []
+
+    async def late_unit() -> None:
+        with pytest.raises(PlayerNotFoundError):
+            async with registry.mutate(pid):
+                ran.append("unit")
+
+    async with registry.deleting(pid):
+        waiting = asyncio.create_task(late_unit())
+        await asyncio.sleep(0)
+        assert not waiting.done()
+        del rows[pid]  # the delete
+    await waiting
+
+    assert not ran
+    assert not registry.is_loaded(pid)
+
+
+async def test_a_failed_flush_stops_the_delete_and_keeps_the_pending_change() -> None:
+    pid, rows = _one()
+    db = FakeDatabase(fail_commits=1)
+    registry, db, _events, _clock = _registry(rows, db, online={pid})
+    async with registry.mutate(pid) as player:
+        player.row.set_stat("current_dp", 1)
+
+    with pytest.raises(RuntimeError):
+        async with registry.deleting(pid):
+            pytest.fail("the delete must not run")
+
+    assert await registry.flush_dirty() == 1  # still dirty, so a later flush writes it

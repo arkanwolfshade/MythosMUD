@@ -20,7 +20,14 @@ from server.async_persistence import (
     AsyncPersistenceLayer,
 )
 from server.container.async_persistence_access import get_container_async_persistence
+from server.container.bundles.combat import make_stat_adjuster
+from server.game.effect_store import PlayerEffects
+from server.game.player_registry.player_effects import ADD_EFFECT_SQL, DELETE_EFFECTS_BY_TYPE_SQL
 from server.models.player import Player
+from server.services.corruption_service import CorruptionService
+from server.services.corruption_tier_cache import corruption_tier_cache
+from server.services.player_health_service import PlayerHealthService
+from server.tests.fixtures.shared.player_registry import lucidity_registry
 
 
 def test_validate_and_fix_player_room_delegates(async_persistence_layer: AsyncPersistenceLayer):
@@ -64,115 +71,170 @@ async def test_lucidity_change_without_a_wired_adjuster_fails_loudly(async_persi
 
 
 @pytest.mark.asyncio
-async def test_get_current_lcd_reads_player_lucidity_or_defaults(async_persistence_layer: AsyncPersistenceLayer):
-    session = MagicMock()
-    session.get = AsyncMock(side_effect=[MagicMock(current_lcd=37), None])
-
-    async def sessions():
-        yield session
-
-    with patch("server.async_persistence.get_async_session", sessions):
-        assert await async_persistence_layer.get_current_lcd(uuid.uuid4()) == 37
-        assert await async_persistence_layer.get_current_lcd(uuid.uuid4()) == 100  # no record yet
-
-
-@pytest.mark.asyncio
-async def test_apply_fear_delegates(async_persistence_layer: AsyncPersistenceLayer):
-    """Test apply_fear delegates to ExperienceRepository."""
-    mock_player = MagicMock(spec=Player)
+async def test_get_current_lcd_uses_the_wired_reader(async_persistence_layer: AsyncPersistenceLayer):
     player_id = uuid.uuid4()
-    mock_player.player_id = player_id
-    async_persistence_layer._experience_repo.update_player_stat_field = AsyncMock()
+    read = AsyncMock(return_value=37)
+    async_persistence_layer.set_lucidity_reader(read)
 
-    await async_persistence_layer.apply_fear(mock_player, 5, "test_source")
-
-    async_persistence_layer._experience_repo.update_player_stat_field.assert_awaited_once_with(
-        player_id,
-        "fear",
-        5,
-        "test_source: fear increase",
-    )
+    assert await async_persistence_layer.get_current_lcd(player_id) == 37
+    read.assert_awaited_once_with(player_id)
 
 
 @pytest.mark.asyncio
-async def test_apply_corruption_delegates(async_persistence_layer: AsyncPersistenceLayer):
-    """Test apply_corruption delegates to ExperienceRepository."""
-    mock_player = MagicMock(spec=Player)
+async def test_get_current_lcd_without_a_reader_refuses_rather_than_reading_a_stale_store(
+    async_persistence_layer: AsyncPersistenceLayer,
+):
+    async_persistence_layer.set_lucidity_reader(None)
+
+    with pytest.raises(RuntimeError, match="Lucidity reader not wired"):
+        _ = await async_persistence_layer.get_current_lcd(uuid.uuid4())
+
+
+@pytest.mark.asyncio
+async def test_apply_fear_adds_fear_in_one_registry_unit(async_persistence_layer: AsyncPersistenceLayer):
+    """Fear changed through the layer is a synchronous player registry unit (ADR-029 step 8c), not an atomic SQL update."""
     player_id = uuid.uuid4()
-    mock_player.player_id = player_id
-    async_persistence_layer._experience_repo.update_player_stat_field = AsyncMock()
+    harness = lucidity_registry({player_id: None}, stats={"current_dp": 20, "max_dp": 20, "fear": 3})
+    async_persistence_layer.set_stat_adjuster(make_stat_adjuster(harness.registry))
 
-    await async_persistence_layer.apply_corruption(mock_player, 3, "test_source")
+    await async_persistence_layer.apply_fear(_stored_player(player_id, {}), 5, "test_source")
 
-    async_persistence_layer._experience_repo.update_player_stat_field.assert_awaited_once_with(
-        player_id,
-        "corruption",
-        3,
-        "test_source: corruption increase",
-    )
+    assert harness.stats(player_id)["fear"] == 8
+    assert harness.db.commits == 1
 
 
 @pytest.mark.asyncio
-async def test_gain_occult_knowledge_delegates(async_persistence_layer: AsyncPersistenceLayer):
-    """Test gain_occult_knowledge delegates to ExperienceRepository (via the facade, not a
-    disconnected ExperienceRepository(event_bus=None) instance)."""
-    mock_player = MagicMock(spec=Player)
+async def test_fear_and_occult_without_the_adjuster_refuse(async_persistence_layer: AsyncPersistenceLayer):
+    """No fallback to writing stats directly: the registry would not see the change."""
+    async_persistence_layer.set_stat_adjuster(None)
+    player = _stored_player(uuid.uuid4(), {})
+
+    with pytest.raises(RuntimeError, match="Stat adjuster not wired"):
+        await async_persistence_layer.apply_fear(player, 1, "test_source")
+    with pytest.raises(RuntimeError, match="Stat adjuster not wired"):
+        await async_persistence_layer.gain_occult_knowledge(player, 1, "test_source")
+
+
+@pytest.mark.asyncio
+async def test_adjust_corruption_runs_the_wired_corruption_service(async_persistence_layer: AsyncPersistenceLayer):
+    """Corruption changed through the layer goes through CorruptionService on the registry (ADR-029 step 5c)."""
     player_id = uuid.uuid4()
-    mock_player.player_id = player_id
-    async_persistence_layer._experience_repo.update_player_stat_field = AsyncMock()
+    harness = lucidity_registry({player_id: None}, stats={"current_dp": 20, "max_dp": 20, "corruption": 4})
+    async_persistence_layer.set_corruption_service(CorruptionService(harness.registry))
 
-    await async_persistence_layer.gain_occult_knowledge(mock_player, 7, "test_source")
+    with patch("server.realtime.connection_manager_api.send_game_event", new_callable=AsyncMock):
+        result = await async_persistence_layer.adjust_corruption(player_id, 3, reason_code="test_source")
 
-    async_persistence_layer._experience_repo.update_player_stat_field.assert_awaited_once_with(
-        player_id,
-        "occult_knowledge",
-        7,
-        "test_source: occult knowledge gain",
+    assert (result.previous_value, result.new_value) == (4, 7)
+    assert harness.corruption(player_id) == 7
+    assert [row["reason_code"] for row in harness.ledger()] == ["test_source"]
+    corruption_tier_cache.clear(player_id)
+
+
+@pytest.mark.asyncio
+async def test_adjust_corruption_without_the_service_refuses(async_persistence_layer: AsyncPersistenceLayer):
+    """No fallback to writing stats directly: that would bypass the ledger and the registry."""
+    async_persistence_layer.set_corruption_service(None)
+
+    with pytest.raises(RuntimeError, match="Corruption service not wired"):
+        _ = await async_persistence_layer.adjust_corruption(uuid.uuid4(), 3, reason_code="test_source")
+
+
+@pytest.mark.asyncio
+async def test_gain_occult_knowledge_starts_from_zero_in_one_registry_unit(
+    async_persistence_layer: AsyncPersistenceLayer,
+):
+    """A player with no occult knowledge yet gets the amount; the change is one registry unit (ADR-029 step 8c)."""
+    player_id = uuid.uuid4()
+    harness = lucidity_registry({player_id: None}, stats={"current_dp": 20, "max_dp": 20})
+    async_persistence_layer.set_stat_adjuster(make_stat_adjuster(harness.registry))
+
+    await async_persistence_layer.gain_occult_knowledge(_stored_player(player_id, {}), 7, "test_source")
+
+    assert harness.stats(player_id)["occult_knowledge"] == 7
+    assert harness.db.commits == 1
+
+
+def _stored_player(player_id: uuid.UUID, stats: dict[str, object]) -> Player:
+    return Player(player_id=str(player_id), user_id=str(uuid.uuid4()), name="Healthy", stats=stats)
+
+
+@pytest.mark.asyncio
+async def test_damage_and_heal_run_the_wired_health_service(async_persistence_layer: AsyncPersistenceLayer):
+    """DP changed through the layer goes through PlayerHealthService on the registry (ADR-029 step 6a), and the
+    caller's Player copy gets the new value too (the status-effect tick publishes from it)."""
+    player_id = uuid.uuid4()
+    harness = lucidity_registry({player_id: None}, stats={"current_dp": 20, "max_dp": 20})
+    async_persistence_layer.set_health_service(PlayerHealthService(harness.registry))
+    player = _stored_player(player_id, {"current_dp": 20, "max_dp": 20})
+
+    await async_persistence_layer.damage_player(player, 15, "physical")
+    assert harness.stats(player_id)["current_dp"] == 5
+    assert player.get_stats()["current_dp"] == 5
+
+    await async_persistence_layer.heal_player(player, 30)  # capped at max DP
+    assert harness.stats(player_id)["current_dp"] == 20
+    assert player.get_stats()["current_dp"] == 20
+    assert harness.db.executed, "each change commits (sync)"
+
+
+@pytest.mark.asyncio
+async def test_damage_without_the_health_service_refuses(async_persistence_layer: AsyncPersistenceLayer):
+    """No fallback to writing stats directly: upsert_player no longer writes an existing player's DP."""
+    async_persistence_layer.set_health_service(None)
+
+    with pytest.raises(RuntimeError, match="Health service not wired"):
+        await async_persistence_layer.damage_player(_stored_player(uuid.uuid4(), {"current_dp": 20}), 3)
+
+
+@pytest.mark.asyncio
+async def test_adding_and_removing_effects_run_the_wired_effects_service(
+    async_persistence_layer: AsyncPersistenceLayer,
+):
+    """Spells and the login ward add effects through the layer; they land on the registry as sync units (step 6d)."""
+    player_id = uuid.uuid4()
+    harness = lucidity_registry({player_id: None})
+    async_persistence_layer.set_effects_service(PlayerEffects(harness.registry))
+
+    effect_id = await async_persistence_layer.add_player_effect(
+        player_id, "blinded", "spell", 20, {"intensity": 3, "source": "spell:evil_eye"}
     )
+    assert any(statement is ADD_EFFECT_SQL for statement in harness.db.statements)
+    assert [params["effect_id"] for params in harness.db.executed if params and "effect_id" in params] == [effect_id]
+    assert harness.db.commits == 1
 
 
 @pytest.mark.asyncio
-async def test_heal_player_delegates(async_persistence_layer: AsyncPersistenceLayer):
-    """Test heal_player delegates to HealthRepository."""
-    mock_player = MagicMock(spec=Player)
-    async_persistence_layer._health_repo.heal_player = AsyncMock()
+async def test_removing_effects_by_type_returns_how_many_the_player_had(
+    async_persistence_layer: AsyncPersistenceLayer,
+):
+    player_id = uuid.uuid4()
+    harness = lucidity_registry({player_id: None})
+    async_persistence_layer.set_effects_service(PlayerEffects(harness.registry))
+    _ = await async_persistence_layer.add_player_effect(player_id, "blinded", "spell", 20)
+    # This registry keeps the player resident, so the second unit sees the effect the first one added.
+    removed = await async_persistence_layer.remove_player_effects_by_type(player_id, "blinded")
 
-    await async_persistence_layer.heal_player(mock_player, 20)
-
-    async_persistence_layer._health_repo.heal_player.assert_awaited_once_with(mock_player, 20)
-
-
-@pytest.mark.asyncio
-async def test_async_heal_player_delegates(async_persistence_layer: AsyncPersistenceLayer):
-    """Test async_heal_player delegates to HealthRepository."""
-    mock_player = MagicMock(spec=Player)
-    async_persistence_layer._health_repo.heal_player = AsyncMock()
-
-    await async_persistence_layer.async_heal_player(mock_player, 20)
-
-    async_persistence_layer._health_repo.heal_player.assert_awaited_once_with(mock_player, 20)
+    assert removed == 1
+    assert any(statement is DELETE_EFFECTS_BY_TYPE_SQL for statement in harness.db.statements)
 
 
 @pytest.mark.asyncio
-async def test_damage_player_delegates(async_persistence_layer: AsyncPersistenceLayer):
-    """Test damage_player delegates to HealthRepository."""
-    mock_player = MagicMock(spec=Player)
-    async_persistence_layer._health_repo.damage_player = AsyncMock()
+async def test_effects_without_the_effects_service_refuse(async_persistence_layer: AsyncPersistenceLayer):
+    """No fallback to writing the rows directly: the registry is the only writer of a player's effects."""
+    async_persistence_layer.set_effects_service(None)
 
-    await async_persistence_layer.damage_player(mock_player, 15, "physical")
-
-    async_persistence_layer._health_repo.damage_player.assert_awaited_once_with(mock_player, 15, "physical")
+    with pytest.raises(RuntimeError, match="Effects service not wired"):
+        _ = await async_persistence_layer.add_player_effect(uuid.uuid4(), "blinded", "spell", 20)
 
 
 @pytest.mark.asyncio
-async def test_async_damage_player_delegates(async_persistence_layer: AsyncPersistenceLayer):
-    """Test async_damage_player delegates to HealthRepository."""
-    mock_player = MagicMock(spec=Player)
-    async_persistence_layer._health_repo.damage_player = AsyncMock()
+async def test_the_effect_candidates_come_from_the_effect_repository(async_persistence_layer: AsyncPersistenceLayer):
+    online = [uuid.uuid4(), uuid.uuid4()]
+    async_persistence_layer._player_effect_repo.player_ids_with_active_effects = AsyncMock(return_value=[online[1]])
 
-    await async_persistence_layer.async_damage_player(mock_player, 15, "magical")
-
-    async_persistence_layer._health_repo.damage_player.assert_awaited_once_with(mock_player, 15, "magical")
+    assert await async_persistence_layer.get_player_ids_with_effects(online) == [online[1]]
+    async_persistence_layer._player_effect_repo.player_ids_with_active_effects.assert_awaited_once_with(online)
 
 
 @pytest.mark.asyncio

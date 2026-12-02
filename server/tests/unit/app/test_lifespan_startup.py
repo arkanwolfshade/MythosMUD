@@ -24,7 +24,6 @@ from server.app.lifespan_startup import (
     _log_npc_startup_errors,
     _validate_npc_services_prerequisites,
     initialize_chat_service,
-    initialize_combat_services,
     initialize_container_and_legacy_services,
     initialize_mythos_time_consumer,
     initialize_nats_and_combat_services,
@@ -32,6 +31,8 @@ from server.app.lifespan_startup import (
     initialize_npc_startup_spawning,
     setup_connection_manager,
 )
+from server.game.magic.magic_service import MagicService
+from server.game.magic.spell_effects import SpellEffects
 
 
 @dataclass
@@ -186,13 +187,6 @@ async def test_initialize_npc_services(mock_app: FastAPI, mock_container: MagicM
 
 
 @pytest.mark.asyncio
-async def test_initialize_combat_services(mock_app: FastAPI, mock_container: MagicMock) -> None:
-    """Test initialize_combat_services() initializes combat services."""
-    await initialize_combat_services(mock_app, mock_container)
-    assert hasattr(mock_app.state, "combat_service") or hasattr(mock_app.state, "combat_configuration_service")
-
-
-@pytest.mark.asyncio
 async def test_initialize_mythos_time_consumer(mock_app: FastAPI, mock_container: MagicMock) -> None:
     """Test initialize_mythos_time_consumer() initializes time consumer."""
     with patch("server.app.lifespan_startup.get_mythos_chronicle") as mock_chronicle:
@@ -226,6 +220,20 @@ async def test_initialize_magic_services(mock_app: FastAPI, mock_container: Magi
     with patch("server.app.lifespan_magic.SpellRegistry.load_spells", new=AsyncMock(return_value=None)):
         await initialize_magic_services(mock_app, mock_container)
     assert hasattr(mock_app.state, "magic_service") or hasattr(mock_app.state, "spell_registry")
+
+
+@pytest.mark.asyncio
+async def test_initialize_magic_services_wires_the_item_granter_and_the_player_registry(
+    mock_app: FastAPI, mock_container: MagicMock
+) -> None:
+    """ADR-029 step 4c-i: create-object spells give items through the granter; reagents go through the registry."""
+    with patch("server.app.lifespan_magic.SpellRegistry.load_spells", new=AsyncMock(return_value=None)):
+        await initialize_magic_services(mock_app, mock_container)
+
+    spell_effects = cast(SpellEffects, mock_app.state.spell_effects)
+    magic_service = cast(MagicService, mock_app.state.magic_service)
+    assert spell_effects.item_granter is cast(object, mock_container.item_granter)
+    assert magic_service.spell_materials_service.player_registry is cast(object, mock_container.player_registry)
 
 
 @pytest.mark.asyncio

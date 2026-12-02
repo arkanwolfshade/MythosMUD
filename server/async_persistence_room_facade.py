@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import asyncio
+from collections.abc import Mapping
 from typing import cast
 
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -29,6 +30,11 @@ class _AsyncPersistenceRoomFacadeBase:  # pylint: disable=too-few-public-methods
     _room_cache_loaded: bool
     _room_cache_loading: asyncio.Lock | None
     _room_loader: RoomCacheLoader
+
+    @property
+    def room_cache(self) -> Mapping[str, Room]:
+        """The shared room cache, filled in place at startup; read-only here."""
+        return self._room_cache
 
     async def _ensure_room_cache_loaded(self) -> None:
         """Ensure room cache is loaded (lazy loading with lock)."""

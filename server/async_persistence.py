@@ -18,8 +18,8 @@ from __future__ import annotations
 
 import asyncio
 import uuid
-from collections.abc import Awaitable, Callable, Mapping, Sequence
-from datetime import datetime
+from collections.abc import Awaitable, Callable, Sequence
+from datetime import UTC, datetime
 from typing import TYPE_CHECKING, Unpack, cast
 
 from structlog.stdlib import BoundLogger
@@ -34,37 +34,40 @@ from .async_persistence_room_facade import AsyncPersistenceRoomFacade
 from .async_persistence_room_loader import RoomCacheLoader
 from .async_persistence_types import (
     ContainerCreateKwargs,
+    CorruptionAdjustOptions,
     InstanceRoomLookup,
     PlayerEffectOptions,
+    PlayerEffectsWriting,
 )
-from .constants.lucidity import STARTING_LCD
-from .database import get_async_session
 from .events import EventBus
-from .models.lucidity import PlayerLucidity
 from .models.player import Player
-from .models.player_effect import PlayerEffect
 from .models.profession import Profession
 from .models.user import User
 from .persistence.container_create_params import ContainerCreateParams
 from .persistence.protocols import PlayerRepositoryProtocol, RoomRepositoryProtocol
 from .persistence.repositories import (
     ContainerRepository,
-    ExperienceRepository,
-    HealthRepository,
     ItemRepository,
     PlayerEffectRepository,
     PlayerRepository,
     ProfessionRepository,
     RoomRepository,
 )
-from .persistence.repositories.player_effect_repository import AddEffectInput
 from .structured_logging.enhanced_logging_config import get_logger
 
 if TYPE_CHECKING:
+    from .models.corruption import CorruptionAdjusting, CorruptionUpdateResult
+    from .models.player_dp import DpAdjusting
     from .models.room import Room
 
 # (player_id, delta, reason_code): apply one lucidity adjustment and commit it.
 LucidityAdjuster = Callable[[uuid.UUID, int, str], Awaitable[None]]
+# (player_id, stats key, delta, reason): add delta to one numeric stats key and commit it (ADR-029 step 8c).
+StatAdjuster = Callable[[uuid.UUID, str, int, str], Awaitable[None]]
+# (player_id, when): record the player's activity as a registry unit (ADR-029 step 8c-ii).
+LastActiveToucher = Callable[[uuid.UUID, datetime], Awaitable[None]]
+# Reads a player's LCD from the player registry (ADR-029 step 5b-i).
+LucidityReader = Callable[[uuid.UUID], Awaitable[int]]
 
 logger = get_logger(__name__)
 
@@ -75,12 +78,7 @@ __all__ = [
 
 
 class AsyncPersistenceLayer(AsyncPersistenceRoomFacade):  # pylint: disable=too-many-instance-attributes  # Reason: Persistence layer requires multiple repository instances and caches
-    """
-    Async persistence layer using SQLAlchemy ORM for true async PostgreSQL operations.
-
-    This provides async database operations that don't block the event loop.
-    Uses SQLAlchemy ORM with async sessions for type-safe, maintainable queries.
-    """
+    """Async persistence layer: async PostgreSQL operations (SQLAlchemy async sessions) that never block the loop."""
 
     _event_bus: EventBus | None
     _logger: BoundLogger
@@ -91,13 +89,17 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade):  # pylint: disable=too-
     _room_repo: RoomRepositoryProtocol
     _player_repo: PlayerRepositoryProtocol
     _profession_repo: ProfessionRepository
-    _experience_repo: ExperienceRepository
-    _health_repo: HealthRepository
+    _stat_adjuster: StatAdjuster | None
+    _last_active_toucher: LastActiveToucher | None
+    _health_service: DpAdjusting | None
+    _effects_service: PlayerEffectsWriting | None
     _container_repo: ContainerRepository
     _item_repo: ItemRepository
     _player_effect_repo: PlayerEffectRepository
     _instance_manager: InstanceRoomLookup | None
     _lucidity_adjuster: LucidityAdjuster | None
+    _lucidity_reader: LucidityReader | None
+    _corruption_service: CorruptionAdjusting | None
     _room_loader: RoomCacheLoader
 
     def __init__(
@@ -107,42 +109,36 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade):  # pylint: disable=too-
         event_bus: EventBus | None = None,
         _skip_room_cache: bool = False,
     ) -> None:
-        """
-        Initialize the async persistence layer.
-
-        This facade delegates to focused async repositories for better maintainability.
+        """Initialize the async persistence layer: a facade over focused async repositories.
 
         Args:
-            _db_path: Deprecated - kept for backward compatibility only
-            _log_path: Deprecated - kept for backward compatibility only
+            _db_path: Deprecated - kept for backward compatibility only (SQLAlchemy manages the connection)
+            _log_path: Deprecated - kept for backward compatibility only (enhanced_logging_config logs)
             event_bus: Optional event bus for publishing events
-            _skip_room_cache: Deprecated - room cache is now loaded lazily via warmup_room_cache()
-                             or on first async access. This parameter is kept for backward compatibility.
+            _skip_room_cache: Deprecated - the room cache loads lazily (warmup_room_cache() or first access)
         """
-        # Parameters prefixed with _ are kept for backward compatibility but not used
-        # Database connection is managed by SQLAlchemy via get_async_session()
-        # Logging is managed by enhanced_logging_config
         self._event_bus = event_bus
         self._logger = get_logger(__name__)
         self._room_cache = {}
         self._room_mappings = {}
         self._room_cache_loaded = False
         self._room_cache_loading = None  # Will be created on first async access
-        # Don't load room cache during __init__ - use lazy loading instead
-        # Room cache will be loaded on first access or via warmup_room_cache()
-        # The _skip_room_cache parameter is deprecated but kept for backward compatibility
 
         # Initialize repositories (facade pattern). Typed to protocols for dependency inversion (ADR-005).
         self._room_repo = RoomRepository(self._room_cache)
         self._player_repo = PlayerRepository(self._room_cache, event_bus)
         self._profession_repo = ProfessionRepository()
-        self._experience_repo = ExperienceRepository(event_bus=event_bus)
-        self._health_repo = HealthRepository(event_bus=event_bus)
+        self._stat_adjuster = None
+        self._last_active_toucher = None
+        self._health_service = None
+        self._effects_service = None
         self._container_repo = ContainerRepository()
         self._item_repo = ItemRepository()
         self._player_effect_repo = PlayerEffectRepository()
         self._instance_manager = None
         self._lucidity_adjuster = None
+        self._lucidity_reader = None
+        self._corruption_service = None
         self._room_loader = RoomCacheLoader(self._room_cache, self._room_mappings, self._logger, event_bus)
 
     def set_instance_manager(self, instance_manager: InstanceRoomLookup) -> None:
@@ -150,12 +146,32 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade):  # pylint: disable=too-
         self._instance_manager = instance_manager
 
     def set_lucidity_adjuster(self, adjuster: LucidityAdjuster | None) -> None:
-        """Set how lucidity changes made through this layer are applied: LucidityService with the catatonia registry.
-
-        Injected (by the combat bundle, which builds both) rather than imported: the lucidity services reach the
-        realtime and container layers, which import this module.
-        """
+        """Set how lucidity changes here are applied (LucidityService); injected by the combat bundle, not imported."""
         self._lucidity_adjuster = adjuster
+
+    def set_lucidity_reader(self, reader: LucidityReader | None) -> None:
+        """Set how this layer reads a player's LCD: from the player registry. Injected like the adjuster."""
+        self._lucidity_reader = reader
+
+    def set_corruption_service(self, service: CorruptionAdjusting | None) -> None:
+        """Set the CorruptionService (on the player registry) ``adjust_corruption`` runs; injected like the adjuster."""
+        self._corruption_service = service
+
+    def set_health_service(self, service: DpAdjusting | None) -> None:
+        """Set the PlayerHealthService (on the player registry) that damage and healing run; injected likewise."""
+        self._health_service = service
+
+    def set_stat_adjuster(self, adjuster: StatAdjuster | None) -> None:
+        """Set how fear and occult knowledge change (a player registry unit); injected like the lucidity adjuster."""
+        self._stat_adjuster = adjuster
+
+    def set_last_active_toucher(self, toucher: LastActiveToucher | None) -> None:
+        """Set how ``last_active`` is recorded (a player registry unit); injected like the stat adjuster."""
+        self._last_active_toucher = toucher
+
+    def set_effects_service(self, service: PlayerEffectsWriting | None) -> None:
+        """Set the PlayerEffects (on the player registry) that adding and removing effects run; injected likewise."""
+        self._effects_service = service
 
     async def close(self) -> None:
         """Close and cleanup resources.
@@ -305,8 +321,11 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade):  # pylint: disable=too-
         return await self._player_repo.delete_player(player_id)
 
     async def update_player_last_active(self, player_id: uuid.UUID, last_active: datetime | None = None) -> None:
-        """Update the last_active timestamp for a player. Delegates to PlayerRepository."""
-        await self._player_repo.update_player_last_active(player_id, last_active)
+        """Record a player's activity (now, unless given) as a player registry unit; the sweep writes it."""
+        if self._last_active_toucher is None:
+            # Wiring is missing (the combat bundle sets it at startup): never fall back to writing the row directly.
+            raise RuntimeError("Last-active toucher not wired; cannot record player activity")
+        await self._last_active_toucher(player_id, last_active or datetime.now(UTC))
 
     async def get_professions(self) -> list[Profession]:
         """Get all available professions using SQLAlchemy ORM."""
@@ -321,11 +340,11 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade):  # pylint: disable=too-
         return self._player_repo.validate_and_fix_player_room(player)
 
     async def get_current_lcd(self, player_id: uuid.UUID) -> int:
-        """The player's lucidity (player_lucidity.current_lcd), or the starting 100 if they have no record yet."""
-        async for session in get_async_session():
-            record = await session.get(PlayerLucidity, player_id)
-            return record.current_lcd if record is not None else STARTING_LCD
-        return STARTING_LCD
+        """The player's lucidity from the player registry, or the starting 100 if they have never had a change."""
+        if self._lucidity_reader is None:
+            # Wiring is missing (the combat bundle sets it at startup): never read a store the registry may be ahead of.
+            raise RuntimeError("Lucidity reader not wired; cannot read lucidity")
+        return await self._lucidity_reader(player_id)
 
     async def apply_lucidity_loss(self, player: Player, amount: int, source: str = "unknown") -> None:
         """Lower a player's lucidity through LucidityService (tiers, catatonia, delirium, the adjustment log)."""
@@ -344,45 +363,52 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade):  # pylint: disable=too-
         await self._lucidity_adjuster(player_id, delta, source)
 
     async def apply_fear(self, player: Player, amount: int, source: str = "unknown") -> None:
-        """Apply fear to a player. Delegates to ExperienceRepository."""
-        player_id = uuid.UUID(str(player.player_id))  # Convert Column to UUID for type checking
-        await self._experience_repo.update_player_stat_field(player_id, "fear", amount, f"{source}: fear increase")
+        """Add fear to a player, as one player registry unit."""
+        await self._adjust_stat(uuid.UUID(str(player.player_id)), "fear", amount, f"{source}: fear increase")
 
-    async def apply_corruption(self, player: Player, amount: int, source: str = "unknown") -> None:
-        """Apply corruption to a player. Delegates to ExperienceRepository."""
-        player_id = uuid.UUID(str(player.player_id))  # Convert Column to UUID for type checking
-        await self._experience_repo.update_player_stat_field(
-            player_id, "corruption", amount, f"{source}: corruption increase"
+    async def adjust_corruption(
+        self, player_id: uuid.UUID, delta: int, *, reason_code: str, **options: Unpack[CorruptionAdjustOptions]
+    ) -> CorruptionUpdateResult:
+        """Change a player's corruption through CorruptionService (clamp, permanence floor, ledger, tier cache)."""
+        if self._corruption_service is None:  # never fall back to writing stats directly
+            raise RuntimeError("Corruption service not wired (the combat bundle sets it); cannot change corruption")
+        return await self._corruption_service.apply_corruption_adjustment(
+            player_id, delta, reason_code=reason_code, **options
         )
 
     async def gain_occult_knowledge(self, player: Player, amount: int, source: str = "unknown") -> None:
-        """Gain occult knowledge for a player. Delegates to ExperienceRepository."""
-        player_id = uuid.UUID(str(player.player_id))  # Convert Column to UUID for type checking
-        await self._experience_repo.update_player_stat_field(
-            player_id, "occult_knowledge", amount, f"{source}: occult knowledge gain"
+        """Add occult knowledge to a player, as one player registry unit."""
+        await self._adjust_stat(
+            uuid.UUID(str(player.player_id)), "occult_knowledge", amount, f"{source}: occult knowledge gain"
         )
 
-    async def award_player_xp(self, player_id: uuid.UUID, amount: int, source: str = "unknown") -> tuple[int, int, int]:
-        """Award XP and recompute level atomically. Delegates to ExperienceRepository. Returns (new_xp, old_level, new_level)."""
-        return await self._experience_repo.award_player_xp(player_id, amount, source)
+    async def _adjust_stat(self, player_id: uuid.UUID, key: str, delta: int, reason: str) -> None:
+        if self._stat_adjuster is None:
+            # Wiring is missing (the combat bundle sets it at startup): never fall back to writing stats directly.
+            raise RuntimeError("Stat adjuster not wired; cannot change player stats")
+        await self._stat_adjuster(player_id, key, delta, reason)
+
+    def _health(self) -> DpAdjusting:
+        if self._health_service is None:  # never fall back to writing stats directly
+            raise RuntimeError("Health service not wired (the combat bundle sets it); cannot change DP")
+        return self._health_service
 
     async def heal_player(self, player: Player, amount: int) -> None:
-        """Heal a player. Delegates to HealthRepository."""
-        await self._health_repo.heal_player(player, amount)
-
-    async def async_heal_player(self, player: Player, amount: int) -> None:
-        """Async alias for heal_player. Delegates to HealthRepository."""
-        await self._health_repo.heal_player(player, amount)
+        """Heal a player through PlayerHealthService, mirroring the new DP onto ``player``."""
+        change = await self._health().heal(uuid.UUID(str(player.player_id)), amount)
+        player.apply_stat_changes(change.changes)
 
     async def damage_player(self, player: Player, amount: int, damage_type: str = "physical") -> None:
-        """Damage a player. Delegates to HealthRepository."""
-        await self._health_repo.damage_player(player, amount, damage_type)
+        """Damage a player through PlayerHealthService, mirroring the new DP onto ``player``."""
+        change = await self._health().damage(uuid.UUID(str(player.player_id)), amount, damage_type)
+        player.apply_stat_changes(change.changes)
 
-    async def async_damage_player(self, player: Player, amount: int, damage_type: str = "physical") -> None:
-        """Async alias for damage_player. Delegates to HealthRepository."""
-        await self._health_repo.damage_player(player, amount, damage_type)
+    # Player effects (ADR-019, ADR-029 steps 3b-i and 6d): the player registry owns the rows
+    def _effects(self) -> PlayerEffectsWriting:
+        if self._effects_service is None:  # never fall back to writing the rows directly
+            raise RuntimeError("Effects service not wired (the combat bundle sets it); cannot change effects")
+        return self._effects_service
 
-    # Player effects (ADR-019, ADR-029 step 3b-i)
     async def add_player_effect(
         self,
         player_id: uuid.UUID | str,
@@ -392,38 +418,15 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade):  # pylint: disable=too-
         options: PlayerEffectOptions | None = None,
     ) -> str:
         """Add a player effect lasting ``remaining_seconds`` online game seconds (None = until removed). Returns its id."""
-        effect_options = options or {}
-        data: AddEffectInput = {
-            "effect_type": effect_type,
-            "category": category,
-            "remaining_seconds": remaining_seconds,
-            "payload": effect_options.get("payload", {}),
-            "instance_scoped": effect_options.get("instance_scoped", False),
-            "intensity": effect_options.get("intensity", 1),
-            "source": effect_options.get("source"),
-            "visibility_level": effect_options.get("visibility_level", "visible"),
-        }
-        return await self._player_effect_repo.add_effect(player_id, data)
-
-    async def remove_player_effect_by_id(self, effect_id: uuid.UUID | str) -> None:
-        """Remove a player effect by id."""
-        await self._player_effect_repo.delete_effect(effect_id)
+        return await self._effects().add(player_id, effect_type, category, remaining_seconds, options)
 
     async def remove_player_effects_by_type(self, player_id: uuid.UUID | str, effect_type: str) -> int:
         """Remove every effect of one type on a player; returns how many."""
-        return await self._player_effect_repo.delete_effects_by_type(player_id, effect_type)
+        return await self._effects().remove_by_type(player_id, effect_type)
 
-    async def get_active_player_effects(self, player_id: uuid.UUID | str) -> list[PlayerEffect]:
-        """A player's effects with time left (or no limit), oldest first."""
-        return await self._player_effect_repo.get_active_effects_for_player(player_id)
-
-    async def update_player_effect_payload(self, effect_id: uuid.UUID | str, payload: Mapping[str, object]) -> None:
-        """Replace an effect's payload (its mutable state, e.g. the drain's elapsed)."""
-        await self._player_effect_repo.update_effect_payload(effect_id, payload)
-
-    async def advance_player_effects(self, player_ids: Sequence[uuid.UUID]) -> list[tuple[str, str]]:
-        """One game second passes for these online players; returns the (player_id, effect_type) that ran out."""
-        return await self._player_effect_repo.advance_effects(player_ids)
+    async def get_player_ids_with_effects(self, player_ids: Sequence[uuid.UUID]) -> list[uuid.UUID]:
+        """Which of these players have an effect with time left (the status-effect tick's candidates)."""
+        return await self._player_effect_repo.player_ids_with_active_effects(player_ids)
 
     # Container methods
     async def create_container(

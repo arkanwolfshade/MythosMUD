@@ -15,7 +15,8 @@ the documented Temporal bounded context (docs/BOUNDED_CONTEXTS_AND_SERVICE_BOUND
 from __future__ import annotations
 
 import uuid
-from typing import TYPE_CHECKING, Any, cast
+from collections.abc import Collection, Mapping
+from typing import TYPE_CHECKING, Any, Protocol, cast
 
 from pydantic import ValidationError
 
@@ -26,16 +27,69 @@ if TYPE_CHECKING:
     from server.async_persistence import AsyncPersistenceLayer
     from server.container.main import ApplicationContainer
     from server.events.event_bus import EventBus
-    from server.game.player_registry import PlayerRegistry
+    from server.game.items.item_factory import ItemFactory
+    from server.game.items.item_grant import ItemGranter
+    from server.game.player_registry import (
+        AggregateLoader,
+        DbSession,
+        PinnedPlayers,
+        PlayerAggregate,
+        PlayerRegistry,
+    )
     from server.game.skill_service import SkillService
     from server.realtime.connection_manager import ConnectionManager
     from server.services.instance_flush_service import InstanceFlushService
+    from server.services.player_position_service import SupportsPlayerPersistence
     from server.services.user_manager import UserManager
 
 logger = get_logger(__name__)
 
+
+class _ConnectionRoster(Protocol):  # pylint: disable=too-few-public-methods  # Reason: Protocol stub
+    """The container, as the pinned-player provider reads it."""
+
+    connection_manager: object
+
+
+def make_pinned_players(container: _ConnectionRoster) -> PinnedPlayers:
+    """Who the player registry keeps in memory: the online roster, disconnect grace included (ADR-029 §3.1).
+
+    Read on every use, so no connect or disconnect path has to pin or unpin anyone.
+    """
+
+    def pinned() -> Collection[uuid.UUID]:
+        manager = cast("ConnectionManager | None", container.connection_manager)
+        return manager.online_players.keys() if manager is not None else ()
+
+    return pinned
+
+
+def make_room_checked_loader(room_cache: Mapping[str, object], loader: AggregateLoader) -> AggregateLoader:
+    """``loader``, moving a player whose saved room no longer exists to the Main Foyer (a lazy registry change)."""
+    from server.persistence.repositories.player_repository_room import orphaned_room_fallback
+
+    async def load(session: DbSession, player_id: uuid.UUID) -> PlayerAggregate | None:
+        aggregate = await loader(session, player_id)
+        if aggregate is None:
+            return None
+        row = aggregate.row
+        fallback = orphaned_room_fallback(room_cache, row.current_room_id, row.tutorial_instance_id)
+        if fallback is not None:
+            logger.info(
+                "Player in invalid room, moving to Main Foyer",
+                player_id=str(player_id),
+                invalid_room_id=row.current_room_id,
+                fallback_room_id=fallback,
+            )
+            row.set_current_room_id(fallback)
+        return aggregate
+
+    return load
+
+
 GAME_ATTRS = (
     "player_registry",
+    "item_granter",
     "instance_manager",
     "instance_flush_service",
     "movement_service",
@@ -55,7 +109,6 @@ GAME_ATTRS = (
     "item_prototype_registry",
     "item_factory",
     "quest_definition_repository",
-    "quest_instance_repository",
     "quest_service",
     "emote_repository",
     "emote_service",
@@ -66,6 +119,7 @@ class GameBundle:  # pylint: disable=too-many-instance-attributes,too-few-public
     """Game services: movement, player, room, user, container, caches, items."""
 
     player_registry: PlayerRegistry | None = None
+    item_granter: ItemGranter | None = None
     instance_manager: Any = None
     instance_flush_service: InstanceFlushService | None = None
     movement_service: Any = None
@@ -88,7 +142,6 @@ class GameBundle:  # pylint: disable=too-many-instance-attributes,too-few-public
     item_prototype_registry: Any = None
     item_factory: Any = None
     quest_definition_repository: Any = None
-    quest_instance_repository: Any = None
     quest_service: Any = None
     emote_repository: Any = None
     emote_service: Any = None
@@ -150,13 +203,17 @@ class GameBundle:  # pylint: disable=too-many-instance-attributes,too-few-public
             PlayerRegistry,
             RegistrySettings,
             SessionFactory,
+            load_player_aggregate,
         )
 
         game = get_config().game
         # pylint: disable=no-member  # Reason: Pydantic model fields are dynamically accessible; pylint sees FieldInfo
         event_bus = cast("EventBus | None", container.event_bus)
+        persistence = cast("AsyncPersistenceLayer", container.async_persistence)
         self.player_registry = PlayerRegistry(
             cast(SessionFactory, get_session_maker()),
+            loader=make_room_checked_loader(persistence.room_cache, load_player_aggregate),
+            pinned=make_pinned_players(container),
             publish=event_bus.publish if event_bus is not None else None,
             settings=RegistrySettings(
                 idle_ttl_seconds=game.player_registry_idle_ttl_seconds,
@@ -166,6 +223,15 @@ class GameBundle:  # pylint: disable=too-many-instance-attributes,too-few-public
             ),
         )
         # pylint: enable=no-member
+        from server.game.items.item_grant import (
+            ItemGranter,  # pylint: disable=redefined-outer-name  # Reason: runtime import of the TYPE_CHECKING name, kept local like this bundle's other services
+        )
+        from server.services.inventory_service import InventoryService
+
+        # A provider, not the factory: item services load prototypes later in initialize().
+        self.item_granter = ItemGranter(
+            self.player_registry, lambda: cast("ItemFactory | None", self.item_factory), InventoryService()
+        )
 
     def _init_movement_layer(self, container: ApplicationContainer) -> None:
         """Wire exploration, movement, follow, and party services."""
@@ -190,10 +256,13 @@ class GameBundle:  # pylint: disable=too-many-instance-attributes,too-few-public
         # Floor drops live on the realtime room manager (bundle initialized before this one); the
         # connection manager also flushes a departing player's tutorial instance.
         realtime = cast("ConnectionManager | None", getattr(container, "connection_manager", None))
+        if self.player_registry is None:
+            raise RuntimeError("The player registry must be built before the instance flush service")
         flusher = InstanceFlushService(
             instance_manager,
             realtime.room_manager if realtime else None,
             cast("AsyncPersistenceLayer", async_persistence),
+            self.player_registry,
         )
         self.instance_flush_service = flusher
         if realtime is not None:
@@ -204,13 +273,19 @@ class GameBundle:  # pylint: disable=too-many-instance-attributes,too-few-public
             exploration_service=self.exploration_service,
             instance_manager=instance_manager,
             instance_flush=flusher,
+            player_registry=self.player_registry,
         )
         from server.game.follow_service import FollowService
         from server.services.player_position_service import PlayerPositionService
 
         connection_manager = getattr(container, "connection_manager", None)
         alias_storage = getattr(container, "alias_storage", None)
-        self.player_position_service = PlayerPositionService(async_persistence, connection_manager, alias_storage)
+        self.player_position_service = PlayerPositionService(
+            cast("SupportsPlayerPersistence", async_persistence),
+            connection_manager,
+            alias_storage,
+            self.player_registry,
+        )
         self.follow_service = FollowService(
             event_bus=event_bus,
             movement_service=self.movement_service,
@@ -228,21 +303,20 @@ class GameBundle:  # pylint: disable=too-many-instance-attributes,too-few-public
         )
         logger.info("Exploration, movement, follow and party services initialized")
 
-    def _init_quest_service(self, container: ApplicationContainer) -> None:
+    def _init_quest_service(self) -> None:
         from server.game.quest import QuestService
         from server.persistence.repositories.quest_definition_repository import QuestDefinitionRepository
-        from server.persistence.repositories.quest_instance_repository import QuestInstanceRepository
 
-        self.quest_definition_repository = QuestDefinitionRepository()
-        self.quest_instance_repository = QuestInstanceRepository()
+        if self.player_registry is None:
+            raise RuntimeError("The player registry must be built before the quest service")
+        definition_repository = QuestDefinitionRepository()
+        self.quest_definition_repository = definition_repository
         self.quest_service = QuestService(
-            quest_definition_repository=self.quest_definition_repository,
-            quest_instance_repository=self.quest_instance_repository,
+            quest_definition_repository=definition_repository,
+            player_registry=self.player_registry,
             level_service=self.level_service,
             spell_learning_service=None,
-            inventory_service=self.container_service,
-            event_bus=getattr(container, "event_bus", None),
-            async_persistence=container.async_persistence,
+            item_granter=self.item_granter,
         )
 
     def _init_player_quest_layer(self, container: ApplicationContainer) -> None:
@@ -253,9 +327,12 @@ class GameBundle:  # pylint: disable=too-many-instance-attributes,too-few-public
         from server.game.room_service import RoomService
         from server.services.user_manager import UserManager
 
-        self.player_service = PlayerService(persistence=persistence)
+        self.player_service = PlayerService(persistence=persistence, player_registry=self.player_registry)
         self.room_service = RoomService(persistence=persistence)
-        self.user_manager = UserManager(async_persistence=cast("AsyncPersistenceLayer | None", async_persistence))
+        self.user_manager = UserManager(
+            async_persistence=cast("AsyncPersistenceLayer | None", async_persistence),
+            player_registry=self.player_registry,
+        )
         self._wire_user_manager_after_init(self.follow_service, container.nats_message_handler, self.user_manager)
         from server.services.container_service import ContainerService
 
@@ -284,11 +361,10 @@ class GameBundle:  # pylint: disable=too-many-instance-attributes,too-few-public
 
         from server.game.level_service import LevelService
 
-        self.level_service = LevelService(
-            async_persistence=async_persistence,
-            level_up_hook=_skill_improvement_on_level_up,
-        )
-        self._init_quest_service(container)
+        if self.player_registry is None:
+            raise RuntimeError("The player registry must be built before the level service")
+        self.level_service = LevelService(self.player_registry, level_up_hook=_skill_improvement_on_level_up)
+        self._init_quest_service()
         logger.info("Container, level, skill and quest services initialized")
 
     async def _init_emote_service(self) -> None:

@@ -12,6 +12,12 @@ DROP FUNCTION IF EXISTS :schema_name.get_active_players_by_user_id(uuid); -- noq
 DROP FUNCTION IF EXISTS :schema_name.list_players(); -- noqa: PRS
 DROP FUNCTION IF EXISTS :schema_name.get_players_in_room(text); -- noqa: PRS
 DROP FUNCTION IF EXISTS :schema_name.get_players_batch(uuid[]); -- noqa: PRS
+-- ADR-029 step 6a replaced update_player_row's per-column parameters with p_changes (changed columns only). A new
+-- signature would be an overload, so drop the old one.
+DROP PROCEDURE IF EXISTS :schema_name.update_player_row( -- noqa: PRS
+    uuid, character varying, character varying, character varying, integer, integer, integer, bigint,
+    timestamp with time zone, jsonb, boolean, timestamp with time zone, character varying
+);
 DROP FUNCTION IF EXISTS :schema_name.get_players_not_clearly_alive(); -- noqa: PRS
 DROP PROCEDURE IF EXISTS :schema_name.upsert_player( -- noqa: PRS
     uuid, uuid, character varying, text, text, character varying, character varying, integer, integer, integer,
@@ -436,31 +442,11 @@ BEGIN
 END;
 $$;
 
--- update_player_current_room: update current_room_id (for room validation fix)
-CREATE OR REPLACE FUNCTION :schema_name.update_player_current_room(p_id UUID, p_room_id VARCHAR(255))
-RETURNS VOID
-LANGUAGE plpgsql
-AS $$
-BEGIN
-    UPDATE players SET current_room_id = p_room_id WHERE player_id = p_id;
-END;
-$$;
+-- update_player_current_room saved the room-validation fix; the player registry's loader repairs it since step 8d.
+DROP FUNCTION IF EXISTS :schema_name.update_player_current_room(uuid, character varying); -- noqa: PRS
 
--- update_player_last_active: update last_active timestamp
-CREATE OR REPLACE FUNCTION :schema_name.update_player_last_active(
-    p_id UUID,
-    p_ts timestamp with time zone DEFAULT NULL
-)
-RETURNS VOID
-LANGUAGE plpgsql
-AS $$
-DECLARE
-    v_ts timestamp with time zone;
-BEGIN
-    v_ts := COALESCE(p_ts, now());
-    UPDATE players SET last_active = v_ts WHERE player_id = p_id;
-END;
-$$;
+-- update_player_last_active was last_active's own write; the player registry writes it since ADR-029 step 8c-ii.
+DROP FUNCTION IF EXISTS :schema_name.update_player_last_active(uuid, timestamp with time zone); -- noqa: PRS
 
 -- soft_delete_player: set is_deleted=true, deleted_at=now()
 -- Idempotent: a repeat call against an already-deleted row no-ops (returns false) rather
@@ -541,6 +527,14 @@ $$;
 
 -- upsert_player: insert or update player and player_inventories
 -- All params required for full upsert; Python prepares data before calling.
+-- The inventory params (p_inventory, p_inventory_json, p_equipped_json) are written only when the player is new:
+-- after that only the player registry writes them (update_player_inventory, ADR-029 step 4c-iii), so a save of a
+-- copy loaded before a registry inventory commit cannot write the old stacks back. Likewise the stats keys only the
+-- registry writes (corruption since step 5c; DP and the death room since step 6a; MP since step 6b): a save keeps
+-- the stored values, and never brings back a key the registry removed. XP and level are the registry's too (step 7b):
+-- an update leaves experience_points and level as stored. Fear and occult knowledge too (step 8c-i). Since step
+-- 8c-ii every column the registry writes is kept on update too (room, respawn room, admin status, last_active,
+-- tutorial instance) as is posture (the stats key position): only character creation still calls this.
 CREATE OR REPLACE PROCEDURE :schema_name.upsert_player(
     p_player_id UUID,
     p_user_id UUID,
@@ -578,30 +572,37 @@ BEGIN
     ON CONFLICT (player_id) DO UPDATE SET
         user_id = EXCLUDED.user_id,
         name = EXCLUDED.name,
-        inventory = EXCLUDED.inventory,
-        current_room_id = EXCLUDED.current_room_id,
-        respawn_room_id = EXCLUDED.respawn_room_id,
-        experience_points = EXCLUDED.experience_points,
-        level = EXCLUDED.level,
-        is_admin = EXCLUDED.is_admin,
         profession_id = EXCLUDED.profession_id,
-        last_active = EXCLUDED.last_active,
-        stats = EXCLUDED.stats,
-        is_deleted = EXCLUDED.is_deleted,
-        deleted_at = EXCLUDED.deleted_at,
-        tutorial_instance_id = EXCLUDED.tutorial_instance_id;
+        stats = (
+            EXCLUDED.stats - ARRAY[
+                'corruption', 'current_dp', 'magic_points', 'death_room_id', 'death_location', 'fear',
+                'occult_knowledge', 'position'
+            ]
+        )
+        || jsonb_strip_nulls(jsonb_build_object(
+            'corruption', players.stats -> 'corruption',
+            'current_dp', players.stats -> 'current_dp',
+            'magic_points', players.stats -> 'magic_points',
+            'death_room_id', players.stats -> 'death_room_id',
+            'death_location', players.stats -> 'death_location',
+            'fear', players.stats -> 'fear',
+            'occult_knowledge', players.stats -> 'occult_knowledge',
+            'position', players.stats -> 'position'
+        )),
+        -- A soft delete is one-way: a save of a copy loaded before the delete committed must not undo it.
+        is_deleted = players.is_deleted OR EXCLUDED.is_deleted,
+        deleted_at = CASE WHEN players.is_deleted THEN players.deleted_at ELSE EXCLUDED.deleted_at END;
 
     INSERT INTO player_inventories (player_id, inventory_json, equipped_json)
     VALUES (p_player_id, p_inventory_json, p_equipped_json)
-    ON CONFLICT (player_id) DO UPDATE SET
-        inventory_json = EXCLUDED.inventory_json,
-        equipped_json = EXCLUDED.equipped_json;
+    ON CONFLICT (player_id) DO NOTHING;
 END;
 $$;
 
--- update_player_inventory: the player registry's inventory write (ADR-029 step 4). Sets only the carried and
--- equipped stacks: both copies of the carried stacks (players.inventory and player_inventories.inventory_json, as
--- upsert_player writes them) and equipped_json, so a write never touches stats or any other column.
+-- update_player_inventory: the player registry's inventory write (ADR-029 step 4), and the only one once a player
+-- exists. Sets only the carried and equipped stacks: both copies of the carried stacks (players.inventory and
+-- player_inventories.inventory_json, as upsert_player inserts them) and equipped_json, so a write never touches stats
+-- or any other column.
 CREATE OR REPLACE PROCEDURE :schema_name.update_player_inventory(
     p_player_id UUID,
     p_inventory TEXT,
@@ -621,40 +622,44 @@ BEGIN
 END;
 $$;
 
--- update_player_row: the player registry's players-row write (ADR-029 step 4). Every column the row part owns, and
--- nothing about inventory (update_player_inventory) or the immutable identity columns (player_id, user_id,
--- created_at). The registry only writes players it loaded, so this is an UPDATE, never an insert.
+-- update_player_row: the player registry's players-row write (ADR-029 step 4). It sets only what a unit changed
+-- (step 6a): p_changes holds the changed columns (current_room_id, respawn_room_id, experience_points, level,
+-- is_admin, last_active, tutorial_instance_id) and p_stats_changes the changed stats keys, merged in. Other writers
+-- still save players outside the registry, so a write must never put back the aggregate's copy of anything it did not
+-- change. The registry only writes players it loaded, so this is an UPDATE, never an insert.
 CREATE OR REPLACE PROCEDURE :schema_name.update_player_row(
     p_player_id UUID,
-    p_name VARCHAR(50),
-    p_current_room_id VARCHAR(255),
-    p_respawn_room_id VARCHAR(100),
-    p_experience_points INT,
-    p_level INT,
-    p_is_admin INT,
-    p_profession_id BIGINT,
-    p_last_active TIMESTAMP WITH TIME ZONE,
-    p_stats JSONB,
-    p_is_deleted BOOLEAN,
-    p_deleted_at TIMESTAMP WITH TIME ZONE,
-    p_tutorial_instance_id VARCHAR(255)
+    p_changes JSONB,
+    p_stats_changes JSONB
 )
 LANGUAGE plpgsql
 AS $$
 BEGIN
     UPDATE players SET
-        name = p_name,
-        current_room_id = p_current_room_id,
-        respawn_room_id = p_respawn_room_id,
-        experience_points = p_experience_points,
-        level = p_level,
-        is_admin = p_is_admin,
-        profession_id = p_profession_id,
-        last_active = p_last_active,
-        stats = p_stats,
-        is_deleted = p_is_deleted,
-        deleted_at = p_deleted_at,
-        tutorial_instance_id = p_tutorial_instance_id
+        current_room_id = CASE
+            WHEN p_changes ? 'current_room_id' THEN p_changes ->> 'current_room_id' ELSE current_room_id
+        END,
+        respawn_room_id = CASE
+            WHEN p_changes ? 'respawn_room_id' THEN p_changes ->> 'respawn_room_id' ELSE respawn_room_id
+        END,
+        experience_points = CASE
+            WHEN p_changes ? 'experience_points' THEN (p_changes ->> 'experience_points')::INT
+            ELSE experience_points
+        END,
+        level = CASE WHEN p_changes ? 'level' THEN (p_changes ->> 'level')::INT ELSE level END,
+        is_admin = CASE WHEN p_changes ? 'is_admin' THEN (p_changes ->> 'is_admin')::INT ELSE is_admin END,
+        last_active = CASE
+            WHEN p_changes ? 'last_active' THEN (p_changes ->> 'last_active')::TIMESTAMPTZ ELSE last_active
+        END,
+        tutorial_instance_id = CASE
+            WHEN p_changes ? 'tutorial_instance_id' THEN p_changes ->> 'tutorial_instance_id'
+            ELSE tutorial_instance_id
+        END,
+        -- A changed key sent as JSON null was removed (the respawn clears the death room).
+        stats = (stats || COALESCE(p_stats_changes, '{}'::JSONB)) - ARRAY(
+            SELECT change.key FROM jsonb_each(COALESCE(p_stats_changes, '{}'::JSONB)) AS change
+            WHERE change.value = 'null'::JSONB
+        )
     WHERE player_id = p_player_id;
 END;
 $$;

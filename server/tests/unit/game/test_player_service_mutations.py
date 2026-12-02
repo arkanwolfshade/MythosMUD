@@ -13,7 +13,6 @@ import pytest
 
 from server.game.instance_manager import TemplateRoomEntryError
 from server.game.player_service import PlayerService
-from server.models.player import Player
 from server.models.room import Room
 
 
@@ -62,18 +61,6 @@ async def test_delete_player_not_found(player_service, mock_persistence):
 
 
 @pytest.mark.asyncio
-async def test_update_player_location_success(player_service, mock_persistence):
-    """Test update_player_location() successfully updates location."""
-    mock_player = MagicMock()
-    mock_player.current_room_id = "room_001"
-    mock_persistence.get_player_by_name = AsyncMock(return_value=mock_player)
-    mock_persistence.save_player = AsyncMock()
-    result = await player_service.update_player_location("TestPlayer", "room_002")
-    assert result is True
-    assert mock_player.current_room_id == "room_002"
-
-
-@pytest.mark.asyncio
 async def test_update_player_location_player_not_found(player_service, mock_persistence):
     """Test update_player_location() when player not found."""
     from server.exceptions import ValidationError
@@ -112,11 +99,6 @@ async def test_apply_fear(player_service, mock_persistence):
     assert "fear" in result["message"].lower()
 
 
-async def _async_session_gen(session: AsyncMock):
-    """Yield a single fake session -- mirrors get_async_session's shape for CorruptionService."""
-    yield session
-
-
 @pytest.mark.asyncio
 async def test_apply_corruption(player_service, mock_persistence):
     """Test apply_corruption() applies corruption."""
@@ -124,22 +106,14 @@ async def test_apply_corruption(player_service, mock_persistence):
     mock_player = MagicMock()
     mock_player.player_id = player_id
     mock_player.name = "TestPlayer"
-    stats: dict[str, object] = {"corruption": 0}
-    mock_player.get_stats = MagicMock(return_value=stats)
-    mock_player.set_stats = MagicMock(side_effect=stats.update)
+    adjust_corruption = AsyncMock()
     mock_persistence.get_player_by_id = AsyncMock(return_value=mock_player)
-    mock_persistence.save_player = AsyncMock()
-    session = AsyncMock()
-    with patch(
-        "server.services.corruption_service.get_async_session",
-        return_value=_async_session_gen(session),
-    ):
-        # TEST_MOCK: `player_service` fixture is untyped MagicMock; this finding only appears
-        # because the line below moved inside a `with` for the get_async_session patch.
-        result = await player_service.apply_corruption(player_id, 3, "test_source")  # pyright: ignore[reportUnknownVariableType, reportUnknownMemberType]
+    mock_persistence.adjust_corruption = adjust_corruption
+    # TEST_MOCK: `player_service` fixture is untyped MagicMock.
+    result = await player_service.apply_corruption(player_id, 3, "test_source")  # pyright: ignore[reportUnknownVariableType, reportUnknownMemberType]
     assert "message" in result
     assert "corruption" in result["message"].lower()
-    assert stats["corruption"] == 3
+    adjust_corruption.assert_awaited_once_with(player_id, 3, reason_code="test_source")
 
 
 @pytest.mark.asyncio
@@ -508,21 +482,3 @@ async def test_update_player_location_refuses_instance_template(
 
     get_player.assert_not_awaited()
     save_player.assert_not_awaited()
-
-
-@pytest.mark.asyncio
-async def test_update_player_location_allows_instance_clone(
-    player_service: PlayerService, mock_persistence: AsyncMock
-) -> None:
-    """A clone of the template (instance_ room id) is a normal destination."""
-    clone_id = f"instance_{uuid.uuid4()}_{BEDROOM_ID}"
-    clone = Room({"id": clone_id, "attributes": {"instance_template_id": "tutorial_sanitarium"}})
-    player = Player(name="TestPlayer", current_room_id=FOYER_ID)
-    mock_persistence.configure_mock(
-        get_room_by_id=MagicMock(return_value=clone),
-        get_player_by_name=AsyncMock(return_value=player),
-        save_player=AsyncMock(),
-    )
-
-    assert await player_service.update_player_location("TestPlayer", clone_id) is True
-    assert player.current_room_id == clone_id

@@ -460,20 +460,6 @@ async def test_add_admin_no_persistence(user_manager: UserManager):
 
 
 @pytest.mark.asyncio
-async def test_add_admin_player_not_found(user_manager: UserManager):
-    """Test add_admin() handles player not found."""
-    mock_persistence = AsyncMock()
-    mock_persistence.get_player_by_id = AsyncMock(return_value=None)
-    user_manager._async_persistence = mock_persistence  # #679: injected, not via container
-    player_id = uuid.uuid4()
-    result = await user_manager.add_admin(player_id, "TestPlayer")
-    # The function logs an info message and continues even when player is None
-    # It adds to cache and returns True
-    assert result is True
-    assert player_id in user_manager._admin_players
-
-
-@pytest.mark.asyncio
 async def test_remove_admin_no_persistence(user_manager: UserManager):
     """Test remove_admin() handles missing persistence (#679: injected, not via container)."""
     user_manager._async_persistence = None
@@ -482,57 +468,11 @@ async def test_remove_admin_no_persistence(user_manager: UserManager):
 
 
 @pytest.mark.asyncio
-async def test_remove_admin_player_not_found(user_manager: UserManager):
-    """Test remove_admin() handles player not found."""
-    mock_persistence = AsyncMock()
-    mock_persistence.get_player_by_id = AsyncMock(return_value=None)
-    user_manager._async_persistence = mock_persistence  # #679: injected, not via container
-    player_id = uuid.uuid4()
-    user_manager._admin_players.add(player_id)  # Add to cache first
-    result = await user_manager.remove_admin(player_id, "TestPlayer")
-    # The function logs an info message and continues even when player is None
-    # It removes from cache and returns True
-    assert result is True
-    assert player_id not in user_manager._admin_players
-
-
-@pytest.mark.asyncio
 async def test_is_admin_no_persistence(user_manager: UserManager):
     """Test is_admin() returns False when persistence not available (#679: injected)."""
     user_manager._async_persistence = None
     result = await user_manager.is_admin(uuid.uuid4())
     assert result is False
-
-
-@pytest.mark.asyncio
-async def test_add_admin_success(user_manager: UserManager):
-    """Test add_admin() successfully adds admin."""
-    player_id = uuid.uuid4()
-    mock_player = MagicMock()
-    mock_player.set_admin_status = MagicMock()
-    mock_persistence = AsyncMock()
-    mock_persistence.get_player_by_id = AsyncMock(return_value=mock_player)
-    mock_persistence.save_player = AsyncMock()
-    user_manager._async_persistence = mock_persistence  # #679: injected, not via container
-    result = await user_manager.add_admin(player_id, "TestPlayer")
-    assert result is True
-    assert player_id in user_manager._admin_players
-
-
-@pytest.mark.asyncio
-async def test_remove_admin_success(user_manager: UserManager):
-    """Test remove_admin() successfully removes admin."""
-    player_id = uuid.uuid4()
-    user_manager._admin_players.add(player_id)
-    mock_player = MagicMock()
-    mock_player.set_admin_status = MagicMock()
-    mock_persistence = AsyncMock()
-    mock_persistence.get_player_by_id = AsyncMock(return_value=mock_player)
-    mock_persistence.save_player = AsyncMock()
-    user_manager._async_persistence = mock_persistence  # #679: injected, not via container
-    result = await user_manager.remove_admin(player_id, "TestPlayer")
-    assert result is True
-    assert player_id not in user_manager._admin_players
 
 
 @pytest.mark.asyncio

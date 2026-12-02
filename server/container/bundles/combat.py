@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import uuid as uuid_lib
 from collections.abc import Awaitable
+from datetime import datetime
 from typing import TYPE_CHECKING, Any, cast
 
 from anyio import sleep
@@ -20,11 +21,19 @@ from anyio import sleep
 from server.structured_logging.enhanced_logging_config import get_logger
 
 if TYPE_CHECKING:
-    from server.async_persistence import AsyncPersistenceLayer, LucidityAdjuster
+    from server.async_persistence import (
+        AsyncPersistenceLayer,
+        LastActiveToucher,
+        LucidityAdjuster,
+        LucidityReader,
+        StatAdjuster,
+    )
     from server.container.main import ApplicationContainer
+    from server.game.player_registry import PlayerRegistry
     from server.services.lucidity_helpers import CatatoniaObserverProtocol
     from server.services.passive_corruption_flux.service import PassiveCorruptionFluxService
     from server.services.player_combat_service import PlayerCombatService
+    from server.services.player_respawn_service import PlayerRespawnService
 
 logger = get_logger(__name__)
 
@@ -39,19 +48,57 @@ COMBAT_ATTRS = (
 )
 
 
-def make_lucidity_adjuster(observer: CatatoniaObserverProtocol | None) -> LucidityAdjuster:
-    """Apply one lucidity adjustment through LucidityService in its own committed session."""
+def make_lucidity_adjuster(registry: PlayerRegistry, observer: CatatoniaObserverProtocol | None) -> LucidityAdjuster:
+    """Apply one lucidity adjustment through LucidityService on the player registry (ADR-029 step 5b-i)."""
+    from server.services.lucidity_service import LucidityService
+
+    service = LucidityService(registry, catatonia_observer=observer)
 
     async def adjust(player_id: uuid_lib.UUID, delta: int, reason_code: str) -> None:
-        from server.database import get_async_session
-        from server.services.lucidity_service import LucidityService
-
-        async for session in get_async_session():
-            service = LucidityService(session, catatonia_observer=observer)
-            _ = await service.apply_lucidity_adjustment(player_id, delta, reason_code=reason_code)
-            await session.commit()
+        _ = await service.apply_lucidity_adjustment(player_id, delta, reason_code=reason_code)
 
     return adjust
+
+
+def make_stat_adjuster(registry: PlayerRegistry) -> StatAdjuster:
+    """Add to one numeric stats key (fear, occult knowledge) as a synchronous player registry unit (ADR-029 step 8c).
+
+    These used to be an atomic SQL update the registry never saw, so a resident copy of the player went stale against
+    it. A missing or non-numeric value counts as 0, as it did in SQL.
+    """
+
+    async def adjust(player_id: uuid_lib.UUID, key: str, delta: int, reason: str) -> None:
+        async with registry.mutate(player_id, sync=True) as player:  # pylint: disable=contextmanager-generator-missing-cleanup  # Reason: @asynccontextmanager always drives this generator to completion; pylint cannot see through the wrapper
+            current = player.row.stats.get(key, 0)
+            base = current if isinstance(current, int | float) and not isinstance(current, bool) else 0
+            player.row.set_stat(key, base + delta, sync=True)
+        logger.info("Player stat adjusted", player_id=str(player_id), stat=key, delta=delta, reason=reason)
+
+    return adjust
+
+
+def make_last_active_toucher(registry: PlayerRegistry) -> LastActiveToucher:
+    """Record a player's activity as a lazy player registry unit (ADR-029 step 8c-ii); the sweep writes it.
+
+    Connect and the periodic seen-mark used to write ``last_active`` with their own SQL update, beside the registry.
+    """
+
+    async def touch(player_id: uuid_lib.UUID, when: datetime) -> None:
+        async with registry.mutate(player_id) as player:  # pylint: disable=contextmanager-generator-missing-cleanup  # Reason: @asynccontextmanager always drives this generator to completion; pylint cannot see through the wrapper
+            player.row.touch_last_active(when)
+
+    return touch
+
+
+def make_lucidity_reader(registry: PlayerRegistry) -> LucidityReader:
+    """Read a player's LCD from the player registry, or the starting value if there is no such player."""
+    from server.constants.lucidity import STARTING_LCD
+
+    async def read(player_id: uuid_lib.UUID) -> int:
+        player = await registry.get(player_id)
+        return player.lucidity.lcd if player is not None else STARTING_LCD
+
+    return read
 
 
 class CombatBundle:
@@ -68,47 +115,33 @@ class CombatBundle:
     async def _sanitarium_failover_callback(
         self, container: ApplicationContainer, player_id: str, current_lcd: int
     ) -> None:
-        """Failover callback that relocates catatonic players to the sanitarium."""
-        from server.services.lucidity_service import LucidityService
-
+        """Failover callback that relocates catatonic players to the sanitarium (registry units, ADR-029 step 6a)."""
         await sleep(10.0)
 
-        if container.database_manager is None:
-            logger.error("Database manager not available for catatonia failover", player_id=player_id)
-            return
-
         try:
-            session_maker = container.database_manager.get_session_maker()
-        except (ValueError, TypeError, AttributeError, KeyError, RuntimeError) as exc:
-            logger.error(
-                "Failed to get session maker for catatonia failover",
+            player_id_uuid = uuid_lib.UUID(player_id)
+            timers_cleared = 0
+            if container.player_registry is not None:
+                # Every hallucination timer (the old LIKE 'hallucination_%'): the player wakes in the sanitarium.
+                async with container.player_registry.mutate(player_id_uuid) as player:  # pylint: disable=contextmanager-generator-missing-cleanup  # Reason: @asynccontextmanager always drives this generator to completion; pylint cannot see through the wrapper
+                    timers_cleared = player.cooldowns.clear_prefix("hallucination_")
+            logger.debug(
+                "Hallucination timers cleared in failover",
                 player_id=player_id,
-                error=str(exc),
-                exc_info=True,
+                timers_cleared=timers_cleared,
             )
-            return
 
-        async with session_maker() as session:
-            try:
-                player_id_uuid = uuid_lib.UUID(player_id) if isinstance(player_id, str) else player_id
-                lucidity_service = LucidityService(session)
-                timers_cleared = await lucidity_service.clear_hallucination_timers(player_id_uuid)
-                logger.debug(
-                    "Hallucination timers cleared in failover",
-                    player_id=player_id,
-                    timers_cleared=timers_cleared,
-                )
+            respawn = cast("PlayerRespawnService | None", self.player_respawn_service)
+            if respawn is None:
+                logger.error("PlayerRespawnService not available for catatonia failover", player_id=player_id)
+                return
 
-                if self.player_respawn_service is None:
-                    logger.error("PlayerRespawnService not available for catatonia failover", player_id=player_id)
-                    return
-
-                await self.player_respawn_service.move_player_to_limbo(player_id, "catatonia_failover", session)
-                await self.player_respawn_service.respawn_player_from_sanitarium(player_id, session)
-                logger.info("Catatonia failover completed", player_id=player_id, lcd=current_lcd)
-            except (ValueError, TypeError, AttributeError, KeyError, RuntimeError) as exc:
-                logger.error("Catatonia failover failed", player_id=player_id, error=str(exc), exc_info=True)
-                await session.rollback()
+            _ = await respawn.move_player_to_limbo(player_id_uuid, "catatonia_failover")
+            _ = await respawn.respawn_player_from_sanitarium(player_id_uuid)
+            logger.info("Catatonia failover completed", player_id=player_id, lcd=current_lcd)
+        # LookupError: KeyError, and the registry's PlayerNotFoundError (a player deleted during the wait).
+        except (ValueError, TypeError, AttributeError, LookupError, RuntimeError) as exc:
+            logger.error("Catatonia failover failed", player_id=player_id, error=str(exc), exc_info=True)
 
     async def initialize(self, container: ApplicationContainer) -> None:
         """Initialize combat services."""
@@ -144,6 +177,7 @@ class CombatBundle:
             event_bus=container.event_bus,
             player_combat_service=self.player_combat_service,
             async_persistence=container.async_persistence,
+            player_registry=container.player_registry,
         )
         logger.info("Player death service initialized")
 
@@ -155,6 +189,7 @@ class CombatBundle:
             player_combat_service=respawn_combat,
             room_lookup=respawn_rooms.get_room_by_id if respawn_rooms else None,
             first_exposure_finish=make_first_exposure_finish(container),
+            player_registry=container.player_registry,
         )
         logger.info("Player respawn service initialized")
 
@@ -163,17 +198,34 @@ class CombatBundle:
 
         self.catatonia_registry = CatatoniaRegistry(failover_callback=failover_cb)
         logger.info("Catatonia registry initialized")
-        # Lucidity changes made through the persistence layer (combat, spells) go through LucidityService with this
-        # registry, like every other lucidity write (ADR-029 step 3a).
+        # Lucidity read and changed through the persistence layer (combat, spells, look, status) goes through the player
+        # registry, like every other lucidity access (ADR-029 step 5b-i).
         persistence = cast("AsyncPersistenceLayer | None", container.async_persistence)
-        if persistence is not None:
-            registry = cast("CatatoniaObserverProtocol", self.catatonia_registry)
-            persistence.set_lucidity_adjuster(make_lucidity_adjuster(registry))
+        player_registry = container.player_registry
+        if persistence is not None and player_registry is not None:
+            observer = cast("CatatoniaObserverProtocol", self.catatonia_registry)
+            persistence.set_lucidity_adjuster(make_lucidity_adjuster(player_registry, observer))
+            persistence.set_lucidity_reader(make_lucidity_reader(player_registry))
+            # Fear and occult knowledge, which mechanics and the effects API add to (step 8c).
+            persistence.set_stat_adjuster(make_stat_adjuster(player_registry))
+            # last_active, which connect and the connection's seen-mark record (step 8c-ii).
+            persistence.set_last_active_toucher(make_last_active_toucher(player_registry))
+            # Corruption changed through the persistence layer (spells, mechanics) too (step 5c).
+            from server.game.effect_store import PlayerEffects
+            from server.services.corruption_service import CorruptionService
+            from server.services.player_health_service import PlayerHealthService
+
+            persistence.set_corruption_service(CorruptionService(player_registry))
+            # And DP: damage and healing from ticks, mechanics and spells (step 6a).
+            persistence.set_health_service(PlayerHealthService(player_registry))
+            # And the status effects spells and the login ward add (step 6d).
+            persistence.set_effects_service(PlayerEffects(player_registry))
 
         self.passive_lucidity_flux_service = PassiveLucidityFluxService(
             persistence=container.async_persistence,
             performance_monitor=container.performance_monitor,
             catatonia_observer=self.catatonia_registry,
+            player_registry=player_registry,
         )
         logger.info("Passive lucidity flux service initialized")
 
@@ -183,7 +235,9 @@ class CombatBundle:
         # namespace shared by every bundle); it is always a real AsyncPersistenceLayer by
         # construction -- same precedent as container/bundles/npc.py's event_bus cast.
         async_persistence = cast("AsyncPersistenceLayer", container.async_persistence)
-        self.passive_corruption_flux_service = PassiveCorruptionFluxService(persistence=async_persistence)
+        self.passive_corruption_flux_service = PassiveCorruptionFluxService(
+            persistence=async_persistence, player_registry=player_registry
+        )
         logger.info("Passive corruption flux service initialized")
 
         logger.info("All combat services initialized")
@@ -215,6 +269,7 @@ class CombatBundle:
             event_bus=container.event_bus,
         )
         combat_service.skill_service = container.skill_service  # graded taunt rolls (#833)
+        combat_service.player_registry = container.player_registry
         self.combat_service = combat_service
         set_combat_service(self.combat_service)
         if container.player_service is None:

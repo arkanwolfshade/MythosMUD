@@ -1,8 +1,9 @@
 """
 PlayerAggregate: everything the server knows about one player, held once in memory (ADR-029 §3.2).
 
-The aggregate is a set of parts. Today that is the ``players`` row and the inventory; later ADR-029 steps add
-lucidity, effects, quests and the rest as their subsystems move onto the registry. Callers only ever reach it through
+The aggregate is a set of parts. Today that is the ``players`` row (corruption included, in its stats), the
+inventory, the quests, lucidity, the lucidity cooldowns and exposure, the effects, and the corruption cooldowns and
+ledger; later ADR-029 steps add the rest as their subsystems move onto the registry. Callers only ever reach it through
 PlayerRegistry: ``mutate()`` hands out the aggregate itself, ``peek()`` hands out a PlayerView.
 """
 
@@ -10,11 +11,18 @@ from __future__ import annotations
 
 import uuid
 from collections.abc import Mapping, Sequence
+from datetime import datetime
 from typing import Protocol
 
 from ...events.event_types import BaseEvent
 from .part import Part, PartWrite
+from .player_cooldowns import REPLACE_CORRUPTION_COOLDOWNS_SQL, PlayerCooldownsPart
+from .player_effects import EffectData, PlayerEffectsPart
+from .player_exposure import PlayerExposurePart
 from .player_inventory import PlayerInventoryPart
+from .player_ledger import PlayerLedgerPart
+from .player_lucidity import LucidityData, PlayerLucidityPart
+from .player_quests import PlayerQuestsPart, QuestInstanceData
 from .player_row import PlayerRowPart
 
 
@@ -96,6 +104,74 @@ class PlayerInventoryView(Protocol):
         ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
 
 
+class PlayerQuestsView(Protocol):
+    """Read-only access to the quests part."""
+
+    def get(self, quest_id: str) -> QuestInstanceData | None:
+        """The player's instance of this quest, in any state, or None."""
+        ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
+
+    def all(self) -> list[QuestInstanceData]:
+        """Every instance, in any state."""
+        ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
+
+    def active(self) -> list[QuestInstanceData]:
+        """Active instances, oldest accepted first."""
+        ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
+
+    def completed(self) -> list[QuestInstanceData]:
+        """Completed instances, most recently completed first."""
+        ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
+
+
+class PlayerLucidityView(Protocol):
+    """Read-only access to the lucidity part."""
+
+    @property
+    def data(self) -> LucidityData:
+        """The current lucidity."""
+        ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
+
+    @property
+    def lcd(self) -> int:
+        """Current lucidity (LCD)."""
+        ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
+
+    @property
+    def tier(self) -> str:
+        """Current tier."""
+        ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
+
+
+class PlayerCooldownsView(Protocol):
+    """Read-only access to the cooldowns part."""
+
+    def expires_at(self, action_code: str) -> datetime | None:
+        """When the cooldown on ``action_code`` expires, or None."""
+        ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
+
+    def active(self, action_code: str, now: datetime) -> bool:
+        """True while the cooldown on ``action_code`` has not expired."""
+        ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
+
+
+class PlayerExposureView(Protocol):
+    """Read-only access to the exposure part."""
+
+    def encounter_count(self, entity_archetype: str) -> int:
+        """How many times the player has met ``entity_archetype``."""
+        ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
+
+
+class PlayerEffectsView(Protocol):
+    """Read-only access to the effects part."""
+
+    @property
+    def effects(self) -> Sequence[EffectData]:
+        """The running effects, oldest first."""
+        ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
+
+
 class PlayerView(Protocol):
     """What ``PlayerRegistry.peek()`` returns: the live aggregate, typed read-only."""
 
@@ -114,19 +190,88 @@ class PlayerView(Protocol):
         """Carried and equipped stacks."""
         ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
 
+    @property
+    def quests(self) -> PlayerQuestsView:
+        """Quest instances."""
+        ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
+
+    @property
+    def lucidity(self) -> PlayerLucidityView:
+        """Lucidity (LCD, tier, liabilities)."""
+        ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
+
+    @property
+    def cooldowns(self) -> PlayerCooldownsView:
+        """Lucidity cooldowns by action code."""
+        ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
+
+    @property
+    def exposure(self) -> PlayerExposureView:
+        """Encounter counts by entity archetype."""
+        ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
+
+    @property
+    def corruption_cooldowns(self) -> PlayerCooldownsView:
+        """Corruption recovery cooldowns by action code."""
+        ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
+
+    @property
+    def effects(self) -> PlayerEffectsView:
+        """Running status effects."""
+        ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
+
 
 class PlayerAggregate:
     """One player's in-memory state: its parts and the domain events its current unit of work has queued."""
 
-    __slots__: tuple[str, ...] = ("_events", "_inventory", "_row")
+    __slots__: tuple[str, ...] = (
+        "_cooldowns",
+        "_corruption_cooldowns",
+        "_corruption_ledger",
+        "_effects",
+        "_events",
+        "_exposure",
+        "_inventory",
+        "_lucidity",
+        "_quests",
+        "_row",
+    )
 
     _row: PlayerRowPart
     _inventory: PlayerInventoryPart
+    _quests: PlayerQuestsPart
+    _lucidity: PlayerLucidityPart
+    _cooldowns: PlayerCooldownsPart
+    _exposure: PlayerExposurePart
+    _corruption_cooldowns: PlayerCooldownsPart
+    _corruption_ledger: PlayerLedgerPart
+    _effects: PlayerEffectsPart
     _events: list[BaseEvent]
 
-    def __init__(self, row: PlayerRowPart, inventory: PlayerInventoryPart) -> None:
+    def __init__(
+        self,
+        row: PlayerRowPart,
+        inventory: PlayerInventoryPart,
+        quests: PlayerQuestsPart | None = None,
+        lucidity: PlayerLucidityPart | None = None,
+        cooldowns: PlayerCooldownsPart | None = None,
+        exposure: PlayerExposurePart | None = None,
+        corruption_cooldowns: PlayerCooldownsPart | None = None,
+        effects: PlayerEffectsPart | None = None,
+    ) -> None:
         self._row = row
         self._inventory = inventory
+        self._quests = quests if quests is not None else PlayerQuestsPart(row.player_id)
+        self._lucidity = lucidity if lucidity is not None else PlayerLucidityPart(row.player_id)
+        self._cooldowns = cooldowns if cooldowns is not None else PlayerCooldownsPart(row.player_id)
+        self._exposure = exposure if exposure is not None else PlayerExposurePart(row.player_id)
+        self._corruption_cooldowns = (
+            corruption_cooldowns
+            if corruption_cooldowns is not None
+            else PlayerCooldownsPart(row.player_id, write_sql=REPLACE_CORRUPTION_COOLDOWNS_SQL)
+        )
+        self._corruption_ledger = PlayerLedgerPart(row.player_id)  # starts empty: rows are only queued, never loaded
+        self._effects = effects if effects is not None else PlayerEffectsPart(row.player_id)
         self._events = []
 
     @property
@@ -144,9 +289,54 @@ class PlayerAggregate:
         """Carried and equipped stacks."""
         return self._inventory
 
+    @property
+    def quests(self) -> PlayerQuestsPart:
+        """Quest instances."""
+        return self._quests
+
+    @property
+    def lucidity(self) -> PlayerLucidityPart:
+        """Lucidity (LCD, tier, liabilities)."""
+        return self._lucidity
+
+    @property
+    def cooldowns(self) -> PlayerCooldownsPart:
+        """Lucidity cooldowns by action code."""
+        return self._cooldowns
+
+    @property
+    def exposure(self) -> PlayerExposurePart:
+        """Encounter counts by entity archetype."""
+        return self._exposure
+
+    @property
+    def corruption_cooldowns(self) -> PlayerCooldownsPart:
+        """Corruption recovery cooldowns by action code."""
+        return self._corruption_cooldowns
+
+    @property
+    def effects(self) -> PlayerEffectsPart:
+        """Running status effects."""
+        return self._effects
+
+    @property
+    def corruption_ledger(self) -> PlayerLedgerPart:
+        """``corruption_adjustment_log`` rows waiting for the unit's write."""
+        return self._corruption_ledger
+
     def parts(self) -> tuple[Part, ...]:
         """Every part, in write order."""
-        return (self._row, self._inventory)
+        return (
+            self._row,
+            self._inventory,
+            self._quests,
+            self._lucidity,
+            self._cooldowns,
+            self._exposure,
+            self._corruption_cooldowns,
+            self._effects,
+            self._corruption_ledger,
+        )
 
     def emit(self, event: BaseEvent) -> None:
         """Queue a domain event; it is published only if the unit of work commits."""

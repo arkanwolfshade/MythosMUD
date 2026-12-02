@@ -11,7 +11,6 @@ instead of concrete classes for better testability.
 from __future__ import annotations
 
 import uuid
-from datetime import datetime
 from typing import TYPE_CHECKING, Protocol
 
 if TYPE_CHECKING:
@@ -77,10 +76,6 @@ class PlayerRepositoryProtocol(Protocol):
 
     async def delete_player(self, player_id: uuid.UUID) -> bool:
         """Delete a player from the database."""
-        ...
-
-    async def update_player_last_active(self, player_id: uuid.UUID, last_active: datetime | None = None) -> None:
-        """Update the last_active timestamp for a player."""
         ...
 
     def validate_and_fix_player_room(self, player: Player) -> bool:

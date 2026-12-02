@@ -16,6 +16,7 @@ from structlog.stdlib import BoundLogger
 
 from server.exceptions import ValidationError
 from server.game.instance_manager import TemplateRoomEntryError
+from server.game.items.item_giver import ItemGiver
 from server.game.magic.spell_effect_flee import run_flee_effect
 from server.game.magic.spell_effect_types import (
     NpcSpellDamageTarget,
@@ -36,13 +37,14 @@ from server.game.magic.spell_effects_support import (
 )
 from server.game.magic.spell_effects_threat import add_utility_threat_for_spell
 from server.game.movement_service import MovementService
+from server.game.player_registry import PlayerRegistry
 from server.game.player_service import PlayerService
 from server.models.spell import Spell, SpellEffectType
 from server.persistence.repositories.player_spell_repository import PlayerSpellRepository
 from server.schemas.shared import TargetMatch, TargetType
 from server.services.combat_service import CombatService
 from server.services.combat_service_npc import get_combat_id_for_npc, resolve_npc_participant_id_in_combat
-from server.services.corruption_service import CorruptionPersistenceProtocol, CorruptionService
+from server.services.corruption_service import CorruptionPersistence
 from server.structured_logging.enhanced_logging_config import get_logger
 
 logger: BoundLogger = get_logger(__name__)
@@ -57,6 +59,8 @@ class SpellEffectsDeps:
     movement_service: MovementService | None = None
     get_room_by_id: Callable[[str], object] | None = None
     connection_manager: object | None = None
+    item_granter: ItemGiver | None = None
+    player_registry: PlayerRegistry | None = None
 
 
 class SpellEffects:  # pylint: disable=too-few-public-methods  # Reason: Utility class with focused responsibility, minimal public interface
@@ -71,6 +75,8 @@ class SpellEffects:  # pylint: disable=too-few-public-methods  # Reason: Utility
         self._movement_service: MovementService | None = deps.movement_service
         self._get_room_by_id: Callable[[str], object] | None = deps.get_room_by_id
         self._connection_manager: object | None = deps.connection_manager
+        self.item_granter: ItemGiver | None = deps.item_granter
+        self.player_registry: PlayerRegistry | None = deps.player_registry
         logger.info("SpellEffects initialized")
 
     def _spell_player_persistence(self) -> PlayerPersistenceSpellPort:
@@ -148,7 +154,7 @@ class SpellEffects:  # pylint: disable=too-few-public-methods  # Reason: Utility
             case SpellEffectType.STATUS_EFFECT:
                 return await self._process_status_effect(spell, target, mastery_modifier)
             case SpellEffectType.STAT_MODIFY:
-                return await self._process_stat_modify(spell, target, mastery_modifier)
+                return await self._process_stat_modify(spell, target, caster_id, mastery_modifier)
             case SpellEffectType.LUCIDITY_ADJUST:
                 return await self._process_lucidity_adjust(spell, target, mastery_modifier)
             case SpellEffectType.CORRUPTION_ADJUST:
@@ -329,10 +335,13 @@ class SpellEffects:  # pylint: disable=too-few-public-methods  # Reason: Utility
         return cast(dict[str, object], await run_status_effect(self, spell, target, mastery_modifier))
 
     async def _process_stat_modify(
-        self, spell: Spell, target: TargetMatch, mastery_modifier: float
+        self, spell: Spell, target: TargetMatch, caster_id: uuid.UUID, mastery_modifier: float
     ) -> dict[str, object]:
         """Process stat modification effect (delegated to support module)."""
-        return cast(dict[str, object], await process_stat_modify_effect(self, spell, target, mastery_modifier))
+        return cast(
+            dict[str, object],
+            await process_stat_modify_effect(self, spell, target, mastery_modifier, caster_id=caster_id),
+        )
 
     async def _process_lucidity_adjust(
         self, spell: Spell, target: TargetMatch, mastery_modifier: float
@@ -395,8 +404,8 @@ class SpellEffects:  # pylint: disable=too-few-public-methods  # Reason: Utility
             # stats["corruption"] mutation. It clamps 0..100, logs the ledger row, and updates
             # the tier cache; a negative `adjust_amount` here is this spell effect type's own
             # existing bidirectional-adjustment design, unrelated to the `/cleanse` recovery rite.
-            persistence = cast(CorruptionPersistenceProtocol, self.player_service.persistence)
-            result = await CorruptionService(persistence).apply_corruption_adjustment(
+            persistence = cast(CorruptionPersistence, self.player_service.persistence)
+            result = await persistence.adjust_corruption(
                 target_id,
                 adjust_amount,
                 reason_code="spell_effect",

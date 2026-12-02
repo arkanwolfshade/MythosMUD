@@ -7,6 +7,7 @@ from __future__ import annotations
 import asyncio
 import uuid
 from collections.abc import Awaitable, Callable, Mapping
+from dataclasses import dataclass
 from typing import TYPE_CHECKING, Protocol, cast
 
 from fastapi import FastAPI
@@ -19,9 +20,11 @@ if TYPE_CHECKING:
     from ..events.event_types import PlayerDPDecayEvent
     from ..models.combat import CombatInstance
     from ..models.player import Player
+    from ..models.player_dp import DpChange
     from ..services.passive_lucidity_flux_service import PassiveLucidityFluxService
 
 __all__ = [
+    "EffectSecond",
     "_TickCombatService",
     "_TickConnectionManager",
     "_TickContainer",
@@ -38,6 +41,20 @@ __all__ = [
     "_online_player_ids",
     "_tick_online_players",
 ]
+
+
+@dataclass(frozen=True, slots=True)
+class EffectSecond:
+    """What one second of one effect did inside the player's unit of work.
+
+    ``effect`` is the effect as it stands now, or None once it has finished. ``applied`` says whether it had an impact.
+    ``after`` is what to run once the unit has committed (notifications, narration): nothing is sent for a second that
+    rolled back, and nothing is sent while the player's lock is held.
+    """
+
+    effect: dict[str, object] | None
+    applied: bool
+    after: tuple[Callable[[], Awaitable[None]], ...] = ()
 
 
 class _TickConnectionManager(Protocol):
@@ -63,14 +80,10 @@ class _TickMagicService(Protocol):
 
 class _TickDeathService(Protocol):
     async def handle_player_death(
-        self,
-        player_id: uuid.UUID,
-        death_location: str,
-        killer_info: Mapping[str, object] | None,
-        session: AsyncSession,
+        self, player_id: uuid.UUID, death_location: str, killer_info: Mapping[str, object] | None
     ) -> bool: ...
 
-    async def process_mortally_wounded_tick(self, player_id: uuid.UUID, session: AsyncSession) -> bool: ...
+    async def process_mortally_wounded_tick(self, player_id: uuid.UUID) -> DpChange | None: ...
 
     async def get_mortally_wounded_players(self, session: AsyncSession) -> list[Player]: ...
 
@@ -78,7 +91,7 @@ class _TickDeathService(Protocol):
 
 
 class _TickRespawnService(Protocol):
-    async def move_player_to_limbo(self, player_id: uuid.UUID, death_location: str, session: AsyncSession) -> bool: ...
+    async def move_player_to_limbo(self, player_id: uuid.UUID, death_location: str) -> bool: ...
 
 
 class _TickEventBus(Protocol):

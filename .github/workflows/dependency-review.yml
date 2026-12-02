@@ -39,7 +39,7 @@ jobs:
       # plus hosts the actions' code calls). See ci.yml's backend job for how the list works and what is implicit.
       # Component Detection downloads its binary from GitHub releases and resolves Python packages from PyPI.
       - name: Harden the runner (block all but allowed outbound calls)
-        uses: step-security/harden-runner@ccd8616d44fd3846e67624a50d5aad6d37bf2d25 # v2.22.1
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: block
           allowed-endpoints: >
@@ -153,7 +153,7 @@ jobs:
       # plus hosts the actions' code calls). See ci.yml's backend job for how the list works and what is implicit.
       # deps.dev and securityscorecards.dev are queried only when a PR changes dependencies (OpenSSF levels).
       - name: Harden the runner (block all but allowed outbound calls)
-        uses: step-security/harden-runner@ccd8616d44fd3846e67624a50d5aad6d37bf2d25 # v2.22.1
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: block
           allowed-endpoints: >
@@ -175,7 +175,7 @@ jobs:
       # Dependabot alert #162 dismissed as tolerable_risk; no compatible react-router-dom 8.x yet.
       - name: "Dependency Review"
         id: dependency_review
-        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           show-patched-versions: true
           comment-summary-in-pr: on-failure

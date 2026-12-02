@@ -1,13 +1,16 @@
 """Unit tests for container bundle modules."""
 
 import uuid
-from datetime import datetime
+from datetime import UTC, datetime, timedelta
+from types import SimpleNamespace
+from typing import cast
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
+from server.container import ApplicationContainer
 from server.container.bundles.chat import CHAT_ATTRS, ChatBundle
-from server.container.bundles.combat import COMBAT_ATTRS, CombatBundle, make_lucidity_adjuster
+from server.container.bundles.combat import COMBAT_ATTRS, CombatBundle, make_lucidity_adjuster, make_lucidity_reader
 from server.container.bundles.core import CORE_ATTRS, CoreBundle
 from server.container.bundles.game import GAME_ATTRS, GameBundle
 from server.container.bundles.magic import (
@@ -21,6 +24,10 @@ from server.container.bundles.npc import NPC_ATTRS, NPCBundle
 from server.container.bundles.realtime import REALTIME_ATTRS, RealtimeBundle
 from server.container.bundles.time import TIME_ATTRS, TimeBundle
 from server.container.main import _flatten_bundle
+from server.game.magic.spell_effects import SpellEffectsDeps
+from server.game.player_registry import LucidityData, PlayerRegistry
+from server.services.player_respawn_service import PlayerRespawnService
+from server.tests.fixtures.shared.player_registry import lucidity_registry
 
 
 def test_bundle_attr_constants() -> None:
@@ -47,6 +54,13 @@ def test_game_bundle_require_core_services_raises() -> None:
     container = MagicMock(config=None, persistence=MagicMock(), async_persistence=MagicMock(), database_manager=None)
     with pytest.raises(RuntimeError, match="Core services"):
         GameBundle._require_core_services(container)
+
+
+def test_game_bundle_refuses_a_quest_service_without_the_player_registry() -> None:
+    """Quest instances live in the registry (ADR-029 step 5a), so the quest service cannot be built before it."""
+    bundle = GameBundle()
+    with pytest.raises(RuntimeError, match="player registry must be built before the quest service"):
+        bundle._init_quest_service()  # pyright: ignore[reportPrivateUsage]  # pylint: disable=protected-access  # Reason: TEST_DOUBLE - unit-testing the bundle's private wiring step  # Appropriate because: this file tests each GameBundle wiring helper directly, and initialize() needs the whole app
 
 
 def test_time_bundle_resolve_hourly_holidays() -> None:
@@ -97,6 +111,16 @@ def test_game_bundle_builds_the_player_registry_from_config() -> None:
     assert settings.retry_base_seconds == 3.0
     assert registry._publish == bus.publish  # pyright: ignore[reportPrivateUsage]  # pylint: disable=protected-access  # Reason: TEST_DOUBLE - as above  # Appropriate because: the publisher is only held on the private field, and asserting it is the point
     assert "player_registry" in GAME_ATTRS
+
+    # ADR-029 step 4c-i: the item granter shares the registry and reads the item factory when it grants, because
+    # item services load their prototypes later in initialize().
+    granter = bundle.item_granter
+    assert granter is not None and granter.registry is registry
+    assert granter.item_factory() is None
+    factory = object()
+    bundle.item_factory = factory
+    assert granter.item_factory() is factory
+    assert "item_granter" in GAME_ATTRS
 
 
 def test_game_bundle_wire_helpers() -> None:
@@ -371,29 +395,27 @@ def test_magic_validate_prerequisites() -> None:
 
 
 @pytest.mark.asyncio
-async def test_lucidity_adjuster_applies_through_lucidity_service_with_the_registry() -> None:
-    """ADR-029 step 3a: persistence-layer lucidity changes use LucidityService with the catatonia registry, committed."""
-    observer = MagicMock()
-    commit = AsyncMock()
-    session = MagicMock()
-    session.commit = commit
-
-    async def sessions():
-        yield session
-
-    adjust = AsyncMock()
-    service = MagicMock()
-    service.apply_lucidity_adjustment = adjust
+async def test_lucidity_adjuster_applies_through_lucidity_service_on_the_player_registry() -> None:
+    """ADR-029 step 5b-i: persistence-layer lucidity changes go through LucidityService on the player registry."""
     player_id = uuid.uuid4()
-    with (
-        patch("server.database.get_async_session", sessions),
-        patch("server.services.lucidity_service.LucidityService", return_value=service) as service_cls,
-    ):
-        await make_lucidity_adjuster(observer)(player_id, -7, "spell_cast:x")
+    harness = lucidity_registry({player_id: LucidityData(50, "uneasy")})
+    observer = MagicMock()
 
-    assert service_cls.call_args.kwargs["catatonia_observer"] is observer
-    adjust.assert_awaited_once_with(player_id, -7, reason_code="spell_cast:x")
-    commit.assert_awaited_once()
+    with patch("server.services.lucidity_service.send_lucidity_change_event", new=AsyncMock()):
+        await make_lucidity_adjuster(harness.registry, observer)(player_id, -7, "spell_cast:x")
+
+    assert harness.lucidity(player_id).lcd == 43
+    _ = await harness.flush()
+    assert [row["reason_code"] for row in harness.ledger()] == ["spell_cast:x"]
+
+
+@pytest.mark.asyncio
+async def test_lucidity_reader_reads_the_player_registry_or_the_starting_value() -> None:
+    player_id = uuid.uuid4()
+    read = make_lucidity_reader(lucidity_registry({player_id: LucidityData(37, "fractured")}).registry)
+
+    assert await read(player_id) == 37
+    assert await read(uuid.uuid4()) == 100  # no such player
 
 
 def test_combat_bundle_validate_nats_prerequisites() -> None:
@@ -557,10 +579,11 @@ async def test_combat_bundle_initialize() -> None:
 
 
 @pytest.mark.asyncio
-async def test_combat_bundle_sanitarium_failover_no_db_manager() -> None:
+async def test_combat_bundle_sanitarium_failover_without_a_respawn_service_logs() -> None:
     bundle = CombatBundle()
-    container = MagicMock(database_manager=None)
-    await bundle._sanitarium_failover_callback(container, str(uuid.uuid4()), 0)
+    container = MagicMock(player_registry=None)
+    with patch("server.container.bundles.combat.sleep", AsyncMock()):
+        await bundle._sanitarium_failover_callback(container, str(uuid.uuid4()), 0)  # pyright: ignore[reportPrivateUsage]  # pylint: disable=protected-access  # Reason: TEST_DOUBLE - the failover is the bundle's private catatonia callback  # Appropriate because: it is only reachable through the catatonia observer, which needs the whole app
 
 
 @pytest.mark.asyncio
@@ -662,19 +685,53 @@ async def test_realtime_bundle_connect_nats_success() -> None:
 
 
 async def test_combat_bundle_sanitarium_failover_callback() -> None:
+    """The failover clears every hallucination timer (and only those), then moves the player to the sanitarium."""
+    player_id = uuid.uuid4()
+    later = datetime.now(UTC) + timedelta(minutes=5)
+    harness = lucidity_registry(
+        {player_id: None}, cooldowns={"hallucination_timer": later, "hallucination_x": later, "pray": later}
+    )
+    respawn = _FailoverRespawn()
+
+    await _run_failover(respawn, harness.registry, player_id)
+
+    cooldowns = harness.cooldowns(player_id)
+    assert cooldowns.expires_at("hallucination_timer") is None and cooldowns.expires_at("hallucination_x") is None
+    assert cooldowns.expires_at("pray") == later
+    assert respawn.moved == [str(player_id)]
+
+
+@pytest.mark.asyncio
+async def test_combat_bundle_sanitarium_failover_for_a_deleted_player_is_logged_not_raised() -> None:
+    respawn = _FailoverRespawn()
+
+    await _run_failover(respawn, lucidity_registry({}).registry, uuid.uuid4())
+
+    assert respawn.moved == []
+
+
+class _FailoverRespawn:
+    def __init__(self) -> None:
+        self.moved: list[str] = []
+
+    async def move_player_to_limbo(self, player_id: uuid.UUID, reason: str) -> bool:
+        _ = reason
+        self.moved.append(str(player_id))
+        return True
+
+    async def respawn_player_from_sanitarium(self, player_id: uuid.UUID) -> bool:
+        _ = player_id
+        return True
+
+
+async def _run_failover(respawn: _FailoverRespawn, registry: PlayerRegistry, player_id: uuid.UUID) -> None:
+    container = SimpleNamespace(player_registry=registry)  # registry units only: no database session (step 6a)
     bundle = CombatBundle()
-    bundle.player_respawn_service = AsyncMock()
-    container = MagicMock()
-    session = AsyncMock()
-    session_maker = MagicMock()
-    session_maker.__aenter__ = AsyncMock(return_value=session)
-    session_maker.__aexit__ = AsyncMock(return_value=None)
-    container.database_manager.get_session_maker.return_value = MagicMock(return_value=session_maker)
-    with patch("server.services.lucidity_service.LucidityService") as lucidity_cls:
-        lucidity_cls.return_value.clear_hallucination_timers = AsyncMock(return_value=0)
-        with patch("server.container.bundles.combat.sleep", AsyncMock()):
-            await bundle._sanitarium_failover_callback(container, str(uuid.uuid4()), -100)
-    bundle.player_respawn_service.move_player_to_limbo.assert_awaited_once()
+    bundle.player_respawn_service = cast(PlayerRespawnService, cast(object, respawn))
+    with patch("server.container.bundles.combat.sleep", AsyncMock()):
+        await bundle._sanitarium_failover_callback(  # pyright: ignore[reportPrivateUsage]  # pylint: disable=protected-access  # Reason: TEST_DOUBLE - the failover is the bundle's private catatonia callback  # Appropriate because: it is only reachable through the catatonia observer, which needs the whole app
+            cast(ApplicationContainer, cast(object, container)), str(player_id), -100
+        )
 
 
 @pytest.mark.asyncio
@@ -711,10 +768,15 @@ async def test_magic_bundle_create_registry_and_targeting() -> None:
             reg_cls.return_value.get_all_spell_ids.return_value = ["spell_a"]
             with patch("server.services.target_resolution_service.TargetResolutionService"):
                 with patch("server.game.magic.spell_targeting.SpellTargetingService"):
-                    with patch("server.game.magic.spell_effects.SpellEffects"):
+                    with patch("server.game.magic.spell_effects.SpellEffects") as effects_cls:
                         registry, player_repo = await _create_registry_and_targeting(bundle, container)
     assert registry is not None
     assert player_repo is not None
+    # ADR-029 step 4c-i: create-object spells give items through the container's item granter.
+    effects_call = cast(MagicMock, effects_cls).call_args
+    assert effects_call is not None
+    deps = cast(SpellEffectsDeps, effects_call.args[1])
+    assert deps.item_granter is cast(object, container.item_granter)
 
 
 def test_magic_create_learning_mp_regen_and_magic() -> None:
@@ -729,9 +791,14 @@ def test_magic_create_learning_mp_regen_and_magic() -> None:
     container.combat_service = MagicMock()
     with patch("server.game.magic.spell_learning_service.SpellLearningService"):
         with patch("server.game.magic.mp_regeneration_service.MPRegenerationService"):
-            with patch("server.game.magic.magic_service.MagicService"):
+            with patch("server.game.magic.magic_service.MagicService") as magic_cls:
                 _create_learning_mp_regen_and_magic(bundle, container, MagicMock())
     assert bundle.magic_service is not None
+    # ADR-029 step 4c-i: reagents are consumed through the player registry.
+    magic_call = cast(MagicMock, magic_cls).call_args
+    assert magic_call is not None
+    options = cast(dict[str, object], magic_call.args[4])
+    assert options["player_registry"] is cast(object, container.player_registry)
 
 
 @pytest.mark.asyncio
@@ -769,19 +836,16 @@ async def test_game_bundle_initialize_wiring() -> None:
                                                         with patch(
                                                             "server.persistence.repositories.quest_definition_repository.QuestDefinitionRepository"
                                                         ):
-                                                            with patch(
-                                                                "server.persistence.repositories.quest_instance_repository.QuestInstanceRepository"
+                                                            with patch.object(
+                                                                bundle,
+                                                                "_initialize_item_services",
+                                                                AsyncMock(),
                                                             ):
                                                                 with patch.object(
                                                                     bundle,
-                                                                    "_initialize_item_services",
-                                                                    AsyncMock(),
+                                                                    "_initialize_caching_services",
                                                                 ):
-                                                                    with patch.object(
-                                                                        bundle,
-                                                                        "_initialize_caching_services",
-                                                                    ):
-                                                                        await bundle.initialize(container)
+                                                                    await bundle.initialize(container)
     assert bundle.player_service is not None
     # #635: temporal services no longer exist on GameBundle at all
     assert not hasattr(bundle, "holiday_service")

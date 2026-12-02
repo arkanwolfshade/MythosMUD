@@ -10,7 +10,6 @@ Part of split from test_async_persistence.py to satisfy file-nloc limit.
 # Reason: this module unit-tests AsyncPersistenceLayer's delegation, which means stubbing its private _player_repo.
 
 import uuid
-from datetime import UTC, datetime
 from typing import Any
 from unittest.mock import AsyncMock, MagicMock, patch
 
@@ -32,8 +31,8 @@ def test_async_persistence_layer_init_skip_room_cache(mock_event_bus):
     assert layer._room_repo is not None
     assert layer._player_repo is not None
     assert layer._profession_repo is not None
-    assert layer._experience_repo is not None
-    assert layer._health_repo is not None
+    assert layer._stat_adjuster is None  # wired by the combat bundle
+    assert layer._health_service is None  # wired by the combat bundle
     assert layer._container_repo is not None
     assert layer._item_repo is not None
 
@@ -307,29 +306,6 @@ async def test_delete_player_delegates(async_persistence_layer):
 
     assert result is True
     async_persistence_layer._player_repo.delete_player.assert_awaited_once_with(player_id)
-
-
-@pytest.mark.asyncio
-async def test_update_player_last_active_delegates(async_persistence_layer):
-    """Test update_player_last_active delegates to PlayerRepository."""
-    player_id = uuid.uuid4()
-    last_active = datetime.now(UTC)
-    async_persistence_layer._player_repo.update_player_last_active = AsyncMock()
-
-    await async_persistence_layer.update_player_last_active(player_id, last_active)
-
-    async_persistence_layer._player_repo.update_player_last_active.assert_awaited_once_with(player_id, last_active)
-
-
-@pytest.mark.asyncio
-async def test_update_player_last_active_none(async_persistence_layer):
-    """Test update_player_last_active with None timestamp."""
-    player_id = uuid.uuid4()
-    async_persistence_layer._player_repo.update_player_last_active = AsyncMock()
-
-    await async_persistence_layer.update_player_last_active(player_id, None)
-
-    async_persistence_layer._player_repo.update_player_last_active.assert_awaited_once_with(player_id, None)
 
 
 @pytest.mark.asyncio
