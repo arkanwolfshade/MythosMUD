@@ -25,6 +25,9 @@ from sqlalchemy import text
 
 from .part import DbSession, Part, PartWrite
 
+# nosemgrep: python.sqlalchemy.security.audit.avoid-sqlalchemy-text.avoid-sqlalchemy-text
+FIND_PLAYER_ID_BY_NAME_SQL = text("SELECT get_player_id_by_name(:name) AS player_id")
+
 # Same columns PlayerRepository.get_player_by_id selects, so the aggregate starts from identical data.
 LOAD_PLAYER_SQL = text(
     """
@@ -123,6 +126,13 @@ class PlayerRowData:  # pylint: disable=too-many-instance-attributes  # Reason: 
             "changes": json.dumps({column: self.column_value(column) for column in changed_columns}),
             "stats_changes": json.dumps({key: self.stats.get(key) for key in changed_stats}, default=json_default),
         }
+
+
+async def fetch_player_id_by_name(session: DbSession, name: str) -> uuid.UUID | None:
+    """The id of the active (not deleted) character called ``name``, matched without regard to case, or None."""
+    row = (await session.execute(FIND_PLAYER_ID_BY_NAME_SQL, {"name": name})).mappings().first()
+    found = row.get("player_id") if row is not None else None
+    return uuid.UUID(str(found)) if found is not None else None
 
 
 async def fetch_player_row(session: DbSession, player_id: uuid.UUID) -> Mapping[str, object] | None:

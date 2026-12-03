@@ -41,7 +41,7 @@ from .player_exposure import PlayerExposurePart
 from .player_inventory import PlayerInventoryPart
 from .player_lucidity import LOAD_LUCIDITY_SQL, LucidityData, PlayerLucidityPart
 from .player_quests import LIST_QUEST_INSTANCES_SQL, PlayerQuestsPart
-from .player_row import PlayerRowData, PlayerRowPart, fetch_player_row
+from .player_row import PlayerRowData, PlayerRowPart, fetch_player_id_by_name, fetch_player_row
 
 logger = get_logger(__name__)
 
@@ -180,6 +180,16 @@ class PlayerRegistry:  # pylint: disable=too-many-instance-attributes  # Reason:
         if self._settings.idle_ttl_seconds <= 0:
             self._evict_now([player_id])
         return view
+
+    async def find_id_by_name(self, name: str) -> uuid.UUID | None:
+        """The id of the active (not deleted) character called ``name``, matched without regard to case, or None."""
+        async with self._session_factory() as session:
+            return await fetch_player_id_by_name(session, name)
+
+    async def get_by_name(self, name: str) -> PlayerView | None:
+        """The active character called ``name``, loaded first if needed, read-only; None if there is none."""
+        player_id = await self.find_id_by_name(name)
+        return await self.get(player_id) if player_id is not None else None
 
     def is_loaded(self, player_id: uuid.UUID) -> bool:
         """True if the player's aggregate is in memory."""

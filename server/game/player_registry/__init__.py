@@ -19,7 +19,7 @@ from .player_inventory import InventoryData, PlayerInventoryPart
 from .player_ledger import PlayerLedgerPart
 from .player_lucidity import LucidityData, PlayerLucidityPart
 from .player_quests import PlayerQuestsPart, QuestInstanceData
-from .player_row import PlayerRowData, PlayerRowPart, fetch_player_row
+from .player_row import PlayerRowData, PlayerRowPart, fetch_player_id_by_name, fetch_player_row
 from .registry import (
     AggregateLoader,
     LockOrderError,
@@ -66,6 +66,7 @@ __all__ = [
     "QuestInstanceData",
     "RegistrySettings",
     "SessionFactory",
+    "fetch_player_id_by_name",
     "fetch_player_row",
     "load_player_aggregate",
 ]
