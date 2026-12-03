@@ -1,6 +1,6 @@
 # ADR-029: Authoritative In-Memory Player Registry
 
-**Version 1.0.25** · MythosMUD · 2026-12-02
+**Version 1.0.26** · MythosMUD · 2026-12-03
 
 ---
 
@@ -435,9 +435,18 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
      (`_character_name_for_user`) is the first reader on it: it reads existence, deletion and ownership from the
      view's row, through `get_container_player_registry()`. A reader gets a `PlayerView` (`view.row.name`,
      `view.row.stats`) where it used to get an ORM `Player`.
-   - 9c to 9d: the other readers, by area: NPC combat integration (7 call sites, two files), then commands (54), game
-     (83) and the rest. Each slice deletes the legacy tests of the old read, with deletions only in the baselined
-     files, and replaces them with typed tests on the registry harness.
+   - 9c: NPC combat integration. `NPCCombatIntegration` takes the registry (the NPC bundle and the lifespan startup
+     pass it) and reads a `PlayerView` through one helper, `_player_view`, at all seven sites: whether a target is a
+     player, whether it is downed, its stats and name for the DP update and the NATS attack event, the killer's kill
+     effects, and combat stats. The helper converts the id first, so a malformed id is still a `ValueError`, and
+     refuses with a `RuntimeError` when the registry is not wired rather than reading around it; `calculate_damage`
+     needs no registry, so the one caller that only calls it passes none. The callers (`aggressive_mob_npc`,
+     `npc_base`) run outside a unit of work, and each read happens before or after the units the effects open, so no
+     read can raise `LockOrderError`. Eighteen legacy tests that mocked `get_player_by_id` are deleted, with deletions
+     only in the two baselined files, and typed tests on the registry harness replace them.
+   - 9d: the other readers, by area: commands (54 call sites), game (83) and the rest. Each slice deletes the legacy
+     tests of the old read, with deletions only in the baselined files, and replaces them with typed tests on the
+     registry harness.
    - 9e: privatise. The `get_player_*` loaders leave the persistence layer, the account character list stays as the
      summary read of section 3.1, the ORM `Player` leaves the runtime paths, and the lint rule extends to reads.
 
@@ -450,7 +459,7 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
 - The status-effect tick still asks the database which online players have an effect
   (`get_player_ids_with_effects`), and the DP checks still select candidates with SQL. Both could read the pinned
   aggregates instead; until then the effects query trails a lazy countdown by up to one sweep.
-- Step 9c to 9e: the readers that still take an ORM `Player` (67 files import it). A reader that runs inside a
+- Step 9d to 9e: the readers that still take an ORM `Player` (67 files import it). A reader that runs inside a
   registry unit of work cannot `get()` a player the unit does not hold (`LockOrderError`), so each slice has to check
   that its callers run outside one, or pass the held aggregate in.
 
@@ -464,6 +473,7 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
 | 1.0.1 | 2026-10-26 | §6: step 2 ships the machinery plus the `players`-row part; other parts land with their callers |
 | 1.0.2 | 2026-10-26 | §6: step 3 splits into 3a (lucidity) and 3b (effects). §7: K and N were set in step 2 (4 and 5); lucidity's drift was measured (2 of 4 dev characters disagreed) and resolved by backfilling missing `player_lucidity` rows from `stats.lucidity` |
 | 1.0.3 | 2026-10-27 | §6: step 3b splits into 3b-i (move to `player_effects`) and 3b-ii (drop `players.status_effects`). §7: no data migration was needed; the column held only short-lived tick state, which 3b-i stopped reading |
+| 1.0.26 | 2026-12-03 | §6: step 9c as shipped (NPC combat integration reads `PlayerView` through the registry at its seven sites); 9d names the remaining readers |
 | 1.0.25 | 2026-12-02 | §6: step 9b as shipped (`get_player_id_by_name`, `PlayerRegistry.find_id_by_name` and `get_by_name`, the HTTP command handler's character check on the registry); 9c to 9d named. §7: readers inside a unit of work |
 | 1.0.24 | 2026-12-02 | §6: step 9 is sliced (9a write gate, 9b to 9d readers, 9e privatise), and step 9a as shipped (the three uncalled writers removed; `lint_player_registry_writes.py`). §7: the reader design questions |
 | 1.0.23 | 2026-12-01 | §3.1: pinning reads the online roster; delete runs under the player's lock; the idle TTL is 60 s. §3.4: effect counters are lazy. §6: step 8d as shipped (the room repair and the quest e2e reset moved onto the registry; `update_player_current_room` removed). §7: SQL candidate queries and the uncalled player writers |

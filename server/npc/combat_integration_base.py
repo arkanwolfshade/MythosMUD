@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import uuid
 from abc import ABC, abstractmethod
-from typing import cast
+from typing import TYPE_CHECKING, cast
 
 from structlog.stdlib import BoundLogger
 
@@ -21,6 +21,9 @@ from ..game.mechanics import GameMechanicsService
 from ..realtime.login_grace_period import is_player_in_login_grace_period
 from ..structured_logging.enhanced_logging_config import get_logger
 from .combat_integration_protocols import NpcCombatServiceProtocol
+
+if TYPE_CHECKING:
+    from ..game.player_registry import PlayerRegistry, PlayerView
 
 logger: BoundLogger = get_logger(__name__)
 
@@ -64,10 +67,14 @@ class NPCCombatIntegrationBase(ABC):
 
     event_bus: EventBus
     _persistence: AsyncPersistenceLayer
+    _player_registry: PlayerRegistry | None
     _game_mechanics: GameMechanicsService
 
     def __init__(
-        self, event_bus: EventBus | None = None, async_persistence: AsyncPersistenceLayer | None = None
+        self,
+        event_bus: EventBus | None = None,
+        async_persistence: AsyncPersistenceLayer | None = None,
+        player_registry: PlayerRegistry | None = None,
     ) -> None:
         """
         Initialize the NPC combat integration.
@@ -76,11 +83,14 @@ class NPCCombatIntegrationBase(ABC):
             event_bus: Optional EventBus instance. If None, will get the global
                 instance.
             async_persistence: Async persistence layer instance (required)
+            player_registry: The player registry that players are read through (ADR-029). Optional only for
+                callers that never read a player, such as ``calculate_damage``; a read without it raises.
         """
         if async_persistence is None:
             raise ValueError("async_persistence is required for NPCCombatIntegration")
         self.event_bus = event_bus or EventBus()
         self._persistence = async_persistence
+        self._player_registry = player_registry
         self._game_mechanics = GameMechanicsService(async_persistence)
         logger.debug("NPC combat integration initialized")
 
@@ -150,9 +160,8 @@ class NPCCombatIntegrationBase(ABC):
             bool: True if effects were applied successfully
         """
         try:
-            target_id_uuid = self._convert_target_id_to_uuid(target_id)
-            player = await self._persistence.get_player_by_id(target_id_uuid)
-            if player:
+            player = await self._player_view(target_id)
+            if player is not None:
                 return await self._apply_player_combat_effects(target_id, damage, damage_type)
             # If not a player, assume it's an NPC
             logger.debug("Target is not a player, assuming NPC", target_id=target_id)
@@ -169,6 +178,18 @@ class NPCCombatIntegrationBase(ABC):
     def _convert_target_id_to_uuid(self, target_id: str | uuid.UUID) -> uuid.UUID:
         """Convert target_id to UUID, accepting either string or UUID input."""
         return target_id if isinstance(target_id, uuid.UUID) else uuid.UUID(target_id)
+
+    async def _player_view(self, target_id: str | uuid.UUID) -> PlayerView | None:
+        """The player behind ``target_id`` from the player registry, or None if it is not a player (an NPC).
+
+        Call this outside a registry unit of work: it loads the player if needed, which a unit that does not hold
+        the player cannot do (``LockOrderError``).
+        """
+        player_id = self._convert_target_id_to_uuid(target_id)  # a malformed id is a ValueError, as it always was
+        if self._player_registry is None:
+            # Wiring is missing: never fall back to reading the database around the registry.
+            raise RuntimeError("Player registry not wired; cannot read the player")
+        return await self._player_registry.get(player_id)
 
     async def _apply_player_combat_effects(self, target_id: str, damage: int, damage_type: str) -> bool:
         """Apply combat effects to a player."""
@@ -421,12 +442,12 @@ class NPCCombatIntegrationBase(ABC):
         player is healed above 0. Anything that is not a loadable player is treated as attackable.
         """
         try:
-            player = await self._persistence.get_player_by_id(uuid.UUID(target_id))
+            player = await self._player_view(target_id)
         except ValueError, TypeError, AttributeError:
             return False
-        if not player:
+        if player is None:
             return False
-        current_dp = player.get_stats().get("current_dp")
+        current_dp = player.row.stats.get("current_dp")
         return isinstance(current_dp, int) and current_dp <= 0
 
     async def _is_target_in_login_grace_period(self, target_id: str) -> bool:
@@ -455,13 +476,9 @@ class NPCCombatIntegrationBase(ABC):
 
     async def _get_target_stats(self, target_id: str) -> dict[str, object]:
         """Get target stats from player or use defaults."""
-        target_id_uuid = uuid.UUID(target_id)
-        player = await self._persistence.get_player_by_id(target_id_uuid)
-        if player:
-            # player.stats is already a mapping of stat keys to primitive values
-            stats = player.get_stats() if hasattr(player, "get_stats") else player.stats
-            result: dict[str, object] = stats  # stats is already dict-like; normalize to dict[str, object]
-            return result
+        player = await self._player_view(target_id)
+        if player is not None:
+            return dict(player.row.stats)
         # For NPC vs NPC combat, we'd need the target NPC stats
         # This is a limitation of the current design
         return {"constitution": 50}  # Default stats

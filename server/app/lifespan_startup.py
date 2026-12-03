@@ -165,7 +165,11 @@ def _create_npc_services_on_app(app: FastAPI, container: ApplicationContainer) -
     from ..npc.combat_integration import NPCCombatIntegration
 
     combat_integration = (
-        NPCCombatIntegration(event_bus=container.event_bus, async_persistence=container.async_persistence)
+        NPCCombatIntegration(
+            event_bus=container.event_bus,
+            async_persistence=container.async_persistence,
+            player_registry=container.player_registry,
+        )
         if container.async_persistence
         else None
     )
