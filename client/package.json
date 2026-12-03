@@ -63,7 +63,7 @@
     "happy-dom": "^21.0.4",
     "jsdom": "^31.0.1",
     "knip": "^6.43.0",
-    "markdownlint-cli": "^0.50.0",
+    "markdownlint-cli": "^0.50.1",
     "patch-package": "^8.0.1",
     "postcss": "^8.5.32",
     "prettier": "^3.9.10",
