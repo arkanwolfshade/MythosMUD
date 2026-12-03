@@ -12,6 +12,7 @@ from .command_results import command_error
 
 # Import go command handler
 from .go_command import handle_go_command
+from .inventory_command_helpers import player_registry
 
 # Import look command handler
 from .look_command import handle_look_command
@@ -20,7 +21,7 @@ from .look_command import handle_look_command
 async def handle_explore_command(
     command_data: dict[str, Any],
     current_user: dict[str, Any],
-    request: Any,
+    _request: object,
     _alias_storage: AliasStorage | None,
     player_name: str,
 ) -> dict[str, str]:
@@ -30,15 +31,8 @@ async def handle_explore_command(
     This lightweight implementation keeps parity with existing unit tests and
     avoids side effects while broader exploration features live elsewhere.
     """
-    app = getattr(request, "app", None) if request else None
-    state = getattr(app, "state", None) if app else None
-    persistence = getattr(state, "persistence", None) if state else None
-
-    if not persistence or not hasattr(persistence, "get_player_by_name"):
-        return {"result": "Exploration is not available at this time."}
-
     target_name = command_data.get("name") or player_name or current_user.get("name")
-    player = await persistence.get_player_by_name(target_name)
+    player = await player_registry().get_by_name(str(target_name))
 
     if player is None:
         return command_error("Player not found for exploration.")

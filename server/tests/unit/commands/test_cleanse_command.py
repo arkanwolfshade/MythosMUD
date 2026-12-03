@@ -1,116 +1,91 @@
-"""Unit tests for the cleanse command handler (#804)."""
+"""Unit tests for the cleanse command handler (#804).
 
-# pyright: reportAny=false
-# TEST_MOCK: MagicMock's dynamic attribute chains (request.app.state.container.*) resolve to Any
-# throughout this file, mirroring test_lucidity_recovery_commands.py's identical, already-
-# baselined pattern for the same request/app/state/container shape -- this file is new, so it has
-# no baseline entry of its own for the same, otherwise-unavoidable mock-typing noise.
+The command finds the character through the player registry and runs the rite as a corruption service call
+(ADR-029 steps 5c and 9d-1a), so these tests run it on the registry harness and stand in only for the rite itself.
+"""
+
+from __future__ import annotations
 
 import uuid
 from datetime import UTC, datetime, timedelta
-from unittest.mock import AsyncMock, MagicMock, patch
+from types import SimpleNamespace
+from unittest.mock import patch
 
 import pytest
 
 from server.commands.cleanse_command import handle_cleanse_command
 from server.services.corruption_service import CorruptionActionOnCooldownError
+from server.tests.fixtures.shared.player_registry import LucidityHarness, lucidity_registry
+
+USER: dict[str, object] = {"username": "TestPlayer"}
 
 
-@pytest.fixture
-def mock_request() -> MagicMock:
-    """Create a mock request with app state and container."""
-    request = MagicMock()
-    request.app = MagicMock()
-    request.app.state = MagicMock()
-    request.app.state.container = MagicMock()
-    return request
+class _Rite:
+    """Stands in for CorruptionService: what the rite does, and when it may be tried again."""
+
+    def __init__(self, *, on_cooldown_until: datetime | None = None, on_cooldown: bool = False) -> None:
+        self.on_cooldown: bool = on_cooldown
+        self.until: datetime | None = on_cooldown_until
+        self.asked: list[tuple[uuid.UUID, str, str | None]] = []
+
+    async def perform_recovery_action(
+        self, player_id: uuid.UUID, *, action_code: str, location_id: str | None
+    ) -> SimpleNamespace:
+        self.asked.append((player_id, action_code, location_id))
+        if self.on_cooldown:
+            raise CorruptionActionOnCooldownError
+        return SimpleNamespace(delta=-8, new_value=12)
+
+    async def get_cooldown_expiry(self, player_id: uuid.UUID, action_code: str) -> datetime | None:
+        _ = (player_id, action_code)
+        return self.until
 
 
-@pytest.fixture
-def mock_persistence() -> AsyncMock:
-    return AsyncMock()
+def _character() -> tuple[uuid.UUID, LucidityHarness]:
+    """A registry with one character, whom the name lookup resolves to."""
+    player_id = uuid.uuid4()
+    harness = lucidity_registry({player_id: None}, row={"name": "TestPlayer", "current_room_id": "test_room"})
+    harness.db.row = {"player_id": str(player_id)}
+    return player_id, harness
 
 
-@pytest.fixture
-def mock_player() -> MagicMock:
-    player = MagicMock()
-    player.player_id = uuid.uuid4()
-    player.current_room_id = "test_room"
-    return player
-
-
-@pytest.mark.asyncio
-async def test_handle_cleanse_command_no_persistence(mock_request: MagicMock) -> None:
-    mock_request.app.state.container.async_persistence = None
-    mock_request.app.state.persistence = None
-
-    result = await handle_cleanse_command({}, {"username": "TestPlayer"}, mock_request, None, "TestPlayer")
-
-    assert "ley lines are inaccessible" in result["result"]
-
-
-@pytest.mark.asyncio
-async def test_handle_cleanse_command_player_not_found(mock_request: MagicMock, mock_persistence: AsyncMock) -> None:
-    mock_persistence.get_player_by_name = AsyncMock(return_value=None)
-    mock_request.app.state.container.async_persistence = mock_persistence
-
-    result = await handle_cleanse_command({}, {"username": "TestPlayer"}, mock_request, None, "TestPlayer")
-
-    assert "identity wavers" in result["result"]
-
-
-@pytest.mark.asyncio
-async def test_handle_cleanse_command_success(
-    mock_request: MagicMock, mock_persistence: AsyncMock, mock_player: MagicMock
-) -> None:
-    mock_persistence.get_player_by_name = AsyncMock(return_value=mock_player)
-    mock_request.app.state.container.async_persistence = mock_persistence
-
-    mock_result = MagicMock(delta=-8, new_value=12)
-    with patch("server.commands.cleanse_command.CorruptionService") as mock_service_class:
-        mock_service = AsyncMock()
-        mock_service_class.return_value = mock_service
-        mock_service.perform_recovery_action = AsyncMock(return_value=mock_result)
-
-        result = await handle_cleanse_command({}, {"username": "TestPlayer"}, mock_request, None, "TestPlayer")
-
-    assert "cleansing rite" in result["result"]
-    assert "8" in result["result"]
-    assert "12/100" in result["result"]
+async def _cleanse(harness: LucidityHarness, rite: _Rite) -> str:
+    with (
+        patch("server.commands.cleanse_command.player_registry", return_value=harness.registry),
+        patch("server.commands.cleanse_command.CorruptionService", return_value=rite),
+    ):
+        result = await handle_cleanse_command({}, USER, None, None, "TestPlayer")
+    return result["result"]
 
 
 @pytest.mark.asyncio
-async def test_handle_cleanse_command_cooldown(
-    mock_request: MagicMock, mock_persistence: AsyncMock, mock_player: MagicMock
-) -> None:
-    mock_persistence.get_player_by_name = AsyncMock(return_value=mock_player)
-    mock_request.app.state.container.async_persistence = mock_persistence
+async def test_a_name_the_registry_does_not_know_gets_the_identity_message() -> None:
+    harness = lucidity_registry({})  # the name lookup finds no row
 
-    mock_cooldown_expiry = datetime.now(UTC) + timedelta(hours=3)
-    with patch("server.commands.cleanse_command.CorruptionService") as mock_service_class:
-        mock_service = AsyncMock()
-        mock_service_class.return_value = mock_service
-        mock_service.perform_recovery_action = AsyncMock(side_effect=CorruptionActionOnCooldownError())
-        mock_service.get_cooldown_expiry = AsyncMock(return_value=mock_cooldown_expiry)
-
-        result = await handle_cleanse_command({}, {"username": "TestPlayer"}, mock_request, None, "TestPlayer")
-
-    assert "lingers in your blood" in result["result"]
+    assert "identity wavers" in await _cleanse(harness, _Rite())
 
 
 @pytest.mark.asyncio
-async def test_handle_cleanse_command_cooldown_no_expiry(
-    mock_request: MagicMock, mock_persistence: AsyncMock, mock_player: MagicMock
-) -> None:
-    mock_persistence.get_player_by_name = AsyncMock(return_value=mock_player)
-    mock_request.app.state.container.async_persistence = mock_persistence
+async def test_the_rite_runs_for_the_character_in_their_room_and_reports_the_change() -> None:
+    player_id, harness = _character()
+    rite = _Rite()
 
-    with patch("server.commands.cleanse_command.CorruptionService") as mock_service_class:
-        mock_service = AsyncMock()
-        mock_service_class.return_value = mock_service
-        mock_service.perform_recovery_action = AsyncMock(side_effect=CorruptionActionOnCooldownError())
-        mock_service.get_cooldown_expiry = AsyncMock(return_value=None)
+    text = await _cleanse(harness, rite)
 
-        result = await handle_cleanse_command({}, {"username": "TestPlayer"}, mock_request, None, "TestPlayer")
+    assert rite.asked == [(player_id, "cleanse", "test_room")]
+    assert "cleansing rite" in text and "8" in text and "12/100" in text
 
-    assert "residue has not yet faded" in result["result"]
+
+@pytest.mark.asyncio
+async def test_a_rite_on_cooldown_says_how_long_to_wait() -> None:
+    _player_id, harness = _character()
+    rite = _Rite(on_cooldown=True, on_cooldown_until=datetime.now(UTC) + timedelta(hours=3))
+
+    assert "lingers in your blood" in await _cleanse(harness, rite)
+
+
+@pytest.mark.asyncio
+async def test_a_rite_on_cooldown_with_no_expiry_asks_for_patience() -> None:
+    _player_id, harness = _character()
+
+    assert "residue has not yet faded" in await _cleanse(harness, _Rite(on_cooldown=True))

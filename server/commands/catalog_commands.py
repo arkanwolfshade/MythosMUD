@@ -20,30 +20,16 @@ from ..structured_logging.enhanced_logging_config import get_logger
 from ..utils.command_parser import get_username_from_user
 from ..utils.int_coercion import coerce_int
 from .command_results import command_error
+from .inventory_command_helpers import player_registry
 
 logger = get_logger(__name__)
 
 _FILTER_KEYS = frozenset({"page", "type", "namespace", "search", "page_size"})
 
 
-class _CatalogPlayer(Protocol):  # pylint: disable=too-few-public-methods  # Reason: Protocol stub
-    """Player fields used for admin projection checks."""
-
-    is_admin: bool
-
-
-class _CatalogPersistence(Protocol):  # pylint: disable=too-few-public-methods  # Reason: Protocol stub
-    """Async persistence surface for admin lookup."""
-
-    async def get_player_by_name(self, name: str) -> _CatalogPlayer | None:
-        """Look up a player by character name."""
-        ...  # pylint: disable=unnecessary-ellipsis  # Reason: Protocol stub body for basedpyright
-
-
 class _CatalogContainer(Protocol):  # pylint: disable=too-few-public-methods  # Reason: Protocol stub
     """Container fields used by /catalog."""
 
-    async_persistence: _CatalogPersistence | None
     item_catalog_service: ItemCatalogService | None
 
 
@@ -210,18 +196,13 @@ async def resolve_is_admin(
     player_name: str,
 ) -> bool:
     """True when the active character has admin privileges."""
-    catalog_request = _as_catalog_request(request)
-    if catalog_request is not None:
-        container = catalog_request.app.state.container
-        persistence = container.async_persistence if container is not None else None
-        if persistence is not None:
-            try:
-                username = get_username_from_user(current_user)
-                player = await persistence.get_player_by_name(username)
-                if player is not None and bool(player.is_admin):
-                    return True
-            except Exception as e:  # pylint: disable=broad-except
-                logger.warning("Catalog admin check failed", player=player_name, error=str(e))
+    if _as_catalog_request(request) is not None:
+        try:
+            player = await player_registry().get_by_name(get_username_from_user(current_user))
+            if player is not None and player.row.is_admin:
+                return True
+        except Exception as e:  # pylint: disable=broad-except
+            logger.warning("Catalog admin check failed", player=player_name, error=str(e))
     return _user_flag_true(current_user, "is_admin") or _user_flag_true(current_user, "is_superuser")
 
 
