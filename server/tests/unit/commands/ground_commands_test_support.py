@@ -1,17 +1,22 @@
-"""Typed fakes for the /ground tests (#713): recording notifier, persistence, lucidity service.
+"""Typed fakes for the /ground tests (#713): recording notifier, named characters, lucidity service.
 
 Small hand-written fakes with real methods, shared by `test_ground_channel.py` and
-`test_rescue_commands.py`, so the tests read real attributes instead of chains of MagicMock.
+`test_ground_command_registry.py`, so the tests read real attributes instead of chains of MagicMock.
 """
 
 from __future__ import annotations
 
 import uuid
+from collections.abc import AsyncGenerator, Mapping
+from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 from types import SimpleNamespace
 
 from server.commands.ground_channel import GroundChannel
+from server.game.player_registry import DbSession, PlayerAggregate, PlayerRegistry
+from server.game.player_registry.player_row import FIND_PLAYER_ID_BY_NAME_SQL
 from server.services.lucidity_helpers import PlayerGoneError
+from server.tests.fixtures.shared.player_registry import aggregate, raw_row
 
 
 @dataclass
@@ -64,23 +69,69 @@ class FakeConnectionManager:
         self.resting_players: dict[uuid.UUID, object] = {}
 
 
-@dataclass
-class FakePlayer:
-    """A player as `ground` reads it."""
+class _Rows:
+    def __init__(self, row: Mapping[str, object] | None) -> None:
+        self._row: Mapping[str, object] | None = row
 
-    player_id: uuid.UUID
-    current_room_id: str | None
+    def first(self) -> Mapping[str, object] | None:
+        """The one row, or None."""
+        return self._row
+
+    def all(self) -> list[Mapping[str, object]]:
+        """Every row."""
+        return [self._row] if self._row is not None else []
 
 
-class FakePersistence:
-    """Persistence stand-in serving players by name."""
+class _Result:
+    def __init__(self, row: Mapping[str, object] | None) -> None:
+        self._row: Mapping[str, object] | None = row
 
-    def __init__(self, players: dict[str, FakePlayer]) -> None:
-        self.players: dict[str, FakePlayer] = players
+    def mappings(self) -> _Rows:
+        """The result as mappings."""
+        return _Rows(self._row)
 
-    async def get_player_by_name(self, name: str) -> FakePlayer | None:
-        """Look a player up by name."""
-        return self.players.get(name)
+
+class _Session:
+    """Answers only the name lookup, with the id of the named character."""
+
+    def __init__(self, ids: Mapping[str, uuid.UUID]) -> None:
+        self._ids: Mapping[str, uuid.UUID] = ids
+
+    async def execute(self, statement: object, params: Mapping[str, object] | None = None) -> _Result:
+        """Resolve a character name; any other statement is a test error."""
+        assert statement is FIND_PLAYER_ID_BY_NAME_SQL, statement
+        found = self._ids.get(str((params or {}).get("name")))
+        return _Result({"player_id": str(found)} if found is not None else None)
+
+    async def commit(self) -> None:
+        """Nothing is written in these tests."""
+
+    async def rollback(self) -> None:
+        """Nothing is written in these tests."""
+
+
+class NamedCharacters:
+    """A player registry over named characters in rooms; the name lookup resolves each name to its id."""
+
+    def __init__(self, rooms: Mapping[str, str]) -> None:
+        self.ids: dict[str, uuid.UUID] = {name: uuid.uuid4() for name in rooms}
+        self._rooms: dict[str, str] = dict(rooms)
+        self.registry: PlayerRegistry = PlayerRegistry(self._open, loader=self._load)
+
+    @asynccontextmanager
+    async def _open(self) -> AsyncGenerator[DbSession]:
+        yield _Session(self.ids)
+
+    async def _load(self, _session: DbSession, player_id: uuid.UUID) -> PlayerAggregate | None:
+        for name, known_id in self.ids.items():
+            if known_id == player_id:
+                return aggregate(raw_row(known_id, name=name, current_room_id=self._rooms[name]))
+        return None
+
+    async def move(self, name: str, room_id: str) -> None:
+        """Move a character, as a registry unit would."""
+        async with self.registry.mutate(self.ids[name]) as player:  # pylint: disable=contextmanager-generator-missing-cleanup  # Reason: @asynccontextmanager always drives this generator to completion; pylint cannot see through the wrapper
+            player.row.set_current_room_id(room_id)
 
 
 @dataclass(frozen=True)
@@ -121,9 +172,7 @@ class FakeLucidityService:
         return FakeAdjustmentResult(new_lcd=1)
 
 
-def ground_request(persistence: FakePersistence, manager: FakeConnectionManager) -> SimpleNamespace:
+def ground_request(manager: FakeConnectionManager) -> SimpleNamespace:
     """A request whose app.state carries the services `handle_ground_command` resolves."""
-    state = SimpleNamespace(
-        persistence=persistence, catatonia_registry=None, container=None, connection_manager=manager
-    )
+    state = SimpleNamespace(catatonia_registry=None, container=None, connection_manager=manager)
     return SimpleNamespace(app=SimpleNamespace(state=state))
