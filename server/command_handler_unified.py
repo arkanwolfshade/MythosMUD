@@ -37,7 +37,8 @@ from .command_handler.command_guards import (
 )
 from .commands.command_service import CommandService
 from .constants.message_category import MessageCategory
-from .container.async_persistence_access import get_container_async_persistence
+from .container.async_persistence_access import get_container_player_registry
+from .game.player_registry import PlayerRegistry
 from .help.help_content import get_help_content as get_help_content_new
 from .middleware.command_rate_limiter import command_rate_limiter
 from .models.alias import Alias
@@ -374,18 +375,18 @@ async def _process_alias_expansion(  # pylint: disable=too-many-arguments,too-ma
     )
 
 
-async def _character_name_for_user(character_id: str, user: User) -> str:
+async def _character_name_for_user(character_id: str, user: User, registry: PlayerRegistry) -> str:
     """Name of `character_id`, which must be a live character owned by `user` (as the WebSocket path enforces)."""
     try:
         character_uuid = uuid.UUID(character_id)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail="Invalid character_id") from exc
-    player = await get_container_async_persistence().get_player_by_id(character_uuid)
-    if player is None or player.is_deleted:
+    player = await registry.get(character_uuid)
+    if player is None or player.row.is_deleted:
         raise HTTPException(status_code=404, detail="Character not found")
-    if str(player.user_id) != str(user.id):
+    if str(player.row.user_id) != str(user.id):
         raise HTTPException(status_code=403, detail="Character does not belong to user")
-    return str(player.name)
+    return player.row.name
 
 
 # HTTP API endpoint
@@ -403,7 +404,7 @@ async def handle_command(
         raise HTTPException(status_code=401, detail="Authentication required")
 
     if req.character_id:
-        player_name = await _character_name_for_user(req.character_id, current_user)
+        player_name = await _character_name_for_user(req.character_id, current_user, get_container_player_registry())
     else:
         player_name = get_username_from_user(current_user)
     logger.info(

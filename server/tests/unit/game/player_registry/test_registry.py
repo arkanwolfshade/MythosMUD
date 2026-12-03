@@ -18,6 +18,7 @@ from server.game.player_registry import (
     PlayerRegistry,
     RegistrySettings,
 )
+from server.game.player_registry.player_row import FIND_PLAYER_ID_BY_NAME_SQL
 from server.schemas.shared import InventorySchemaValidationError
 
 from .fakes import FakeDatabase, FakeLoader, raw_row
@@ -682,3 +683,36 @@ async def test_a_failed_flush_stops_the_delete_and_keeps_the_pending_change() ->
             pytest.fail("the delete must not run")
 
     assert await registry.flush_dirty() == 1  # still dirty, so a later flush writes it
+
+
+# ---- lookup by name ----
+
+
+async def test_a_name_is_resolved_by_the_database_without_regard_to_case() -> None:
+    pid = uuid.uuid4()
+    db = FakeDatabase(row={"player_id": str(pid)})
+    registry, _db, _events, _clock = _registry({pid: raw_row(pid)}, db)
+
+    assert await registry.find_id_by_name("seeker") == pid
+    assert db.statements == [FIND_PLAYER_ID_BY_NAME_SQL]
+    assert db.executed == [{"name": "seeker"}]
+
+
+@pytest.mark.parametrize("row", [None, {"player_id": None}])
+async def test_a_name_nobody_has_resolves_to_nothing(row: Mapping[str, object] | None) -> None:
+    registry, _db, _events, _clock = _registry({}, FakeDatabase(row=row))
+
+    assert await registry.find_id_by_name("Nobody") is None
+    assert await registry.get_by_name("Nobody") is None
+
+
+async def test_get_by_name_loads_the_player_the_name_resolves_to() -> None:
+    pid = uuid.uuid4()
+    registry, _db, _events, _clock = _registry(
+        {pid: raw_row(pid, name="Seeker")}, FakeDatabase(row={"player_id": str(pid)})
+    )
+
+    view = await registry.get_by_name("Seeker")
+
+    assert view is not None and view.row.name == "Seeker"
+    assert registry.is_loaded(pid)  # the idle TTL keeps it

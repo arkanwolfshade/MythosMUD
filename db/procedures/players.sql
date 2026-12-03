@@ -76,6 +76,21 @@ BEGIN
 END;
 $$;
 
+-- get_player_id_by_name: the id of the active character called p_name (case-insensitive, excludes deleted), or NULL.
+-- The player registry resolves a name with this, then loads the player by id (ADR-029 step 9b).
+CREATE OR REPLACE FUNCTION :schema_name.get_player_id_by_name(p_name TEXT)
+RETURNS uuid
+LANGUAGE plpgsql
+STABLE
+AS $$
+DECLARE
+    v_player_id uuid;
+BEGIN
+    SELECT p.player_id INTO v_player_id FROM players p WHERE LOWER(p.name) = LOWER(p_name) AND p.is_deleted = false;
+    RETURN v_player_id;
+END;
+$$;
+
 -- get_player_by_name: fetch active player by name (case-insensitive, excludes deleted)
 CREATE OR REPLACE FUNCTION :schema_name.get_player_by_name(p_name TEXT)
 RETURNS TABLE (
