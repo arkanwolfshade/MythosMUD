@@ -1,6 +1,6 @@
 # ADR-029: Authoritative In-Memory Player Registry
 
-**Version 1.0.27** · MythosMUD · 2026-12-03
+**Version 1.0.28** · MythosMUD · 2026-12-03
 
 ---
 
@@ -452,6 +452,13 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
        protocol stubs and its "no persistence" branch, which existed only to fetch the player; a missing registry is
        now a startup error like in the other registry commands. The skills command's `_resolve_user_id` falls back
        to the character's own account id from `row.user_id`.
+     - 9d-1b: the follow commands (`/follow`, `/unfollow`, `/following`) and the `/ground` ritual. A view's
+       `player_id` is a `UUID` where the ORM `Player`'s was a string, and the follow service keys on strings, so the
+       follow commands pass `str(player.player_id)`. The ground ritual drops its persistence protocol and its "no
+       persistence" branch, and reads rescuer and target through the registry both when it starts and when the
+       channel elapses, so a target who has moved on is still caught. A registry row always has a room, so the
+       "rescuer has no room" case no longer exists. The goto, teleport and admin-teleport helpers go through
+       `PlayerService` and the admin permission check, and are the next group (9d-1c).
    - 9e: privatise. The `get_player_*` loaders leave the persistence layer, the account character list stays as the
      summary read of section 3.1, the ORM `Player` leaves the runtime paths, and the lint rule extends to reads.
 
@@ -478,6 +485,7 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
 | 1.0.1 | 2026-10-26 | §6: step 2 ships the machinery plus the `players`-row part; other parts land with their callers |
 | 1.0.2 | 2026-10-26 | §6: step 3 splits into 3a (lucidity) and 3b (effects). §7: K and N were set in step 2 (4 and 5); lucidity's drift was measured (2 of 4 dev characters disagreed) and resolved by backfilling missing `player_lucidity` rows from `stats.lucidity` |
 | 1.0.3 | 2026-10-27 | §6: step 3b splits into 3b-i (move to `player_effects`) and 3b-ii (drop `players.status_effects`). §7: no data migration was needed; the column held only short-lived tick state, which 3b-i stopped reading |
+| 1.0.28 | 2026-12-03 | §6: step 9d-1b as shipped (the follow commands and the ground ritual read players through the registry); 9d-1c named |
 | 1.0.27 | 2026-12-03 | §6: step 9d-1a as shipped (cleanse, skills, catalog admin check and explore read the player through the registry) |
 | 1.0.26 | 2026-12-03 | §6: step 9c as shipped (NPC combat integration reads `PlayerView` through the registry at its seven sites); 9d names the remaining readers |
 | 1.0.25 | 2026-12-02 | §6: step 9b as shipped (`get_player_id_by_name`, `PlayerRegistry.find_id_by_name` and `get_by_name`, the HTTP command handler's character check on the registry); 9c to 9d named. §7: readers inside a unit of work |

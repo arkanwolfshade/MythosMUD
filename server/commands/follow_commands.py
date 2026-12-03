@@ -15,6 +15,7 @@ from ..services.target_resolution_service import TargetResolutionService
 from ..structured_logging.enhanced_logging_config import get_logger
 from ..utils.command_parser import get_username_from_user
 from .command_results import command_error
+from .inventory_command_helpers import player_registry
 
 logger = get_logger(__name__)
 
@@ -38,16 +39,11 @@ async def _load_follow_context(
         return {"result": "Follow is not available."}
 
     username = get_username_from_user(current_user)
-    player = await async_persistence.get_player_by_name(username)
-    if not player:
+    player = await player_registry().get_by_name(username)
+    if player is None:
         return {"result": "You are not in the game."}
 
-    requestor_id = getattr(player, "player_id", None)
-    if not requestor_id:
-        return {"result": "Unable to identify you."}
-
-    requestor_name = getattr(player, "name", username) or username
-    return async_persistence, player, requestor_id, requestor_name
+    return async_persistence, player, str(player.player_id), player.row.name or username
 
 
 async def _resolve_follow_target(
@@ -115,18 +111,11 @@ async def handle_unfollow_command(
     if not container or not getattr(container, "follow_service", None):
         return {"result": "Follow is not available."}
 
-    username = get_username_from_user(current_user)
-    async_persistence = getattr(container, "async_persistence", None)
-    if not async_persistence:
-        return {"result": "Unable to identify you."}
-    player = await async_persistence.get_player_by_name(username)
-    if not player:
+    player = await player_registry().get_by_name(get_username_from_user(current_user))
+    if player is None:
         return {"result": "You are not in the game."}
-    player_id = getattr(player, "player_id", None)
-    if not player_id:
-        return {"result": "Unable to identify you."}
 
-    result = container.follow_service.unfollow(player_id)
+    result = container.follow_service.unfollow(str(player.player_id))
     return {"result": result.get("result", "You are no longer following anyone.")}
 
 
@@ -143,17 +132,13 @@ async def handle_following_command(
     if not container or not getattr(container, "follow_service", None):
         return {"result": "Follow is not available."}
 
-    username = get_username_from_user(current_user)
     async_persistence = getattr(container, "async_persistence", None)
     if not async_persistence:
         return {"result": "Unable to identify you."}
-    player = await async_persistence.get_player_by_name(username)
-    if not player:
+    player = await player_registry().get_by_name(get_username_from_user(current_user))
+    if player is None:
         return {"result": "You are not in the game."}
-    player_id = getattr(player, "player_id", None)
-    if not player_id:
-        return {"result": "Unable to identify you."}
 
     follow_service = container.follow_service
-    display = await follow_service.get_following_display(player_id, async_persistence)
+    display = await follow_service.get_following_display(str(player.player_id), async_persistence)
     return {"result": display}

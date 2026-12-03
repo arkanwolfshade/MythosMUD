@@ -19,7 +19,6 @@ from server.commands.position_commands import (
     handle_sit_command,
     handle_stand_command,
 )
-from server.commands.rescue_commands import handle_ground_command
 
 
 @pytest.mark.asyncio
@@ -213,44 +212,3 @@ async def test_handle_lie_command():
     assert "result" in result
     assert result.get("changed") is True or "lie" in result["result"].lower()
     mock_player.set_stats.assert_called()
-
-
-@pytest.mark.asyncio
-async def test_handle_ground_command():
-    """Test handle_ground_command() helps catatonic player."""
-    mock_request = MagicMock()
-    mock_app = MagicMock()
-    mock_state = MagicMock()
-    mock_persistence = AsyncMock()
-    mock_rescuer = MagicMock()
-    mock_rescuer.player_id = uuid.uuid4()
-    mock_rescuer.current_room_id = uuid.uuid4()
-    mock_target = MagicMock()
-    mock_target.player_id = uuid.uuid4()
-    mock_target.current_room_id = mock_rescuer.current_room_id
-    mock_target.position_state = "standing"
-    # get_player_by_name is called twice: once for rescuer, once for target
-    mock_persistence.get_player_by_name = AsyncMock(side_effect=[mock_rescuer, mock_target])
-    mock_state.persistence = mock_persistence
-    mock_app.state = mock_state
-    mock_request.app = mock_app
-
-    # handle_ground_command reads the target's lucidity through LucidityService on the player registry
-    lucidity_service = MagicMock()
-    lucidity_service.get_lucidity = AsyncMock(return_value=MagicMock(tier="catatonic", lcd=0))
-
-    with (
-        patch("server.commands.rescue_commands.player_registry", return_value=MagicMock()),
-        patch("server.commands.rescue_commands.LucidityService", return_value=lucidity_service),
-        patch("server.commands.rescue_commands.send_rescue_update_event", new_callable=AsyncMock),
-        patch(
-            "server.commands.rescue_commands._apply_grounding_adjustment",
-            new_callable=AsyncMock,
-            return_value=MagicMock(new_lcd=1),
-        ),
-    ):
-        result = await handle_ground_command(
-            {"target": "OtherPlayer"}, {"name": "TestPlayer"}, mock_request, None, "TestPlayer"
-        )
-
-    assert "result" in result

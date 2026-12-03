@@ -5,11 +5,13 @@
 from __future__ import annotations
 
 import uuid
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime
-from typing import Any, NamedTuple, Protocol, cast
+from typing import Any, NamedTuple, Protocol
 
 from ..alias_storage import AliasStorage
+from ..game.player_registry import PlayerView
 from ..services.lucidity_event_dispatcher import send_rescue_update_event
 from ..services.lucidity_helpers import CatatoniaObserverProtocol, LucidityUpdateResult, PlayerGoneError
 from ..services.lucidity_service import LucidityService
@@ -23,23 +25,9 @@ from .rest_command import check_player_in_combat
 logger = get_logger(__name__)
 
 
-class _GroundPlayer(Protocol):
-    """The slice of a player `ground` reads."""
-
-    player_id: uuid.UUID | str
-    current_room_id: str | None
-
-
-class _GroundPersistence(Protocol):
-    """The slice of the persistence layer the completion re-check reads."""
-
-    async def get_player_by_name(self, name: str) -> _GroundPlayer | None: ...  # pylint: disable=missing-function-docstring  # Reason: Protocol stub
-
-
 class _GroundServices(NamedTuple):
     """Services `ground` needs, resolved once from `request.app.state` (an untyped boundary)."""
 
-    persistence: _GroundPersistence | None
     registry: CatatoniaObserverProtocol | None
     connection_manager: object | None
     app: object | None
@@ -52,29 +40,22 @@ class _GroundContainer(Protocol):
 
 
 def _get_ground_services(request: object) -> _GroundServices:
-    """Resolve persistence, catatonia registry, connection manager and app from the request."""
+    """Resolve the catatonia registry, connection manager and app from the request."""
     # Annotated locals: app.state is an untyped boundary, so declare what each attribute is.
     app: object | None = getattr(request, "app", None)
     state: object | None = getattr(app, "state", None) if app else None
-    persistence: _GroundPersistence | None = getattr(state, "persistence", None) if state else None
     registry: CatatoniaObserverProtocol | None = getattr(state, "catatonia_registry", None) if state else None
     container: _GroundContainer | None = getattr(state, "container", None) if state else None
     legacy_manager: object | None = getattr(state, "connection_manager", None) if state else None
     connection_manager = container.connection_manager if container else legacy_manager
-    return _GroundServices(persistence, registry, connection_manager, app)
+    return _GroundServices(registry, connection_manager, app)
 
 
-async def _validate_ground_context(
-    persistence: _GroundPersistence | None, current_user: dict[str, object], player_name: str
-) -> _GroundPlayer | dict[str, str]:
+async def _validate_ground_context(current_user: dict[str, object]) -> PlayerView | dict[str, str]:
     """Validate ground command context. Returns the rescuer, or an error dict."""
-    if not persistence:
-        logger.error("Ground command invoked without persistence", rescuer=player_name)
-        return {"result": "The rescue falters; no anchor to reality can be found."}
-
     rescuer_username = get_username_from_user(current_user)
-    rescuer = await persistence.get_player_by_name(rescuer_username)
-    if not rescuer:
+    rescuer = await player_registry().get_by_name(rescuer_username)
+    if rescuer is None:
         logger.error("Ground command missing rescuer record", username=rescuer_username)
         return {"result": "Your identity drifts; regain your bearings before aiding another."}
 
@@ -82,18 +63,19 @@ async def _validate_ground_context(
 
 
 async def _validate_ground_target(
-    persistence: _GroundPersistence, command_data: dict[str, Any], rescuer: _GroundPlayer
-) -> _GroundPlayer | dict[str, str]:
+    command_data: Mapping[str, object], rescuer: PlayerView
+) -> PlayerView | dict[str, str]:
     """Validate ground target and check same room. Returns the target, or an error dict."""
-    target_name: str | None = command_data.get("target_player") or command_data.get("target")
-    if not target_name:
+    raw_target = command_data.get("target_player") or command_data.get("target")
+    if not raw_target:
         return {"result": "Ground whom? Specify an ally whose mind has shattered."}
+    target_name = str(raw_target)
 
-    target = await persistence.get_player_by_name(target_name)
-    if not target:
+    target = await player_registry().get_by_name(target_name)
+    if target is None:
         return {"result": f"No echoes of '{target_name}' answer your call."}
 
-    if not rescuer.current_room_id or rescuer.current_room_id != target.current_room_id:
+    if not rescuer.row.current_room_id or rescuer.row.current_room_id != target.row.current_room_id:
         return {"result": f"{target_name} is not within reach to be grounded."}
 
     return target
@@ -215,7 +197,6 @@ _GROUND_STARTED = (
 class _GroundContext:
     """Everything the up-front check and the completion step need, captured when `ground` starts."""
 
-    persistence: _GroundPersistence
     registry: CatatoniaObserverProtocol | None
     target_name: str
     target_player_id: uuid.UUID
@@ -238,11 +219,12 @@ async def _check_ground_target_ready(ctx: _GroundContext) -> dict[str, str] | No
 
 async def _participants_still_together(ctx: _GroundContext) -> bool:
     """Re-check at completion that both participants still exist and share a room."""
-    rescuer = await ctx.persistence.get_player_by_name(ctx.rescuer_username)
-    target = await ctx.persistence.get_player_by_name(ctx.target_name)
+    registry = player_registry()
+    rescuer = await registry.get_by_name(ctx.rescuer_username)
+    target = await registry.get_by_name(ctx.target_name)
     if rescuer is None or target is None:
         return False
-    return rescuer.current_room_id == target.current_room_id
+    return rescuer.row.current_room_id == target.row.current_room_id
 
 
 async def _finish_ground(ctx: _GroundContext) -> FinishOutcome:
@@ -290,19 +272,19 @@ async def handle_ground_command(
     The adjustment lands after `GameConfig.ground_channel_seconds`, unless movement, spellcasting,
     combat or a disconnect interrupts either participant first (see `ground_channel`).
     """
+    _ = player_name
 
     # Reason: DYNAMIC_DISPATCH - request is Any per this command handler's own signature (registry contract).
     # Appropriate because: the callee takes object and immediately types every attribute it reads.
     services = _get_ground_services(request)  # pyright: ignore[reportAny]
 
-    rescuer = await _validate_ground_context(services.persistence, current_user, player_name)
+    rescuer = await _validate_ground_context(current_user)
     if isinstance(rescuer, dict):
         return rescuer
-    persistence = cast(_GroundPersistence, services.persistence)  # _validate_ground_context rejected None
 
     rescuer_username: str = get_username_from_user(current_user)
 
-    target = await _validate_ground_target(persistence, command_data, rescuer)
+    target = await _validate_ground_target(command_data, rescuer)
     if isinstance(target, dict):
         return target
 
@@ -314,13 +296,12 @@ async def handle_ground_command(
     rescuer_player_id = _as_uuid(rescuer.player_id)
 
     ctx = _GroundContext(
-        persistence=persistence,
         registry=services.registry,
         target_name=target_name,
         target_player_id=target_player_id,
         rescuer_player_id=rescuer_player_id,
         rescuer_username=rescuer_username,
-        rescuer_room=rescuer.current_room_id,
+        rescuer_room=rescuer.row.current_room_id,
     )
     error_result = await _check_ground_target_ready(ctx)
     if error_result:
