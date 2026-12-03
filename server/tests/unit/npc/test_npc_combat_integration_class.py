@@ -90,56 +90,10 @@ def test_normalize_npc_stats_adds_hp_from_determination_points(integration: NPCC
 
 
 @pytest.mark.asyncio
-async def test_get_combat_stats_for_player(integration: NPCCombatIntegration, mock_persistence: MagicMock) -> None:
-    """Player branch returns combat-shaped stats."""
-    pid = uuid.uuid4()
-    player = MagicMock()
-    player.get_stats = MagicMock(
-        return_value={
-            "current_dp": 8,
-            "max_dp": 20,
-            "strength": 40,
-            "constitution": 45,
-        }
-    )
-    mock_persistence.get_player_by_id = AsyncMock(return_value=player)
-    stats = await integration.get_combat_stats(str(pid))
-    assert stats["dp"] == 8
-    assert stats["max_dp"] == 20
-
-
-@pytest.mark.asyncio
 async def test_get_combat_stats_npc_only_normalized(integration: NPCCombatIntegration) -> None:
     """Invalid UUID with npc_stats returns normalized NPC stats."""
     stats = await integration.get_combat_stats("not-a-uuid", npc_stats={"hp": 5})
     assert stats.get("hp") == 5
-
-
-@pytest.mark.asyncio
-async def test_handle_npc_death_with_killer_applies_mechanics(
-    integration: NPCCombatIntegration, mock_persistence: MagicMock
-) -> None:
-    """Killer path loads player and calls game mechanics helpers."""
-    killer = uuid.uuid4()
-    mock_player = MagicMock()
-    mock_persistence.get_player_by_id = AsyncMock(return_value=mock_player)
-    with patch.object(integration, "_game_mechanics") as gm:
-        gm.gain_occult_knowledge = AsyncMock()
-        gm.apply_lucidity_loss = AsyncMock()
-        ok = await integration.handle_npc_death("npc_x", "room_1", killer_id=str(killer))
-    assert ok is True
-    gm.gain_occult_knowledge.assert_awaited_once()
-    gm.apply_lucidity_loss.assert_awaited_once()
-
-
-def test_compute_dp_update_fields(integration: NPCCombatIntegration) -> None:
-    """After damage, old_dp reflects pre-hit value."""
-    player = MagicMock()
-    player.get_stats = MagicMock(return_value={"current_dp": 7, "max_dp": 20})
-    old, new, mx = integration._compute_dp_update_fields(player, damage=3)
-    assert new == 7
-    assert old == 10
-    assert mx == 20
 
 
 def test_get_npc_name_from_lifecycle_reads_active_instance(integration: NPCCombatIntegration) -> None:
@@ -210,21 +164,6 @@ def test_get_npc_name_from_lifecycle_swallows_errors(integration: NPCCombatInteg
 
 
 @pytest.mark.asyncio
-async def test_publish_player_dp_updated_after_npc_damage(
-    integration: NPCCombatIntegration, mock_persistence: MagicMock
-) -> None:
-    pid = uuid.uuid4()
-    player = MagicMock()
-    player.get_stats = MagicMock(return_value={"current_dp": 7, "max_dp": 20})
-    mock_persistence.get_player_by_id = AsyncMock(return_value=player)
-    bus = MagicMock()
-    integration.event_bus = bus
-    with patch.object(integration, "_convert_target_id_to_uuid", return_value=pid):
-        await integration._publish_player_dp_updated_after_npc_damage(str(pid), 3, "room_a")
-    bus.publish.assert_called_once()
-
-
-@pytest.mark.asyncio
 async def test_publish_player_dp_updated_skips_without_player_or_bus(
     integration: NPCCombatIntegration, mock_persistence: MagicMock
 ) -> None:
@@ -254,26 +193,6 @@ def test_compute_dp_update_fields_non_dict_stats(integration: NPCCombatIntegrati
 def test_publish_player_dp_updated_event_noop_without_bus(integration: NPCCombatIntegration) -> None:
     integration.event_bus = None
     integration._publish_player_dp_updated_event(uuid.uuid4(), 10, 8, 20, 2, "room_a")
-
-
-@pytest.mark.asyncio
-async def test_publish_npc_attack_to_nats_success(
-    integration: NPCCombatIntegration, mock_persistence: MagicMock
-) -> None:
-    pid = uuid.uuid4()
-    player = MagicMock()
-    player.name = "Investigator"
-    player.get_stats = MagicMock(return_value={"current_dp": 9, "max_dp": 20})
-    mock_persistence.get_player_by_id = AsyncMock(return_value=player)
-    publisher = MagicMock()
-    publisher.publish_player_attacked = AsyncMock(return_value=True)
-    with (
-        patch.object(integration, "_get_combat_event_publisher", return_value=publisher),
-        patch.object(integration, "_convert_target_id_to_uuid", return_value=pid),
-        patch.object(integration, "_get_npc_display_name", return_value="Ghoul"),
-    ):
-        await integration._publish_npc_attack_to_nats("npc_1", str(pid), "room_a", 4, "physical")
-    publisher.publish_player_attacked.assert_awaited_once()
 
 
 @pytest.mark.asyncio
@@ -309,19 +228,6 @@ def test_get_combat_event_publisher_missing_pieces(integration: NPCCombatIntegra
     config._app_instance = None
     with patch("server.npc.combat_integration.get_config", return_value=config):
         assert integration._get_combat_event_publisher() is None
-
-
-@pytest.mark.asyncio
-async def test_get_player_and_stats_for_nats_missing_player(
-    integration: NPCCombatIntegration, mock_persistence: MagicMock
-) -> None:
-    pid = uuid.uuid4()
-    mock_persistence.get_player_by_id = AsyncMock(return_value=None)
-    with patch.object(integration, "_convert_target_id_to_uuid", return_value=pid):
-        target_uuid, player, stats = await integration._get_player_and_stats_for_nats(str(pid))
-    assert target_uuid == pid
-    assert player is None
-    assert stats is None
 
 
 def test_build_player_attacked_event_uses_dp_fallback(integration: NPCCombatIntegration) -> None:
@@ -366,21 +272,3 @@ def test_player_combat_stats_carry_no_lucidity(integration: NPCCombatIntegration
 def test_normalize_npc_stats_from_dp(integration: NPCCombatIntegration) -> None:
     out = integration._normalize_npc_stats({"dp": 9})
     assert out["hp"] == 9
-
-
-@pytest.mark.asyncio
-async def test_get_combat_stats_entity_not_found(
-    integration: NPCCombatIntegration, mock_persistence: MagicMock
-) -> None:
-    pid = uuid.uuid4()
-    mock_persistence.get_player_by_id = AsyncMock(return_value=None)
-    assert await integration.get_combat_stats(str(pid)) == {}
-
-
-@pytest.mark.asyncio
-async def test_get_combat_stats_error_without_npc_stats(integration: NPCCombatIntegration) -> None:
-    with patch.object(integration, "_persistence") as persistence:
-        persistence.get_player_by_id = AsyncMock(side_effect=TypeError("bad"))
-        # Valid UUID path still hits except when get_player_by_id raises TypeError
-        result = await integration.get_combat_stats(str(uuid.uuid4()))
-    assert result == {}

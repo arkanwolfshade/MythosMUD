@@ -20,6 +20,7 @@ from .combat_integration_base import NPCCombatIntegrationBase, logger
 from .combat_integration_protocols import CombatEventPublisherProtocol
 
 if TYPE_CHECKING:
+    from ..game.player_registry import PlayerView
     from .lifecycle_manager import NPCLifecycleManager
 
 
@@ -89,7 +90,7 @@ class NPCCombatIntegration(NPCCombatIntegrationBase):
         """Publish PlayerDPUpdated so the client's health/DP bar updates after NPC damage."""
         try:
             target_uuid, player = await self._get_player_for_dp_update(target_id)
-            if not player or not self.event_bus:
+            if player is None or not self.event_bus:
                 return
 
             old_dp, new_dp, max_dp = self._compute_dp_update_fields(player, damage)
@@ -108,27 +109,18 @@ class NPCCombatIntegration(NPCCombatIntegrationBase):
                 error=str(e),
             )
 
-    async def _get_player_for_dp_update(self, target_id: str) -> tuple[uuid.UUID, object | None]:
+    async def _get_player_for_dp_update(self, target_id: str) -> tuple[uuid.UUID, "PlayerView | None"]:
         """
         Resolve the player and UUID needed for DP update events.
         """
         target_uuid = self._convert_target_id_to_uuid(target_id)
-        player = await self._persistence.get_player_by_id(target_uuid)
-        return target_uuid, player
+        return target_uuid, await self._player_view(target_uuid)
 
-    def _compute_dp_update_fields(self, player: object, damage: int) -> tuple[int, int, int]:
+    def _compute_dp_update_fields(self, player: "PlayerView", damage: int) -> tuple[int, int, int]:
         """
         Compute old_dp, new_dp, and max_dp values for PlayerDPUpdated.
         """
-        get_stats_fn = getattr(player, "get_stats", None)
-        raw_stats = get_stats_fn() if callable(get_stats_fn) else getattr(player, "stats", {})
-        stats: dict[str, object]
-        if isinstance(raw_stats, dict):
-            # Normalize to dict[str, object] so downstream helpers see a fully-typed mapping
-            normalized_stats: dict[object, object] = cast(dict[object, object], raw_stats)
-            stats = {str(key): value for key, value in normalized_stats.items()}
-        else:
-            stats = {}
+        stats = {str(key): value for key, value in player.row.stats.items()}
 
         new_dp = self._get_int_stat(stats, "current_dp")
         if new_dp is None:
@@ -202,7 +194,7 @@ class NPCCombatIntegration(NPCCombatIntegrationBase):
                 return
 
             target_uuid, player, stats = await self._get_player_and_stats_for_nats(target_id)
-            if not player or not stats:
+            if player is None or not stats:
                 return
 
             event = self._build_player_attacked_event(
@@ -249,23 +241,22 @@ class NPCCombatIntegration(NPCCombatIntegrationBase):
     async def _get_player_and_stats_for_nats(
         self,
         target_id: str,
-    ) -> tuple[uuid.UUID, object | None, dict[str, object] | None]:
+    ) -> tuple[uuid.UUID, "PlayerView | None", dict[str, object] | None]:
         """
-        Resolve target UUID, player object, and stats needed for NATS attack event.
+        Resolve target UUID, player view, and stats needed for NATS attack event.
         """
         target_uuid = self._convert_target_id_to_uuid(target_id)
-        player = await self._persistence.get_player_by_id(target_uuid)
-        if not player:
+        player = await self._player_view(target_uuid)
+        if player is None:
             return target_uuid, None, None
-        stats = player.get_stats() if hasattr(player, "get_stats") else getattr(player, "stats", {})
-        return target_uuid, player, stats
+        return target_uuid, player, dict(player.row.stats)
 
     def _build_player_attacked_event(
         self,
         npc_id: str,
         room_id: str,
         target_uuid: uuid.UUID,
-        player: object,
+        player: "PlayerView",
         stats: dict[str, object],
         damage: int,
         attack_type: str,
@@ -273,7 +264,7 @@ class NPCCombatIntegration(NPCCombatIntegrationBase):
         """
         Construct the PlayerAttackedEvent payload for NATS publication.
         """
-        target_name = getattr(player, "name", "Unknown")
+        target_name = player.row.name
         target_current_dp = self._get_int_stat(stats, "current_dp")
         if target_current_dp is None:
             target_current_dp = self._get_int_stat(stats, "dp", 0) or 0
@@ -318,9 +309,8 @@ class NPCCombatIntegration(NPCCombatIntegrationBase):
                 # This method only applies the non-XP kill effects below.
 
                 # Apply effects to killer if it's a player
-                killer_id_uuid = uuid.UUID(killer_id)
-                player = await self._persistence.get_player_by_id(killer_id_uuid)
-                if player:
+                player = await self._player_view(killer_id)
+                if player is not None:
                     # Gain occult knowledge for killing NPCs
                     occult_gain = 5  # Small amount of occult knowledge
                     _ = await self._game_mechanics.gain_occult_knowledge(killer_id, occult_gain, f"killed_{npc_id}")
@@ -412,12 +402,9 @@ class NPCCombatIntegration(NPCCombatIntegrationBase):
             dict: Combat stats
         """
         try:
-            entity_id_uuid = uuid.UUID(entity_id)
-            player = await self._persistence.get_player_by_id(entity_id_uuid)
-            if player:
-                # player.stats is already a dict[str, Any], no need for model_dump()
-                stats = player.get_stats() if hasattr(player, "get_stats") else player.stats
-                return self._get_player_combat_stats(stats)  # stats is already dict[str, Any], no cast needed
+            player = await self._player_view(entity_id)
+            if player is not None:
+                return self._get_player_combat_stats(dict(player.row.stats))
 
             if npc_stats:
                 return self._normalize_npc_stats(npc_stats)
