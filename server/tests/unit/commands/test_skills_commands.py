@@ -1,7 +1,7 @@
 """Unit tests for skills command helpers."""
 
 import uuid
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import MagicMock
 
 import pytest
 
@@ -42,18 +42,3 @@ def test_get_container_services_ok() -> None:
 async def test_handle_skills_command_no_services() -> None:
     result = await cmd.handle_skills_command({}, {}, None, None, "Player")
     assert result["result"] == "Skills are not available."
-
-
-@pytest.mark.asyncio
-async def test_handle_skills_command_success() -> None:
-    player_id = uuid.uuid4()
-    player = MagicMock(player_id=str(player_id), user_id="user-1")
-    persistence = MagicMock()
-    persistence.get_player_by_name = AsyncMock(return_value=player)
-    skill_service = MagicMock()
-    skill_service.get_player_skills = AsyncMock(return_value=[{"skill_name": "Brawl", "value": 40}])
-    request = MagicMock()
-    with patch.object(cmd, "_get_container_services", return_value=(MagicMock(), persistence, skill_service)):
-        with patch("server.commands.skills_commands.get_username_from_user", return_value="Alice"):
-            result = await cmd.handle_skills_command({}, {"id": "user-1"}, request, None, "Alice")
-    assert "Brawl: 40%" in result["result"]

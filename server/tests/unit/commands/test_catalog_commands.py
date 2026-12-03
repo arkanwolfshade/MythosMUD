@@ -1,5 +1,6 @@
 """Unit tests for /catalog command helpers and handler."""
 
+import uuid
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from unittest.mock import AsyncMock, MagicMock, patch
@@ -8,7 +9,9 @@ import pytest
 
 from server.commands import catalog_commands as cmd
 from server.game.item_catalog_service import ItemCatalogService
+from server.game.player_registry import PlayerRegistry
 from server.schemas.item_catalog import ItemCatalogAdminItem, ItemCatalogPlayerItem, ItemCatalogResponse
+from server.tests.fixtures.shared.player_registry import lucidity_registry
 
 
 def _player_response(**overrides: object) -> ItemCatalogResponse:
@@ -162,34 +165,37 @@ def _request_with(
     return _CatalogRequestStub(_CatalogAppStub(_CatalogAppStateStub(container)))
 
 
-def _persistence_returning(player: object | None) -> MagicMock:
-    persistence = MagicMock()
-    persistence.get_player_by_name = AsyncMock(return_value=player)
-    return persistence
+def _registry_with_player(*, admin: bool) -> PlayerRegistry:
+    """A registry holding one character (admin or not) that the name lookup resolves to."""
+    player_id = uuid.uuid4()
+    harness = lucidity_registry({player_id: None}, row={"is_admin": 1 if admin else 0})
+    harness.db.row = {"player_id": str(player_id)}
+    return harness.registry
 
 
 @pytest.mark.asyncio
 async def test_resolve_is_admin_trusts_the_stored_player_over_the_user_flags() -> None:
-    request = _request_with(persistence=_persistence_returning(MagicMock(is_admin=True)))
+    request = _request_with()
 
-    assert await cmd.resolve_is_admin({"username": "Alice"}, request, "Alice") is True
+    with patch("server.commands.catalog_commands.player_registry", return_value=_registry_with_player(admin=True)):
+        assert await cmd.resolve_is_admin({"username": "Alice"}, request, "Alice") is True
 
 
 @pytest.mark.asyncio
 async def test_resolve_is_admin_is_false_for_a_plain_player_with_no_flags() -> None:
-    request = _request_with(persistence=_persistence_returning(MagicMock(is_admin=False)))
+    request = _request_with()
 
-    assert await cmd.resolve_is_admin({"username": "Alice"}, request, "Alice") is False
+    with patch("server.commands.catalog_commands.player_registry", return_value=_registry_with_player(admin=False)):
+        assert await cmd.resolve_is_admin({"username": "Alice"}, request, "Alice") is False
 
 
 @pytest.mark.asyncio
 async def test_resolve_is_admin_falls_back_to_flags_when_the_lookup_fails() -> None:
-    persistence = MagicMock()
-    persistence.get_player_by_name = AsyncMock(side_effect=RuntimeError("db down"))
-    request = _request_with(persistence=persistence)
+    request = _request_with()
 
-    assert await cmd.resolve_is_admin({"username": "Alice", "is_admin": True}, request, "Alice") is True
-    assert await cmd.resolve_is_admin({"username": "Alice"}, request, "Alice") is False
+    with patch("server.commands.catalog_commands.player_registry", side_effect=RuntimeError("db down")):
+        assert await cmd.resolve_is_admin({"username": "Alice", "is_admin": True}, request, "Alice") is True
+        assert await cmd.resolve_is_admin({"username": "Alice"}, request, "Alice") is False
 
 
 @pytest.mark.asyncio
@@ -200,14 +206,15 @@ async def test_resolve_is_admin_without_a_request_reads_only_the_user_flags() ->
 
 @pytest.mark.asyncio
 async def test_handle_catalog_command_admin_from_player() -> None:
-    persistence = MagicMock()
-    persistence.get_player_by_name = AsyncMock(return_value=MagicMock(is_admin=True))
     service = ItemCatalogService(repository=MagicMock())
     list_catalog: AsyncMock = AsyncMock(return_value=_player_response())
-    request = _request_with(persistence=persistence, catalog_service=service)
+    request = _request_with(catalog_service=service)
 
     with patch.object(service, "list_catalog", list_catalog):
-        with patch("server.commands.catalog_commands.get_username_from_user", return_value="Alice"):
+        with (
+            patch("server.commands.catalog_commands.get_username_from_user", return_value="Alice"),
+            patch("server.commands.catalog_commands.player_registry", return_value=_registry_with_player(admin=True)),
+        ):
             result = await cmd.handle_catalog_command(
                 {"args": []},
                 {"id": "u1"},

@@ -5,13 +5,14 @@ Returns the active character's skills as text for the /skills slash command.
 """
 
 import uuid
-from typing import Any
+from typing import Any, cast
 
 from ..alias_storage import AliasStorage
 from ..game.skill_service import SkillService
 from ..structured_logging.enhanced_logging_config import get_logger
 from ..utils.command_parser import get_username_from_user
 from .command_results import command_error
+from .inventory_command_helpers import player_registry
 
 logger = get_logger(__name__)
 
@@ -40,12 +41,14 @@ def _resolve_player_id(player: Any) -> uuid.UUID | None:
         return None
 
 
-def _resolve_user_id(current_user: Any, player: Any) -> str | None:
-    """Resolve user_id from current_user (auth user) or fallback to player.user_id."""
-    user_id = current_user.get("id") if isinstance(current_user, dict) else getattr(current_user, "id", None)
-    if not user_id:
-        user_id = getattr(player, "user_id", None)
-    return user_id
+def _resolve_user_id(current_user: object, character_user_id: str | None) -> str | None:
+    """Resolve user_id from current_user (auth user), falling back to the character's own account id."""
+    raw: object = (
+        cast(dict[str, object], current_user).get("id")
+        if isinstance(current_user, dict)
+        else getattr(current_user, "id", None)
+    )
+    return str(raw) if raw else character_user_id
 
 
 def _format_skills_output(skills: list[dict[str, Any]]) -> str:
@@ -79,18 +82,18 @@ async def handle_skills_command(
     services = _get_container_services(request)
     if not services:
         return {"result": "Skills are not available."}
-    _container, persistence, skill_service = services
+    skill_service = services[2]
 
     try:
-        player = await persistence.get_player_by_name(get_username_from_user(current_user))
-        if not player:
+        player = await player_registry().get_by_name(get_username_from_user(current_user))
+        if player is None:
             return command_error("Character not found.")
 
         player_id = _resolve_player_id(player)
         if not player_id:
             return command_error("Character id is invalid.")
 
-        user_id = _resolve_user_id(current_user, player)
+        user_id = _resolve_user_id(current_user, player.row.user_id)
         if not user_id:
             return command_error("Authentication error.")
 
