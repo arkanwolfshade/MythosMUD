@@ -425,7 +425,10 @@ class PlayerRegistry:  # pylint: disable=too-many-instance-attributes  # Reason:
                 if not await self._write_pending(entry):
                     return False
             except Exception as error:  # pylint: disable=broad-exception-caught  # Reason: a failed lazy flush must not kill the sweep; the player stays dirty and is retried
-                self._record_failure(entry, error)
+                if await self._row_is_gone(player_id):
+                    self._drop_gone_player(player_id)
+                else:
+                    self._record_failure(entry, error)
                 return False
             entry.failures = 0
             entry.retry_at = 0.0
@@ -443,6 +446,19 @@ class PlayerRegistry:  # pylint: disable=too-many-instance-attributes  # Reason:
                 part.write_failed()
             raise
         return True
+
+    async def _row_is_gone(self, player_id: uuid.UUID) -> bool:
+        """True only when the database confirms there is no such player; any error checking means "not sure"."""
+        try:
+            async with self._session_factory() as session:
+                return await fetch_player_row(session, player_id) is None
+        except Exception:  # pylint: disable=broad-exception-caught  # Reason: the check is best effort; on doubt the normal retry stays in force
+            return False
+
+    def _drop_gone_player(self, player_id: uuid.UUID) -> None:
+        """A player deleted behind the registry's back cannot be written: its dirty parts would fail forever."""
+        _ = self._entries.pop(player_id, None)
+        logger.warning("Player row is gone; dropped its unwritten registry entry", player_id=str(player_id))
 
     def _record_failure(self, entry: _Entry, error: Exception) -> None:
         entry.failures += 1

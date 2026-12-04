@@ -43,7 +43,7 @@ class _RecordingSession:
         return self
 
     def first(self) -> Mapping[str, object] | None:
-        return None
+        return {"player_id": "exists"}  # the player's row is still there, so a failed write is only retried
 
     def all(self) -> Sequence[Mapping[str, object]]:
         return []
