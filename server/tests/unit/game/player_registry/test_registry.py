@@ -474,10 +474,45 @@ async def test_a_tick_and_a_pickup_interleaved_keep_both_changes() -> None:
 # ---- the sweep ----
 
 
+async def test_a_flush_that_fails_because_the_player_is_gone_drops_the_entry() -> None:
+    """A row deleted behind the registry's back can never be written: no retries, no alert, no ghost entry."""
+    pid, rows = _one()
+    registry, db, _events, clock = _registry(rows, FakeDatabase(fail_commits=99, row=raw_row(pid)))
+    async with registry.mutate(pid) as player:
+        player.row.set_stat("current_dp", 4)
+    db.row = None  # the player is deleted before the sweep writes
+
+    with patch("server.game.player_registry.registry.track_exception") as alert:
+        assert await registry.flush_dirty() == 0
+        clock.now += 1_000.0
+        assert await registry.flush_dirty() == 0
+
+    alert.assert_not_called()
+    assert not registry.is_loaded(pid)
+
+
+async def test_a_flush_that_fails_when_the_existence_check_also_fails_keeps_retrying() -> None:
+    """If the database cannot even say whether the player exists, nothing is evicted."""
+    pid, rows = _one()
+    registry, db, _events, _clock = _registry(rows, FakeDatabase(fail_commits=99, row=raw_row(pid)))
+    async with registry.mutate(pid) as player:
+        player.row.set_stat("current_dp", 4)
+
+    with patch(
+        "server.game.player_registry.registry.fetch_player_row", side_effect=RuntimeError("database unavailable")
+    ):
+        assert await registry.flush_dirty() == 0
+
+    assert registry.is_loaded(pid)
+    assert db.fail_commits == 98  # the write was attempted once and stays dirty for the retry
+
+
 async def test_failed_lazy_flush_stays_dirty_backs_off_and_alerts() -> None:
     pid, rows = _one()
     registry, db, _events, clock = _registry(
-        rows, FakeDatabase(fail_commits=2), RegistrySettings(failure_alert_after=2, retry_base_seconds=2.0)
+        rows,
+        FakeDatabase(fail_commits=2, row=raw_row(pid)),  # the player exists; only the write fails
+        RegistrySettings(failure_alert_after=2, retry_base_seconds=2.0),
     )
     async with registry.mutate(pid) as player:
         player.row.set_stat("current_dp", 4)
@@ -534,7 +569,7 @@ async def test_flush_concurrency_is_bounded() -> None:
 
 async def test_close_writes_everything_ignoring_backoff() -> None:
     pid, rows = _one()
-    registry, db, _events, _clock = _registry(rows, FakeDatabase(fail_commits=1))
+    registry, db, _events, _clock = _registry(rows, FakeDatabase(fail_commits=1, row=raw_row(pid)))
     async with registry.mutate(pid) as player:
         player.row.set_stat("current_dp", 2)
     _ = await registry.flush_dirty()  # fails, backs off
@@ -593,7 +628,7 @@ async def test_pinned_and_dirty_players_are_never_evicted() -> None:
     online: set[uuid.UUID] = {pinned}
     registry, _db, _events, clock = _registry(
         {pinned: raw_row(pinned), dirty: raw_row(dirty)},
-        FakeDatabase(fail_commits=99),
+        FakeDatabase(fail_commits=99, row=raw_row(dirty)),
         RegistrySettings(idle_ttl_seconds=1.0),
         online=online,
     )

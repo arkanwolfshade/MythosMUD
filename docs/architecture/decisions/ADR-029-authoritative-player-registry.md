@@ -1,6 +1,6 @@
 # ADR-029: Authoritative In-Memory Player Registry
 
-**Version 1.0.29** · MythosMUD · 2026-12-04
+**Version 1.0.30** · MythosMUD · 2026-12-04
 
 ---
 
@@ -157,6 +157,10 @@ view = registry.peek(player_id)   # live object, read-only Protocol type; no loc
   sweep is skipped while the previous one is still running.
 - **Failure:** a failed lazy flush leaves the player dirty and retries with backoff; `track_exception` fires after N
   consecutive failures.
+  When the write fails, the registry checks whether the `players` row still exists. A row deleted behind its back
+  (a test deleting with SQL, a manual cleanup) can never be written, so its entry is dropped with a warning instead of
+  retrying forever (dirty entries are never evicted, so it would otherwise stay for the life of the server); a failed
+  check changes nothing.
 - **Shutdown:** `flush_all()` runs in `shutdown_sequence` before the DB pool closes.
 - **Transfers** with a world container (furniture, corpse) or another player lock every party, mutate in memory, and
   commit everything in one transaction before returning; on failure everything rolls back. The container's new
@@ -505,6 +509,7 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
 | 1.0.1 | 2026-10-26 | §6: step 2 ships the machinery plus the `players`-row part; other parts land with their callers |
 | 1.0.2 | 2026-10-26 | §6: step 3 splits into 3a (lucidity) and 3b (effects). §7: K and N were set in step 2 (4 and 5); lucidity's drift was measured (2 of 4 dev characters disagreed) and resolved by backfilling missing `player_lucidity` rows from `stats.lucidity` |
 | 1.0.3 | 2026-10-27 | §6: step 3b splits into 3b-i (move to `player_effects`) and 3b-ii (drop `players.status_effects`). §7: no data migration was needed; the column held only short-lived tick state, which 3b-i stopped reading |
+| 1.0.30 | 2026-12-04 | §3.1: a failed lazy flush whose player row no longer exists drops the entry instead of retrying forever |
 | 1.0.29 | 2026-12-04 | §4: the one narrow read shim (a detached `Player` snapshot from the registry) taken in step 9d-1c. §6: step 9d-1c as shipped (`RegistryPlayerReader`; the persistence layer's by-id, by-name and batch reads answer from the registry). §7: reworded for 9e |
 | 1.0.28 | 2026-12-03 | §6: step 9d-1b as shipped (the follow commands and the ground ritual read players through the registry); 9d-1c named |
 | 1.0.27 | 2026-12-03 | §6: step 9d-1a as shipped (cleanse, skills, catalog admin check and explore read the player through the registry) |
