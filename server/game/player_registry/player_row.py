@@ -220,6 +220,21 @@ class PlayerRowPart(Part):
         """The stats jsonb (DP, MP, corruption, ...). Read-only: change it with ``set_stat``."""
         return self._data.stats
 
+    @property
+    def created_at(self) -> datetime | None:
+        """When the character was created."""
+        return self._data.created_at
+
+    @property
+    def last_active(self) -> datetime | None:
+        """When the character was last active."""
+        return self._data.last_active
+
+    @property
+    def deleted_at(self) -> datetime | None:
+        """When the character was soft-deleted, if it was."""
+        return self._data.deleted_at
+
     # ---- mutators ----
 
     def set_stat(self, key: str, value: object, *, sync: bool = False) -> None:

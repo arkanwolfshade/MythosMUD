@@ -89,6 +89,21 @@ class PlayerRowView(Protocol):
         """The stats jsonb (DP, MP, corruption, ...)."""
         ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
 
+    @property
+    def created_at(self) -> datetime | None:
+        """When the character was created."""
+        ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
+
+    @property
+    def last_active(self) -> datetime | None:
+        """When the character was last active."""
+        ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
+
+    @property
+    def deleted_at(self) -> datetime | None:
+        """When the character was soft-deleted, if it was."""
+        ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
+
 
 class PlayerInventoryView(Protocol):
     """Read-only access to the inventory part. There are no setters, so the type checker blocks mutation."""

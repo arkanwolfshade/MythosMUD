@@ -210,6 +210,10 @@ class CombatBundle:
             persistence.set_stat_adjuster(make_stat_adjuster(player_registry))
             # last_active, which connect and the connection's seen-mark record (step 8c-ii).
             persistence.set_last_active_toucher(make_last_active_toucher(player_registry))
+            # Players read by id or name through the persistence layer come from the registry too (step 9d-1c).
+            from server.game.player_registry.player_reader import RegistryPlayerReader
+
+            persistence.set_player_reader(RegistryPlayerReader(player_registry))
             # Corruption changed through the persistence layer (spells, mechanics) too (step 5c).
             from server.game.effect_store import PlayerEffects
             from server.services.corruption_service import CorruptionService
