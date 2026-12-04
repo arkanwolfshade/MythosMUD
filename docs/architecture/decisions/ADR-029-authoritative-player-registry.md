@@ -1,6 +1,6 @@
 # ADR-029: Authoritative In-Memory Player Registry
 
-**Version 1.0.30** · MythosMUD · 2026-12-04
+**Version 1.0.31** · MythosMUD · 2026-12-04
 
 ---
 
@@ -475,9 +475,12 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
        freshness: a lazy change (posture, XP, lucidity, `last_active`) is in the copy at once instead of one sweep
        later. A reader that runs inside a unit of work that does not hold the player would raise `LockOrderError`, so
        there the reader gets the database read it always had. The list-style reads (`get_players_by_user_id`,
-       `get_active_players_by_user_id`, `get_player_by_user_id`, `list_players`, `get_players_in_room`) stay on the
-       database as the section 3.1 summary reads, and so does a batch for every player who is not already loaded: loading
-       is several queries a player, so one batch query beats loading (and holding) each. `PlayerRowView` gains `created_at`, `last_active` and `deleted_at`.
+       `get_active_players_by_user_id`, `get_player_by_user_id`, `list_players`) still select from the database, then
+       swap in the registry's copy of each player it already holds (a lock-free `peek`; nobody is loaded, no extra
+       queries), because `last_active` is lazy and `who` filters on it. `get_players_in_room` stays on the rows: the room
+       column that selects its players is always written synchronously. A batch read takes held players from the registry
+       and reads every player who is not already loaded in one batch query: loading is several queries a player, so one
+       query beats loading (and holding) each. `PlayerRowView` gains `created_at`, `last_active` and `deleted_at`.
        Callers pass the ORM `Player.player_id`, a string, though the layer is typed for `UUID`; the reader converts it,
        because the registry keys its entries by `UUID` and a string would read a copy that never sees a move.
        Callers can still move to `PlayerView` one group at a time where that pays; none has to.
@@ -509,6 +512,7 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
 | 1.0.1 | 2026-10-26 | §6: step 2 ships the machinery plus the `players`-row part; other parts land with their callers |
 | 1.0.2 | 2026-10-26 | §6: step 3 splits into 3a (lucidity) and 3b (effects). §7: K and N were set in step 2 (4 and 5); lucidity's drift was measured (2 of 4 dev characters disagreed) and resolved by backfilling missing `player_lucidity` rows from `stats.lucidity` |
 | 1.0.3 | 2026-10-27 | §6: step 3b splits into 3b-i (move to `player_effects`) and 3b-ii (drop `players.status_effects`). §7: no data migration was needed; the column held only short-lived tick state, which 3b-i stopped reading |
+| 1.0.31 | 2026-12-04 | §6 9d-1c: the by-user and `list_players` reads swap in the registry's copy of held players (lazy `last_active`); `get_players_in_room` unchanged |
 | 1.0.30 | 2026-12-04 | §3.1: a failed lazy flush whose player row no longer exists drops the entry instead of retrying forever |
 | 1.0.29 | 2026-12-04 | §4: the one narrow read shim (a detached `Player` snapshot from the registry) taken in step 9d-1c. §6: step 9d-1c as shipped (`RegistryPlayerReader`; the persistence layer's by-id, by-name and batch reads answer from the registry). §7: reworded for 9e |
 | 1.0.28 | 2026-12-03 | §6: step 9d-1b as shipped (the follow commands and the ground ritual read players through the registry); 9d-1c named |

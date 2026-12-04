@@ -30,6 +30,7 @@ class _Reader:
     def __init__(self) -> None:
         self.registry_player: Player = _player("FromTheRegistry")
         self.given: list[object] = []
+        self.fresh_of: list[list[str]] = []
 
     async def by_id(
         self, player_id: uuid.UUID, otherwise: Callable[[uuid.UUID], Awaitable[Player | None]]
@@ -42,6 +43,10 @@ class _Reader:
         _ = name
         self.given.append(otherwise)
         return self.registry_player
+
+    def fresh(self, players: Sequence[Player]) -> list[Player]:
+        self.fresh_of.append([player.name for player in players])
+        return [self.registry_player for _ in players]
 
     async def many(
         self, player_ids: Sequence[uuid.UUID], otherwise: Callable[[list[uuid.UUID]], Awaitable[list[Player]]]
@@ -71,6 +76,25 @@ class _Repository:
     async def get_players_batch(self, player_ids: list[uuid.UUID]) -> list[Player]:
         _ = player_ids
         self.read.append("batch")
+        return [self.database_player]
+
+    async def get_players_by_user_id(self, user_id: str) -> list[Player]:
+        _ = user_id
+        return [self.database_player]
+
+    async def get_active_players_by_user_id(self, user_id: str) -> list[Player]:
+        _ = user_id
+        return [self.database_player]
+
+    async def get_player_by_user_id(self, user_id: str) -> Player | None:
+        _ = user_id
+        return self.database_player if user_id == "user-1" else None
+
+    async def list_players(self) -> list[Player]:
+        return [self.database_player]
+
+    async def get_players_in_room(self, room_id: str) -> list[Player]:
+        _ = room_id
         return [self.database_player]
 
 
@@ -124,3 +148,50 @@ async def test_an_empty_batch_asks_nobody() -> None:
         assert await layer.get_players_batch([]) == {}
 
     assert reader.given == [] and repository.read == []
+
+
+@pytest.mark.asyncio
+async def test_list_reads_show_the_registrys_copy_of_players_it_holds() -> None:
+    """A held player's lazy columns (``last_active``) are newer than the row, so list reads swap the copy in."""
+    reader = _Reader()
+    layer, repository = _layer(reader)
+
+    with (
+        patch.object(layer, "_player_repo", repository),
+        patch.object(layer, "_ensure_room_cache_loaded", new_callable=AsyncMock),
+    ):
+        everyone = await layer.list_players()
+        by_user = await layer.get_players_by_user_id("user-1")
+        active = await layer.get_active_players_by_user_id("user-1")
+        first = await layer.get_player_by_user_id("user-1")
+        nobody = await layer.get_player_by_user_id("no-such-user")
+
+    assert everyone == by_user == active == [reader.registry_player]
+    assert first is reader.registry_player and nobody is None
+    assert reader.fresh_of == [["FromTheDatabase"]] * 4  # the lookup that found nobody swaps nothing
+
+
+@pytest.mark.asyncio
+async def test_list_reads_are_the_rows_when_no_reader_is_wired() -> None:
+    layer, repository = _layer(None)
+
+    with (
+        patch.object(layer, "_player_repo", repository),
+        patch.object(layer, "_ensure_room_cache_loaded", new_callable=AsyncMock),
+    ):
+        assert await layer.list_players() == [repository.database_player]
+        assert await layer.get_player_by_user_id("user-1") is repository.database_player
+
+
+@pytest.mark.asyncio
+async def test_players_in_a_room_stay_the_rows_because_the_room_is_what_selects_them() -> None:
+    reader = _Reader()
+    layer, repository = _layer(reader)
+
+    with (
+        patch.object(layer, "_player_repo", repository),
+        patch.object(layer, "_ensure_room_cache_loaded", new_callable=AsyncMock),
+    ):
+        assert await layer.get_players_in_room("room-1") == [repository.database_player]
+
+    assert reader.fresh_of == []
