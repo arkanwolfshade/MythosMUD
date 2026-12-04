@@ -56,6 +56,7 @@ from .persistence.repositories import (
 from .structured_logging.enhanced_logging_config import get_logger
 
 if TYPE_CHECKING:
+    from .game.player_registry.player_reader import RegistryPlayerReader
     from .models.corruption import CorruptionAdjusting, CorruptionUpdateResult
     from .models.player_dp import DpAdjusting
     from .models.room import Room
@@ -90,6 +91,7 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade):  # pylint: disable=too-
     _player_repo: PlayerRepositoryProtocol
     _profession_repo: ProfessionRepository
     _stat_adjuster: StatAdjuster | None
+    _player_reader: RegistryPlayerReader | None
     _last_active_toucher: LastActiveToucher | None
     _health_service: DpAdjusting | None
     _effects_service: PlayerEffectsWriting | None
@@ -130,6 +132,7 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade):  # pylint: disable=too-
         self._profession_repo = ProfessionRepository()
         self._stat_adjuster = None
         self._last_active_toucher = None
+        self._player_reader = None
         self._health_service = None
         self._effects_service = None
         self._container_repo = ContainerRepository()
@@ -161,6 +164,10 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade):  # pylint: disable=too-
         """Set the PlayerHealthService (on the player registry) that damage and healing run; injected likewise."""
         self._health_service = service
 
+    def set_player_reader(self, reader: RegistryPlayerReader | None) -> None:
+        """Set where by-id, by-name and batch player reads come from: the player registry (ADR-029 step 9d-1c)."""
+        self._player_reader = reader
+
     def set_stat_adjuster(self, adjuster: StatAdjuster | None) -> None:
         """Set how fear and occult knowledge change (a player registry unit); injected like the lucidity adjuster."""
         self._stat_adjuster = adjuster
@@ -182,15 +189,17 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade):  # pylint: disable=too-
         self._logger.debug("AsyncPersistenceLayer.close() called - no cleanup needed (sessions managed by context)")
 
     async def get_player_by_name(self, name: str) -> Player | None:
-        """Get a player by name. Delegates to PlayerRepository."""
-        # Ensure room cache is loaded before validation (validate_and_fix_player_room checks cache)
-        await self._ensure_room_cache_loaded()
+        """Get a player by name: the player registry's copy once wired, else PlayerRepository's."""
+        if self._player_reader is not None:
+            return await self._player_reader.by_name(name, self._player_repo.get_player_by_name)
+        await self._ensure_room_cache_loaded()  # validate_and_fix_player_room checks the cache
         return await self._player_repo.get_player_by_name(name)
 
     async def get_player_by_id(self, player_id: uuid.UUID) -> Player | None:
-        """Get a player by ID. Delegates to PlayerRepository."""
-        # Ensure room cache is loaded before validation (validate_and_fix_player_room checks cache)
-        await self._ensure_room_cache_loaded()
+        """Get a player by ID: the player registry's copy once wired, else PlayerRepository's."""
+        if self._player_reader is not None:
+            return await self._player_reader.by_id(player_id, self._player_repo.get_player_by_id)
+        await self._ensure_room_cache_loaded()  # validate_and_fix_player_room checks the cache
         return await self._player_repo.get_player_by_id(player_id)
 
     async def get_players_by_user_id(self, user_id: str) -> list[Player]:
@@ -301,6 +310,8 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade):  # pylint: disable=too-
         await self._ensure_room_cache_loaded()
         if not player_ids:
             return {}
+        if self._player_reader is not None:
+            return await self._player_reader.many(player_ids, self._player_repo.get_players_batch)
 
         # Use repository batch method which uses single query with IN clause
         players_list = await self._player_repo.get_players_batch(player_ids)

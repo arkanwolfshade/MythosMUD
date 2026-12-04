@@ -1,6 +1,6 @@
 # ADR-029: Authoritative In-Memory Player Registry
 
-**Version 1.0.28** · MythosMUD · 2026-12-03
+**Version 1.0.29** · MythosMUD · 2026-12-04
 
 ---
 
@@ -209,7 +209,10 @@ view = registry.peek(player_id)   # live object, read-only Protocol type; no loc
 - **Reload on login and a row version for out-of-band writes**: rejected. In normal operation nothing else writes
   player rows, and reloading on reconnect discards the value of the idle TTL.
 - **Compatibility shims during migration** (the old `get_player_*` / `save_player` returning the registry object):
-  rejected. There is no production server, so intermediate PRs may coexist with old paths.
+  rejected. There is no production server, so intermediate PRs may coexist with old paths. One narrow exception, taken
+  in step 9d-1c once the cost of moving about 170 reader call sites one by one was measured: the persistence layer's
+  by-id, by-name and batch reads answer from the registry with a detached `Player` snapshot (never the registry's own
+  object, and never saved). It is transitional and goes with the ORM `Player` in step 9e.
 
 ## 5. Consequences
 
@@ -458,7 +461,22 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
        persistence" branch, and reads rescuer and target through the registry both when it starts and when the
        channel elapses, so a target who has moved on is still caught. A registry row always has a room, so the
        "rescuer has no room" case no longer exists. The goto, teleport and admin-teleport helpers go through
-       `PlayerService` and the admin permission check, and are the next group (9d-1c).
+       `PlayerService` and the admin permission check; they move with `PlayerService` (see 9d-1c).
+     - 9d-1c: the registry-backed read seam. Moving the readers one call site at a time measured at about 6 sites per
+       pull request, so over 25 more, for 130 call sites on persistence and 34 on `PlayerService`. Instead
+       `AsyncPersistenceLayer.get_player_by_id`, `get_player_by_name` and `get_players_batch` answer from the registry
+       through `RegistryPlayerReader` (in the registry package, because persistence may not import game; wired by the combat bundle with the other registry seams). The result is the
+       same detached `Player` the repository builds from a row, field for field (a parity test pins it, and an
+       integration test pins it against a real row), so callers and their tests do not change. What changes is
+       freshness: a lazy change (posture, XP, lucidity, `last_active`) is in the copy at once instead of one sweep
+       later. A reader that runs inside a unit of work that does not hold the player would raise `LockOrderError`, so
+       there the reader gets the database read it always had. The list-style reads (`get_players_by_user_id`,
+       `get_active_players_by_user_id`, `get_player_by_user_id`, `list_players`, `get_players_in_room`) stay on the
+       database as the section 3.1 summary reads, and so does a batch for every player who is not already loaded: loading
+       is several queries a player, so one batch query beats loading (and holding) each. `PlayerRowView` gains `created_at`, `last_active` and `deleted_at`.
+       Callers pass the ORM `Player.player_id`, a string, though the layer is typed for `UUID`; the reader converts it,
+       because the registry keys its entries by `UUID` and a string would read a copy that never sees a move.
+       Callers can still move to `PlayerView` one group at a time where that pays; none has to.
    - 9e: privatise. The `get_player_*` loaders leave the persistence layer, the account character list stays as the
      summary read of section 3.1, the ORM `Player` leaves the runtime paths, and the lint rule extends to reads.
 
@@ -471,9 +489,11 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
 - The status-effect tick still asks the database which online players have an effect
   (`get_player_ids_with_effects`), and the DP checks still select candidates with SQL. Both could read the pinned
   aggregates instead; until then the effects query trails a lazy countdown by up to one sweep.
-- Step 9d to 9e: the readers that still take an ORM `Player` (67 files import it). A reader that runs inside a
-  registry unit of work cannot `get()` a player the unit does not hold (`LockOrderError`), so each slice has to check
-  that its callers run outside one, or pass the held aggregate in.
+- Step 9e: the 67 files that still import the ORM `Player`, and the seam of step 9d-1c that returns it. A caller that
+  moves to `PlayerView` directly must still run outside a unit that does not hold the player, or pass the held
+  aggregate in; the seam avoids the problem by falling back to the database read.
+- The seam's by-name read is one name lookup plus, for an offline player, a full load (about four queries), where the
+  repository did one joined query. Online players are already loaded, so only the name lookup remains.
 
 ## 8. Changelog
 
@@ -485,6 +505,7 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
 | 1.0.1 | 2026-10-26 | §6: step 2 ships the machinery plus the `players`-row part; other parts land with their callers |
 | 1.0.2 | 2026-10-26 | §6: step 3 splits into 3a (lucidity) and 3b (effects). §7: K and N were set in step 2 (4 and 5); lucidity's drift was measured (2 of 4 dev characters disagreed) and resolved by backfilling missing `player_lucidity` rows from `stats.lucidity` |
 | 1.0.3 | 2026-10-27 | §6: step 3b splits into 3b-i (move to `player_effects`) and 3b-ii (drop `players.status_effects`). §7: no data migration was needed; the column held only short-lived tick state, which 3b-i stopped reading |
+| 1.0.29 | 2026-12-04 | §4: the one narrow read shim (a detached `Player` snapshot from the registry) taken in step 9d-1c. §6: step 9d-1c as shipped (`RegistryPlayerReader`; the persistence layer's by-id, by-name and batch reads answer from the registry). §7: reworded for 9e |
 | 1.0.28 | 2026-12-03 | §6: step 9d-1b as shipped (the follow commands and the ground ritual read players through the registry); 9d-1c named |
 | 1.0.27 | 2026-12-03 | §6: step 9d-1a as shipped (cleanse, skills, catalog admin check and explore read the player through the registry) |
 | 1.0.26 | 2026-12-03 | §6: step 9c as shipped (NPC combat integration reads `PlayerView` through the registry at its seven sites); 9d names the remaining readers |
