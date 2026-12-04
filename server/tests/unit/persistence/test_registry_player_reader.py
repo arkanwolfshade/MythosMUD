@@ -211,3 +211,29 @@ async def test_a_batch_reads_the_players_that_are_not_loaded_in_one_database_que
 
 async def _nobody_else_batch(_ids: list[uuid.UUID]) -> list[Player]:
     raise AssertionError("the database read must not be used")
+
+
+@pytest.mark.asyncio
+async def test_fresh_swaps_in_the_registrys_copy_of_held_players_only_and_keeps_the_order() -> None:
+    """A list read's rows come back in order; the ones the registry holds are its copy, the rest are untouched."""
+    first, second, harness = _two()
+    stranger = Player(player_id=str(uuid.uuid4()), user_id="u", name="OnlyInTheDatabase")
+    _ = await harness.registry.get(first)
+    rows = [
+        Player(player_id=str(second), user_id="u", name="Row2"),
+        Player(player_id=str(first), user_id="u", name="StaleRow"),  # str id, as callers' rows have
+        stranger,
+    ]
+
+    result = RegistryPlayerReader(harness.registry).fresh(rows)
+
+    assert [player.player_id for player in result] == [str(second), str(first), stranger.player_id]
+    assert result[0] is rows[0] and result[2] is stranger  # `second` is not held, `stranger` does not exist
+    assert result[1] is not rows[1] and result[1].name == "Seeker"  # `first` is held: the registry's copy
+    assert not harness.registry.is_loaded(second)  # nobody is loaded by looking
+
+
+def test_fresh_of_nothing_is_nothing() -> None:
+    _first, _second, harness = _two()
+
+    assert RegistryPlayerReader(harness.registry).fresh([]) == []

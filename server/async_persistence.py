@@ -202,23 +202,24 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade):  # pylint: disable=too-
         await self._ensure_room_cache_loaded()  # validate_and_fix_player_room checks the cache
         return await self._player_repo.get_player_by_id(player_id)
 
+    def _fresh(self, players: list[Player]) -> list[Player]:
+        return self._player_reader.fresh(players) if self._player_reader is not None else players
+
     async def get_players_by_user_id(self, user_id: str) -> list[Player]:
         """Get all players (including deleted) for a user ID. Delegates to PlayerRepository."""
-        # Ensure room cache is loaded before validation (validate_and_fix_player_room checks cache)
-        await self._ensure_room_cache_loaded()
-        return await self._player_repo.get_players_by_user_id(user_id)
+        await self._ensure_room_cache_loaded()  # validate_and_fix_player_room checks the cache
+        return self._fresh(await self._player_repo.get_players_by_user_id(user_id))
 
     async def get_active_players_by_user_id(self, user_id: str) -> list[Player]:
         """Get active (non-deleted) players for a user ID. Delegates to PlayerRepository."""
-        # Ensure room cache is loaded before validation (validate_and_fix_player_room checks cache)
-        await self._ensure_room_cache_loaded()
-        return await self._player_repo.get_active_players_by_user_id(user_id)
+        await self._ensure_room_cache_loaded()  # validate_and_fix_player_room checks the cache
+        return self._fresh(await self._player_repo.get_active_players_by_user_id(user_id))
 
     async def get_player_by_user_id(self, user_id: str) -> Player | None:
         """Get the first active player by user ID (backward compatibility). Delegates to PlayerRepository."""
-        # Ensure room cache is loaded before validation (validate_and_fix_player_room checks cache)
-        await self._ensure_room_cache_loaded()
-        return await self._player_repo.get_player_by_user_id(user_id)
+        await self._ensure_room_cache_loaded()  # validate_and_fix_player_room checks the cache
+        player = await self._player_repo.get_player_by_user_id(user_id)
+        return self._fresh([player])[0] if player else None
 
     async def soft_delete_player(self, player_id: uuid.UUID) -> bool:
         """Soft delete a player (sets is_deleted=True). Delegates to PlayerRepository."""
@@ -238,9 +239,8 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade):  # pylint: disable=too-
 
     async def list_players(self) -> list[Player]:
         """List all players. Delegates to PlayerRepository."""
-        # Ensure room cache is loaded before validation (validate_and_fix_player_room checks cache)
-        await self._ensure_room_cache_loaded()
-        return await self._player_repo.list_players()
+        await self._ensure_room_cache_loaded()  # validate_and_fix_player_room checks the cache
+        return self._fresh(await self._player_repo.list_players())
 
     def get_room_by_id(self, room_id: str) -> Room | None:
         """
@@ -289,8 +289,7 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade):  # pylint: disable=too-
 
     async def get_players_in_room(self, room_id: str) -> list[Player]:
         """Get all players in a specific room. Delegates to PlayerRepository."""
-        # Ensure room cache is loaded before validation (validate_and_fix_player_room checks cache)
-        await self._ensure_room_cache_loaded()
+        await self._ensure_room_cache_loaded()  # validate_and_fix_player_room checks the cache
         return await self._player_repo.get_players_in_room(room_id)
 
     async def get_players_batch(self, player_ids: list[uuid.UUID]) -> dict[uuid.UUID, Player]:

@@ -97,6 +97,19 @@ class RegistryPlayerReader:
             return await otherwise(key)
         return player_from_view(view) if view is not None else None
 
+    def fresh(self, players: Sequence[Player]) -> list[Player]:
+        """``players`` (rows just read), with the registry's copy in place of each one it holds.
+
+        A held player's lazy columns (``last_active``, the tutorial marker) can be newer than the row. No queries, and
+        nobody is loaded: only players already in the registry are swapped.
+        """
+        copies: list[Player] = []
+        for player in players:
+            key = _as_uuid(player.player_id)
+            view = self._registry.peek(key) if key is not None else None
+            copies.append(player_from_view(view) if view is not None else player)
+        return copies
+
     async def by_name(self, name: str, otherwise: Callable[[str], Awaitable[Player | None]]) -> Player | None:
         """The active character called ``name`` (any case), or None."""
         try:

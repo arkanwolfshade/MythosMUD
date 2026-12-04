@@ -9,6 +9,7 @@ row, and so the repository's read, still has the old value.
 
 import json
 import uuid
+from datetime import UTC, datetime
 from typing import cast
 from uuid import UUID
 
@@ -133,5 +134,32 @@ async def test_a_lazy_change_is_in_the_registrys_copy_before_the_row_has_it(
         assert await registry.flush_dirty() == 1
         written = await repository.get_player_by_id(player_id)
         assert written is not None and written.get_stats()["position"] == "lying"
+    finally:
+        await _cleanup(session_factory, player_id, user_id)
+
+
+@pytest.mark.asyncio
+@pytest.mark.usefixtures("fresh_database_manager")
+async def test_a_list_read_shows_a_lazy_last_active_before_the_row_has_it(
+    session_factory: async_sessionmaker[AsyncSession],
+) -> None:
+    """``who`` filters on last_active: a player who just connected must not wait for the sweep to appear."""
+    name = f"Reader{uuid.uuid4().hex[:8]}"
+    player_id, user_id = await _create_player(session_factory, name)
+    registry = PlayerRegistry(cast(SessionFactory, session_factory), settings=RegistrySettings(idle_ttl_seconds=60))
+    repository = PlayerRepository(room_cache={})
+    reader = RegistryPlayerReader(registry)
+    seen = datetime(2030, 1, 1, tzinfo=UTC)
+    try:
+        async with registry.mutate(player_id) as player:  # pylint: disable=contextmanager-generator-missing-cleanup  # Reason: @asynccontextmanager always drives this generator to completion; pylint cannot see through the wrapper
+            player.row.touch_last_active(seen)  # lazy: written by the sweep
+
+        rows = await repository.get_players_by_user_id(str(user_id))
+        listed = reader.fresh(rows)
+
+        assert len(rows) == len(listed) == 1
+        assert rows[0].last_active != seen  # the row still has the old value
+        assert listed[0].last_active == seen  # the list read does not
+        assert listed[0].name == rows[0].name
     finally:
         await _cleanup(session_factory, player_id, user_id)
