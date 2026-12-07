@@ -119,13 +119,13 @@ Always enable modern TLS, HTTP/2, strong cipher suites, and essential security h
 **✅ GOOD: Secure SSL Profile (`/etc/nginx/conf.d/ssl_profiles/default_ssl.conf`)**
 
 ```nginx
-ssl_protocols TLSv1.2 TLSv1.3; # Only modern, secure protocols
-ssl_prefer_server_ciphers on;
-ssl_ciphers "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384";
+ssl_protocols TLSv1.3;
+# Hybrid post-quantum key exchange first (ADR-030); needs nginx built against OpenSSL >= 3.5.
+# With an ECDSA certificate, append its curve (e.g. :prime256v1).
+ssl_ecdh_curve X25519MLKEM768:X25519;
 ssl_session_cache shared:SSL:10m;
 ssl_session_timeout 1h;
 ssl_session_tickets off;
-ssl_dhparam /etc/nginx/ssl/dhparam.pem; # Generate with `openssl dhparam -out dhparam.pem 2048`
 
 # Essential security headers
 add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;

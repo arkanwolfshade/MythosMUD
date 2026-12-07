@@ -101,6 +101,8 @@ You are an untenured professor of Occult Studies at Miskatonic University
 - **Rate Limiting**: Per-user and per-endpoint rate limiting
 - **Security Headers**: Comprehensive HTTP security headers
 - **XSS Protection**: Complete client-side XSS vulnerability elimination
+- **Post-quantum crypto**: hybrid `X25519MLKEM768` key exchange, ML-DSA for new signatures, no new ECC-only or
+  RSA-only crypto; see ADR-030 and `.cursor/rules/post-quantum-crypto.mdc`
 
 ---
 
