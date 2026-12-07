@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import uuid
 from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, field
 from datetime import datetime
 from typing import cast, override
 
@@ -140,6 +141,7 @@ def health_percentage(stats: Mapping[str, object]) -> float:
     return float((stats_int(stats, "current_dp", 20) / max_dp) * 100)
 
 
+@dataclass(kw_only=True, eq=False, repr=False)  # eq=False: like an ORM row, a player is its own identity
 class PlayerSnapshot:  # pylint: disable=too-many-instance-attributes,too-many-public-methods  # Reason: mirrors the players row and the ORM Player's accessors one for one
     """A detached copy of a player: the row's columns, the carried and equipped items, and the ORM Player's accessors.
 
@@ -149,61 +151,21 @@ class PlayerSnapshot:  # pylint: disable=too-many-instance-attributes,too-many-p
     player_id: str
     user_id: str
     name: str
-    inventory: str
-    current_room_id: str
-    respawn_room_id: str | None
-    tutorial_instance_id: str | None
-    experience_points: int
-    level: int
-    is_admin: int
-    profession_id: int
-    is_deleted: bool
-    deleted_at: datetime | None
-    created_at: datetime | None
-    last_active: datetime | None
-    stats: dict[str, object]
-    equipped_json: str | None
-    _equipped_items: dict[str, object] | None
-
-    def __init__(  # pylint: disable=too-many-locals  # Reason: one keyword per column of the players row
-        self,
-        *,
-        player_id: str,
-        user_id: str,
-        name: str,
-        inventory: str = "[]",
-        current_room_id: str = DEFAULT_ROOM_ID,
-        respawn_room_id: str | None = DEFAULT_ROOM_ID,
-        tutorial_instance_id: str | None = None,
-        experience_points: int = 0,
-        level: int = 1,
-        is_admin: int = 0,
-        profession_id: int = 0,
-        is_deleted: bool = False,
-        deleted_at: datetime | None = None,
-        created_at: datetime | None = None,
-        last_active: datetime | None = None,
-        stats: dict[str, object] | None = None,
-        equipped_json: str | None = None,
-    ) -> None:
-        self.player_id = player_id
-        self.user_id = user_id
-        self.name = name
-        self.inventory = inventory
-        self.current_room_id = current_room_id
-        self.respawn_room_id = respawn_room_id
-        self.tutorial_instance_id = tutorial_instance_id
-        self.experience_points = experience_points
-        self.level = level
-        self.is_admin = is_admin
-        self.profession_id = profession_id
-        self.is_deleted = is_deleted
-        self.deleted_at = deleted_at
-        self.created_at = created_at
-        self.last_active = last_active
-        self.stats = {} if stats is None else stats
-        self.equipped_json = equipped_json
-        self._equipped_items = None
+    inventory: str = "[]"
+    current_room_id: str = DEFAULT_ROOM_ID
+    respawn_room_id: str | None = DEFAULT_ROOM_ID
+    tutorial_instance_id: str | None = None
+    experience_points: int = 0
+    level: int = 1
+    is_admin: int = 0
+    profession_id: int = 0
+    is_deleted: bool = False
+    deleted_at: datetime | None = None
+    created_at: datetime | None = None
+    last_active: datetime | None = None
+    stats: dict[str, object] = field(default_factory=dict[str, object])
+    equipped_json: str | None = None  # the stored equipped items, until set_equipped_items replaces them
+    _equipped_items: dict[str, object] | None = field(default=None, init=False)
 
     @override
     def __repr__(self) -> str:
