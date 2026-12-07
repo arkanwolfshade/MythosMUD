@@ -1,0 +1,16 @@
+---
+description: Post-quantum cryptography choices (ML-KEM, ML-DSA) for TLS, certificates, tokens and signing
+globs: "**/*.py,**/*.ps1,**/*.conf,**/*.mdc,**/*.yml,**/Dockerfile*"
+alwaysApply: false
+---
+
+# Post-quantum cryptography
+
+Source of truth: `docs/architecture/decisions/ADR-030-post-quantum-cryptography.md`.
+
+- **Key exchange:** prefer the hybrid group `X25519MLKEM768`, with `X25519` as the fallback. No DHE.
+- **nginx:** TLS 1.3 only; see the SSL profile in `nginx.mdc`.
+- **Certificates:** when issuing or reissuing private-CA certificates, use ML-DSA-65 if every peer verifies it;
+  otherwise keep the classical algorithm and record the blocker in ADR-030.
+- **New cryptography:** ML-KEM, ML-DSA, or a hybrid that includes one. Never a new ECC-only or RSA-only scheme.
+- **Fine as they are:** HS256 (secret of at least 256 bits), Argon2id, `secrets`, `crypto.getRandomValues`.
