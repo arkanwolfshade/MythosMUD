@@ -1,6 +1,6 @@
 # ADR-029: Authoritative In-Memory Player Registry
 
-**Version 1.0.31** · MythosMUD · 2026-12-04
+**Version 1.0.32** · MythosMUD · 2026-12-07
 
 ---
 
@@ -486,6 +486,22 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
        Callers can still move to `PlayerView` one group at a time where that pays; none has to.
    - 9e: privatise. The `get_player_*` loaders leave the persistence layer, the account character list stays as the
      summary read of section 3.1, the ORM `Player` leaves the runtime paths, and the lint rule extends to reads.
+     Measured when 9e began: 69 runtime files import the ORM `Player`; 35 only annotate or read attributes, 18 call
+     its read accessors (`get_stats`, `is_dead`, ...), 11 call mutators (`set_inventory`, `set_equipped_items`,
+     `set_stats`, `apply_*`) to mirror a registry change onto the copy they hold, 3 build one (the repository
+     mapper, character creation, the registry reader) and 2 use `isinstance`. So the replacement must be a mutable
+     detached copy with the same accessors, not a read-only record. Sliced:
+     - 9e-1: `PlayerSnapshot` (`models/player_snapshot.py`), a plain-Python copy with the ORM `Player`'s accessors.
+       The accessors' logic moved into functions in that module and the ORM `Player` calls them too, so there is one
+       implementation (a parity test feeds both the same stored shapes: dict, legacy JSON text, garbage). `PlayerData`
+       (`models/player_data.py`) is `Player | PlayerSnapshot`: a union, not a Protocol, because the type checker will
+       not match SQLAlchemy's `Mapped[str]` columns against a protocol's `str`, which would reject every test that
+       passes an ORM row. Nothing uses either yet.
+     - 9e-2 to 9e-5: annotate runtime code with `PlayerData` instead of `Player`, one directory per pull request
+       (`commands`, `realtime`, `game`, `services` plus the rest). Type-only; the ORM row is still what is returned.
+     - 9e-6: the registry-backed reads return `PlayerSnapshot` (so `player_from_view` stops building ORM rows), the
+       layer's reader signatures say `PlayerData`, and the lint forbids runtime code outside persistence from
+       importing the ORM `Player`.
 
 ## 7. Open Items
 
@@ -512,6 +528,7 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
 | 1.0.1 | 2026-10-26 | §6: step 2 ships the machinery plus the `players`-row part; other parts land with their callers |
 | 1.0.2 | 2026-10-26 | §6: step 3 splits into 3a (lucidity) and 3b (effects). §7: K and N were set in step 2 (4 and 5); lucidity's drift was measured (2 of 4 dev characters disagreed) and resolved by backfilling missing `player_lucidity` rows from `stats.lucidity` |
 | 1.0.3 | 2026-10-27 | §6: step 3b splits into 3b-i (move to `player_effects`) and 3b-ii (drop `players.status_effects`). §7: no data migration was needed; the column held only short-lived tick state, which 3b-i stopped reading |
+| 1.0.32 | 2026-12-07 | §6 9e: measured scope and slicing; 9e-1 as shipped (`PlayerSnapshot`, shared accessor functions, `PlayerData` union) |
 | 1.0.31 | 2026-12-04 | §6 9d-1c: the by-user and `list_players` reads swap in the registry's copy of held players (lazy `last_active`); `get_players_in_room` unchanged |
 | 1.0.30 | 2026-12-04 | §3.1: a failed lazy flush whose player row no longer exists drops the entry instead of retrying forever |
 | 1.0.29 | 2026-12-04 | §4: the one narrow read shim (a detached `Player` snapshot from the registry) taken in step 9d-1c. §6: step 9d-1c as shipped (`RegistryPlayerReader`; the persistence layer's by-id, by-name and batch reads answer from the registry). §7: reworded for 9e |

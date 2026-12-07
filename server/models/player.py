@@ -12,7 +12,6 @@ from __future__ import annotations
 # runtime imports are acyclic via SQLAlchemy string relationship targets.
 # pylint: disable=too-few-public-methods,too-many-lines  # Reason: SQLAlchemy models are data classes; Player aggregates stats, combat, lucidity, containers - splitting would fragment domain cohesion
 import json
-import uuid as uuid_lib
 from collections.abc import Mapping, Sequence
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING, cast, override
@@ -22,9 +21,18 @@ from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.ext.mutable import MutableDict, MutableList
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from ..utils.int_coercion import coerce_int
 from .base import Base  # ARCHITECTURE FIX Phase 3.1: Use shared Base
 from .player_dp import DpChange, decayed, restored, set_to
+from .player_snapshot import (
+    combat_stats,
+    dump_inventory,
+    health_percentage,
+    health_state,
+    read_equipped,
+    read_inventory,
+    read_stats,
+    stats_int,
+)
 
 if TYPE_CHECKING:
     from .corruption import CorruptionAdjustmentLog, CorruptionCooldown
@@ -40,9 +48,7 @@ if TYPE_CHECKING:
     from .user import User
 
 
-def _stats_int(stats: Mapping[str, object], key: str, default: int = 0) -> int:
-    """Coerce a JSONB stat value to int for DP and combat helpers."""
-    return coerce_int(stats.get(key, default), default=default)
+_stats_int = stats_int  # the name the model's tests import
 
 
 class Player(Base):
@@ -162,46 +168,15 @@ class Player(Base):
         """Get player stats as dictionary.
 
         Returns a MutableDict instance that automatically tracks mutations
-        for proper SQLAlchemy change detection and persistence.
+        for proper SQLAlchemy change detection and persistence. Legacy rows may still have stats as a JSON string
+        until the load hook normalizes them; a row without ``position`` is given ``standing``.
         """
-        # With JSONB + MutableDict, SQLAlchemy returns MutableDict (dict subclass).
-        # Legacy rows may still have stats as a JSON string until load hook normalizes.
-        stats: dict[str, object]
-        try:
-            stats_val: object = cast(object, self.stats)
-            if isinstance(stats_val, str):  # Reason: legacy DB rows may store JSON string
-                stats = cast(dict[str, object], json.loads(stats_val))
-            elif isinstance(stats_val, dict):
-                stats = cast(dict[str, object], stats_val)
-            else:
-                raise TypeError(f"Unexpected stats type: {type(stats_val)}")
-        except json.JSONDecodeError, TypeError, AttributeError:
-            stats = {
-                "strength": 50,
-                "dexterity": 50,
-                "constitution": 50,
-                "size": 50,
-                "intelligence": 50,
-                "power": 50,
-                "education": 50,
-                "charisma": 50,
-                "luck": 50,
-                "occult": 0,
-                "corruption": 0,
-                "current_dp": 20,  # DP max = (CON + SIZ) / 5 = (50 + 50) / 5 = 20
-                "magic_points": 10,  # MP max = ceil(POW * 0.2) = ceil(50 * 0.2) = 10
-                "position": "standing",
-            }
-            return stats
-
-        if "position" not in stats:
-            stats["position"] = "standing"
+        stats, changed = read_stats(cast(object, self.stats))
+        if changed:
             try:
                 self.set_stats(stats)
             except json.JSONDecodeError, TypeError, AttributeError:
-                # Fallback silently if persistence update fails during read-time normalization
-                pass
-
+                pass  # fall back silently if the update fails during read-time normalization
         return stats
 
     def set_stats(self, stats: dict[str, object]) -> None:
@@ -214,36 +189,12 @@ class Player(Base):
         self.stats = stats
 
     def get_inventory(self) -> list[dict[str, object]]:
-        """Get player inventory as list.
-
-        Handles both JSON string (from database) and list (in-memory) formats.
-        """
-        try:
-            # At runtime, self.inventory is the actual value (string), not the Column descriptor
-            # SQLAlchemy columns return their values at runtime, not the Column object
-            # We need to access the value directly, which mypy doesn't understand
-            inventory_value = getattr(self, "inventory", "[]")
-            if isinstance(inventory_value, list):
-                # Already a list (in-memory format after persistence fix)
-                return cast(list[dict[str, object]], inventory_value)
-            if isinstance(inventory_value, str):
-                # JSON string (from database or legacy format)
-                return cast(list[dict[str, object]], json.loads(inventory_value))
-            # Handle None or other types
-            return []
-        except json.JSONDecodeError, TypeError, AttributeError:
-            return []
+        """Get player inventory as list (from JSON text, the database form, or an in-memory list)."""
+        return read_inventory(getattr(self, "inventory", "[]"))
 
     def set_inventory(self, inventory: Sequence[Mapping[str, object]]) -> None:
         """Set player inventory from list."""
-
-        def _inventory_json_default(value: object) -> str:
-            if isinstance(value, uuid_lib.UUID):
-                return str(value)
-            msg = f"Object of type {type(value).__name__} is not JSON serializable"
-            raise TypeError(msg)
-
-        self.inventory = json.dumps(list(inventory), default=_inventory_json_default)
+        self.inventory = dump_inventory(inventory)
 
     def get_equipped_items(self) -> dict[str, object]:
         """Return equipped items mapping.
@@ -251,28 +202,12 @@ class Player(Base):
         On load, _equipped_items may be None; populate from inventory_record.equipped_json
         if present (player_inventories table).
         """
-        equipped = cast(object | None, getattr(self, "_equipped_items", None))
-        if equipped is None:
-            record = cast(object | None, getattr(self, "inventory_record", None))
-            eq_json: object | None = cast(object | None, getattr(record, "equipped_json", None)) if record else None
-            if isinstance(eq_json, str):
-                try:
-                    parsed_raw = cast(object, json.loads(eq_json))
-                    if isinstance(parsed_raw, dict):
-                        parsed = cast(dict[str, object], parsed_raw)
-                        self._equipped_items = parsed
-                        return parsed
-                except json.JSONDecodeError, TypeError, AttributeError:
-                    pass
-            return {}
-        if isinstance(equipped, str):
-            try:
-                equipped_dict = cast(dict[str, object], json.loads(equipped))
-            except json.JSONDecodeError, TypeError, AttributeError:
-                equipped_dict = {}
-            self._equipped_items = equipped_dict
-            return equipped_dict
-        return cast(dict[str, object], equipped)
+        record = cast(object | None, getattr(self, "inventory_record", None))
+        stored = cast(object | None, getattr(record, "equipped_json", None)) if record else None
+        equipped, keep = read_equipped(cast(object | None, getattr(self, "_equipped_items", None)), stored)
+        if keep:
+            self._equipped_items = equipped
+        return equipped
 
     def set_equipped_items(self, equipped: Mapping[str, Mapping[str, object]]) -> None:
         """Assign equipped items mapping."""
@@ -280,48 +215,19 @@ class Player(Base):
 
     def is_alive(self) -> bool:
         """Check if player is alive (DP > 0)."""
-        stats = self.get_stats()
-        return _stats_int(stats, "current_dp", 0) > 0
+        return _stats_int(self.get_stats(), "current_dp", 0) > 0
 
     def is_mortally_wounded(self) -> bool:
-        """
-        Check if player is mortally wounded (0 >= DP > -10).
-
-        Returns:
-            True if player has 0 to -9 DP (mortally wounded state)
-        """
-        stats = self.get_stats()
-        current_dp = _stats_int(stats, "current_dp", 0)
-        return bool(0 >= current_dp > -10)
+        """Check if player is mortally wounded (0 >= DP > -10)."""
+        return bool(0 >= _stats_int(self.get_stats(), "current_dp", 0) > -10)
 
     def is_dead(self) -> bool:
-        """
-        Check if player is dead (DP <= -10).
-
-        Returns:
-            True if player has -10 DP or below
-        """
-        stats = self.get_stats()
-        current_dp = _stats_int(stats, "current_dp", 0)
-        return bool(current_dp <= -10)
+        """Check if player is dead (DP <= -10)."""
+        return bool(_stats_int(self.get_stats(), "current_dp", 0) <= -10)
 
     def get_health_state(self) -> str:
-        """
-        Get player's current health state.
-
-        Returns:
-            "alive" if DP > 0
-            "mortally_wounded" if 0 >= DP > -10
-            "dead" if DP <= -10
-        """
-        stats = self.get_stats()
-        current_dp = _stats_int(stats, "current_dp", 0)
-
-        if current_dp > 0:
-            return "alive"
-        if current_dp > -10:
-            return "mortally_wounded"
-        return "dead"
+        """``alive`` (DP > 0), ``mortally_wounded`` (0 >= DP > -10) or ``dead`` (DP <= -10)."""
+        return health_state(self.get_stats())
 
     def is_admin_user(self) -> bool:
         """Check if player has admin privileges."""
@@ -332,32 +238,12 @@ class Player(Base):
         self.is_admin = 1 if admin_status else 0
 
     def get_combat_stats(self) -> dict[str, int]:
-        """
-        Get stats used for combat participant creation.
-
-        Returns current_dp, max_dp, and dexterity for CombatParticipantData.
-        Centralizes combat stat semantics per Domain-Driven Design.
-        """
-        stats = self.get_stats()
-        constitution = _stats_int(stats, "constitution", 50)
-        size = _stats_int(stats, "size", 50)
-        default_max_dp = (constitution + size) // 5
-        return {
-            "current_dp": _stats_int(stats, "current_dp", 20),
-            "max_dp": _stats_int(stats, "max_dp", default_max_dp),
-            "dexterity": _stats_int(stats, "dexterity", 10),
-        }
+        """Get current_dp, max_dp and dexterity for CombatParticipantData."""
+        return combat_stats(self.get_stats())
 
     def get_health_percentage(self) -> float:
         """Get player determination points (DP) as percentage."""
-        stats = self.get_stats()
-        current_dp = _stats_int(stats, "current_dp", 20)
-        constitution = _stats_int(stats, "constitution", 50)
-        size = _stats_int(stats, "size", 50)
-        max_dp = _stats_int(stats, "max_dp", (constitution + size) // 5)
-        if not max_dp:
-            max_dp = 20  # Prevent division by zero
-        return float((current_dp / max_dp) * 100)
+        return health_percentage(self.get_stats())
 
     def apply_stat_changes(self, changes: Mapping[str, object]) -> None:
         """Set these stats keys (a DpChange's changes, mirrored from the registry onto this copy)."""
