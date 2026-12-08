@@ -13,7 +13,7 @@ from anyio import sleep
 from structlog.stdlib import BoundLogger
 
 from ..async_persistence import AsyncPersistenceLayer
-from ..models import Player
+from ..models.player_data import PlayerData
 from ..models.room import Room
 from ..services.container_service import get_container_service
 from ..structured_logging.enhanced_logging_config import get_logger
@@ -74,7 +74,7 @@ async def handle_player_disconnect_broadcast(
         _ = await manager.broadcast_to_room(room_id, left_event, exclude_player=player_id)
 
 
-def _collect_disconnect_keys(player_id: uuid.UUID, player: Player | None) -> tuple[set[uuid.UUID], set[str]]:
+def _collect_disconnect_keys(player_id: uuid.UUID, player: PlayerData | None) -> tuple[set[uuid.UUID], set[str]]:
     """
     Collect all keys (UUID and string) that need to be removed for player disconnection.
 
@@ -169,7 +169,7 @@ class InstanceFlushOwner(Protocol):  # pylint: disable=too-few-public-methods  #
         ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright needs a stub body for a non-None return
 
 
-async def flush_departing_tutorial_instance(player: Player | None, manager: InstanceFlushOwner) -> None:
+async def flush_departing_tutorial_instance(player: PlayerData | None, manager: InstanceFlushOwner) -> None:
     """A player really leaving the game takes their tutorial instance with them.
 
     Floor items go to the lost-and-found. tutorial_instance_id stays set, so re-entry builds a

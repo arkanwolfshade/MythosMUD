@@ -15,7 +15,7 @@ from structlog.stdlib import BoundLogger
 from ..structured_logging.enhanced_logging_config import get_logger
 
 if TYPE_CHECKING:
-    from ..models.player import Player
+    from ..models.player_data import PlayerData
 
 
 class _PlayerServiceContainer(Protocol):
@@ -178,7 +178,7 @@ def convert_schema_to_dict(complete_player_data: object) -> dict[str, object]:
     return {}
 
 
-def get_player_stats_data(player: "Player | object") -> dict[str, object]:
+def get_player_stats_data(player: "PlayerData | object") -> dict[str, object]:
     """Get and normalize player stats data."""
     stats_raw: object = {}
     if hasattr(player, "get_stats"):
@@ -196,7 +196,7 @@ def get_player_stats_data(player: "Player | object") -> dict[str, object]:
     return stats_data
 
 
-def build_basic_player_data(player: "Player | object") -> dict[str, object]:
+def build_basic_player_data(player: "PlayerData | object") -> dict[str, object]:
     """Build basic player data dictionary."""
     stats_data = get_player_stats_data(player)
     name = cast(str, getattr(player, "name", ""))
@@ -209,7 +209,7 @@ def build_basic_player_data(player: "Player | object") -> dict[str, object]:
 
 
 async def prepare_player_data(
-    player: "Player | object", player_id: uuid.UUID, connection_manager: object
+    player: "PlayerData | object", player_id: uuid.UUID, connection_manager: object
 ) -> dict[str, object]:
     """Prepare complete player data with profession information for client."""
     try:

@@ -6,10 +6,10 @@ including room management, broadcasting events, and state initialization.
 """
 
 import uuid
-from typing import Any
+from typing import Any, Protocol, cast
 
 from ..exceptions import DatabaseError
-from ..models import Player
+from ..models.player_data import PlayerData
 from ..structured_logging.enhanced_logging_config import get_logger
 from .disconnect_grace_period import cancel_grace_period
 from .envelope import build_event
@@ -100,7 +100,17 @@ async def _add_player_to_room_silently(player_id: uuid.UUID, room_id: str, manag
         )
 
 
-async def _broadcast_player_entered_game(player_id: uuid.UUID, player: Player, room_id: str, manager: Any) -> None:
+class _RoomBroadcaster(Protocol):  # pylint: disable=too-few-public-methods  # Reason: Protocol stub
+    async def broadcast_to_room(
+        self, room_id: str, event: dict[str, object], exclude_player: uuid.UUID | str | None = None
+    ) -> dict[str, object]:
+        """Send ``event`` to the room's occupants."""
+        ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
+
+
+async def _broadcast_player_entered_game(
+    player_id: uuid.UUID, player: PlayerData, room_id: str, manager: _RoomBroadcaster
+) -> None:
     """
     Broadcast a structured entry event to other occupants (excluding the newcomer).
 
@@ -125,7 +135,7 @@ async def _broadcast_player_entered_game(player_id: uuid.UUID, player: Player, r
             player_id=player_id,
             room_id=room_id,
         )
-        await manager.broadcast_to_room(room_id, entered_event, exclude_player=player_id)
+        _ = await manager.broadcast_to_room(room_id, entered_event, exclude_player=player_id)
     except (DatabaseError, AttributeError) as broadcast_error:
         logger.error(
             "Failed to broadcast player_entered_game event",
@@ -181,7 +191,7 @@ async def _send_room_occupants_update_after_connection(player_id: uuid.UUID, roo
 
 async def handle_new_connection_setup(
     player_id: uuid.UUID,
-    player: Player,
+    player: PlayerData,
     room_id: str | None,
     manager: Any,  # ConnectionManager - avoiding circular import
 ) -> None:
@@ -264,7 +274,7 @@ async def handle_new_connection_setup(
     await manager._send_initial_game_state(player_id, player, room_id)  # pylint: disable=protected-access  # Reason: Accessing protected member _send_initial_game_state is necessary for player connection setup implementation, this is part of the internal API
 
     # Broadcast a structured entry event to other occupants (excluding the newcomer)
-    await _broadcast_player_entered_game(player_id, player, room_id, manager)
+    await _broadcast_player_entered_game(player_id, player, room_id, cast("_RoomBroadcaster", manager))
 
     # Send room_occupants update so other players see the new occupant
     await _send_room_occupants_update_after_connection(player_id, room_id, manager)

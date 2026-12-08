@@ -16,7 +16,7 @@ from typing import Any, Protocol, cast
 from anyio import sleep
 
 from ..config import get_config
-from ..models.player import Player
+from ..models.player_data import PlayerData
 from ..structured_logging.enhanced_logging_config import get_logger
 from .disconnect_catchup import CatchupManager, capture_grace_snapshot
 from .player_disconnect_handlers import (
@@ -37,7 +37,7 @@ GRACE_PERIOD_DURATION = 30.0  # 30 seconds (GameConfig.disconnect_grace_period_s
 class _PlayerLookupManager(Protocol):  # pylint: disable=too-few-public-methods
     """The one typed slice of ConnectionManager needed to snapshot DP at grace start."""
 
-    async def _get_player(self, player_id: uuid.UUID) -> Player | None: ...
+    async def _get_player(self, player_id: uuid.UUID) -> PlayerData | None: ...
 
 
 def _grace_period_seconds() -> float:

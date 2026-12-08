@@ -16,7 +16,7 @@ from anyio import Lock
 from fastapi import WebSocket
 
 from ..events.event_bus import EventBus
-from ..models import Player
+from ..models.player_data import PlayerData
 from ..services.player_combat_service import PlayerCombatService
 from ..structured_logging.enhanced_logging_config import get_logger
 from . import connection_manager_methods as _cmm
@@ -371,15 +371,15 @@ class ConnectionManager:
         """Get pending messages for a player."""
         return _cmm.get_pending_messages_impl(self, player_id)
 
-    async def _get_player(self, player_id: uuid.UUID) -> Player | None:
+    async def _get_player(self, player_id: uuid.UUID) -> PlayerData | None:
         """Get a player from the persistence layer (async version)."""
         return await _cmm.get_player_impl(self, player_id)
 
-    async def get_player(self, player_id: uuid.UUID) -> Player | None:
+    async def get_player(self, player_id: uuid.UUID) -> PlayerData | None:
         """Get a player from the persistence layer (public API)."""
         return await self._get_player(player_id)
 
-    async def _get_players_batch(self, player_ids: list[uuid.UUID]) -> dict[uuid.UUID, Player]:
+    async def _get_players_batch(self, player_ids: list[uuid.UUID]) -> dict[uuid.UUID, PlayerData]:
         """Get multiple players from the persistence layer in a single batch operation."""
         return await _cmm.get_players_batch_impl(self, player_ids)
 
@@ -405,12 +405,12 @@ class ConnectionManager:
         return _cmm.get_next_sequence_impl(self)
 
     async def track_player_connected(
-        self, player_id: uuid.UUID, player: Player, connection_type: str = "unknown"
+        self, player_id: uuid.UUID, player: PlayerData, connection_type: str = "unknown"
     ) -> None:
         """Track when a player connects."""
         await track_player_connected_impl(player_id, player, connection_type, self)
 
-    async def broadcast_connection_message(self, player_id: uuid.UUID, player: Player) -> None:
+    async def broadcast_connection_message(self, player_id: uuid.UUID, player: PlayerData) -> None:
         """Broadcast a connection message for a player who is already tracked as online."""
         await broadcast_connection_message_impl(player_id, player, self)
 
@@ -501,7 +501,7 @@ class ConnectionManager:
         """Get list of occupants in a room."""
         return await _cmm.get_room_occupants_impl(self, room_id)
 
-    async def _send_initial_game_state(self, player_id: uuid.UUID, player: Player, room_id: str) -> None:
+    async def _send_initial_game_state(self, player_id: uuid.UUID, player: PlayerData, room_id: str) -> None:
         """Send initial game_state event to a newly connected player."""
         await _cmm.send_initial_game_state_impl(self, player_id, player, room_id)
 

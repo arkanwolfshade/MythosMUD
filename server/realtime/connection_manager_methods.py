@@ -20,7 +20,7 @@ from anyio import Lock
 from fastapi import WebSocket
 
 from ..exceptions import DatabaseError
-from ..models import Player
+from ..models.player_data import PlayerData
 from ..structured_logging.enhanced_logging_config import get_logger
 from .connection_models import ConnectionMetadata
 from .connection_statistics import (
@@ -452,22 +452,22 @@ def stop_health_checks_impl(manager: ConnectionManager) -> None:
 # ============================================================================
 
 
-async def get_player_impl(manager: ConnectionManager, player_id: UUID) -> Player | None:
+async def get_player_impl(manager: ConnectionManager, player_id: UUID) -> PlayerData | None:
     """Get a player from the persistence layer (async version)."""
     from .connection_delegates import delegate_game_state_provider
 
     return cast(
-        Player | None,
+        PlayerData | None,
         await delegate_game_state_provider(manager.game_state_provider, "get_player", None, player_id),
     )
 
 
-async def get_players_batch_impl(manager: ConnectionManager, player_ids: list[UUID]) -> dict[UUID, Player]:
+async def get_players_batch_impl(manager: ConnectionManager, player_ids: list[UUID]) -> dict[UUID, PlayerData]:
     """Get multiple players from the persistence layer in a single batch operation."""
     from .connection_delegates import delegate_game_state_provider
 
-    result: dict[UUID, Player] = cast(
-        dict[UUID, Player],
+    result: dict[UUID, PlayerData] = cast(
+        dict[UUID, PlayerData],
         await delegate_game_state_provider(manager.game_state_provider, "get_players_batch", {}, player_ids),
     )
     return result
@@ -520,7 +520,7 @@ async def get_room_occupants_impl(manager: ConnectionManager, room_id: str) -> l
 
 
 async def send_initial_game_state_impl(
-    manager: ConnectionManager, player_id: UUID, player: Player, room_id: str
+    manager: ConnectionManager, player_id: UUID, player: PlayerData, room_id: str
 ) -> None:
     """Send initial game_state event to a newly connected player."""
     from .connection_delegates import delegate_game_state_provider
