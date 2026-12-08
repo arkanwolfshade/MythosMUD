@@ -13,7 +13,7 @@ from fastapi import Request
 
 from ..alias_storage import AliasStorage
 from ..game.player_registry import PlayerRegistry
-from ..models.player import Player
+from ..models.player_data import PlayerData
 from ..persistence.protocols import PlayerRepositoryProtocol
 from ..structured_logging.enhanced_logging_config import get_logger
 from ..utils.command_parser import get_username_from_user
@@ -62,7 +62,7 @@ def _is_coroutine_object(value: object) -> bool:
 
 async def _get_player_for_logout(
     request: Request, persistence: PlayerRepositoryProtocol | None, lookup_name: str
-) -> Player | None:
+) -> PlayerData | None:
     """
     Get player for logout, handling cache corruption and persistence fallback.
 
@@ -88,7 +88,7 @@ async def _get_player_for_logout(
             if _is_coroutine_object(fetched):
                 logger.error("get_player_by_name returned a coroutine instead of player", lookup_name=lookup_name)
                 return None
-            player = cast(Player | None, fetched)
+            player = cast(PlayerData | None, fetched)
             cache_player(request, lookup_name, player)
         except Exception as e:  # pylint: disable=broad-exception-caught  # noqa: B904  # Reason: Player fetch errors unpredictable, must return None
             logger.error("Error fetching player for logout", error=str(e), error_type=type(e).__name__)
@@ -105,7 +105,7 @@ def _player_registry_of(request: object | None) -> PlayerRegistry | None:
     return cast(PlayerRegistry | None, getattr(container, "player_registry", None))
 
 
-async def _record_last_active(request: object | None, player: Player) -> None:
+async def _record_last_active(request: object | None, player: PlayerData) -> None:
     """Stamp the player's ``last_active`` now, as a registry unit (lazy: the sweep or shutdown writes it).
 
     Logout used to copy the connection manager's cached ``position`` into the player's stats and ``save_player`` the
@@ -177,7 +177,7 @@ async def _disconnect_player_connections(
         logger.error("Error disconnecting player", error=str(e), error_type=type(e).__name__)
 
 
-async def _is_player_in_combat_for_logout(request: Request | None, player: Player | None) -> bool:
+async def _is_player_in_combat_for_logout(request: Request | None, player: PlayerData | None) -> bool:
     """Check whether `player` is currently in combat, for the quit/logout combat guards.
 
     Without this guard, `quit`/`logout` mark the disconnect intentional and skip the
@@ -245,7 +245,7 @@ async def handle_quit_command(
         try:
             player = await persistence.get_player_by_name(username)
             if player:
-                await _record_last_active(request, cast(Player, player))
+                await _record_last_active(request, cast(PlayerData, player))
         except (OSError, ValueError, TypeError, Exception) as e:  # pylint: disable=broad-exception-caught  # noqa: B904
             logger.error("Error updating last active on quit", error=str(e), error_type=type(e).__name__)
 

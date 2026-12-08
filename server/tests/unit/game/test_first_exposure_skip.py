@@ -21,6 +21,7 @@ from server.game.first_exposure import (
 from server.game.scripted_actions import ScriptedActionContext
 from server.models.lucidity import LucidityActionCode
 from server.models.player import Player
+from server.models.player_data import PlayerData
 from server.schemas.scripted_actions import ScriptedAction
 from server.services.lucidity_service import resolve_tier
 from server.tests.fixtures.shared.player_registry import LucidityHarness, lucidity_registry
@@ -82,8 +83,8 @@ async def test_an_account_with_no_characters_may_not_skip() -> None:
 class SkipRig:
     player: Player
     lucidity: LucidityHarness
-    ran: list[tuple[tuple[ScriptedAction, ...], Player]] = field(
-        default_factory=lambda: cast(list[tuple[tuple[ScriptedAction, ...], Player]], [])
+    ran: list[tuple[tuple[ScriptedAction, ...], PlayerData]] = field(
+        default_factory=lambda: cast(list[tuple[tuple[ScriptedAction, ...], PlayerData]], [])
     )
 
 

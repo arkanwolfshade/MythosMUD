@@ -9,7 +9,7 @@ from collections.abc import Awaitable, Mapping, Sequence
 from typing import cast
 from uuid import UUID
 
-from ..models.player import Player
+from ..models.player_data import PlayerData
 from .container_helpers_inventory_logging import logger
 from .inventory_service_helpers import get_shared_services
 
@@ -105,7 +105,7 @@ async def try_inner_container(
 
 
 async def try_wearable_container_service(
-    persistence: object, request: object, player: Player, slot: str, target_lower: str
+    persistence: object, request: object, player: PlayerData, slot: str, target_lower: str
 ) -> tuple[dict[str, object] | None, UUID | None]:
     """Try to find container via wearable container service. Returns (container_data, container_id)."""
     try:
@@ -159,7 +159,7 @@ def _fallback_create_equipment_container(
 
 
 async def create_wearable_container(
-    persistence: object, request: object, player: Player, slot: str, item: Mapping[str, object]
+    persistence: object, request: object, player: PlayerData, slot: str, item: Mapping[str, object]
 ) -> tuple[dict[str, object] | None, UUID | None]:
     """Create a wearable container for an equipped item."""
     try:
@@ -183,7 +183,7 @@ async def create_wearable_container(
 async def _try_put_container_for_equipped_item(
     persistence: object,
     request: object,
-    player: Player,
+    player: PlayerData,
     slot: str,
     item_map: dict[str, object],
     target_lower: str,
@@ -213,7 +213,7 @@ async def _try_put_container_for_equipped_item(
 async def find_wearable_container_for_put(
     persistence: object,
     request: object,
-    player: Player,
+    player: PlayerData,
     container_name: str,
 ) -> tuple[dict[str, object] | None, UUID | None]:
     """Find a wearable container for put command, creating if necessary."""
@@ -378,7 +378,7 @@ async def try_wearable_container_service_by_name(
 async def find_wearable_container(
     persistence: object,
     request: object,
-    player: Player,
+    player: PlayerData,
     container_name: str,
 ) -> tuple[dict[str, object] | None, UUID | None]:
     """Find a wearable container by name."""

@@ -17,7 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..database import get_async_session
 from ..models.lucidity import LucidityActionCode, LucidityAdjustmentLog
-from ..models.player import Player
+from ..models.player_data import PlayerData
 from ..structured_logging.enhanced_logging_config import get_logger
 from .active_lucidity_service import ActiveLucidityService, LucidityActionOnCooldownError
 from .lucidity_helpers import CatatoniaObserverProtocol
@@ -105,7 +105,7 @@ async def generate_narrative_recap(player_id: uuid.UUID, session: AsyncSession) 
 
 
 async def _therapy_note(
-    player: Player,
+    player: PlayerData,
     registry: PlayerRegistry,
     observer: CatatoniaObserverProtocol | None,
     player_id: uuid.UUID,
@@ -130,7 +130,7 @@ async def _therapy_note(
 
 
 async def _run_debrief(
-    player: Player,
+    player: PlayerData,
     session: AsyncSession,
     registry: PlayerRegistry,
     wants_therapy: bool,
@@ -151,7 +151,7 @@ async def _run_debrief(
 
 
 async def perform_debrief(
-    player: Player,
+    player: PlayerData,
     registry: PlayerRegistry,
     *,
     wants_therapy: bool = False,

@@ -9,7 +9,7 @@ from uuid import UUID
 from structlog.stdlib import BoundLogger
 
 from ..alias_storage import AliasStorage
-from ..models.player import Player
+from ..models.player_data import PlayerData
 from ..services.inventory_service import InventoryService
 from ..services.inventory_websocket_events import emit_inventory_updated
 from ..structured_logging.enhanced_logging_config import get_logger
@@ -46,7 +46,7 @@ class FloorPickupEnvironment:
 class FloorPickupPayload:
     """Player and stack data for completing a floor pickup."""
 
-    player: Player
+    player: PlayerData
     extracted_stack: dict[str, object]
     qty: int
     player_id_uuid: UUID
@@ -59,7 +59,7 @@ class FloorPickupAfterExtract:
 
     persistence: object
     connection_manager: object
-    player: Player
+    player: PlayerData
     room_id: str
     room_manager: RoomDropManager
     extracted_stack: dict[str, object]
@@ -114,7 +114,7 @@ def _pickup_result_messages(player_name: str, quantity: object, item_name: objec
 def _pickup_resolve_floor_stack_or_error(
     command_data: dict[str, object],
     connection_manager: object,
-    player: Player,
+    player: PlayerData,
 ) -> CommandResponse | _FloorPickupResolved:
     room_manager_raw, room_error = get_room_manager(connection_manager, player)
     if room_error:
@@ -158,7 +158,7 @@ def _pickup_resolve_floor_stack_or_error(
 
 async def _pickup_commit_inventory_after_floor_extract(
     persistence: object,
-    player: Player,
+    player: PlayerData,
     room_id: str,
     room_manager: RoomDropManager,
     extracted_stack: dict[str, object],
@@ -200,7 +200,7 @@ async def _pickup_commit_inventory_after_floor_extract(
 
 async def _pickup_broadcast_success(
     connection_manager: object,
-    player: Player,
+    player: PlayerData,
     room_id: str,
     extracted_stack: dict[str, object],
     qty: int,

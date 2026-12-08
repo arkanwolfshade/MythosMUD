@@ -12,7 +12,7 @@ from collections.abc import Mapping
 from typing import Any, cast
 
 from ..constants.lucidity import STARTING_LCD
-from ..models.player import Player
+from ..models.player_data import PlayerData
 from ..persistence.protocols import CurrentLcdReader
 from ..realtime.disconnect_grace_period import is_player_in_grace_period
 from ..realtime.login_grace_period import is_player_in_login_grace_period
@@ -169,7 +169,7 @@ def _player_id_uuid(target_player: Any) -> uuid.UUID | None:
         return None
 
 
-async def _target_lcd(target_player: Player, persistence: CurrentLcdReader | None) -> int:
+async def _target_lcd(target_player: PlayerData, persistence: CurrentLcdReader | None) -> int:
     """The looked-at player's lucidity from player_lucidity, or the starting value if it cannot be read."""
     player_id = _player_id_uuid(target_player)
     if player_id is None or persistence is None:
@@ -271,7 +271,7 @@ async def _handle_player_look(  # pylint: disable=too-many-arguments,too-many-po
             logger.debug("No players match target", player=player_name, target=target)
         return error_result
 
-    player = cast(Player, target_player)
+    player = cast(PlayerData, target_player)
     current_lcd = await _target_lcd(player, cast("CurrentLcdReader | None", persistence))
     result_text = _format_player_look_display(player, connection_manager, current_lcd=current_lcd)
     player_name_display = target_player.name if hasattr(target_player, "name") else "Unknown"
@@ -297,7 +297,7 @@ async def _try_lookup_player_implicit(  # pylint: disable=too-many-arguments,too
     if error_result:
         return error_result
 
-    player = cast(Player, target_player)
+    player = cast(PlayerData, target_player)
     current_lcd = await _target_lcd(player, cast("CurrentLcdReader | None", persistence))
     result_text = _format_player_look_display(player, connection_manager, current_lcd=current_lcd)
     player_name_display = target_player.name if hasattr(target_player, "name") else "Unknown"

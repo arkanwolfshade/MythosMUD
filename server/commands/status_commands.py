@@ -11,7 +11,7 @@ from collections.abc import Mapping
 from typing import Any, cast
 
 from ..alias_storage import AliasStorage
-from ..models.player import Player
+from ..models.player_data import PlayerData
 from ..persistence.protocols import CurrentLcdReader
 from ..structured_logging.enhanced_logging_config import get_logger
 from ..utils.command_parser import get_username_from_user
@@ -87,7 +87,7 @@ async def _get_combat_status(app: Any, player: Any) -> bool:
 
 
 def _build_base_status_lines(
-    player: Player, room_name: str, stats: Mapping[str, object], in_combat: bool, *, current_lcd: int
+    player: PlayerData, room_name: str, stats: Mapping[str, object], in_combat: bool, *, current_lcd: int
 ) -> list[str]:
     """
     Build base status lines for the status command.
@@ -177,7 +177,7 @@ async def _build_status_result(app: Any, persistence: Any, current_user: dict[st
     profession_info = await _get_profession_info(player, persistence)
     in_combat = await _get_combat_status(app, player)
 
-    typed_player = cast(Player, player)
+    typed_player = cast(PlayerData, player)
     lcd_reader = cast(CurrentLcdReader, persistence)
     current_lcd = await lcd_reader.get_current_lcd(uuid.UUID(str(typed_player.player_id)))
     status_lines = _build_base_status_lines(

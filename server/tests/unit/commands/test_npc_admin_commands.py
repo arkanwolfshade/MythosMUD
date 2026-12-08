@@ -4,6 +4,7 @@ Unit tests for NPC admin command handlers.
 Tests the NPC admin command functionality.
 """
 
+from typing import cast
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
@@ -19,6 +20,7 @@ from server.commands.npc_admin_commands import (
     handle_npc_stats_command,
     validate_npc_admin_permission,
 )
+from server.models.player_data import PlayerData
 
 
 @pytest.mark.asyncio
@@ -427,7 +429,7 @@ async def test_validate_npc_admin_permission_exception():
     # Mock the logger to avoid logging configuration issues in parallel test execution
     # This prevents WarningOnlyFilter errors that occur when logging happens during exception handling
     with patch("server.commands.npc_admin.router.logger") as mock_logger:
-        result = validate_npc_admin_permission(mock_player, "TestPlayer")
+        result = validate_npc_admin_permission(cast(PlayerData, cast(object, mock_player)), "TestPlayer")
         assert result is False
         # Verify error was logged
         mock_logger.error.assert_called_once()

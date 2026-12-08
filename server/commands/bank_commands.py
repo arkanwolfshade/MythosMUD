@@ -15,7 +15,7 @@ from uuid import UUID
 from structlog.stdlib import BoundLogger
 
 from ..alias_storage import AliasStorage
-from ..models.player import Player
+from ..models.player_data import PlayerData
 from ..models.room import Room
 from ..services.bank_service import BANK_BOX_CAPACITY, BankBoxPersistence, get_or_create_bank_box, is_bank_room
 from ..services.inventory_websocket_events import emit_inventory_updated
@@ -45,7 +45,7 @@ class _BankVisit:
 
     persistence: object
     connection_manager: object
-    player: Player
+    player: PlayerData
     box: dict[str, object]
 
     @property

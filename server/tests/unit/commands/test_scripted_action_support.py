@@ -12,6 +12,7 @@ import pytest
 from server.commands import scripted_action_support as support
 from server.game.scripted_actions import ScriptedActionContext
 from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.schemas.scripted_actions import NarrateAction, ScriptedAction
 
 ON_PUT_METADATA: dict[str, object] = {
@@ -56,6 +57,16 @@ def test_action_context_wires_the_player_persistence_and_quest_service() -> None
     assert ctx.player is player
     assert ctx.persistence is persistence
     assert ctx.quest_service is quests
+
+
+def test_action_context_accepts_a_player_snapshot() -> None:
+    """ADR-029 9e: reads will hand commands a snapshot, not an ORM row."""
+    player = PlayerSnapshot(player_id=str(uuid.uuid4()), user_id="u", name="Tester")
+
+    ctx = support.action_context(_app(None), player, FakePersistence())
+
+    assert ctx is not None
+    assert ctx.player is player
 
 
 def test_action_context_wires_the_catatonia_registry_for_debriefs() -> None:

@@ -16946,14 +16946,6 @@
                 }
             },
             {
-                "code": "reportUnnecessaryCast",
-                "range": {
-                    "startColumn": 21,
-                    "endColumn": 49,
-                    "lineCount": 1
-                }
-            },
-            {
                 "code": "reportAny",
                 "range": {
                     "startColumn": 22,
@@ -21789,14 +21781,6 @@
             }
         ],
         "./server/commands/npc_admin/router.py": [
-            {
-                "code": "reportExplicitAny",
-                "range": {
-                    "startColumn": 52,
-                    "endColumn": 55,
-                    "lineCount": 1
-                }
-            },
             {
                 "code": "reportAny",
                 "range": {

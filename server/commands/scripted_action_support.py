@@ -8,7 +8,7 @@ from typing import Protocol, cast
 
 from ..game.player_registry import PlayerRegistry
 from ..game.scripted_actions import QuestActionService, ScriptedActionContext, run_scripted_actions
-from ..models.player import Player
+from ..models.player_data import PLAYER_TYPES, PlayerData
 from ..schemas.scripted_actions import on_put_actions
 from ..services.corruption_service import CorruptionPersistence
 from ..services.lucidity_service import CatatoniaObserverProtocol
@@ -27,7 +27,7 @@ def container_context(
     container: object | None, player: object, persistence: object | None
 ) -> ScriptedActionContext | None:
     """Context for running scripted actions on ``player``; None if the player or persistence is not usable."""
-    if not isinstance(player, Player) or persistence is None:
+    if not isinstance(player, PLAYER_TYPES) or persistence is None:
         return None
     return ScriptedActionContext(
         player=player,
@@ -45,7 +45,7 @@ def action_context(app: object | None, player: object, persistence: object | Non
 
 
 async def run_on_put(
-    app: object | None, persistence: object, player: Player, container_id: uuid.UUID, prototype_id: str | None
+    app: object | None, persistence: object, player: PlayerData, container_id: uuid.UUID, prototype_id: str | None
 ) -> None:
     """Run the container's ``on_put`` rules for the item just put in it (nothing if it declares none for the item)."""
     if not prototype_id:

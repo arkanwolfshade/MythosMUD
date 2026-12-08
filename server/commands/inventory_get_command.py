@@ -9,7 +9,7 @@ from uuid import UUID
 from structlog.stdlib import BoundLogger
 
 from ..alias_storage import AliasStorage
-from ..models.player import Player
+from ..models.player_data import PlayerData
 from ..services.inventory_websocket_events import emit_inventory_updated
 from ..structured_logging.enhanced_logging_config import get_logger
 from .command_results import command_error
@@ -50,7 +50,7 @@ class GetCommandRuntime:
 class GetItemSpec:
     """Validated item/container/quantity from the get command."""
 
-    player: Player
+    player: PlayerData
     item_name: str
     container_name: str
     quantity: object
@@ -59,7 +59,7 @@ class GetItemSpec:
 async def _handle_get_from_room(
     persistence: object,
     connection_manager: object,
-    player: Player,
+    player: PlayerData,
     room_id: str,
     item_name: str,
     quantity: object | None,
@@ -121,7 +121,7 @@ def _container_transfer_messages(
 async def _get_transfer_out_of_container(
     container_service: object,
     connection_manager: object,
-    player: Player,
+    player: PlayerData,
     container_id: UUID,
     item_found: dict[str, object],
     quantity: object,

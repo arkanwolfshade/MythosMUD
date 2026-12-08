@@ -12,7 +12,7 @@ from structlog.stdlib import BoundLogger
 from ..container import get_container
 from ..exceptions import ValidationError as MythosValidationError
 from ..game.player_registry import PlayerNotFoundError, PlayerRegistry
-from ..models.player import Player
+from ..models.player_data import PlayerData
 from ..schemas.shared import InventorySchemaValidationError
 from ..services.inventory_service import InventoryCapacityError, InventoryService, InventoryValidationError
 from ..structured_logging.enhanced_logging_config import get_logger
@@ -37,7 +37,7 @@ async def resolve_player(
     persistence: object,
     current_user: dict[str, object],
     fallback_player_name: str,
-) -> tuple[Player | None, dict[str, str] | None]:
+) -> tuple[PlayerData | None, dict[str, str] | None]:
     """Resolve player from persistence and current user."""
     if not persistence:
         logger.warning("Command invoked without persistence layer", player=fallback_player_name)
@@ -57,9 +57,9 @@ async def resolve_player(
     try:
         maybe_player = get_player(username)
         if inspect.isawaitable(maybe_player):
-            player = await cast(Awaitable[Player | None], maybe_player)
+            player = await cast(Awaitable[PlayerData | None], maybe_player)
         else:
-            player = cast(Player | None, maybe_player)
+            player = cast(PlayerData | None, maybe_player)
     except Exception as exc:  # noqa: B904  # pragma: no cover - defensive logging path  # pylint: disable=broad-exception-caught  # noqa: B904  # Reason: Persistence errors unpredictable, must handle gracefully
         logger.error("Persistence error resolving player", player=username, error=str(exc))
         return None, command_error(f"Error resolving player: {str(exc)}")
@@ -71,7 +71,7 @@ async def resolve_player(
     return player, None
 
 
-def clone_inventory(player: Player) -> list[dict[str, object]]:
+def clone_inventory(player: PlayerData) -> list[dict[str, object]]:
     """Clone player inventory for rollback purposes."""
     return deepcopy(player.get_inventory())
 
@@ -105,7 +105,7 @@ def _collect_progress_sync(container: object | None) -> object | None:
     return sync if callable(sync) else None
 
 
-def _player_uuid_for_quest_sync(player: Player) -> UUID | None:
+def _player_uuid_for_quest_sync(player: PlayerData) -> UUID | None:
     """Resolve player UUID for collect_n sync; None when missing."""
     raw_id = getattr(player, "player_id", None) or getattr(player, "id", None)
     if not raw_id:
@@ -113,7 +113,7 @@ def _player_uuid_for_quest_sync(player: Player) -> UUID | None:
     return raw_id if isinstance(raw_id, UUID) else UUID(str(raw_id))
 
 
-async def sync_collect_quests_after_inventory_save(player: Player) -> None:
+async def sync_collect_quests_after_inventory_save(player: PlayerData) -> None:
     """Refresh collect_n quest progress after a successful inventory persist."""
     try:
         sync = _collect_progress_sync(get_container())
@@ -129,7 +129,7 @@ async def sync_collect_quests_after_inventory_save(player: Player) -> None:
         logger.debug("collect_n quest sync after inventory save skipped", error=str(exc))
 
 
-def _inventory_save_error(player: Player, exc: Exception) -> dict[str, str]:
+def _inventory_save_error(player: PlayerData, exc: Exception) -> dict[str, str]:
     """The reply for an inventory change that could not be saved (rejected by validation, or the write failed)."""
     if isinstance(exc, InventorySchemaValidationError):
         logger.error("Inventory schema validation during persistence", player=player.name, error=str(exc))
@@ -155,7 +155,7 @@ def _equipped_stacks(equipped: Mapping[str, object]) -> dict[str, Mapping[str, o
     }
 
 
-async def change_inventory(player: Player, change: InventoryChange) -> CommandResponse | None:
+async def change_inventory(player: PlayerData, change: InventoryChange) -> CommandResponse | None:
     """Run a command's inventory read-modify-write as one registry unit of work on the player (ADR-029 step 4a).
 
     The player's registry lock is held throughout, and ``player`` is first given the live carried and equipped
@@ -241,7 +241,7 @@ def prepare_extracted_stack(extracted_stack: dict[str, object], player_name: str
 
 
 async def ensure_item_instance_for_pickup(
-    persistence: object, extracted_stack: dict[str, object], player: Player, room_id: str
+    persistence: object, extracted_stack: dict[str, object], player: PlayerData, room_id: str
 ) -> None:
     """Ensure item instance exists in database for picked up item."""
     item_instance_id = extracted_stack.get("item_instance_id")
@@ -281,7 +281,7 @@ async def ensure_item_instance_for_pickup(
 
 async def add_pickup_to_inventory(
     inventory_service: InventoryService,
-    player: Player,
+    player: PlayerData,
     extracted_stack: dict[str, object],
     room_manager: object,
     room_id: str,
@@ -308,7 +308,7 @@ async def add_pickup_to_inventory(
 
 async def build_and_broadcast_inventory_event(
     connection_manager: object,
-    player: Player,
+    player: PlayerData,
     room_id: str,
     event_type: str,
     event_data: dict[str, object],
@@ -335,14 +335,14 @@ async def build_and_broadcast_inventory_event(
 
 async def resolve_state_and_player(
     request: object, current_user: dict[str, object], player_name: str
-) -> tuple[object, object, Player | None, dict[str, str] | None]:
+) -> tuple[object, object, PlayerData | None, dict[str, str] | None]:
     """Resolve state and player, returning (persistence, connection_manager, player, error)."""
     persistence, connection_manager = resolve_state(request)
     player, error = await resolve_player(persistence, current_user, player_name)
     return persistence, connection_manager, player, error
 
 
-def get_room_manager(connection_manager: object, player: Player) -> tuple[object, dict[str, str] | None]:
+def get_room_manager(connection_manager: object, player: PlayerData) -> tuple[object, dict[str, str] | None]:
     """Get room manager from connection manager, returning (room_manager, error)."""
     room_manager = getattr(connection_manager, "room_manager", None)
     if not room_manager:
@@ -353,7 +353,7 @@ def get_room_manager(connection_manager: object, player: Player) -> tuple[object
     return room_manager, None
 
 
-def remove_item_from_inventory(player: Player, item_index: int | None, transfer_quantity: int) -> None:
+def remove_item_from_inventory(player: PlayerData, item_index: int | None, transfer_quantity: int) -> None:
     """Remove or update item quantity in player inventory after transfer."""
     inventory = player.get_inventory()
     new_inventory = inventory.copy()

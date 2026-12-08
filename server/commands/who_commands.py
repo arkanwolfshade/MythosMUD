@@ -12,7 +12,7 @@ from ..structured_logging.enhanced_logging_config import get_logger
 from .command_results import command_error
 
 if TYPE_CHECKING:
-    from ..models.player import Player
+    from ..models.player_data import PlayerData
 
 logger = get_logger(__name__)
 
@@ -73,7 +73,7 @@ def format_player_location(room_id: str) -> str:
         return "Unknown Location"
 
 
-def format_player_entry(player: "Player") -> str:
+def format_player_entry(player: "PlayerData") -> str:
     """
     Format a single player entry for the who command output.
 

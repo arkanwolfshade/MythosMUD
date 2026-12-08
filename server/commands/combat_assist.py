@@ -16,7 +16,7 @@ from server.commands.combat_app_protocols import AppWithState
 from server.commands.combat_attack import execute_attack_on_npc
 from server.game.party_service import PartyService
 from server.models.combat import CombatInstance, CombatParticipant, CombatParticipantType
-from server.models.player import Player
+from server.models.player_data import PLAYER_TYPES
 from server.schemas.shared import TargetType
 from server.services.combat_service import CombatService
 from server.services.npc_combat_integration_service import NPCCombatIntegrationService
@@ -178,7 +178,7 @@ async def load_assister(
     if error:
         return error
     combat_service = handler.combat_service
-    if not isinstance(player, Player) or combat_service is None:
+    if not isinstance(player, PLAYER_TYPES) or combat_service is None:
         return {"result": f"You cannot {verb} anyone right now."}
     room_id = str(player.current_room_id)
     if not player.is_alive():

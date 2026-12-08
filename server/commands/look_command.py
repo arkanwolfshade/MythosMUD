@@ -27,7 +27,7 @@ from .look_player import _handle_player_look, _try_lookup_player_implicit
 from .look_room import _handle_direction_look, _handle_room_look, _try_lookup_phantom_implicit
 
 if TYPE_CHECKING:
-    from ..models.player import Player
+    from ..models.player_data import PlayerData
 
 logger = get_logger(__name__)
 
@@ -37,7 +37,7 @@ class _LookRoom(Protocol):
 
 
 class _LookPersistence(Protocol):
-    async def get_player_by_name(self, name: str) -> Player | None: ...
+    async def get_player_by_name(self, name: str) -> PlayerData | None: ...
 
     def get_room_by_id(self, room_id: str) -> _LookRoom | None: ...
 
@@ -65,7 +65,7 @@ class LookRouteCtx(NamedTuple):
     direction: str | None
     instance_number: int | None
     room: _LookRoom
-    player: Player
+    player: PlayerData
     persistence: _LookPersistence
     room_drops: list[dict[str, object]]
     app: FastAPI | None
@@ -128,7 +128,7 @@ def _get_app_and_persistence(request: LookRequest | None) -> tuple[FastAPI | Non
 
 async def _validate_look_prerequisites(
     persistence: _LookPersistence | None, current_user: object, player_name: str
-) -> tuple[Player, _LookRoom] | None:
+) -> tuple[PlayerData, _LookRoom] | None:
     """Validate and retrieve player and room for look command."""
     if not persistence:
         logger.warning("Look command failed - no persistence layer", player=player_name)
@@ -180,7 +180,7 @@ def _get_room_drops(app: FastAPI | None, room_id: object, player_name: str) -> l
 
 async def _setup_look_command(
     request: LookRequest | None, current_user: object, player_name: str
-) -> tuple[FastAPI | None, _LookPersistence, Player, _LookRoom, list[dict[str, object]]] | None:
+) -> tuple[FastAPI | None, _LookPersistence, PlayerData, _LookRoom, list[dict[str, object]]] | None:
     """Setup and validate look command prerequisites."""
     app, persistence = _get_app_and_persistence(request)
 
@@ -248,7 +248,7 @@ async def _try_explicit_item_look(  # pylint: disable=too-many-arguments,too-man
     target_type: str | None,
     instance_number: int | None,
     room_drops: list[dict[str, object]],
-    player: Player,
+    player: PlayerData,
     app: FastAPI | None,
     command_data: Mapping[str, object],
     player_name: str,
