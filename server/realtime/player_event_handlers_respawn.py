@@ -17,7 +17,7 @@ from ..async_persistence import AsyncPersistenceLayer
 from ..constants.message_category import MessageCategory
 from ..constants.npc_disposition import NpcOccupant
 from ..events.event_types import PlayerDeliriumRespawnedEvent, PlayerRespawnedEvent
-from ..models.player import Player
+from ..models.player_data import PlayerData
 from ..models.room import Room
 from ..services.lucidity_helpers import resolve_tier
 from ..utils.int_coercion import coerce_int
@@ -62,7 +62,7 @@ class PlayerRespawnEventHandler(PlayerEventHandlerBase):
 
     def _build_respawn_player_payload(
         self,
-        player: Player,
+        player: PlayerData,
         stats: dict[str, object],
         updated_position: str,
     ) -> RespawnPlayerEventPayload:

@@ -12,7 +12,7 @@ from anyio import Lock
 from fastapi import WebSocket
 
 from ..exceptions import DatabaseError
-from ..models import Player
+from ..models.player_data import PlayerData
 from ..structured_logging.enhanced_logging_config import get_logger
 from .connection_models import ConnectionMetadata
 from .connection_session_management import handle_new_game_session_impl
@@ -47,15 +47,15 @@ class _EstablishmentConnectionManager(Protocol):  # pylint: disable=too-few-publ
     rate_limiter: RateLimiter
     message_queue: MessageQueue
 
-    async def get_player(self, player_id: uuid.UUID) -> Player | None:
+    async def get_player(self, player_id: uuid.UUID) -> PlayerData | None:
         """Load player from persistence."""
         ...
 
-    async def track_player_connected(self, player_id: uuid.UUID, player: Player, connection_type: str) -> None:
+    async def track_player_connected(self, player_id: uuid.UUID, player: PlayerData, connection_type: str) -> None:
         """Record a newly online player."""
         ...
 
-    async def broadcast_connection_message(self, player_id: uuid.UUID, player: Player) -> None:
+    async def broadcast_connection_message(self, player_id: uuid.UUID, player: PlayerData) -> None:
         """Broadcast presence for a player already in online_players."""
         ...
 
@@ -253,7 +253,7 @@ def _bind_accepted_websocket(
 
 async def _setup_player_and_room(
     player_id: uuid.UUID, manager: _EstablishmentConnectionManager
-) -> tuple[bool, Player | None]:
+) -> tuple[bool, PlayerData | None]:
     """
     Get player and setup room subscription.
 
@@ -283,7 +283,7 @@ async def _setup_player_and_room(
 
 
 async def _track_player_presence(
-    player_id: uuid.UUID, player: Player | None, manager: _EstablishmentConnectionManager
+    player_id: uuid.UUID, player: PlayerData | None, manager: _EstablishmentConnectionManager
 ) -> None:
     """
     Track player presence and broadcast connection message.

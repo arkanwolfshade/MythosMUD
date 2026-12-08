@@ -25,7 +25,7 @@ from .websocket_helpers import (
 )
 
 if TYPE_CHECKING:
-    from ..models.player import Player
+    from ..models.player_data import PlayerData
     from .connection_manager import ConnectionManager
 
 logger = get_logger(__name__)
@@ -248,7 +248,9 @@ def _lookup_death_room_display_name(stored_id: str) -> str:
     return "Unknown Location"
 
 
-def _resolve_stored_death_location(player: "Player", canonical_room_id: str, room: "Room | dict[str, object]") -> str:
+def _resolve_stored_death_location(
+    player: "PlayerData", canonical_room_id: str, room: "Room | dict[str, object]"
+) -> str:
     """Prefer persisted death room over current room (which is often limbo)."""
     from ..constants.spawn_defaults import LIMBO_ROOM_ID
 
@@ -266,7 +268,7 @@ def _resolve_stored_death_location(player: "Player", canonical_room_id: str, roo
 
 async def _get_player_for_death_check(
     player_id: uuid.UUID, connection_manager: "ConnectionManager"
-) -> tuple["Player", str | None] | None:
+) -> tuple["PlayerData", str | None] | None:
     """Get player and updated room ID for death check."""
     from ..container.async_persistence_access import get_container_async_persistence
 

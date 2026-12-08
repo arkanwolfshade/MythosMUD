@@ -9,7 +9,7 @@ import uuid
 from typing import Any
 
 from ..exceptions import DatabaseError
-from ..models import Player
+from ..models.player_data import PlayerData
 from ..structured_logging.enhanced_logging_config import get_logger
 
 logger = get_logger(__name__)
@@ -43,7 +43,7 @@ def _is_uuid_string(value: str) -> bool:
     return all(c in "0123456789abcdefABCDEF-" for c in value)
 
 
-def _get_name_from_user(player: Player) -> str | None:
+def _get_name_from_user(player: PlayerData) -> str | None:
     """
     Attempt to get player name from related User object.
 
@@ -66,7 +66,7 @@ def _get_name_from_user(player: Player) -> str | None:
         return None
 
 
-def extract_player_name(player: Player, player_id: uuid.UUID) -> str:
+def extract_player_name(player: PlayerData, player_id: uuid.UUID) -> str:
     """
     Extract and validate player name, ensuring it's never a UUID.
 
@@ -113,7 +113,7 @@ def extract_player_name(player: Player, player_id: uuid.UUID) -> str:
     return player_name
 
 
-def get_player_position(player: Player, player_id: uuid.UUID) -> str:
+def get_player_position(player: PlayerData, player_id: uuid.UUID) -> str:
     """
     Get player position from stats.
 

@@ -17,7 +17,7 @@ from ..game.instance_manager import Instance, InstanceContentLifecycle, Instance
 from ..game.instance_state import QuestResetter, clear_lost_instance_items, place_in_instance, restart_instance_run
 from ..game.player_registry import PlayerRegistry
 from ..models.corruption import compute_tier
-from ..models.player import Player
+from ..models.player_data import PlayerData
 from ..models.room import Room
 from ..structured_logging.enhanced_logging_config import get_logger
 from ..utils.int_coercion import coerce_int
@@ -55,7 +55,7 @@ class _RoomLookupOwner(Protocol):  # pylint: disable=too-few-public-methods  # R
         ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright needs a stub body for a non-None return
 
 
-def _warm_corruption_tier_cache(player_id: uuid.UUID, player: Player) -> None:
+def _warm_corruption_tier_cache(player_id: uuid.UUID, player: PlayerData) -> None:
     """Populate `corruption_tier_cache` from the player's stored value on connect (#815).
 
     Mirrors the existing clear on disconnect (`connection_disconnection.py:214`). The cache has
@@ -191,7 +191,7 @@ async def _resolve_room_id_for_tutorial_reconnect(player: Any, manager: Any) -> 
     """
     from ..game.player_creation_service import TUTORIAL_TEMPLATE_ID
 
-    player_obj = cast(Player, player)
+    player_obj = cast(PlayerData, player)
     instance_id = player_obj.tutorial_instance_id
     rooms = cast(_RoomLookupOwner, manager).async_persistence
     template_id = TUTORIAL_TEMPLATE_ID if player_obj.tutorial_instance_id else _stranded_template_id(player_obj, rooms)
@@ -228,7 +228,7 @@ async def _resolve_room_id_for_tutorial_reconnect(player: Any, manager: Any) -> 
 
 
 def _tutorial_instance_services(
-    player: Player, manager: object
+    player: PlayerData, manager: object
 ) -> tuple[InstanceManager, InstanceContentLifecycle | None, QuestResetter | None] | None:
     """The container's instance manager, content and quest services for a tutorial (re)entry, or None (logged)."""
     services = _container_services(manager)
@@ -238,7 +238,7 @@ def _tutorial_instance_services(
     return services.instance_manager, services.instance_content_service, services.quest_service
 
 
-def _stranded_template_id(player: Player, persistence: RoomLookup | None) -> str | None:
+def _stranded_template_id(player: PlayerData, persistence: RoomLookup | None) -> str | None:
     """instance_template_id of the player's saved room if it is a template room, else None."""
     room_id = player.current_room_id
     if persistence is None or not room_id:
@@ -247,7 +247,7 @@ def _stranded_template_id(player: Player, persistence: RoomLookup | None) -> str
 
 
 async def _start_fresh_instance(
-    player: Player,
+    player: PlayerData,
     instance_manager: InstanceManager,
     content: InstanceContentLifecycle | None,
     quests: QuestResetter | None,
@@ -327,7 +327,7 @@ async def _send_grace_reconnect_catchup(
 
 async def track_player_connected_impl(
     player_id: uuid.UUID,
-    player: Player,
+    player: PlayerData,
     connection_type: str,
     manager: Any,  # ConnectionManager
 ) -> None:
@@ -520,7 +520,7 @@ async def track_player_disconnected_impl(
             # Clean up ghost players
             manager._cleanup_ghost_players()  # pylint: disable=protected-access  # Reason: Accessing protected member _cleanup_ghost_players is necessary for player presence tracking implementation, this is part of the internal API
 
-            await flush_departing_tutorial_instance(cast(Player | None, pl), cast(InstanceFlushOwner, manager))
+            await flush_departing_tutorial_instance(cast(PlayerData | None, pl), cast(InstanceFlushOwner, manager))
             # Clean up remaining references
             _cleanup_player_references(player_id, manager)
 

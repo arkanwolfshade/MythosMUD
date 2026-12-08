@@ -12,7 +12,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from structlog.stdlib import BoundLogger
 
 from ..events.event_types import PlayerDiedEvent, PlayerDPDecayEvent, PlayerDPUpdated, PlayerXPAwardEvent
-from ..models.player import Player
+from ..models.player_data import PlayerData
 from .connection_manager import ConnectionManager
 from .envelope import build_event
 from .player_event_handler_base import PlayerEventHandlerBase
@@ -31,7 +31,7 @@ def _dp_posture_from_stats(stats: Mapping[str, object], new_dp: int) -> str:
 
 
 def _player_snapshot_for_dp(
-    player: Player | None,
+    player: PlayerData | None,
     event: PlayerDPUpdated,
     logger: BoundLogger,
 ) -> tuple[dict[str, object], str, str | None]:

@@ -23,7 +23,7 @@ from ..structured_logging.enhanced_logging_config import get_logger
 from .items.instance_bound import strip_instance_bound_stacks
 
 if TYPE_CHECKING:
-    from ..models.player import Player
+    from ..models.player_data import PlayerData
     from .player_registry import PlayerRegistry
 
 logger = get_logger(__name__)
@@ -59,7 +59,7 @@ async def strip_instance_bound_items(registry: PlayerRegistry, player_id: uuid.U
     return StrippedInventory(removed, carried, equipped)
 
 
-async def clear_lost_instance_items(registry: PlayerRegistry | None, player: Player) -> None:
+async def clear_lost_instance_items(registry: PlayerRegistry | None, player: PlayerData) -> None:
     """A restarted run does not keep what the lost instance handed the player: strip it (after the caller's save),
     then mirror the committed inventory onto ``player``, the connection's own copy. Logged, never raised."""
     if registry is None:
@@ -90,7 +90,7 @@ class QuestResetter(Protocol):  # pylint: disable=too-few-public-methods  # Reas
         ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
 
 
-async def place_in_instance(registry: PlayerRegistry | None, player: Player, room_id: str) -> None:
+async def place_in_instance(registry: PlayerRegistry | None, player: PlayerData, room_id: str) -> None:
     """Commit the player's placement in a (new) tutorial instance as one registry unit (ADR-029 step 8a).
 
     ``_start_fresh_instance`` records the instance on the loaded copy only; this writes it, with the room, to the
@@ -120,7 +120,7 @@ async def _reset_dp_and_lucidity(registry: PlayerRegistry, player_id: uuid.UUID)
 
 
 async def restart_instance_run(
-    player: Player,
+    player: PlayerData,
     stable_room_ids: Iterable[str],
     quests: QuestResetter | None,
     registry: PlayerRegistry | None,
