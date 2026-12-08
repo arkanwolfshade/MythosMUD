@@ -17,6 +17,7 @@ from server.commands.combat_assist import AssistCommandHandler, run_handle_assis
 from server.game.party_service import PartyService
 from server.models.combat import CombatInstance, CombatParticipant, CombatParticipantType
 from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.schemas.shared import TargetType
 from server.schemas.shared.target_resolution import TargetMatch
 
@@ -369,6 +370,23 @@ async def test_assist_needs_a_real_player_and_a_combat_service(real_player: bool
 
     assert result == {"result": "You cannot assist anyone right now."}
     attack.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_a_player_snapshot_can_assist() -> None:
+    """ADR-029 9e: reads will hand commands a snapshot, not an ORM row."""
+    snapshot = PlayerSnapshot(
+        player_id=str(ME), user_id="u", name="Blackwood", current_room_id="r1", stats={"current_dp": 20}
+    )
+    combat_service: MagicMock = MagicMock()
+    handler: MagicMock = MagicMock()
+    handler.get_player_and_room = AsyncMock(return_value=(snapshot, MagicMock(), None))
+    handler.combat_service = combat_service
+    handler.room_forbids_combat = MagicMock(return_value=False)
+
+    assister = await combat_assist.load_assister(cast(AssistCommandHandler, handler), None, {"username": "u"})
+
+    assert assister == (ME, "r1", combat_service)
 
 
 # --- reading the command --------------------------------------------------------------------------------------

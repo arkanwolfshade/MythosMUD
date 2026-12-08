@@ -9,7 +9,7 @@ from uuid import UUID
 from structlog.stdlib import BoundLogger
 
 from ..alias_storage import AliasStorage
-from ..models.player import Player
+from ..models.player_data import PlayerData
 from ..services.inventory_websocket_events import emit_inventory_updated
 from ..structured_logging.enhanced_logging_config import get_logger
 from .command_results import command_error
@@ -44,7 +44,7 @@ class PutValidatedWork:
     """Validated inventory item and command fields for put."""
 
     command_data: dict[str, object]
-    player: Player
+    player: PlayerData
     item_name: str
     container_name: str
     quantity: object
@@ -54,7 +54,7 @@ class PutValidatedWork:
 async def _put_resolve_container_id(
     persistence: object,
     request: object,
-    player: Player,
+    player: PlayerData,
     room_id: str,
     container_name: str,
 ) -> tuple[UUID | None, CommandResponse | None]:
@@ -83,7 +83,7 @@ async def _put_transfer_finish(
     container_service: object,
     persistence: object,
     connection_manager: object,
-    player: Player,
+    player: PlayerData,
     container_id: UUID,
     item_found: dict[str, object],
     quantity: object,

@@ -7,7 +7,7 @@ from uuid import UUID
 
 from structlog.stdlib import BoundLogger
 
-from ..models.player import Player
+from ..models.player_data import PlayerData
 from ..services.inventory_service import InventoryStack
 from ..structured_logging.enhanced_logging_config import get_logger
 from .command_results import command_error
@@ -29,7 +29,7 @@ def _equip_stack_from_inventory_index(
 
 
 def resolve_equip_item_index(
-    command_data: dict[str, object], inventory: list[dict[str, object]], player: Player, room_id: str
+    command_data: dict[str, object], inventory: list[dict[str, object]], player: PlayerData, room_id: str
 ) -> tuple[int | None, dict[str, object] | None]:
     """Resolve item index from command data for equip command."""
     index = command_data.get("index")
@@ -118,7 +118,7 @@ def find_equipped_item_after_equip(
 
 
 async def handle_wearable_container_on_equip(
-    request: object, player: Player, equipped_item: InventoryStack | None
+    request: object, player: PlayerData, equipped_item: InventoryStack | None
 ) -> None:
     """Handle wearable container creation when equipping a container item."""
     if equipped_item and equipped_item.get("inner_container"):
@@ -191,7 +191,7 @@ def resolve_unequip_slot(
 
 
 async def handle_wearable_container_on_unequip(
-    request: object, player: Player, unequipped_item: dict[str, object]
+    request: object, player: PlayerData, unequipped_item: dict[str, object]
 ) -> None:
     """Handle wearable container preservation when unequipping a container item."""
     from .inventory_command_helpers import change_inventory

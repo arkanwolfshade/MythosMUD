@@ -9,7 +9,7 @@ from uuid import UUID
 from structlog.stdlib import BoundLogger
 
 from ..alias_storage import AliasStorage
-from ..models.player import Player
+from ..models.player_data import PlayerData
 from ..services.inventory_websocket_events import emit_inventory_updated
 from ..structured_logging.enhanced_logging_config import get_logger
 from .command_results import command_error
@@ -75,7 +75,7 @@ def _drop_quantity_bounds_or_error(quantity: int, stack_qty: int) -> CommandResp
 def _drop_parsed_quantity_or_error(
     command_data: dict[str, object],
     stack: dict[str, object],
-    player: Player,
+    player: PlayerData,
 ) -> CommandResponse | int:
     """Parse quantity from command + stack; return error dict or a validated int (may still exceed stack)."""
     quantity, q_err = _drop_quantity_or_error(command_data, stack)
@@ -94,7 +94,7 @@ def _drop_parsed_quantity_or_error(
 def _drop_resolve_stack_or_error(
     command_data: dict[str, object],
     connection_manager: object,
-    player: Player,
+    player: PlayerData,
 ) -> CommandResponse | _DropResolved:
     room_manager_raw, room_error = get_room_manager(connection_manager, player)
     if room_error:
@@ -125,7 +125,7 @@ def _drop_resolve_stack_or_error(
 
 async def _drop_finish_after_persist(
     connection_manager: object,
-    player: Player,
+    player: PlayerData,
     room_id: str,
     room_manager: RoomDropManager,
     drop_stack: dict[str, object],

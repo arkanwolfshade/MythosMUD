@@ -17,7 +17,7 @@ from collections.abc import Mapping
 from typing import cast
 
 from ..alias_storage import AliasStorage
-from ..models.player import Player
+from ..models.player_data import PlayerData
 from ..services.debrief_service import perform_debrief
 from ..services.lucidity_service import CatatoniaObserverProtocol
 from ..structured_logging.enhanced_logging_config import get_logger
@@ -48,12 +48,12 @@ def _wants_therapy(command_data: Mapping[str, object]) -> bool:
 
 async def _validate_debrief_context(
     persistence: AsyncPersistenceForPose | None, username: str, player_name: str
-) -> tuple[Player | None, dict[str, str] | None]:
+) -> tuple[PlayerData | None, dict[str, str] | None]:
     """Validate persistence and player existence for the debrief command."""
     if not persistence:
         logger.error("Debrief command invoked without persistence", player=player_name)
         return None, {"result": "The sanitarium records are inaccessible. The ley lines waver."}
-    player = cast(Player | None, await persistence.get_player_by_name(username))
+    player = cast(PlayerData | None, await persistence.get_player_by_name(username))
     if not player:
         logger.error("Debrief command failed to locate player", username=username)
         return None, {"result": "Your identity wavers in the void. Try again after stabilizing your presence."}

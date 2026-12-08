@@ -11,7 +11,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Protocol
 
-from ..models.player import Player
+from ..models.player_data import PlayerData
 from ..schemas.scripted_actions import (
     ApplyEffectAction,
     CorruptionAtLeastAction,
@@ -50,7 +50,7 @@ class QuestActionService(Protocol):
 class ScriptedActionContext:
     """Who the script acts on and the services it may touch."""
 
-    player: Player
+    player: PlayerData
     persistence: CorruptionPersistence
     quest_service: QuestActionService | None = None
     catatonia_observer: CatatoniaObserverProtocol | None = None

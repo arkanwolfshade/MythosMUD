@@ -10,7 +10,7 @@ from typing import cast
 from structlog.stdlib import BoundLogger
 
 from ..alias_storage import AliasStorage
-from ..models.player import Player
+from ..models.player_data import PlayerData
 from ..services.equipment_service import EquipmentCapacityError, EquipmentService, SlotValidationError
 from ..services.inventory_service import InventoryCapacityError, InventoryService
 from ..services.inventory_websocket_events import emit_inventory_updated
@@ -34,7 +34,7 @@ logger: BoundLogger = get_logger(__name__)
 
 
 def _unequip_apply(
-    equipment_service: EquipmentService, player: Player, command_data: dict[str, object]
+    equipment_service: EquipmentService, player: PlayerData, command_data: dict[str, object]
 ) -> CommandResponse | tuple[str, dict[str, object]]:
     """Resolve the slot in the player's (live) equipped stacks and move its stack back to the carried ones.
 
@@ -74,7 +74,7 @@ def _unequip_apply(
 async def _unequip_run_mutation(
     inventory_service: InventoryService,
     equipment_service: EquipmentService,
-    player: Player,
+    player: PlayerData,
     command_data: dict[str, object],
     mutation_token: str | None,
 ) -> CommandResponse | tuple[str, dict[str, object]]:
@@ -107,7 +107,7 @@ async def _unequip_run_mutation(
 async def _unequip_success_payload(
     request: object,
     connection_manager: object,
-    player: Player,
+    player: PlayerData,
     resolved_slot: str,
     unequipped_item: dict[str, object],
     mutation_token: str | None,

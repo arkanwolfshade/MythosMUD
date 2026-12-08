@@ -499,6 +499,9 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
        passes an ORM row. Nothing uses either yet.
      - 9e-2 to 9e-5: annotate runtime code with `PlayerData` instead of `Player`, one directory per pull request
        (`commands`, `realtime`, `game`, `services` plus the rest). Type-only; the ORM row is still what is returned.
+       9e-2 (`commands`) also widened the two callees it hands a player to (`perform_debrief`,
+       `ScriptedActionContext.player`), and its two `isinstance(player, Player)` checks now use `PLAYER_TYPES`, so a
+       snapshot passes them.
      - 9e-6: the registry-backed reads return `PlayerSnapshot` (so `player_from_view` stops building ORM rows), the
        layer's reader signatures say `PlayerData`, and the lint forbids runtime code outside persistence from
        importing the ORM `Player`.
@@ -528,6 +531,7 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
 | 1.0.1 | 2026-10-26 | §6: step 2 ships the machinery plus the `players`-row part; other parts land with their callers |
 | 1.0.2 | 2026-10-26 | §6: step 3 splits into 3a (lucidity) and 3b (effects). §7: K and N were set in step 2 (4 and 5); lucidity's drift was measured (2 of 4 dev characters disagreed) and resolved by backfilling missing `player_lucidity` rows from `stats.lucidity` |
 | 1.0.3 | 2026-10-27 | §6: step 3b splits into 3b-i (move to `player_effects`) and 3b-ii (drop `players.status_effects`). §7: no data migration was needed; the column held only short-lived tick state, which 3b-i stopped reading |
+| 1.0.33 | 2026-12-07 | §6 9e-2 as shipped: `commands` annotates `PlayerData` |
 | 1.0.32 | 2026-12-07 | §6 9e: measured scope and slicing; 9e-1 as shipped (`PlayerSnapshot`, shared accessor functions, `PlayerData` union) |
 | 1.0.31 | 2026-12-04 | §6 9d-1c: the by-user and `list_players` reads swap in the registry's copy of held players (lazy `last_active`); `get_players_in_room` unchanged |
 | 1.0.30 | 2026-12-04 | §3.1: a failed lazy flush whose player row no longer exists drops the entry instead of retrying forever |

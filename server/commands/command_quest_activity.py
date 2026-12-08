@@ -14,7 +14,7 @@ import uuid
 from typing import Protocol, cast
 
 from ..constants.instance_rooms import is_instance_room_id
-from ..models.player import Player
+from ..models.player_data import PlayerData
 from ..structured_logging.enhanced_logging_config import get_logger
 from .communication_commands_support import app_from_request
 
@@ -61,7 +61,7 @@ async def record_command_activity(command: str, player_name: str, request: objec
             return
         if services.instance_manager is None or not services.instance_manager.list_instance_ids():
             return
-        player = cast(Player | None, await services.async_persistence.get_player_by_name(player_name))
+        player = cast(PlayerData | None, await services.async_persistence.get_player_by_name(player_name))
         if player is None or not is_instance_room_id(str(player.current_room_id)):
             return
         player_id = uuid.UUID(str(player.player_id))

@@ -11,7 +11,7 @@ from inspect import isawaitable
 from typing import cast
 from uuid import UUID
 
-from ..models.player import Player
+from ..models.player_data import PlayerData
 from .command_results import command_error
 from .container_helpers_inventory_find import find_item_in_inventory
 from .container_helpers_inventory_logging import logger
@@ -96,7 +96,7 @@ def _int_transfer_qty(quantity: object | None, item_found: dict[str, object]) ->
 
 
 async def _ensure_item_instance_for_put(
-    persistence: object, player: Player, item_found: dict[str, object], tq_int: int
+    persistence: object, player: PlayerData, item_found: dict[str, object], tq_int: int
 ) -> None:
     item_instance_id = item_found.get("item_instance_id")
     prototype_id = item_found.get("prototype_id") or item_found.get("item_id")
@@ -163,7 +163,7 @@ def _extract_items_dict_branch(data: dict[str, object], container_id: UUID | Non
 async def transfer_item_to_container(
     container_service: object,
     persistence: object,
-    player: Player,
+    player: PlayerData,
     container_id: UUID,
     item_found: dict[str, object],
     quantity: object | None,
@@ -218,7 +218,7 @@ async def transfer_item_to_container(
 async def validate_put_command_inputs(
     command_data: dict[str, object],
     connection_manager: object,
-    player: Player,
+    player: PlayerData,
     persistence: object,
 ) -> tuple[str, str, object | None, object, object, dict[str, object] | None, int | None] | dict[str, str]:
     """Validate and extract inputs for put command."""
@@ -285,7 +285,7 @@ def extract_items_from_container(container_found: object, container_id: UUID | N
 
 
 def parse_json_string_items(
-    container_items: object, container_id: UUID | None, player: Player
+    container_items: object, container_id: UUID | None, player: PlayerData
 ) -> tuple[object, UUID | None] | None:
     """
     Parse container_items if it's a JSON string.
@@ -310,7 +310,7 @@ def parse_json_string_items(
 
 
 def filter_valid_items(
-    container_items: list[object], container_id: UUID | None, player: Player
+    container_items: list[object], container_id: UUID | None, player: PlayerData
 ) -> list[dict[str, object]]:
     """Filter out any non-dictionary items from container_items."""
     filtered_items: list[dict[str, object]] = []
@@ -341,7 +341,7 @@ def filter_valid_items(
 
 
 def parse_container_items(
-    container_found: object, container_id: UUID | None, player: Player
+    container_found: object, container_id: UUID | None, player: PlayerData
 ) -> tuple[list[dict[str, object]], UUID | None]:
     """Parse and validate container items from various formats."""
     container_items, container_id = extract_items_from_container(container_found, container_id)
@@ -377,7 +377,7 @@ def parse_container_items(
 def find_item_in_container(
     container_items: Sequence[Mapping[str, object]],
     item_name: str,
-    _player: Player,
+    _player: PlayerData,
     _container_id: UUID | None,
 ) -> tuple[dict[str, object] | None, int | None]:
     """Find an item in container items by name or index."""
@@ -398,7 +398,7 @@ def find_item_in_container(
     return None, None
 
 
-def _apply_transfer_result(player: Player, result: object, requested: int) -> int:
+def _apply_transfer_result(player: PlayerData, result: object, requested: int) -> int:
     """Give the command's working player the committed inventory; return the quantity that moved."""
     player.set_inventory(_inventory_rows_from_transfer_result(result, player.get_inventory()))
     moved = cast(dict[str, object], result).get("quantity") if isinstance(result, dict) else None
@@ -443,7 +443,7 @@ def resolve_container_id(container_found: object, container_id: UUID | None) -> 
 
 async def transfer_item_from_container(
     container_service: object,
-    player: Player,
+    player: PlayerData,
     container_id: UUID,
     item_found: dict[str, object],
     quantity: object | None,

@@ -10,7 +10,7 @@ from structlog.stdlib import BoundLogger
 from ..alias_storage import AliasStorage
 from ..game.items.item_effects import ItemEffectHandler, ItemUseContext, find_effect, restores_lucidity
 from ..game.items.models import ItemPrototypeModel
-from ..models.player import Player
+from ..models.player_data import PlayerData
 from ..services.catatonia_state import CATATONIA_BLOCK_MESSAGE, player_is_catatonic
 from ..services.inventory_websocket_events import emit_inventory_updated
 from ..structured_logging.enhanced_logging_config import get_logger
@@ -42,7 +42,7 @@ def _consumable_prototype(request: object, stack: dict[str, object]) -> ItemProt
 
 
 def _resolve_usable_or_error(
-    request: object, command_data: dict[str, object], player: Player, room_id: str
+    request: object, command_data: dict[str, object], player: PlayerData, room_id: str
 ) -> CommandResponse | _UsableItem:
     """Resolve the item to use: its 0-based inventory index, prototype and effect handler, or an error reply."""
     resolved_index, stack_or_error = resolve_equip_item_index(command_data, player.get_inventory(), player, room_id)
