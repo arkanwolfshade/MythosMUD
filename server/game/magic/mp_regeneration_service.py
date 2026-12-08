@@ -15,7 +15,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from server.exceptions import DatabaseError
 from server.game.player_registry import PlayerNotFoundError
 from server.game.player_service import PlayerService
-from server.models.player import Player
+from server.models.player_data import PlayerData
 from server.models.player_mp import MpChange, max_mp_of, mp_of
 from server.services.player_mp_service import PlayerMpService, announce_mp
 from server.structured_logging.enhanced_logging_config import get_logger
@@ -35,7 +35,7 @@ MEDITATION_MP_REGEN_MULTIPLIER = 5.0  # 5x faster when meditating
 class _PlayerReader(Protocol):  # pylint: disable=too-few-public-methods  # Reason: Protocol stub
     """The slice of the persistence layer the regeneration tick reads."""
 
-    async def get_player_by_id(self, player_id: uuid.UUID) -> Player | None:
+    async def get_player_by_id(self, player_id: uuid.UUID) -> PlayerData | None:
         """The player's row, or None."""
 
 

@@ -11,7 +11,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from server.game.player_registry import PlayerNotFoundError
 from server.game.player_service import PlayerService
-from server.models.player import Player
+from server.models.player_data import PlayerData
 from server.models.spell import Spell
 from server.services.corruption_service import CorruptionPersistence
 from server.services.player_mp_service import PlayerMpService
@@ -26,7 +26,7 @@ logger = get_logger(__name__)
 class LucidityPersistence(Protocol):  # pylint: disable=too-few-public-methods  # Reason: Protocol stub
     """The slice of AsyncPersistenceLayer spell costs use to spend lucidity."""
 
-    async def apply_lucidity_loss(self, player: Player, amount: int, source: str = "unknown") -> None:
+    async def apply_lucidity_loss(self, player: PlayerData, amount: int, source: str = "unknown") -> None:
         """Lower the player's lucidity through LucidityService."""
 
 
@@ -53,7 +53,7 @@ class SpellCostsService:
             raise RuntimeError("Player registry not wired; cannot change MP")
         return PlayerMpService(self._player_registry)
 
-    async def _spend_lucidity_if_required(self, player: Player, spell: Spell) -> None:
+    async def _spend_lucidity_if_required(self, player: PlayerData, spell: Spell) -> None:
         """Spend the lucidity cost of a Mythos spell that requires it, through player_lucidity (ADR-029 step 3a)."""
         if not (spell.is_mythos() and spell.requires_lucidity()):
             return
@@ -139,7 +139,7 @@ class SpellCostsService:
         change = await self._mp().spend(player_id, spell.mp_cost)
         logger.debug("Spent MP", player_id=player_id, mp_cost=spell.mp_cost, remaining_mp=change.new_mp)
 
-        await self._spend_lucidity_if_required(cast(Player, player), spell)
+        await self._spend_lucidity_if_required(cast(PlayerData, player), spell)
         await self._apply_corruption_if_mythos(player_id, spell)
         await self._notify_mp_update(player_id, spell, stats, change.old_mp, change.new_mp)
 

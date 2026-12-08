@@ -15,7 +15,7 @@ from ..utils.enhanced_error_logging import log_and_raise_enhanced
 
 if TYPE_CHECKING:
     from ..async_persistence import AsyncPersistenceLayer
-    from ..models.player import Player
+    from ..models.player_data import PlayerData
 
 logger = get_logger(__name__)
 
@@ -160,7 +160,7 @@ class PlayerStateService:
             )
 
         persistence = cast("AsyncPersistenceLayer", self.persistence)
-        await persistence.gain_occult_knowledge(cast("Player", player), amount, source)
+        await persistence.gain_occult_knowledge(cast("PlayerData", player), amount, source)
         logger.info("Occult knowledge gained successfully", player_id=player_id, amount=amount, source=source)
         return {"message": f"Gained {amount} occult knowledge for {player.name}"}
 
@@ -192,7 +192,7 @@ class PlayerStateService:
                 user_friendly="Player not found",
             )
 
-        await cast(HealthPersistence, self.persistence).heal_player(cast("Player", player), amount)
+        await cast(HealthPersistence, self.persistence).heal_player(cast("PlayerData", player), amount)
         logger.info("Player healed successfully", player_id=player_id, amount=amount)
         return {"message": f"Healed {player.name} for {amount} health"}
 
@@ -225,6 +225,6 @@ class PlayerStateService:
                 user_friendly="Player not found",
             )
 
-        await cast(HealthPersistence, self.persistence).damage_player(cast("Player", player), amount, damage_type)
+        await cast(HealthPersistence, self.persistence).damage_player(cast("PlayerData", player), amount, damage_type)
         logger.info("Player damaged successfully", player_id=player_id, amount=amount, damage_type=damage_type)
         return {"message": f"Damaged {player.name} for {amount} {damage_type} damage"}
