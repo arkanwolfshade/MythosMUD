@@ -8,7 +8,7 @@ of combat targets and validation of target types.
 import uuid
 
 from server.models.combat import CombatParticipant, CombatParticipantType
-from server.models.player import Player
+from server.models.player_data import PlayerData
 from server.models.spell import Spell, SpellTargetType
 from server.schemas.shared import TargetMatch, TargetType
 from server.services.combat_service import CombatService
@@ -135,7 +135,7 @@ class SpellTargetingService:  # pylint: disable=too-few-public-methods  # Reason
 
         return await self._resolve_entity_target(player_id, spell, target_name)
 
-    async def _get_player(self, player_id: uuid.UUID) -> Player | None:
+    async def _get_player(self, player_id: uuid.UUID) -> PlayerData | None:
         """Get player from persistence."""
         return await self.target_resolution_service.persistence.get_player_by_id(player_id)
 

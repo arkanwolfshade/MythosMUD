@@ -17,17 +17,17 @@ from ..models.player_dp import DEAD_DP, DpChange, damaged, decayed, dp_of, heale
 
 if TYPE_CHECKING:
     from ..game.player_registry import PlayerAggregate, PlayerRegistry
-    from ..models.player import Player
+    from ..models.player_data import PlayerData
 
 
 class HealthPersistence(Protocol):
     """Damage and healing as callers that hold only the persistence layer use them (it runs this service)."""
 
-    async def heal_player(self, player: Player, amount: int) -> None:
+    async def heal_player(self, player: PlayerData, amount: int) -> None:
         """Heal ``player`` and mirror the new DP onto it."""
         ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body
 
-    async def damage_player(self, player: Player, amount: int, damage_type: str = "physical") -> None:
+    async def damage_player(self, player: PlayerData, amount: int, damage_type: str = "physical") -> None:
         """Damage ``player`` and mirror the new DP onto it."""
         ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body
 

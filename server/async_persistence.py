@@ -41,6 +41,7 @@ from .async_persistence_types import (
 )
 from .events import EventBus
 from .models.player import Player
+from .models.player_data import PlayerData
 from .models.profession import Profession
 from .models.user import User
 from .persistence.container_create_params import ContainerCreateParams
@@ -378,7 +379,7 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade):  # pylint: disable=too-
             player_id, delta, reason_code=reason_code, **options
         )
 
-    async def gain_occult_knowledge(self, player: Player, amount: int, source: str = "unknown") -> None:
+    async def gain_occult_knowledge(self, player: PlayerData, amount: int, source: str = "unknown") -> None:
         """Add occult knowledge to a player, as one player registry unit."""
         await self._adjust_stat(
             uuid.UUID(str(player.player_id)), "occult_knowledge", amount, f"{source}: occult knowledge gain"
@@ -395,12 +396,12 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade):  # pylint: disable=too-
             raise RuntimeError("Health service not wired (the combat bundle sets it); cannot change DP")
         return self._health_service
 
-    async def heal_player(self, player: Player, amount: int) -> None:
+    async def heal_player(self, player: PlayerData, amount: int) -> None:
         """Heal a player through PlayerHealthService, mirroring the new DP onto ``player``."""
         change = await self._health().heal(uuid.UUID(str(player.player_id)), amount)
         player.apply_stat_changes(change.changes)
 
-    async def damage_player(self, player: Player, amount: int, damage_type: str = "physical") -> None:
+    async def damage_player(self, player: PlayerData, amount: int, damage_type: str = "physical") -> None:
         """Damage a player through PlayerHealthService, mirroring the new DP onto ``player``."""
         change = await self._health().damage(uuid.UUID(str(player.player_id)), amount, damage_type)
         player.apply_stat_changes(change.changes)

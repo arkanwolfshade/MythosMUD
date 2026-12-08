@@ -15,7 +15,7 @@ from ..models.game import (  # pylint: disable=unused-import  # Reason: Inventor
     InventoryItem,
     PositionState,
 )
-from ..models.player import Player
+from ..models.player_data import PlayerData
 from ..schemas.game.weapon import WeaponStats, weapon_stats_from_metadata
 from ..schemas.players import PlayerRead
 from ..structured_logging.enhanced_logging_config import get_logger
@@ -174,7 +174,7 @@ class PlayerSchemaConverter:
         player_profession_id, profession_name, profession_description, profession_flavor_text = profession_data
 
         # convert_player_to_schema sends dicts to create_player_read_from_dict, so this is a Player row.
-        player_row = cast(Player, player)
+        player_row = cast(PlayerData, player)
         # The derived fields only add max_*, so position reads the same from the copy.
         stats = self.compute_derived_stats_fields(player_row.get_stats())
         inventory = player_row.get_inventory()

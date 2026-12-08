@@ -20,7 +20,7 @@ from .quest.collect_inventory import collect_player_stacks, count_prototype_in_s
 
 if TYPE_CHECKING:
     from ..async_persistence import AsyncPersistenceLayer
-    from ..models.player import Player
+    from ..models.player_data import PlayerData
     from ..services.player_combat_service import PlayerCombatService
 
 _logger = get_logger(__name__)  # the helpers below that take a `logger` parameter log through it
@@ -248,7 +248,7 @@ def _exit_requirement(room: Room, direction: str) -> ExitRequirement | None:
     return ExitRequirement(item, activity, _text(spec.get("refusal")) or DEFAULT_EXIT_REFUSAL)
 
 
-async def _quest_activity_done(player: Player, target: str) -> bool:
+async def _quest_activity_done(player: PlayerData, target: str) -> bool:
     """Whether the player has completed the activity; open (with a warning) when progress cannot be read."""
     if _quest_activity_reader is None:
         _logger.warning("Exit needs quest progress but no reader is wired; leaving it open", target=target)
@@ -260,7 +260,7 @@ async def _quest_activity_done(player: Player, target: str) -> bool:
     return await _quest_activity_reader(player_id, target)
 
 
-async def exit_refusal(player: Player, room: Room, direction: str) -> str | None:
+async def exit_refusal(player: PlayerData, room: Room, direction: str) -> str | None:
     """Why the player may not leave ``room`` by ``direction`` (the refusal text), or None if they may.
 
     An exit is gated when the room's exit_requirements name an item and/or a quest activity for that direction.
@@ -276,7 +276,7 @@ async def exit_refusal(player: Player, room: Room, direction: str) -> str | None
     return None
 
 
-async def room_exit_refusal(player: Player, room: Room, to_room_id: str) -> str | None:
+async def room_exit_refusal(player: PlayerData, room: Room, to_room_id: str) -> str | None:
     """Why the player may not move from ``room`` to ``to_room_id``, or None if they may.
 
     Used where only the destination is known (flee, follow). Several exits can lead to the same room;

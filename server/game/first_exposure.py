@@ -24,7 +24,7 @@ from collections.abc import Awaitable, Callable, Iterable, Mapping, Sequence
 from typing import TYPE_CHECKING, Protocol, cast
 
 from ..constants.spawn_defaults import RECOVERY_WARD_ROOM_ID
-from ..models.player import Player
+from ..models.player_data import PlayerData
 from ..models.player_dp import restored
 from ..schemas.scripted_actions import CorruptionAtLeastAction, ScriptedAction, StartQuestAction
 from ..services.corruption_service import CorruptionPersistence
@@ -79,7 +79,7 @@ class QuestLogReader(Protocol):  # pylint: disable=too-few-public-methods  # Rea
         ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
 
 
-async def account_completed_first_exposure(characters: Iterable[Player], quests: QuestLogReader) -> bool:
+async def account_completed_first_exposure(characters: Iterable[PlayerData], quests: QuestLogReader) -> bool:
     """True if any of the account's characters (deleted ones included) has finished First Exposure."""
     for character in characters:
         log = await quests.get_quest_log(uuid.UUID(str(character.player_id)), include_completed=True)
@@ -101,7 +101,7 @@ async def skip_first_exposure(
     epilogue quest).
     """
     await restore_first_exposure_lucidity(registry, player_id)
-    player = cast(Player | None, await persistence.get_player_by_id(player_id))
+    player = cast(PlayerData | None, await persistence.get_player_by_id(player_id))
     if player is None:
         logger.warning("Tutorial skip: the new character could not be loaded", player_id=str(player_id))
         return
@@ -172,7 +172,7 @@ class FirstExposureFinisher:  # pylint: disable=too-few-public-methods  # Reason
             except Exception as e:  # pylint: disable=broad-exception-caught  # Reason: the respawn already committed; a failed finish must not undo or hide it
                 logger.error("First Exposure instance-bound item strip failed", player_id=str(player_id), error=str(e))
         try:
-            player = cast(Player | None, await self._persistence.get_player_by_id(player_id))
+            player = cast(PlayerData | None, await self._persistence.get_player_by_id(player_id))
             if player is not None:
                 ctx = ScriptedActionContext(
                     player, self._persistence, self._quest_service, player_registry=self._registry

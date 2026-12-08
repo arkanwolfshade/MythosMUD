@@ -41,7 +41,7 @@ from .player_registry import PlayerNotFoundError
 
 if TYPE_CHECKING:
     from ..async_persistence import AsyncPersistenceLayer
-    from ..models.player import Player
+    from ..models.player_data import PlayerData
     from ..services.instance_flush_service import InstanceFlushService
     from ..services.player_combat_service import PlayerCombatService
     from .instance_manager import InstanceManager
@@ -171,7 +171,7 @@ class MovementService(RoomOccupancyMixin):
 
     async def _resolve_player_for_movement(
         self, player_id: uuid.UUID | str, timing_breakdown: dict[str, float]
-    ) -> tuple["Player", uuid.UUID | str]:
+    ) -> tuple["PlayerData", uuid.UUID | str]:
         """Resolve player by ID or name and return player object and resolved ID."""
         self._logger.debug("MovementService using persistence instance", persistence_id=id(self._persistence))
         player_lookup_start = time.time()
@@ -361,7 +361,7 @@ class MovementService(RoomOccupancyMixin):
 
     async def _execute_move_locked(
         self,
-        player: "Player",
+        player: "PlayerData",
         aggregate: "PlayerAggregate",
         attempt: _MoveAttempt,
         timing_breakdown: dict[str, float],
@@ -569,7 +569,7 @@ class MovementService(RoomOccupancyMixin):
 
         return True
 
-    async def _validate_movement(self, player_obj: "Player | Any", from_room_id: str, to_room_id: str) -> bool:
+    async def _validate_movement(self, player_obj: object, from_room_id: str, to_room_id: str) -> bool:
         """
         Validate that a movement operation is allowed.
 
@@ -603,9 +603,9 @@ class MovementService(RoomOccupancyMixin):
         if not await self._validate_movement_rooms(player_id, from_room_id, to_room_id):
             return False
         # The fresh persisted player decides: the in-memory one may lag a just-granted item.
-        return await self._exit_open_to_player(cast("Player", posture_player), from_room_id, to_room_id)
+        return await self._exit_open_to_player(cast("PlayerData", posture_player), from_room_id, to_room_id)
 
-    async def _exit_open_to_player(self, player: "Player", from_room_id: str, to_room_id: str) -> bool:
+    async def _exit_open_to_player(self, player: "PlayerData", from_room_id: str, to_room_id: str) -> bool:
         """False, with the refusal logged, if the exit to to_room_id needs an item or quest progress the player lacks."""
         from_room = self._persistence.get_room_by_id(from_room_id)
         refusal = await room_exit_refusal(player, from_room, to_room_id) if from_room else None

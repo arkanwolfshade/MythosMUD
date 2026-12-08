@@ -504,9 +504,29 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
        snapshot passes them.
        9e-3 (`realtime`, 13 files) is annotations only, plus the three `game/instance_state` functions it hands a
        player to.
-     - 9e-6: the registry-backed reads return `PlayerSnapshot` (so `player_from_view` stops building ORM rows), the
-       layer's reader signatures say `PlayerData`, and the lint forbids runtime code outside persistence from
-       importing the ORM `Player`.
+       9e-4 (`game`) also widened the persistence layer's `gain_occult_knowledge`, `heal_player` and `damage_player`
+       and the `HealthPersistence` protocol. Three `game` modules still import the ORM `Player`, so 9e-6 must settle
+       them before its lint: `player_creation_service` builds the new row, `player_respawn_wrapper` runs its own
+       `select(Player)`, and the registry reader builds the copies.
+     - 9e-5: `services` and the rest, as above.
+     - The rest of 9e was settled in a design review after 9e-4, prompted by the point that a clean type check cannot
+       prove the switch safe (`Any`-typed code and the basedpyright baseline are unchecked). In order:
+       - 9e-6, tests first: tests build `PlayerSnapshot` instead of ORM rows and `spec=Player` mocks, with no
+         production change. A test whose target still requires `Player` moves with that target.
+       - 9e-7, command sweep: an integration test runs every registered command through the real handler, with a player
+         loaded from the real database, and fails on a logged `AttributeError` or `TypeError` (handlers catch broadly,
+         so an exception alone is not enough). It lands before the switch, green on ORM rows. It does not reach deep
+         branches, REST routes or ticks.
+       - 9e-8, the three ORM queries outside persistence, in one pull request: the respawn wrapper uses
+         `get_active_players_by_user_id`, passive lucidity flux uses `list_players` (no `WHERE`, so the same players),
+         and the death service's prefilter becomes a persistence read (`async_persistence.py` is at the module line
+         limit, so something moves out first).
+       - 9e-9, the switch: every read returns `PlayerSnapshot` (registry reader and repository mappers alike, so the
+         game never holds two player types), and writes move too (character creation builds a snapshot, `save_player`
+         takes it and `_ensure_inventory_record` goes). Gate: `make all`, `make test-playwright` and the sweep.
+       - 9e-10, cleanup: annotations are renamed to `PlayerSnapshot` and `models/player_data.py` goes, the ORM `Player`
+         loses its accessor methods and becomes a plain table mapping (the parity tests go with them), and the lint
+         forbids runtime code outside persistence from importing it.
 
 ## 7. Open Items
 
@@ -533,6 +553,8 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
 | 1.0.1 | 2026-10-26 | §6: step 2 ships the machinery plus the `players`-row part; other parts land with their callers |
 | 1.0.2 | 2026-10-26 | §6: step 3 splits into 3a (lucidity) and 3b (effects). §7: K and N were set in step 2 (4 and 5); lucidity's drift was measured (2 of 4 dev characters disagreed) and resolved by backfilling missing `player_lucidity` rows from `stats.lucidity` |
 | 1.0.3 | 2026-10-27 | §6: step 3b splits into 3b-i (move to `player_effects`) and 3b-ii (drop `players.status_effects`). §7: no data migration was needed; the column held only short-lived tick state, which 3b-i stopped reading |
+| 1.0.36 | 2026-12-08 | §6: the plan for the rest of 9e after a design review (tests first, command sweep, queries, switch, cleanup) |
+| 1.0.35 | 2026-12-08 | §6 9e-4 as shipped: `game` annotates `PlayerData`; the modules left for 9e-6 |
 | 1.0.34 | 2026-12-08 | §6 9e-3 as shipped: `realtime` annotates `PlayerData` |
 | 1.0.33 | 2026-12-07 | §6 9e-2 as shipped: `commands` annotates `PlayerData` |
 | 1.0.32 | 2026-12-07 | §6 9e: measured scope and slicing; 9e-1 as shipped (`PlayerSnapshot`, shared accessor functions, `PlayerData` union) |
