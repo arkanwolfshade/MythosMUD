@@ -17,7 +17,8 @@ async function waitForGameInfoActivity(page: Page, timeoutMs: number): Promise<v
       return body.includes('[Tick') && body.includes(']');
     },
     undefined,
-    { timeout: timeoutMs }
+    // Timer polling: the default (animation frames) lags badly when the headed test window is hidden.
+    { timeout: timeoutMs, polling: 250 }
   );
 }
 
