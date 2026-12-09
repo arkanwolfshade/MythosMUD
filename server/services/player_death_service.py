@@ -25,6 +25,7 @@ from server.exceptions import DatabaseError
 from server.game.player_registry import PlayerNotFoundError
 from server.models.game import PositionState
 from server.models.player import Player
+from server.models.player_data import PlayerData
 from server.models.player_dp import DEAD_DP, DpChange, decayed, dp_of
 from server.services.player_health_service import PlayerHealthService
 from server.structured_logging.enhanced_logging_config import get_logger, log_exception_once
@@ -65,10 +66,10 @@ _DP_CHECK_CANDIDATES = select(Player).from_statement(
 )
 
 
-async def _load_dp_check_candidates(session: AsyncSession) -> Sequence[Player]:
+async def _load_dp_check_candidates(session: AsyncSession) -> Sequence[PlayerData]:
     """Run the prefilter; the cast is the typed seam, since from_statement() yields an untyped Result."""
     result = await session.execute(_DP_CHECK_CANDIDATES)
-    return cast("Sequence[Player]", result.scalars().all())
+    return cast("Sequence[PlayerData]", result.scalars().all())
 
 
 class PlayerDeathService:
@@ -114,7 +115,7 @@ class PlayerDeathService:
             player_combat_service_available=bool(player_combat_service),
         )
 
-    async def get_mortally_wounded_players(self, session: AsyncSession) -> list[Player]:
+    async def get_mortally_wounded_players(self, session: AsyncSession) -> list[PlayerData]:
         """
         Get all players currently in the mortally wounded state.
 
@@ -152,7 +153,7 @@ class PlayerDeathService:
 
         return mortally_wounded
 
-    async def get_dead_players(self, session: AsyncSession) -> list[Player]:
+    async def get_dead_players(self, session: AsyncSession) -> list[PlayerData]:
         """
         Get all players who are dead (DP <= -10).
 

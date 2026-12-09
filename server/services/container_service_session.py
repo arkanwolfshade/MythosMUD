@@ -13,7 +13,7 @@ from uuid import UUID
 from ..async_persistence import AsyncPersistenceLayer
 from ..exceptions import ValidationError
 from ..models.container import ContainerComponent, ContainerLockState
-from ..models.player import Player
+from ..models.player_data import PlayerData
 from ..structured_logging.enhanced_logging_config import get_logger
 from ..utils.audit_logger import ContainerInteractionEvent, audit_logger
 from ..utils.error_logging import log_and_raise
@@ -41,7 +41,7 @@ class ContainerSessionMixin(ContainerAccessMixin):
     persistence: AsyncPersistenceLayer = cast(AsyncPersistenceLayer, cast(object, None))
 
     def _raise_if_cannot_open_locks(
-        self, container: ContainerComponent, player: Player, container_id: UUID, player_id: UUID
+        self, container: ContainerComponent, player: PlayerData, container_id: UUID, player_id: UUID
     ) -> None:
         """Sealed/locked gates for open_container (admin/key exceptions included)."""
         if container.lock_state == ContainerLockState.SEALED:
@@ -117,7 +117,7 @@ class ContainerSessionMixin(ContainerAccessMixin):
         return token
 
     def _audit_container_open(
-        self, container: ContainerComponent, player: Player, container_id: UUID, player_id: UUID
+        self, container: ContainerComponent, player: PlayerData, container_id: UUID, player_id: UUID
     ) -> None:
         """Best-effort audit for container_open."""
         try:

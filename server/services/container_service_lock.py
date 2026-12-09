@@ -12,7 +12,7 @@ from uuid import UUID
 from ..async_persistence import AsyncPersistenceLayer
 from ..exceptions import ValidationError
 from ..models.container import ContainerComponent, ContainerLockState, ContainerSourceType
-from ..models.player import Player
+from ..models.player_data import PlayerData
 from ..structured_logging.enhanced_logging_config import get_logger
 from ..utils.error_logging import log_and_raise
 from .container_service_access import ContainerAccessMixin
@@ -52,7 +52,7 @@ class ContainerLockMixin(ContainerAccessMixin):
             )
         return ContainerComponent.model_validate(filter_container_data(as_object_dict(raw_container)))
 
-    async def _require_player_for_lock_ops(self, player_id: UUID, container_id: UUID, operation: str) -> Player:
+    async def _require_player_for_lock_ops(self, player_id: UUID, container_id: UUID, operation: str) -> PlayerData:
         """Load player for lock/unlock ops, or raise ValidationError."""
         player = await self.persistence.get_player_by_id(player_id)
         if not player:
@@ -68,7 +68,7 @@ class ContainerLockMixin(ContainerAccessMixin):
         return player
 
     def _raise_if_cannot_lock(
-        self, container: ContainerComponent, player: Player, container_id: UUID, player_id: UUID
+        self, container: ContainerComponent, player: PlayerData, container_id: UUID, player_id: UUID
     ) -> None:
         """Require admin or ownership before locking (equipment entity or owner_id)."""
         if player.is_admin:

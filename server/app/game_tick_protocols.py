@@ -19,7 +19,7 @@ if TYPE_CHECKING:
     from ..async_persistence import AsyncPersistenceLayer
     from ..events.event_types import PlayerDPDecayEvent
     from ..models.combat import CombatInstance
-    from ..models.player import Player
+    from ..models.player_data import PlayerData
     from ..models.player_dp import DpChange
     from ..services.passive_lucidity_flux_service import PassiveLucidityFluxService
 
@@ -85,9 +85,9 @@ class _TickDeathService(Protocol):
 
     async def process_mortally_wounded_tick(self, player_id: uuid.UUID) -> DpChange | None: ...
 
-    async def get_mortally_wounded_players(self, session: AsyncSession) -> list[Player]: ...
+    async def get_mortally_wounded_players(self, session: AsyncSession) -> list[PlayerData]: ...
 
-    async def get_dead_players(self, session: AsyncSession) -> list[Player]: ...
+    async def get_dead_players(self, session: AsyncSession) -> list[PlayerData]: ...
 
 
 class _TickRespawnService(Protocol):

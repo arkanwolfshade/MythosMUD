@@ -20,6 +20,7 @@ from ...async_persistence import AsyncPersistenceLayer
 from ...config import get_config
 from ...game.player_registry import LucidityData
 from ...models.player import Player
+from ...models.player_data import PlayerData
 from ...services.lucidity_helpers import PlayerGoneError
 from ...services.lucidity_service import CatatoniaObserverProtocol, LucidityService, LucidityUpdateResult
 from ...services.lucidity_tier_cache import lucidity_tier_cache
@@ -77,8 +78,8 @@ def _profile_map(raw: object) -> dict[str, dict[str, float]]:
 class PlayerFluxCtx:  # pylint: disable=too-few-public-methods  # Reason: dataclass bundle for lizard PARAM
     """Bundle for _process_single_player (lizard PARAM)."""
 
-    player: Player | None
-    players: list[Player]
+    player: PlayerData | None
+    players: list[PlayerData]
     lucidity_records: dict[str, LucidityData]
     room_cache: dict[str, FluxRoom]
     timestamp: datetime
@@ -144,7 +145,7 @@ class LucidityFluxService:  # pylint: disable=too-many-instance-attributes  # Re
             room_cache_ttl=self._room_cache_ttl,
         )
 
-    async def _build_room_cache(self, players: list[Player]) -> dict[str, FluxRoom]:
+    async def _build_room_cache(self, players: list[PlayerData]) -> dict[str, FluxRoom]:
         """Build room cache for all players."""
         room_cache: dict[str, FluxRoom] = {}
         if self._persistence is not None:
@@ -246,7 +247,7 @@ class LucidityFluxService:  # pylint: disable=too-many-instance-attributes  # Re
             )
 
     async def _evaluate_players_tick(
-        self, players: list[Player], tick_base: PlayerFluxCtx
+        self, players: list[PlayerData], tick_base: PlayerFluxCtx
     ) -> tuple[set[str], list[LucidityUpdateResult]]:
         processed: set[str] = set()
         adjustments: list[LucidityUpdateResult] = []
@@ -361,7 +362,7 @@ class LucidityFluxService:  # pylint: disable=too-many-instance-attributes  # Re
                 return None
         return None
 
-    async def _load_players(self, session: AsyncSession) -> Sequence[Player]:
+    async def _load_players(self, session: AsyncSession) -> Sequence[PlayerData]:
         """Load players from database."""
         stmt: Select[tuple[Player]] = select(Player)
         result = await session.execute(stmt)
@@ -395,7 +396,7 @@ class LucidityFluxService:  # pylint: disable=too-many-instance-attributes  # Re
         return dt
 
     def _is_player_active(
-        self, player: Player, last_active: datetime | None, active_threshold: datetime, timestamp: datetime
+        self, player: PlayerData, last_active: datetime | None, active_threshold: datetime, timestamp: datetime
     ) -> bool:
         """Check if player is active based on last_active and created_at."""
         from datetime import timedelta
@@ -414,7 +415,7 @@ class LucidityFluxService:  # pylint: disable=too-many-instance-attributes  # Re
 
         return is_recently_active or is_recently_created
 
-    def _filter_active_players(self, players: Sequence[Player], timestamp: datetime) -> list[Player]:
+    def _filter_active_players(self, players: Sequence[PlayerData], timestamp: datetime) -> list[PlayerData]:
         """Filter players to only those active in the last 5 minutes."""
         from datetime import timedelta
 
@@ -441,7 +442,7 @@ class LucidityFluxService:  # pylint: disable=too-many-instance-attributes  # Re
         return active_players
 
     async def _load_lucidity_records(
-        self, registry: PlayerRegistry, players: Sequence[Player]
+        self, registry: PlayerRegistry, players: Sequence[PlayerData]
     ) -> dict[str, LucidityData]:
         """The active players' lucidity, from the registry (it holds changes the sweep has not written yet)."""
         records_by_player: dict[str, LucidityData] = {}
@@ -478,7 +479,7 @@ class LucidityFluxService:  # pylint: disable=too-many-instance-attributes  # Re
         return default, "default"
 
     async def _resolve_context_async(
-        self, player: Player, timestamp: datetime, room: FluxRoom | None = None
+        self, player: PlayerData, timestamp: datetime, room: FluxRoom | None = None
     ) -> PassiveFluxContext:
         """Resolve environmental context for passive flux evaluation using cached room."""
         if self._context_resolver is not None:
@@ -507,7 +508,7 @@ class LucidityFluxService:  # pylint: disable=too-many-instance-attributes  # Re
 
         return PassiveFluxContext(base_flux=base_flux, tags=frozenset(tags), source=profile_source, metadata=metadata)
 
-    def _get_room_for_context(self, player: Player) -> FluxRoom | None:
+    def _get_room_for_context(self, player: PlayerData) -> FluxRoom | None:
         """Fetch room for context resolution. Returns None if persistence unavailable or fetch fails."""
         if self._persistence is None:
             return None
@@ -522,7 +523,7 @@ class LucidityFluxService:  # pylint: disable=too-many-instance-attributes  # Re
             )
             return None
 
-    def _resolve_context(self, player: Player, timestamp: datetime) -> PassiveFluxContext:
+    def _resolve_context(self, player: PlayerData, timestamp: datetime) -> PassiveFluxContext:
         """Resolve context synchronously (legacy path)."""
         if self._context_resolver is not None:
             return self._context_resolver(player, timestamp)
@@ -552,7 +553,7 @@ class LucidityFluxService:  # pylint: disable=too-many-instance-attributes  # Re
         return PassiveFluxContext(base_flux=base_flux, tags=frozenset(tags), source=profile_source, metadata=metadata)
 
     def _count_companion_tiers(
-        self, companions: Sequence[Player], lucidity_records: dict[str, LucidityData]
+        self, companions: Sequence[PlayerData], lucidity_records: dict[str, LucidityData]
     ) -> tuple[int, bool]:
         """Count lucid companions and whether any destabilizing companion is present. Returns (lucid_count, has_destabilizing)."""
         lucid_companions = 0
@@ -568,8 +569,8 @@ class LucidityFluxService:  # pylint: disable=too-many-instance-attributes  # Re
 
     def _companion_modifier(
         self,
-        player: Player,
-        players: Sequence[Player],
+        player: PlayerData,
+        players: Sequence[PlayerData],
         lucidity_records: dict[str, LucidityData],
     ) -> float:
         companions = [

@@ -505,10 +505,14 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
        9e-3 (`realtime`, 13 files) is annotations only, plus the three `game/instance_state` functions it hands a
        player to.
        9e-4 (`game`) also widened the persistence layer's `gain_occult_knowledge`, `heal_player` and `damage_player`
-       and the `HealthPersistence` protocol. Three `game` modules still import the ORM `Player`, so 9e-6 must settle
-       them before its lint: `player_creation_service` builds the new row, `player_respawn_wrapper` runs its own
-       `select(Player)`, and the registry reader builds the copies.
-     - 9e-5: `services` and the rest, as above.
+       and the `HealthPersistence` protocol. Three `game` modules still import the ORM `Player`, so the later steps
+       must settle them before the lint: `player_creation_service` builds the new row (9e-9), `player_respawn_wrapper`
+       runs its own `select(Player)` (9e-8), and the registry reader builds the copies (9e-9).
+     - 9e-5: `services`, `app` and `api`, as above (11 files, no callee needed widening). Two services keep the ORM
+       `Player` import only for their own query, which 9e-8 moves behind persistence: passive lucidity flux
+       (`select(Player)`) and the death service (`select(Player).from_statement`). Left alone on purpose: the
+       persistence layer (`persistence/protocols.py`, the repositories, `async_persistence.py`) and `models/`, which
+       return and build the rows and change in the switch.
      - The rest of 9e was settled in a design review after 9e-4, prompted by the point that a clean type check cannot
        prove the switch safe (`Any`-typed code and the basedpyright baseline are unchecked). In order:
        - 9e-6, tests first: tests build `PlayerSnapshot` instead of ORM rows and `spec=Player` mocks, with no
@@ -553,6 +557,7 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
 | 1.0.1 | 2026-10-26 | §6: step 2 ships the machinery plus the `players`-row part; other parts land with their callers |
 | 1.0.2 | 2026-10-26 | §6: step 3 splits into 3a (lucidity) and 3b (effects). §7: K and N were set in step 2 (4 and 5); lucidity's drift was measured (2 of 4 dev characters disagreed) and resolved by backfilling missing `player_lucidity` rows from `stats.lucidity` |
 | 1.0.3 | 2026-10-27 | §6: step 3b splits into 3b-i (move to `player_effects`) and 3b-ii (drop `players.status_effects`). §7: no data migration was needed; the column held only short-lived tick state, which 3b-i stopped reading |
+| 1.0.37 | 2026-12-09 | §6 9e-5 as shipped: `services`, `app` and `api` annotate `PlayerData`; the ORM imports left for 9e-8 and 9e-9 |
 | 1.0.36 | 2026-12-08 | §6: the plan for the rest of 9e after a design review (tests first, command sweep, queries, switch, cleanup) |
 | 1.0.35 | 2026-12-08 | §6 9e-4 as shipped: `game` annotates `PlayerData`; the modules left for 9e-6 |
 | 1.0.34 | 2026-12-08 | §6 9e-3 as shipped: `realtime` annotates `PlayerData` |
