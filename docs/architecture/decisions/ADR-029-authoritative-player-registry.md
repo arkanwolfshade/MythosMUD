@@ -517,6 +517,14 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
        prove the switch safe (`Any`-typed code and the basedpyright baseline are unchecked). In order:
        - 9e-6, tests first: tests build `PlayerSnapshot` instead of ORM rows and `spec=Player` mocks, with no
          production change. A test whose target still requires `Player` moves with that target.
+         As shipped: 28 unit test files under `commands`, `game`, `realtime` and `services` moved (about 140 lines,
+         mostly renames; each construction gained `user_id="u"`, which the snapshot requires). Two differences
+         showed up: an unflushed ORM row has `None` for every column default (stats, room, level), where a snapshot
+         has the defaults at once; and `MagicMock(spec=PlayerSnapshot)` rejects a read of `name`, `user_id` or
+         `player_id` that the test did not set, because a dataclass field without a default is not a class attribute
+         (the ORM class had them all). Two tests needed `player.name` set. Left on the ORM row, because their
+         targets still return or build it: the model tests, `infrastructure/`, `persistence/`, `test_player_creation_tutorial`
+         and the integration tests (all move in 9e-9 or 9e-10).
        - 9e-7, command sweep: an integration test runs every registered command through the real handler, with a player
          loaded from the real database, and fails on a logged `AttributeError` or `TypeError` (handlers catch broadly,
          so an exception alone is not enough). It lands before the switch, green on ORM rows. It does not reach deep
@@ -557,6 +565,7 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
 | 1.0.1 | 2026-10-26 | §6: step 2 ships the machinery plus the `players`-row part; other parts land with their callers |
 | 1.0.2 | 2026-10-26 | §6: step 3 splits into 3a (lucidity) and 3b (effects). §7: K and N were set in step 2 (4 and 5); lucidity's drift was measured (2 of 4 dev characters disagreed) and resolved by backfilling missing `player_lucidity` rows from `stats.lucidity` |
 | 1.0.3 | 2026-10-27 | §6: step 3b splits into 3b-i (move to `player_effects`) and 3b-ii (drop `players.status_effects`). §7: no data migration was needed; the column held only short-lived tick state, which 3b-i stopped reading |
+| 1.0.38 | 2026-12-09 | §6 9e-6 as shipped: 28 unit test files build `PlayerSnapshot`; the two differences from ORM rows and mocks; what stays on the ORM row |
 | 1.0.37 | 2026-12-09 | §6 9e-5 as shipped: `services`, `app` and `api` annotate `PlayerData`; the ORM imports left for 9e-8 and 9e-9 |
 | 1.0.36 | 2026-12-08 | §6: the plan for the rest of 9e after a design review (tests first, command sweep, queries, switch, cleanup) |
 | 1.0.35 | 2026-12-08 | §6 9e-4 as shipped: `game` annotates `PlayerData`; the modules left for 9e-6 |

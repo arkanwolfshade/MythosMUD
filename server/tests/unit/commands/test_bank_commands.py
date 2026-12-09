@@ -13,7 +13,7 @@ import pytest
 
 from server.commands.bank_commands import handle_bank_command, handle_deposit_command, handle_withdraw_command
 from server.commands.inventory_command_contracts import CommandResponse
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.models.room import Room
 
 from .inventory_commands_test_support import command_result_text
@@ -34,7 +34,7 @@ def _coin(quantity: int = 5) -> dict[str, object]:
 class Bank:
     """The patched world a bank command runs in."""
 
-    player: Player
+    player: PlayerSnapshot
     box: dict[str, object]
     boxes_opened_for: list[uuid.UUID]  # owner of every get-or-create the command made
 
@@ -45,11 +45,11 @@ class Bank:
 
 @contextmanager
 def _bank_world(*, in_bank: bool = True, items: list[dict[str, object]] | None = None) -> Generator[Bank]:
-    mock_player = MagicMock(spec=Player)
+    mock_player = MagicMock(spec=PlayerSnapshot)
     mock_player.name = "Alice"
     mock_player.player_id = str(uuid.uuid4())
     mock_player.current_room_id = "bank_room" if in_bank else "street"
-    player = cast(Player, mock_player)
+    player = cast(PlayerSnapshot, mock_player)
     rooms = {
         "bank_room": Room({"id": "bank_room", "attributes": {"bank": True}}),
         "street": Room({"id": "street", "attributes": {"environment": "street_paved"}}),

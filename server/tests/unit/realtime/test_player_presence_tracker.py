@@ -19,7 +19,7 @@ from server.game.items.constants import INSTANCE_BOUND_FLAG
 from server.game.player_creation_service import TUTORIAL_TEMPLATE_ID
 from server.game.player_registry import DbSession, PlayerAggregate, PlayerRegistry
 from server.models.corruption import CorruptionTier
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.models.room import Room
 from server.realtime.player_presence_tracker import (
     _acquire_disconnect_lock,
@@ -873,7 +873,9 @@ async def test_tutorial_reentry_gives_stranded_player_a_fresh_instance():
     db = FakeDatabase()
     registry = PlayerRegistry(db.session, loader=FakeLoader({player_id: raw_row(player_id)}))
     manager = _manager_with(instance_manager, rooms, save_player, player_registry=registry)
-    player = Player(player_id=str(player_id), name="Stranded", current_room_id=BEDROOM_ID, tutorial_instance_id=None)
+    player = PlayerSnapshot(
+        user_id="u", player_id=str(player_id), name="Stranded", current_room_id=BEDROOM_ID, tutorial_instance_id=None
+    )
 
     room_id = await _resolve_room_id_for_tutorial_reconnect(player, manager)
 
@@ -934,8 +936,12 @@ async def test_live_instance_keeps_the_players_room_when_it_is_inside_it():
     save_player = AsyncMock()
     content, populate = _content()
     manager = _manager_with(instance_manager, rooms, save_player, content)
-    player = Player(
-        player_id=str(uuid.uuid4()), name="Walker", current_room_id=walk_room, tutorial_instance_id=instance.instance_id
+    player = PlayerSnapshot(
+        user_id="u",
+        player_id=str(uuid.uuid4()),
+        name="Walker",
+        current_room_id=walk_room,
+        tutorial_instance_id=instance.instance_id,
     )
 
     assert await _resolve_room_id_for_tutorial_reconnect(player, manager) == walk_room
@@ -952,8 +958,12 @@ async def test_live_instance_places_a_player_whose_room_is_elsewhere_at_the_inst
     instance_manager = InstanceManager(room_cache=rooms)
     instance = instance_manager.create_instance(TUTORIAL_TEMPLATE_ID, uuid.uuid4())
     manager = _manager_with(instance_manager, rooms, AsyncMock())
-    player = Player(
-        player_id=str(uuid.uuid4()), name="Lost", current_room_id=FOYER_ID, tutorial_instance_id=instance.instance_id
+    player = PlayerSnapshot(
+        user_id="u",
+        player_id=str(uuid.uuid4()),
+        name="Lost",
+        current_room_id=FOYER_ID,
+        tutorial_instance_id=instance.instance_id,
     )
 
     assert await _resolve_room_id_for_tutorial_reconnect(player, manager) == f"{instance.instance_id}_{START_ID}"
@@ -985,7 +995,8 @@ async def test_lost_instance_is_replaced_populated_and_its_leftovers_are_cleared
     manager = _manager_with(
         instance_manager, rooms, save_player, content, quests, PlayerRegistry(db.session, loader=load)
     )
-    player = Player(
+    player = PlayerSnapshot(
+        user_id="u",
         player_id=str(uuid.uuid4()),
         name="Restarted",
         current_room_id="instance_gone_" + START_ID,
@@ -1033,8 +1044,12 @@ async def test_new_character_gets_a_populated_instance_and_keeps_their_belonging
     content, populate = _content()
     quests = _RecordingQuests()
     manager = _manager_with(instance_manager, rooms, AsyncMock(), content, quests)
-    player = Player(
-        player_id=str(uuid.uuid4()), name="Newcomer", current_room_id=FOYER_ID, tutorial_instance_id=PENDING_INSTANCE_ID
+    player = PlayerSnapshot(
+        user_id="u",
+        player_id=str(uuid.uuid4()),
+        name="Newcomer",
+        current_room_id=FOYER_ID,
+        tutorial_instance_id=PENDING_INSTANCE_ID,
     )
     player.set_stats({"current_dp": 40, "max_dp": 100})
     player.set_inventory([{"item_id": "jade_amulet", "flags": [INSTANCE_BOUND_FLAG]}])
@@ -1053,8 +1068,12 @@ async def test_new_character_gets_a_populated_instance_and_keeps_their_belonging
 async def test_a_fresh_instance_still_works_without_a_content_service():
     rooms = _two_room_tutorial()
     manager = _manager_with(InstanceManager(room_cache=rooms), rooms, AsyncMock(), None)
-    player = Player(
-        player_id=str(uuid.uuid4()), name="Plain", current_room_id=FOYER_ID, tutorial_instance_id=PENDING_INSTANCE_ID
+    player = PlayerSnapshot(
+        user_id="u",
+        player_id=str(uuid.uuid4()),
+        name="Plain",
+        current_room_id=FOYER_ID,
+        tutorial_instance_id=PENDING_INSTANCE_ID,
     )
 
     room_id = await _resolve_room_id_for_tutorial_reconnect(player, manager)
@@ -1067,6 +1086,8 @@ async def test_tutorial_reentry_ignores_players_outside_templates():
     """No instance and an ordinary saved room: normal room resolution applies."""
     rooms = {BEDROOM_ID: _template_bedroom(), FOYER_ID: _foyer()}
     manager = _manager_with(InstanceManager(room_cache=rooms), rooms, AsyncMock())
-    player = Player(player_id=str(uuid.uuid4()), name="Visitor", current_room_id=FOYER_ID, tutorial_instance_id=None)
+    player = PlayerSnapshot(
+        user_id="u", player_id=str(uuid.uuid4()), name="Visitor", current_room_id=FOYER_ID, tutorial_instance_id=None
+    )
 
     assert await _resolve_room_id_for_tutorial_reconnect(player, manager) is None

@@ -10,7 +10,7 @@ import pytest
 
 from server.commands.inventory_command_contracts import CommandResponse
 from server.commands.inventory_command_helpers import change_inventory
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.tests.fixtures.shared.player_registry import RegistryHarness, install_player_registry
 
 SLING: dict[str, object] = {
@@ -45,8 +45,8 @@ class StubPlayer:
         self.equipped = dict(equipped)
 
 
-def _as_player(stub: StubPlayer) -> Player:
-    return cast(Player, cast(object, stub))
+def _as_player(stub: StubPlayer) -> PlayerSnapshot:
+    return cast(PlayerSnapshot, cast(object, stub))
 
 
 async def _loaded(monkeypatch: pytest.MonkeyPatch, stub: StubPlayer) -> RegistryHarness:

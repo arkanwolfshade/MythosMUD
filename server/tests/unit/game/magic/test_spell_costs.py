@@ -10,7 +10,7 @@ import pytest
 
 from server.game.magic.spell_costs import SpellCostsService
 from server.game.player_service import PlayerService
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.models.spell import Spell, SpellEffectType, SpellRangeType, SpellSchool, SpellTargetType
 from server.tests.fixtures.shared.player_registry import LucidityHarness, lucidity_registry
 
@@ -35,23 +35,23 @@ def _spell(**kwargs) -> Spell:
 class _Persistence:
     """The persistence layer as spell costs use it: this player's row, and what it was asked to do."""
 
-    def __init__(self, player: Player | None) -> None:
-        self.player: Player | None = player
-        self.lucidity_losses: list[tuple[Player, int, str]] = []
+    def __init__(self, player: PlayerSnapshot | None) -> None:
+        self.player: PlayerSnapshot | None = player
+        self.lucidity_losses: list[tuple[PlayerSnapshot, int, str]] = []
         self.corruption: list[tuple[uuid.UUID, int, str, object]] = []
         self.saves: int = 0
 
-    async def get_player_by_id(self, player_id: uuid.UUID) -> Player | None:
+    async def get_player_by_id(self, player_id: uuid.UUID) -> PlayerSnapshot | None:
         _ = player_id
         return self.player
 
-    async def apply_lucidity_loss(self, player: Player, amount: int, source: str = "unknown") -> None:
+    async def apply_lucidity_loss(self, player: PlayerSnapshot, amount: int, source: str = "unknown") -> None:
         self.lucidity_losses.append((player, amount, source))
 
     async def adjust_corruption(self, player_id: uuid.UUID, delta: int, *, reason_code: str, metadata: object) -> None:
         self.corruption.append((player_id, delta, reason_code, metadata))
 
-    async def save_player(self, player: Player) -> None:
+    async def save_player(self, player: PlayerSnapshot) -> None:
         _ = player
         self.saves += 1
 
@@ -74,7 +74,7 @@ def _rig(stats: dict[str, object] | None) -> Rig:
     harness = lucidity_registry({PLAYER_ID: None} if stats is not None else {}, stats=stats)
     player = None
     if stats is not None:
-        player = Player(player_id=str(PLAYER_ID), name="Tester")
+        player = PlayerSnapshot(user_id="u", player_id=str(PLAYER_ID), name="Tester")
         player.set_stats(dict(stats))
     persistence = _Persistence(player)
     return Rig(SpellCostsService(_player_service(persistence), harness.registry), harness, persistence)
@@ -145,7 +145,7 @@ async def test_apply_costs_send_event_failure_is_non_fatal() -> None:
 @pytest.mark.asyncio
 async def test_apply_costs_without_a_registry_refuses() -> None:
     """No fallback to writing stats directly: upsert_player no longer writes an existing player's MP."""
-    player = Player(player_id=str(PLAYER_ID), name="Tester")
+    player = PlayerSnapshot(user_id="u", player_id=str(PLAYER_ID), name="Tester")
     player.set_stats({"magic_points": 10})
 
     with pytest.raises(RuntimeError, match="registry not wired"):

@@ -17,7 +17,7 @@ from server.game.instance_state import (
 )
 from server.game.items.constants import INSTANCE_BOUND_FLAG
 from server.game.player_registry import DbSession, LucidityData, PlayerAggregate, PlayerRegistry
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.services.lucidity_service import resolve_tier
 from server.tests.fixtures.shared.player_registry import FakeDatabase, aggregate, lucidity_registry, raw_row
 
@@ -25,8 +25,8 @@ from server.tests.fixtures.shared.player_registry import FakeDatabase, aggregate
 REGISTRY = cast(PlayerRegistry, object())
 
 
-def _player() -> Player:
-    return Player(player_id=str(uuid.uuid4()), name="Tester")
+def _player() -> PlayerSnapshot:
+    return PlayerSnapshot(user_id="u", player_id=str(uuid.uuid4()), name="Tester")
 
 
 def _stack(item_id: str, *flags: str) -> dict[str, object]:
@@ -118,7 +118,7 @@ async def test_nothing_to_strip_writes_nothing() -> None:
 
 async def test_clearing_lost_instance_items_mirrors_the_commit_onto_the_connections_copy() -> None:
     registry, db, player_id = _world([_stack("lantern"), _stack("jade_amulet", INSTANCE_BOUND_FLAG)])
-    player = Player(player_id=str(player_id), name="Restarted")
+    player = PlayerSnapshot(user_id="u", player_id=str(player_id), name="Restarted")
     player.set_inventory([_stack("lantern"), _stack("jade_amulet", INSTANCE_BOUND_FLAG)])
 
     await clear_lost_instance_items(registry, player)
@@ -130,7 +130,7 @@ async def test_clearing_lost_instance_items_mirrors_the_commit_onto_the_connecti
 async def test_clearing_lost_instance_items_without_a_registry_or_on_failure_keeps_the_player_and_never_raises() -> (
     None
 ):
-    player = Player(player_id=str(uuid.uuid4()), name="Restarted")
+    player = PlayerSnapshot(user_id="u", player_id=str(uuid.uuid4()), name="Restarted")
     player.set_inventory([_stack("jade_amulet", INSTANCE_BOUND_FLAG)])
 
     await clear_lost_instance_items(None, player)

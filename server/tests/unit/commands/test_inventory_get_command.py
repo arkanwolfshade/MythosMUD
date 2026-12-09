@@ -17,7 +17,7 @@ from server.commands.inventory_get_command import (
     _handle_get_from_room,
     handle_get_command,
 )
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 
 from .inventory_commands_test_support import PickupTestWiring, command_result_text
 
@@ -30,7 +30,7 @@ def test_container_transfer_messages() -> None:
 
 @pytest.mark.asyncio
 async def test_get_transfer_out_of_container_error() -> None:
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     player.name = "P"
     with patch(
         "server.commands.inventory_get_command.transfer_item_from_container",
@@ -43,7 +43,7 @@ async def test_get_transfer_out_of_container_error() -> None:
 
 @pytest.mark.asyncio
 async def test_get_transfer_out_of_container_success() -> None:
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     player.name = "P"
     player.player_id = uuid.uuid4()
     with patch(
@@ -58,7 +58,7 @@ async def test_get_transfer_out_of_container_success() -> None:
 
 @pytest.mark.asyncio
 async def test_get_transfer_out_of_container_not_success() -> None:
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     with patch(
         "server.commands.inventory_get_command.transfer_item_from_container",
         new_callable=AsyncMock,
@@ -70,7 +70,7 @@ async def test_get_transfer_out_of_container_not_success() -> None:
 
 @pytest.mark.asyncio
 async def test_handle_get_from_room_index_error() -> None:
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     player.player_id = uuid.uuid4()
     player.name = "P"
     rm = MagicMock()
@@ -85,8 +85,9 @@ async def test_handle_get_from_room_index_error() -> None:
 
 @pytest.mark.asyncio
 async def test_handle_get_from_room_unresolved_index() -> None:
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     player.player_id = uuid.uuid4()
+    player.name = "P"
     with patch(
         "server.commands.inventory_get_command.resolve_pickup_item_index",
         return_value=(None, None, None),
@@ -97,8 +98,9 @@ async def test_handle_get_from_room_unresolved_index() -> None:
 
 @pytest.mark.asyncio
 async def test_handle_get_from_room_invalid_quantity() -> None:
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     player.player_id = uuid.uuid4()
+    player.name = "P"
     rm = MagicMock()
     rm.list_room_drops.return_value = [{"quantity": 1}]
     with patch(
@@ -111,7 +113,7 @@ async def test_handle_get_from_room_invalid_quantity() -> None:
 
 @pytest.mark.asyncio
 async def test_get_from_container_path_missing_container() -> None:
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     player.current_room_id = "room_1"
     player.name = "P"
     rt = GetCommandRuntime(MagicMock(), MagicMock(), MagicMock(), MagicMock(), MagicMock())
@@ -130,7 +132,7 @@ async def test_get_from_container_path_missing_container() -> None:
 
 @pytest.mark.asyncio
 async def test_get_from_container_path_item_not_in_container() -> None:
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     player.current_room_id = "room_1"
     player.name = "P"
     rt = GetCommandRuntime(MagicMock(), MagicMock(), MagicMock(), MagicMock(), MagicMock())
@@ -242,7 +244,7 @@ def _chest_row(container_id: uuid.UUID, items: list[dict[str, object]]) -> dict[
 @pytest.mark.asyncio
 async def test_get_from_container_path_reads_persistence_items_json() -> None:
     """`get sling from chest` finds items stored under items_json (they used to be invisible)."""
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     player.current_room_id = "room_1"
     player.name = "P"
     rt = GetCommandRuntime(MagicMock(), MagicMock(), MagicMock(), MagicMock(), MagicMock())
@@ -267,7 +269,7 @@ async def test_get_from_container_path_reads_persistence_items_json() -> None:
 @pytest.mark.asyncio
 async def test_get_from_empty_container_says_item_not_there() -> None:
     """An empty container is not "invalid container data": the item just is not in it."""
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     player.current_room_id = "room_1"
     player.name = "P"
     rt = GetCommandRuntime(MagicMock(), MagicMock(), MagicMock(), MagicMock(), MagicMock())

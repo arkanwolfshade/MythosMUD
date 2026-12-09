@@ -12,7 +12,7 @@ from typing import cast
 import pytest
 
 from server.models.lucidity import LucidityActionCode
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.services import debrief_service as service
 from server.services.active_lucidity_service import LucidityActionOnCooldownError
 from server.tests.fixtures.shared.player_registry import LucidityHarness, aggregate, lucidity_registry, raw_row
@@ -76,8 +76,8 @@ def _rig(monkeypatch: pytest.MonkeyPatch) -> Rig:
     return rig
 
 
-def _player() -> Player:
-    player = Player(player_id=str(PID), name="Tester")
+def _player() -> PlayerSnapshot:
+    player = PlayerSnapshot(user_id="u", player_id=str(PID), name="Tester")
     player.current_room_id = "ward_room"
     return player
 

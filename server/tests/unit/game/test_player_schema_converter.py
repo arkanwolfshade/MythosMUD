@@ -8,12 +8,12 @@ import pytest
 
 from server.game.player_schema_converter import PlayerSchemaConverter
 from server.models.game import PositionState
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 
 
-def _player(stats: dict[str, object]) -> Player:
+def _player(stats: dict[str, object]) -> PlayerSnapshot:
     now = datetime.now(UTC)
-    player = Player(
+    player = PlayerSnapshot(
         player_id=str(uuid.uuid4()),
         user_id=str(uuid.uuid4()),
         name="Tester",

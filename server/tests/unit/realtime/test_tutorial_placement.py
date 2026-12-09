@@ -10,15 +10,17 @@ import pytest
 
 from server.game.instance_state import place_in_instance
 from server.game.player_registry import PlayerRegistry
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.tests.fixtures.shared.player_registry import FakeDatabase, raw_row
 from server.tests.unit.game.player_registry.fakes import FakeLoader
 
 ROOM = "instance_abc_earth_demo_zone_room_square_001"
 
 
-def _player(player_id: uuid.UUID) -> Player:
-    return Player(player_id=str(player_id), name="Placed", current_room_id=ROOM, tutorial_instance_id="instance_abc")
+def _player(player_id: uuid.UUID) -> PlayerSnapshot:
+    return PlayerSnapshot(
+        user_id="u", player_id=str(player_id), name="Placed", current_room_id=ROOM, tutorial_instance_id="instance_abc"
+    )
 
 
 @pytest.mark.asyncio

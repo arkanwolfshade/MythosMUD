@@ -16,14 +16,14 @@ from server.commands.inventory_put_command import (
     _put_transfer_finish,
     handle_put_command,
 )
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 
 from .inventory_commands_test_support import command_result_text
 
 
 @pytest.mark.asyncio
 async def test_put_resolve_container_id_room_container() -> None:
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     player.name = "Alice"
     container = {"container_id": str(uuid.uuid4())}
     with (
@@ -43,7 +43,7 @@ async def test_put_resolve_container_id_room_container() -> None:
 
 @pytest.mark.asyncio
 async def test_put_resolve_container_not_found() -> None:
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     player.name = "Alice"
     with (
         patch("server.commands.inventory_put_command.find_container_in_room", return_value=(None, None)),
@@ -60,7 +60,7 @@ async def test_put_resolve_container_not_found() -> None:
 
 @pytest.mark.asyncio
 async def test_put_resolve_container_missing_id() -> None:
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     player.name = "Alice"
     with (
         patch("server.commands.inventory_put_command.find_container_in_room", return_value=({"name": "chest"}, None)),
@@ -73,7 +73,7 @@ async def test_put_resolve_container_missing_id() -> None:
 
 @pytest.mark.asyncio
 async def test_put_transfer_finish_error() -> None:
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     with patch(
         "server.commands.inventory_put_command.transfer_item_to_container",
         new=AsyncMock(return_value={"error": "locked"}),
@@ -84,7 +84,7 @@ async def test_put_transfer_finish_error() -> None:
 
 @pytest.mark.asyncio
 async def test_put_transfer_finish_not_success() -> None:
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     with patch(
         "server.commands.inventory_put_command.transfer_item_to_container",
         new=AsyncMock(return_value={"success": False}),
@@ -95,7 +95,7 @@ async def test_put_transfer_finish_not_success() -> None:
 
 @pytest.mark.asyncio
 async def test_put_transfer_finish_success() -> None:
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     player.name = "Alice"
     player.player_id = uuid.uuid4()
     item: dict[str, object] = {"item_name": "Coin", "item_id": "coin"}
@@ -113,7 +113,7 @@ async def test_put_transfer_finish_success() -> None:
 
 @pytest.mark.asyncio
 async def test_put_transfer_finish_runs_on_put_rules_for_the_item_put() -> None:
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     player.name = "Alice"
     player.player_id = uuid.uuid4()
     container_id = uuid.uuid4()
@@ -138,7 +138,7 @@ async def test_put_transfer_finish_runs_on_put_rules_for_the_item_put() -> None:
 
 @pytest.mark.asyncio
 async def test_put_transfer_finish_skips_on_put_when_the_transfer_fails() -> None:
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     on_put = AsyncMock()
     with (
         patch(
@@ -156,7 +156,7 @@ async def test_put_transfer_finish_skips_on_put_when_the_transfer_fails() -> Non
 
 @pytest.mark.asyncio
 async def test_put_run_validated_container_error() -> None:
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     player.name = "Alice"
     player.player_id = uuid.uuid4()
     player.current_room_id = "room-1"
@@ -182,7 +182,7 @@ async def test_handle_put_command_no_player() -> None:
 
 @pytest.mark.asyncio
 async def test_put_run_validated_success() -> None:
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     player.name = "Alice"
     player.player_id = uuid.uuid4()
     player.current_room_id = "room-1"
@@ -205,7 +205,7 @@ async def test_put_run_validated_success() -> None:
 
 @pytest.mark.asyncio
 async def test_handle_put_command_success() -> None:
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     validation = ("coin", "chest", 1, MagicMock(), MagicMock(), {"item_name": "Coin"}, 0)
     with (
         patch(
@@ -227,7 +227,7 @@ async def test_handle_put_command_success() -> None:
 
 @pytest.mark.asyncio
 async def test_handle_put_command_validation_error() -> None:
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     with (
         patch(
             "server.commands.inventory_put_command.resolve_state_and_player",

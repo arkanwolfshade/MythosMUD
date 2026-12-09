@@ -15,14 +15,14 @@ from server.commands.magic_commands import MagicCommandHandler
 from server.game.magic.magic_service import MagicService
 from server.game.magic.spell_learning_service import SpellLearningService
 from server.game.magic.spell_registry import SpellRegistry
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.persistence.repositories.player_spell_repository import PlayerSpellRepository
 
 PLAYER_ID = uuid.uuid4()
 
 
 def _handler(magic_service: MagicMock, learning: MagicMock | None = None) -> MagicCommandHandler:
-    player = Player(player_id=str(PLAYER_ID), name="Tester")
+    player = PlayerSnapshot(user_id="u", player_id=str(PLAYER_ID), name="Tester")
     player.set_stats({"current_dp": 20})
     magic_service.player_service = MagicMock(
         persistence=MagicMock(

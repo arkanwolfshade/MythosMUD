@@ -17,7 +17,7 @@ from server.game.movement_helpers import (
     validate_player_room_membership,
 )
 from server.game.movement_service import MovementService
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.models.room import Room
 from server.tests.fixtures.shared.player_registry import any_player_registry
 
@@ -533,14 +533,14 @@ async def test_validate_movement_target_room_missing(movement_service, mock_pers
     assert result is False
 
 
-def _gated_player(*, holding: bool) -> Player:
+def _gated_player(*, holding: bool) -> PlayerSnapshot:
     """A real player, optionally holding the jade amulet that the gated exit below asks for."""
-    player = Player(player_id=str(uuid.uuid4()), name="Tester")
+    player = PlayerSnapshot(user_id="u", player_id=str(uuid.uuid4()), name="Tester")
     player.set_inventory([{"prototype_id": "jade_amulet", "item_id": "jade_amulet", "quantity": 1}] if holding else [])
     return player
 
 
-def _wire_gated_exit(mock_persistence: MagicMock, persisted_player: Player) -> None:
+def _wire_gated_exit(mock_persistence: MagicMock, persisted_player: PlayerSnapshot) -> None:
     """room_a has a `down` exit to room_b that needs the jade amulet; persistence serves persisted_player."""
     from_room = Room(
         {
