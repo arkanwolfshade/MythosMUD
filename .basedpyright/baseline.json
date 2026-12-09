@@ -80124,14 +80124,6 @@
                 }
             },
             {
-                "code": "reportUnnecessaryComparison",
-                "range": {
-                    "startColumn": 45,
-                    "endColumn": 74,
-                    "lineCount": 1
-                }
-            },
-            {
                 "code": "reportUnknownMemberType",
                 "range": {
                     "startColumn": 16,

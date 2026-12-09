@@ -33,7 +33,7 @@ logger = get_logger("server.game_tick")
 
 if TYPE_CHECKING:
     from ..game.player_registry import PlayerRegistry
-    from ..models.player import Player
+    from ..models.player_data import PlayerData
     from ..services.corpse_lifecycle_service import CorpseConnectionManagerLike
 
 __all__ = [
@@ -53,7 +53,7 @@ __all__ = [
 ]
 
 
-async def _player_in_active_combat(container: _TickContainer, player: Player) -> bool:
+async def _player_in_active_combat(container: _TickContainer, player: PlayerData) -> bool:
     """Return True when the player is in an active combat (skip passive DP decay)."""
     if container.combat_service is None:
         return False
@@ -95,7 +95,7 @@ async def _create_bleed_out_corpse(container: _TickContainer, player_uuid: uuid.
 
 
 async def _handle_player_death_threshold(
-    container: _TickContainer, player: Player, new_dp: int, stats: Mapping[str, object]
+    container: _TickContainer, player: PlayerData, new_dp: int, stats: Mapping[str, object]
 ) -> None:
     """Move player to limbo and publish authoritative DP when death threshold is reached."""
     logger.info(
@@ -128,7 +128,7 @@ async def _handle_player_death_threshold(
     )
 
 
-async def _process_mortally_wounded_player(container: _TickContainer, player: Player) -> None:
+async def _process_mortally_wounded_player(container: _TickContainer, player: PlayerData) -> None:
     """
     Process a single mortally wounded player's DP decay and death check.
 

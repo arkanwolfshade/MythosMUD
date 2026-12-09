@@ -43,7 +43,7 @@ from .rate_overrides import build_override_key, load_corruption_overrides
 if TYPE_CHECKING:
     from ...async_persistence import AsyncPersistenceLayer
     from ...game.player_registry import PlayerRegistry
-    from ...models.player import Player
+    from ...models.player_data import PlayerData
 
 logger = get_logger(__name__)
 
@@ -98,7 +98,7 @@ class PassiveCorruptionFluxService:  # pylint: disable=too-few-public-methods
     _room_rate_overrides: dict[str, dict[str, float]]
     _room_target_overrides: dict[str, dict[str, float]]
     _ticks_per_run: int
-    _context_resolver: Callable[[Player, datetime], PassiveCorruptionFluxContext] | None
+    _context_resolver: Callable[[PlayerData, datetime], PassiveCorruptionFluxContext] | None
     _now_provider: Callable[[], datetime]
     _db_overrides: dict[str, CorruptionOverride]
     _epsilon: float
@@ -314,7 +314,7 @@ class PassiveCorruptionFluxService:  # pylint: disable=too-few-public-methods
 
     async def _resolve_player_and_context(
         self, player_id: uuid.UUID, timestamp: datetime
-    ) -> tuple[Player, FluxRoom | None, PassiveCorruptionFluxContext] | None:
+    ) -> tuple[PlayerData, FluxRoom | None, PassiveCorruptionFluxContext] | None:
         """Load the player and their room, and resolve this tick's flux context. None on any
         missing prerequisite (no persistence, unknown player)."""
         if self._persistence is None:

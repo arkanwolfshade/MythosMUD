@@ -19,7 +19,7 @@ from structlog.stdlib import BoundLogger
 
 from ..auth_utils import decode_access_token
 from ..exceptions import LoggedHTTPException
-from ..models.player import Player
+from ..models.player_data import PlayerData
 from ..schemas.realtime import (
     ConnectionStatisticsResponse,
     NewGameSessionResponse,
@@ -39,7 +39,7 @@ class _ConnectionManagerUtilsModule(Protocol):  # pylint: disable=too-few-public
 class _PlayerLookupPersistence(Protocol):  # pylint: disable=too-few-public-methods  # Reason: Protocol stub
     """Minimal async persistence surface for WebSocket player resolution."""
 
-    async def get_player_by_id(self, player_id: uuid.UUID) -> Player | None: ...
+    async def get_player_by_id(self, player_id: uuid.UUID) -> PlayerData | None: ...
 
 
 class _RealtimeConnectionManager(Protocol):  # pylint: disable=too-few-public-methods  # Reason: Protocol stub
