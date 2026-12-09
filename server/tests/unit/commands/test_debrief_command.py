@@ -10,16 +10,16 @@ from typing import cast
 import pytest
 
 from server.commands import debrief_command as command
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.services.debrief_service import DebriefOutcome
 
 
 @dataclass
 class FakePersistence:
-    player: Player | None
+    player: PlayerSnapshot | None
     lookups: list[str] = field(default_factory=lambda: cast(list[str], []))
 
-    async def get_player_by_name(self, name: str) -> Player | None:
+    async def get_player_by_name(self, name: str) -> PlayerSnapshot | None:
         self.lookups.append(name)
         return self.player
 
@@ -27,8 +27,8 @@ class FakePersistence:
         return player
 
 
-def _player() -> Player:
-    return Player(player_id=str(uuid.uuid4()), name="Tester")
+def _player() -> PlayerSnapshot:
+    return PlayerSnapshot(user_id="u", player_id=str(uuid.uuid4()), name="Tester")
 
 
 def _request(persistence: FakePersistence | None, registry: object | None = None) -> object:
@@ -38,8 +38,8 @@ def _request(persistence: FakePersistence | None, registry: object | None = None
 
 @dataclass
 class ServiceCalls:
-    calls: list[tuple[Player, bool, object | None]] = field(
-        default_factory=lambda: cast(list[tuple[Player, bool, object | None]], [])
+    calls: list[tuple[PlayerSnapshot, bool, object | None]] = field(
+        default_factory=lambda: cast(list[tuple[PlayerSnapshot, bool, object | None]], [])
     )
 
 
@@ -48,7 +48,11 @@ def _service(monkeypatch: pytest.MonkeyPatch) -> ServiceCalls:
     recorded = ServiceCalls()
 
     async def fake_perform(
-        player: Player, registry: object, *, wants_therapy: bool = False, catatonia_observer: object | None = None
+        player: PlayerSnapshot,
+        registry: object,
+        *,
+        wants_therapy: bool = False,
+        catatonia_observer: object | None = None,
     ) -> DebriefOutcome:
         _ = registry
         recorded.calls.append((player, wants_therapy, catatonia_observer))

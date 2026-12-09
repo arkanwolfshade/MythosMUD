@@ -12,7 +12,7 @@ import pytest
 from server.commands.combat_assist import AssistCommandHandler
 from server.commands.combat_protect import run_handle_protect_command
 from server.models.combat import CombatAction, CombatInstance, CombatParticipant, CombatParticipantType
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.schemas.shared import TargetType
 from server.schemas.shared.target_resolution import TargetMatch
 
@@ -61,7 +61,7 @@ async def _protect(
     queued: bool = True,
 ) -> tuple[dict[str, str], AsyncMock, AsyncMock]:
     """Run ``protect`` against a scene; returns (result, the join mock, the queue mock) to assert on."""
-    player: MagicMock = MagicMock(spec=Player) if real_player else MagicMock()
+    player: MagicMock = MagicMock(spec=PlayerSnapshot) if real_player else MagicMock()
     player.player_id = ME
     player.current_room_id = "r1"
     player.is_alive = MagicMock(return_value=alive)

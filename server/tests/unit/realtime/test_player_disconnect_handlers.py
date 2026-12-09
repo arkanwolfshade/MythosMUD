@@ -14,7 +14,7 @@ from server.api.container_helpers import get_container_service as api_get_contai
 
 # pylint: disable=protected-access  # Reason: Test file - accessing protected members is standard practice for unit testing
 # pylint: disable=redefined-outer-name  # Reason: Test file - pytest fixture parameter names must match fixture names, causing intentional redefinitions
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.realtime.player_disconnect_handlers import (
     SESSION_AGE_OFF_SECONDS,
     _cleanup_player_references,
@@ -409,7 +409,9 @@ async def test_flush_departing_tutorial_instance_flushes_the_players_instance():
     flush = AsyncMock(return_value=1)
     flusher = MagicMock()
     flusher.configure_mock(flush=flush)
-    player = Player(player_id=str(uuid.uuid4()), name="Leaver", tutorial_instance_id="instance_abc")
+    player = PlayerSnapshot(
+        user_id="u", player_id=str(uuid.uuid4()), name="Leaver", tutorial_instance_id="instance_abc"
+    )
 
     await flush_departing_tutorial_instance(player, _FlushOwner(cast(InstanceFlushService, flusher)))
 
@@ -424,11 +426,13 @@ async def test_flush_departing_tutorial_instance_skips_non_tutorial_players():
     flusher.configure_mock(flush=flush)
 
     await flush_departing_tutorial_instance(
-        Player(player_id=str(uuid.uuid4()), name="Vet"), _FlushOwner(cast(InstanceFlushService, flusher))
+        PlayerSnapshot(user_id="u", player_id=str(uuid.uuid4()), name="Vet"),
+        _FlushOwner(cast(InstanceFlushService, flusher)),
     )
     await flush_departing_tutorial_instance(None, _FlushOwner(cast(InstanceFlushService, flusher)))
     await flush_departing_tutorial_instance(
-        Player(player_id=str(uuid.uuid4()), name="Newbie", tutorial_instance_id="instance_abc"), _FlushOwner(None)
+        PlayerSnapshot(user_id="u", player_id=str(uuid.uuid4()), name="Newbie", tutorial_instance_id="instance_abc"),
+        _FlushOwner(None),
     )
 
     flush.assert_not_awaited()

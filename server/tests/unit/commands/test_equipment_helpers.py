@@ -16,7 +16,7 @@ from server.commands.equipment_helpers import (
     resolve_unequip_slot,
 )
 from server.constants.message_category import MessageCategory
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 
 
 def _player() -> MagicMock:
@@ -164,7 +164,7 @@ async def test_handle_wearable_container_on_unequip_links_the_container_through_
 
     with patch("server.commands.equipment_helpers.get_shared_services", return_value=(None, svc, None)):
         await handle_wearable_container_on_unequip(
-            MagicMock(), cast(Player, cast(object, stub)), {**backpack, "inner_container": inner}
+            MagicMock(), cast(PlayerSnapshot, cast(object, stub)), {**backpack, "inner_container": inner}
         )
 
     saved = harness.saved_carried()

@@ -11,7 +11,6 @@ import pytest
 
 from server.commands import scripted_action_support as support
 from server.game.scripted_actions import ScriptedActionContext
-from server.models.player import Player
 from server.models.player_snapshot import PlayerSnapshot
 from server.schemas.scripted_actions import NarrateAction, ScriptedAction
 
@@ -33,12 +32,12 @@ class FakePersistence:
     async def get_player_by_id(self, player_id: uuid.UUID) -> None:  # pragma: no cover - never read here
         _ = player_id
 
-    async def save_player(self, player: Player) -> None:  # pragma: no cover - never reached here
+    async def save_player(self, player: PlayerSnapshot) -> None:  # pragma: no cover - never reached here
         _ = player
 
 
-def _player() -> Player:
-    return Player(player_id=str(uuid.uuid4()), name="Tester")
+def _player() -> PlayerSnapshot:
+    return PlayerSnapshot(user_id="u", player_id=str(uuid.uuid4()), name="Tester")
 
 
 def _app(quest_service: object | None, registry: object | None = None) -> object:

@@ -13,7 +13,7 @@ from server.game.movement_helpers import (
     room_exit_refusal,
     set_quest_activity_reader,
 )
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.models.room import Room
 
 AMULET = "jade_amulet"
@@ -35,8 +35,8 @@ def _room(requirements: object, exits: dict[str, str] | None = None) -> Room:
     return Room({"id": "room_a", "exits": exits or {"down": "room_b", "up": "room_c"}, "attributes": attributes})
 
 
-def _player(*, inventory: list[dict[str, object]] | None = None) -> Player:
-    player = Player(player_id=str(uuid.uuid4()), name="Tester")
+def _player(*, inventory: list[dict[str, object]] | None = None) -> PlayerSnapshot:
+    player = PlayerSnapshot(user_id="u", player_id=str(uuid.uuid4()), name="Tester")
     player.set_inventory(inventory or [])
     return player
 
@@ -208,7 +208,7 @@ async def test_a_quest_gate_with_no_reader_wired_stays_open_rather_than_trap_the
 @pytest.mark.asyncio
 async def test_a_quest_gate_with_an_unreadable_player_id_stays_open() -> None:
     _ = _wire(set())
-    player = Player(player_id="not-a-uuid", name="Tester")
+    player = PlayerSnapshot(user_id="u", player_id="not-a-uuid", name="Tester")
 
     assert await exit_refusal(player, _room(LOOK_GATED_UP), "up") is None
 

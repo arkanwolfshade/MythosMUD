@@ -14,7 +14,7 @@ from server.game import scripted_actions as runner
 from server.game.player_registry import PlayerRegistry
 from server.game.scripted_actions import ScriptedActionContext, run_scripted_actions
 from server.models.corruption import CorruptionUpdateResult, compute_tier
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.schemas.scripted_actions import (
     ApplyEffectAction,
     CorruptionAtLeastAction,
@@ -71,11 +71,11 @@ class FakeQuests:
 
 @dataclass
 class Rig:
-    player: Player
+    player: PlayerSnapshot
     persistence: FakePersistence
     quests: FakeQuests
     narrated: list[str]
-    debriefs: list[tuple[Player, bool, object | None]]
+    debriefs: list[tuple[PlayerSnapshot, bool, object | None]]
     stored_effects: list[tuple[uuid.UUID, dict[str, object]]]
 
     def context(self, *, with_quests: bool = True) -> ScriptedActionContext:
@@ -87,8 +87,8 @@ class Rig:
         )
 
 
-def _player(corruption: int = 0) -> Player:
-    player = Player(player_id=str(uuid.uuid4()), name="Tester")
+def _player(corruption: int = 0) -> PlayerSnapshot:
+    player = PlayerSnapshot(user_id="u", player_id=str(uuid.uuid4()), name="Tester")
     player.set_stats({"corruption": corruption})
     return player
 
@@ -104,10 +104,14 @@ def _rig(monkeypatch: pytest.MonkeyPatch) -> Rig:
 
     monkeypatch.setattr(runner, "deliver_personal_system", fake_deliver)  # the debrief's staff recap
     monkeypatch.setattr(runner, "deliver_personal_quest", fake_deliver)  # `narrate`: quest narration
-    debriefs: list[tuple[Player, bool, object | None]] = []
+    debriefs: list[tuple[PlayerSnapshot, bool, object | None]] = []
 
     async def fake_debrief(
-        player: Player, registry: object, *, wants_therapy: bool = False, catatonia_observer: object | None = None
+        player: PlayerSnapshot,
+        registry: object,
+        *,
+        wants_therapy: bool = False,
+        catatonia_observer: object | None = None,
     ) -> DebriefOutcome:
         _ = registry
         debriefs.append((player, wants_therapy, catatonia_observer))

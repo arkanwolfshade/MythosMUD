@@ -21,8 +21,8 @@ from server.commands.inventory_equip_command import (
     _equip_try_inventory_swap,
     handle_equip_command,
 )
-from server.models.player import Player
 from server.models.player_data import PlayerData
+from server.models.player_snapshot import PlayerSnapshot
 from server.services.equipment_service import SlotValidationError
 from server.tests.fixtures.shared.player_registry import RegistryHarness, install_player_registry
 
@@ -156,7 +156,7 @@ async def test_equip_run_mutation_failed_save_rolls_back(monkeypatch: pytest.Mon
 
 @pytest.mark.asyncio
 async def test_equip_success_payload() -> None:
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     player.name = "Alice"
     player_id: uuid.UUID = uuid.uuid4()
     player.player_id = player_id
@@ -245,7 +245,7 @@ def test_equip_target_slot_none_stack() -> None:
 
 def _stateful_player(inventory: list[dict[str, object]]) -> MagicMock:
     """A Player mock whose setters change what its getters return, like the real Player."""
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     player.name = "Alice"
     player.player_id = uuid.uuid4()
     player.current_room_id = "room-1"

@@ -20,7 +20,7 @@ from server.game.magic.mp_regeneration_service import (
     MPRegenerationService,
 )
 from server.game.player_service import PlayerService
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.tests.fixtures.shared.player_registry import LucidityHarness, lucidity_registry
 
 PLAYER_ID = uuid.uuid4()
@@ -33,10 +33,10 @@ class _Reader:
     def __init__(self, stats: dict[str, object] | None) -> None:
         self._stats: dict[str, object] | None = stats
 
-    async def get_player_by_id(self, player_id: uuid.UUID) -> Player | None:
+    async def get_player_by_id(self, player_id: uuid.UUID) -> PlayerSnapshot | None:
         if self._stats is None:
             return None
-        player = Player(player_id=str(player_id), name="Tester")
+        player = PlayerSnapshot(user_id="u", player_id=str(player_id), name="Tester")
         player.set_stats(dict(self._stats))
         return player
 

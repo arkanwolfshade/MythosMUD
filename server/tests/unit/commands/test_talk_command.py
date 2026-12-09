@@ -19,7 +19,7 @@ from server.game.dialogue.dialogue_service import (
     format_dialogue_prompt,
 )
 from server.game.scripted_actions import ScriptedActionContext
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.schemas.scripted_actions import NarrateAction, ScriptedAction
 from server.services.corruption_service import CorruptionPersistence
 
@@ -145,7 +145,7 @@ class ActionRig:
     ran: list[list[ScriptedAction]] = field(default_factory=lambda: cast(list[list[ScriptedAction]], []))
     ctx: ScriptedActionContext = field(
         default_factory=lambda: ScriptedActionContext(
-            player=Player(player_id=str(uuid.uuid4()), name="Ctx"),
+            player=PlayerSnapshot(user_id="u", player_id=str(uuid.uuid4()), name="Ctx"),
             persistence=cast(CorruptionPersistence, object()),
         )
     )
@@ -190,7 +190,7 @@ def _action_prompt() -> DialoguePrompt:
 @pytest.mark.asyncio
 async def test_talk_with_npc_runs_the_start_node_actions_after_the_line(rig: ActionRig) -> None:
     player_id = uuid.uuid4()
-    player = Player(player_id=str(player_id), name="Tester")
+    player = PlayerSnapshot(user_id="u", player_id=str(player_id), name="Tester")
     prompt = _action_prompt()
     with (
         patch("server.commands.talk_command.resolve_npc_in_player_room", return_value=(MagicMock(npc_id="n"), None)),
@@ -206,7 +206,7 @@ async def test_talk_with_npc_runs_the_start_node_actions_after_the_line(rig: Act
 @pytest.mark.asyncio
 async def test_talk_by_option_index_runs_the_chosen_node_actions(rig: ActionRig) -> None:
     player_id = uuid.uuid4()
-    player = Player(player_id=str(player_id), name="Tester")
+    player = PlayerSnapshot(user_id="u", player_id=str(player_id), name="Tester")
     prompt = _action_prompt()
     with patch("server.commands.talk_command.get_dialogue_service", return_value=FakeDialogue(prompt)):
         _ = await cmd._talk_by_option_index(player_id, 1, player=player, app=object())
@@ -220,7 +220,7 @@ async def test_talk_does_not_run_actions_when_there_are_none(rig: ActionRig) -> 
     prompt = DialoguePrompt(text="Hello.", options=[], ended=False)
     with patch("server.commands.talk_command.get_dialogue_service", return_value=FakeDialogue(prompt)):
         _ = await cmd._talk_by_option_index(
-            uuid.uuid4(), 1, player=Player(player_id=str(uuid.uuid4()), name="T"), app=object()
+            uuid.uuid4(), 1, player=PlayerSnapshot(user_id="u", player_id=str(uuid.uuid4()), name="T"), app=object()
         )
 
     assert rig.ran == []
@@ -416,7 +416,7 @@ def _cursor() -> DialogueCursor:
 async def test_talk_by_option_index_speaks_as_the_cursors_npc_in_the_players_room(rig: ActionRig) -> None:
     _ = rig
     player_id = uuid.uuid4()
-    player = Player(player_id=str(player_id), name="Tester", current_room_id="room-1")
+    player = PlayerSnapshot(user_id="u", player_id=str(player_id), name="Tester", current_room_id="room-1")
     prompt = DialoguePrompt(text="Hm.", options=[], ended=False)
     with (
         patch("server.commands.talk_command.get_dialogue_service", return_value=FakeDialogue(prompt, _cursor())),
@@ -445,7 +445,7 @@ async def test_open_dialogue_speaks_as_the_npc_in_the_given_room() -> None:
 @pytest.mark.asyncio
 async def test_talk_with_npc_opens_the_dialogue_in_the_players_room(rig: ActionRig) -> None:
     player_id = uuid.uuid4()
-    player = Player(player_id=str(player_id), name="Tester", current_room_id="room-1")
+    player = PlayerSnapshot(user_id="u", player_id=str(player_id), name="Tester", current_room_id="room-1")
     with (
         patch("server.commands.talk_command.resolve_npc_in_player_room", return_value=(MagicMock(npc_id="n"), None)),
         patch("server.commands.talk_command.npc_definition_id", return_value="42"),

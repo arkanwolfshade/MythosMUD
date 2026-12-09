@@ -16,7 +16,6 @@ from server.commands import combat_assist
 from server.commands.combat_assist import AssistCommandHandler, run_handle_assist_command
 from server.game.party_service import PartyService
 from server.models.combat import CombatInstance, CombatParticipant, CombatParticipantType
-from server.models.player import Player
 from server.models.player_snapshot import PlayerSnapshot
 from server.schemas.shared import TargetType
 from server.schemas.shared.target_resolution import TargetMatch
@@ -69,7 +68,7 @@ async def _assist(
     default_npc_id: str | None = "npc_ghoul",
 ) -> tuple[Mapping[str, object], AsyncMock]:
     """Run ``assist`` against a scene; returns (result, the mock standing in for the attack path)."""
-    player: MagicMock = MagicMock(spec=Player) if real_player else MagicMock()
+    player: MagicMock = MagicMock(spec=PlayerSnapshot) if real_player else MagicMock()
     player.player_id = ME
     player.current_room_id = "r1"
     player.is_alive = MagicMock(return_value=alive)

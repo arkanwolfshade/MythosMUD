@@ -27,7 +27,7 @@ from server.game.items.constants import INSTANCE_BOUND_FLAG
 from server.game.player_registry import LucidityData, PlayerAggregate, PlayerRegistry
 from server.game.scripted_actions import QuestActionService, ScriptedActionContext
 from server.models.corruption import CorruptionUpdateResult, compute_tier
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.schemas.scripted_actions import CorruptionAtLeastAction, StartQuestAction, parse_scripted_actions
 from server.services.lucidity_service import resolve_tier
 from server.tests.fixtures.shared.player_registry import FakeDatabase, aggregate, lucidity_registry, raw_row
@@ -40,8 +40,8 @@ def _stack(item_id: str, *flags: str) -> dict[str, object]:
     return stack
 
 
-def _tutorial_player(instance_id: str | None = "instance-abc") -> Player:
-    player = Player(player_id=str(uuid.uuid4()), name="Tester")
+def _tutorial_player(instance_id: str | None = "instance-abc") -> PlayerSnapshot:
+    player = PlayerSnapshot(user_id="u", player_id=str(uuid.uuid4()), name="Tester")
     player.current_room_id = f"instance_{uuid.uuid4()}_vault"
     player.tutorial_instance_id = instance_id
     player.set_stats({"current_dp": 1, "max_dp": 100})
@@ -122,7 +122,7 @@ def test_the_finish_actions_are_data_that_parses_and_raise_corruption_to_the_flo
 
 @dataclass
 class Rig:
-    player: Player | None
+    player: PlayerSnapshot | None
     ran: list[tuple[tuple[object, ...], object]] = field(
         default_factory=lambda: cast(list[tuple[tuple[object, ...], object]], [])
     )
@@ -141,7 +141,7 @@ class FakePersistence:
     def __init__(self, rig: Rig) -> None:
         self._rig = rig
 
-    async def get_player_by_id(self, player_id: uuid.UUID) -> Player | None:
+    async def get_player_by_id(self, player_id: uuid.UUID) -> PlayerSnapshot | None:
         _ = player_id
         return self._rig.player
 

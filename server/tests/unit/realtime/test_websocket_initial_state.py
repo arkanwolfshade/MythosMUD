@@ -17,7 +17,7 @@ from fastapi import WebSocket
 from starlette.websockets import WebSocketState
 
 from server.constants.spawn_defaults import LIMBO_ROOM_ID
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.models.room import Room
 from server.realtime.connection_manager import ConnectionManager
 from server.realtime.websocket_initial_state import (
@@ -144,7 +144,7 @@ async def test_send_initial_game_state_success(
     player_id_str = str(player_id)
     room_id = "room_123"
 
-    mock_player = MagicMock(spec=Player)
+    mock_player = MagicMock(spec=PlayerSnapshot)
     mock_player.current_room_id = room_id
     mock_player.name = "TestPlayer"
     mock_player.get_stats = MagicMock(return_value={"hp": 100})
@@ -219,7 +219,7 @@ async def test_check_and_send_death_notification_player_dead(
     player_id_str = str(player_id)
     canonical_room_id = "room_123"
 
-    mock_player = MagicMock(spec=Player)
+    mock_player = MagicMock(spec=PlayerSnapshot)
     mock_player.name = "TestPlayer"
     mock_player.get_stats = MagicMock(return_value={"current_dp": -15})  # Dead
 
@@ -247,7 +247,7 @@ async def test_check_and_send_death_notification_player_alive(
     player_id_str = str(player_id)
     canonical_room_id = "room_123"
 
-    mock_player = MagicMock(spec=Player)
+    mock_player = MagicMock(spec=PlayerSnapshot)
     mock_player.name = "TestPlayer"
     mock_player.get_stats = MagicMock(return_value={"current_dp": 50})  # Alive
 
@@ -273,7 +273,7 @@ async def test_check_and_send_death_notification_in_limbo(
     player_id_str = str(player_id)
     canonical_room_id = LIMBO_ROOM_ID
 
-    mock_player = MagicMock(spec=Player)
+    mock_player = MagicMock(spec=PlayerSnapshot)
     mock_player.name = "TestPlayer"
     # Death notification is only sent when current_dp <= -10 (actually dead, not just in limbo)
     mock_player.get_stats = MagicMock(return_value={"current_dp": -10})
@@ -301,7 +301,7 @@ async def test_send_initial_game_state_includes_lucidity_tier(
     player_id_str = str(player_id)
     room_id = "room_123"
 
-    mock_player = MagicMock(spec=Player)
+    mock_player = MagicMock(spec=PlayerSnapshot)
     mock_player.current_room_id = room_id
     mock_player.name = "TestPlayer"
     mock_player.get_stats = MagicMock(return_value={"hp": 100})
@@ -338,7 +338,7 @@ async def test_send_initial_game_state_no_lucidity_row(
     player_id_str = str(player_id)
     room_id = "room_123"
 
-    mock_player = MagicMock(spec=Player)
+    mock_player = MagicMock(spec=PlayerSnapshot)
     mock_player.current_room_id = room_id
     mock_player.name = "TestPlayer"
     mock_player.get_stats = MagicMock(return_value={"hp": 100})
@@ -748,7 +748,7 @@ async def test_check_and_send_death_notification_location_display(
         {"id": "earth_arkhamcity_sanitarium_room_foyer_001", "name": "Foyer"}
         | {"zone_name": "Arkham City", "sub_zone_name": "Sanitarium"}
     )
-    mock_player = MagicMock(spec=Player)
+    mock_player = MagicMock(spec=PlayerSnapshot)
     mock_player.name = "TestPlayer"
     mock_player.get_stats = MagicMock(return_value=stats)
     player_id = uuid.uuid4()

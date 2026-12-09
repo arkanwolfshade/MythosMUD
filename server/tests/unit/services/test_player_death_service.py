@@ -16,7 +16,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from server.events.event_types import BaseEvent, PlayerDiedEvent, PlayerDPDecayEvent
 from server.models.game import PositionState
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.services.player_death_service import PlayerDeathService
 from server.tests.fixtures.shared.player_registry import LucidityHarness, lucidity_registry
 
@@ -71,7 +71,7 @@ def sample_player_id():
 @pytest.fixture
 def mock_player(sample_player_id):
     """Create a mock player."""
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     player.player_id = sample_player_id
     player.name = "TestPlayer"
     player.current_room_id = uuid.uuid4()
@@ -445,7 +445,7 @@ def _session_with_players(players: list[MagicMock]) -> AsyncMock:
 
 
 def _player(player_id: uuid.UUID, *, dead: bool = False, mortally_wounded: bool = False) -> MagicMock:
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     player.player_id = player_id
     player.is_dead = MagicMock(return_value=dead)
     player.is_mortally_wounded = MagicMock(return_value=mortally_wounded)

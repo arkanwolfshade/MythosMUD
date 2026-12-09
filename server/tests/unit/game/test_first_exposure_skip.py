@@ -20,15 +20,15 @@ from server.game.first_exposure import (
 )
 from server.game.scripted_actions import ScriptedActionContext
 from server.models.lucidity import LucidityActionCode
-from server.models.player import Player
 from server.models.player_data import PlayerData
+from server.models.player_snapshot import PlayerSnapshot
 from server.schemas.scripted_actions import ScriptedAction
 from server.services.lucidity_service import resolve_tier
 from server.tests.fixtures.shared.player_registry import LucidityHarness, lucidity_registry
 
 
-def _character() -> Player:
-    return Player(player_id=str(uuid.uuid4()), name="Tester")
+def _character() -> PlayerSnapshot:
+    return PlayerSnapshot(user_id="u", player_id=str(uuid.uuid4()), name="Tester")
 
 
 class FakeQuestLog:
@@ -46,7 +46,7 @@ class FakeQuestLog:
         return self._logs.get(player_id, [])
 
 
-def _id(player: Player) -> uuid.UUID:
+def _id(player: PlayerSnapshot) -> uuid.UUID:
     return uuid.UUID(str(player.player_id))
 
 
@@ -81,7 +81,7 @@ async def test_an_account_with_no_characters_may_not_skip() -> None:
 
 @dataclass
 class SkipRig:
-    player: Player
+    player: PlayerSnapshot
     lucidity: LucidityHarness
     ran: list[tuple[tuple[ScriptedAction, ...], PlayerData]] = field(
         default_factory=lambda: cast(list[tuple[tuple[ScriptedAction, ...], PlayerData]], [])
@@ -89,12 +89,12 @@ class SkipRig:
 
 
 class FakePersistence:
-    _player: Player | None
+    _player: PlayerSnapshot | None
 
-    def __init__(self, player: Player | None) -> None:
+    def __init__(self, player: PlayerSnapshot | None) -> None:
         self._player = player
 
-    async def get_player_by_id(self, player_id: uuid.UUID) -> Player | None:
+    async def get_player_by_id(self, player_id: uuid.UUID) -> PlayerSnapshot | None:
         _ = player_id
         return self._player
 
@@ -118,7 +118,7 @@ def _debrief_pending(rig: SkipRig) -> bool:
     return rig.lucidity.cooldowns(_id(rig.player)).expires_at(LucidityActionCode.DEBRIEF_PENDING) is not None
 
 
-def _persistence(player: Player | None) -> FinishPersistence:
+def _persistence(player: PlayerSnapshot | None) -> FinishPersistence:
     return cast(FinishPersistence, cast(object, FakePersistence(player)))
 
 

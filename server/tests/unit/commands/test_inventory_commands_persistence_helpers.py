@@ -9,7 +9,7 @@ from unittest.mock import MagicMock
 import pytest
 
 from server.commands.inventory_command_helpers import clone_inventory
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 
 # pylint: disable=redefined-outer-name  # Reason: Test file - pytest fixture parameter names must match fixture names, causing intentional redefinitions
 # pylint: disable=protected-access  # Reason: Test file - accessing protected members is standard practice for unit testing
@@ -18,7 +18,7 @@ from server.models.player import Player
 @pytest.fixture
 def mock_player():
     """Create a mock player."""
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     player.name = "TestPlayer"
     player.get_inventory = MagicMock(return_value=[{"item_name": "sword"}])
     return player
