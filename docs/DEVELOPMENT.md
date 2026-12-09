@@ -127,7 +127,7 @@ above.
 ### a. Install the Pinned Python Version
 
 ```sh
-uv python install  # installs the version pinned in .python-version (3.14.7)
+uv python install  # installs the version pinned in .python-version (3.14.10)
 ```
 
 ### b. Install Dependencies
