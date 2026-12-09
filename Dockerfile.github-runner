@@ -61,7 +61,7 @@ ENV PATH="/root/.local/bin:${PATH}"
 # Human reader: Python comes from uv (exact patch pin), not apt; Ubuntu 24.04 only ships 3.12.
 # AI reader: keep PYTHON_VERSION in sync with .python-version; `uv venv` in install_ci_dependencies.sh
 # resolves this managed interpreter via .python-version.
-ARG PYTHON_VERSION=3.14.7
+ARG PYTHON_VERSION=3.14.10
 RUN uv python install "${PYTHON_VERSION}"
 
 # Install Node.js 22 via NodeSource (matches frontend workflow requirement).

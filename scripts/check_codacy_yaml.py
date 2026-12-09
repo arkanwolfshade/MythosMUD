@@ -13,6 +13,8 @@ from pathlib import Path
 # Pre-commit runs from repo root
 REPO_ROOT = Path.cwd()
 CODACY_YAML = REPO_ROOT / ".codacy" / "codacy.yaml"
+# .python-version is the source of truth for the interpreter; derive it here instead of hardcoding it.
+PINNED_PYTHON = (Path(__file__).resolve().parents[1] / ".python-version").read_text(encoding="utf-8").strip()
 
 REQUIRED_TOOLS = {
     "lizard@1.17.31": "NLOC/complexity analysis",
@@ -30,8 +32,8 @@ def _content_is_valid(content: str) -> tuple[bool, list[str]]:
     for tool, _ in REQUIRED_TOOLS.items():
         if tool not in content:
             reasons.append(f"missing {tool}")
-    if "python@3.11.11" in content and "python@3.14.7" not in content:
-        reasons.append("wrong Python version (3.11.11 instead of 3.14.7)")
+    if "python@3.11.11" in content and f"python@{PINNED_PYTHON}" not in content:
+        reasons.append(f"wrong Python version (3.11.11 instead of {PINNED_PYTHON})")
     return (len(reasons) == 0, reasons)
 
 
