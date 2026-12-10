@@ -529,6 +529,16 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
          loaded from the real database, and fails on a logged `AttributeError` or `TypeError` (handlers catch broadly,
          so an exception alone is not enough). It lands before the switch, green on ORM rows. It does not reach deep
          branches, REST routes or ticks.
+         As shipped: a Playwright spec, not a pytest test, because the real handlers need an online WebSocket session and
+         a live container (NATS, combat and realtime bundles) that no test builds in process; any piece mocked is where an
+         `Any`-typed `AttributeError` would hide. `command-sweep.spec.ts` types one line per registered command as a seeded
+         administrator, reads `errors.log` (any new line) and `warnings.log` (`AttributeError` or `TypeError`) after each,
+         and fails naming the command. Lines live in `command-sweep-cases.json`, and a unit test keeps that file equal to
+         the registered commands, so a new command needs a line or a reasoned skip. 72 of 78 run; skipped: `shutdown`, `quit`,
+         `logout`, `rest` (ends the session) `add_admin` (reports granting admin to a name that does not exist) and `cleanse` (its 6 h cooldown lives in the
+         registry's memory, so a sweep run first makes `corruption-cleanse.spec.ts` fail; that spec runs the handler).
+         The sweep run showed `unalias`, `teach` and `channel` receiving no arguments (`channel` logs "missing channel field"), and `npc list` answering "Database not
+         available"; none is a player-type problem, so they are left as issues, not fixed here.
        - 9e-8, the three ORM queries outside persistence, in one pull request: the respawn wrapper uses
          `get_active_players_by_user_id`, passive lucidity flux uses `list_players` (no `WHERE`, so the same players),
          and the death service's prefilter becomes a persistence read (`async_persistence.py` is at the module line
@@ -565,6 +575,7 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
 | 1.0.1 | 2026-10-26 | §6: step 2 ships the machinery plus the `players`-row part; other parts land with their callers |
 | 1.0.2 | 2026-10-26 | §6: step 3 splits into 3a (lucidity) and 3b (effects). §7: K and N were set in step 2 (4 and 5); lucidity's drift was measured (2 of 4 dev characters disagreed) and resolved by backfilling missing `player_lucidity` rows from `stats.lucidity` |
 | 1.0.3 | 2026-10-27 | §6: step 3b splits into 3b-i (move to `player_effects`) and 3b-ii (drop `players.status_effects`). §7: no data migration was needed; the column held only short-lived tick state, which 3b-i stopped reading |
+| 1.0.39 | 2026-12-09 | §6 9e-7 as shipped: the command sweep is a Playwright spec with a case list a unit test keeps whole |
 | 1.0.38 | 2026-12-09 | §6 9e-6 as shipped: 28 unit test files build `PlayerSnapshot`; the two differences from ORM rows and mocks; what stays on the ORM row |
 | 1.0.37 | 2026-12-09 | §6 9e-5 as shipped: `services`, `app` and `api` annotate `PlayerData`; the ORM imports left for 9e-8 and 9e-9 |
 | 1.0.36 | 2026-12-08 | §6: the plan for the rest of 9e after a design review (tests first, command sweep, queries, switch, cleanup) |
