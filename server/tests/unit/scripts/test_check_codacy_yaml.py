@@ -10,6 +10,8 @@ import sys
 from pathlib import Path
 from typing import Protocol, cast
 
+import pytest
+
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
 SCRIPT = PROJECT_ROOT / "scripts" / "check_codacy_yaml.py"
 SCRIPTS_ROOT = PROJECT_ROOT / "scripts"
@@ -22,6 +24,8 @@ _REQUIRED = "\n".join(["lizard@1.17.31", "semgrep", "eslint@8.57.0", "ruff", "ba
 
 class _CheckCodacyYamlModule(Protocol):
     """Shape of scripts/check_codacy_yaml.py, loaded dynamically below (not a static import)."""
+
+    PINNED_PYTHON: str
 
     def _content_is_valid(self, content: str) -> tuple[bool, list[str]]: ...
 
@@ -52,3 +56,9 @@ def test_pinned_runtime_is_accepted() -> None:
     valid, reasons = _load_module()._content_is_valid(f"{_REQUIRED}\npython@{PINNED_PYTHON}\n")
     assert valid
     assert reasons == []
+
+
+def test_pin_is_found_from_any_working_directory(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """Other tests change the cwd; the guard must locate .python-version from its own file, not from the cwd."""
+    monkeypatch.chdir(tmp_path)
+    assert _load_module().PINNED_PYTHON == PINNED_PYTHON

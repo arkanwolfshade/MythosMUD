@@ -69,7 +69,7 @@ jobs:
       # A new tool or download host must be added here, or the job fails with a blocked-call annotation.
       - name: Harden the runner (block all but allowed outbound calls)
         if: ${{ !env.ACT }}
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: block
           # apt tries the runner's Azure mirror first (azure.archive.ubuntu.com:80). When that times out it falls back to
@@ -278,7 +278,7 @@ jobs:
           playwright install chromium
           playwright install-deps chromium
       - name: Set up Node.js for dbmate
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
       - name: Install root npm dependencies (dbmate, #811)
@@ -525,7 +525,7 @@ jobs:
       # GitHub API, which this job does not use.
       - name: Harden the runner (block all but allowed outbound calls)
         if: ${{ !env.ACT }}
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: block
           allowed-endpoints: >
@@ -551,7 +551,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
       - name: Cache npm dependencies
@@ -663,7 +663,7 @@ jobs:
         with:
           fetch-depth: 1
       - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
           cache: npm
