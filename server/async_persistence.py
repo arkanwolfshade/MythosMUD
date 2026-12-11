@@ -20,20 +20,18 @@ import asyncio
 import uuid
 from collections.abc import Awaitable, Callable, Sequence
 from datetime import UTC, datetime
-from typing import TYPE_CHECKING, Unpack, cast
+from typing import TYPE_CHECKING, Unpack
 
 from structlog.stdlib import BoundLogger
 
 from .async_persistence_constants import (
     PROFESSION_COLUMNS,
-    CreateItemInstanceInput,
-    EnsureItemInstanceInput,
 )
+from .async_persistence_container_facade import AsyncPersistenceContainerFacade
 from .async_persistence_direct_queries import fetch_professions, fetch_user_by_username_case_insensitive
 from .async_persistence_room_facade import AsyncPersistenceRoomFacade
 from .async_persistence_room_loader import RoomCacheLoader
 from .async_persistence_types import (
-    ContainerCreateKwargs,
     CorruptionAdjustOptions,
     InstanceRoomLookup,
     PlayerEffectOptions,
@@ -44,7 +42,6 @@ from .models.player import Player
 from .models.player_data import PlayerData
 from .models.profession import Profession
 from .models.user import User
-from .persistence.container_create_params import ContainerCreateParams
 from .persistence.protocols import PlayerRepositoryProtocol, RoomRepositoryProtocol
 from .persistence.repositories import (
     ContainerRepository,
@@ -79,7 +76,7 @@ __all__ = [
 ]
 
 
-class AsyncPersistenceLayer(AsyncPersistenceRoomFacade):  # pylint: disable=too-many-instance-attributes  # Reason: Persistence layer requires multiple repository instances and caches
+class AsyncPersistenceLayer(AsyncPersistenceRoomFacade, AsyncPersistenceContainerFacade):  # pylint: disable=too-many-instance-attributes  # Reason: Persistence layer requires multiple repository instances and caches
     """Async persistence layer: async PostgreSQL operations (SQLAlchemy async sessions) that never block the loop."""
 
     _event_bus: EventBus | None
@@ -242,6 +239,10 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade):  # pylint: disable=too-
         """List all players. Delegates to PlayerRepository."""
         await self._ensure_room_cache_loaded()  # validate_and_fix_player_room checks the cache
         return self._fresh(await self._player_repo.list_players())
+
+    async def get_players_not_clearly_alive(self) -> list[Player]:
+        """The death tick's candidates: players whose DP is not clearly above zero. Delegates to PlayerRepository."""
+        return self._fresh(await self._player_repo.get_players_not_clearly_alive())
 
     def get_room_by_id(self, room_id: str) -> Room | None:
         """
@@ -430,121 +431,3 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade):  # pylint: disable=too-
     async def get_player_ids_with_effects(self, player_ids: Sequence[uuid.UUID]) -> list[uuid.UUID]:
         """Which of these players have an effect with time left (the status-effect tick's candidates)."""
         return await self._player_effect_repo.player_ids_with_active_effects(player_ids)
-
-    # Container methods
-    async def create_container(
-        self,
-        source_type: str,
-        params: ContainerCreateParams | None = None,
-        **kwargs: Unpack[ContainerCreateKwargs],
-    ) -> dict[str, object]:
-        """
-        Create a new container.
-
-        Args:
-            source_type: Type of container source (required)
-            params: ContainerCreateParams object with all optional parameters (preferred)
-            **kwargs: Individual parameters for backward compatibility
-
-        Returns:
-            dict: Container data dictionary
-        """
-        # Use params object if provided, otherwise create from kwargs
-        if params is None:
-            params = ContainerCreateParams(
-                owner_id=kwargs.get("owner_id"),
-                room_id=kwargs.get("room_id"),
-                entity_id=kwargs.get("entity_id"),
-                lock_state=kwargs.get("lock_state", "unlocked"),
-                capacity_slots=kwargs.get("capacity_slots", 20),
-                weight_limit=kwargs.get("weight_limit"),
-                decay_at=kwargs.get("decay_at"),
-                allowed_roles=kwargs.get("allowed_roles"),
-                items_json=kwargs.get("items_json"),
-                metadata_json=kwargs.get("metadata_json"),
-            )
-
-        return cast(dict[str, object], await self._container_repo.create_container(source_type, params))
-
-    async def get_container(self, container_id: uuid.UUID) -> dict[str, object] | None:
-        """Get a container by ID."""
-        return cast(dict[str, object] | None, await self._container_repo.get_container(container_id))
-
-    async def get_containers_by_room_id(self, room_id: str) -> list[dict[str, object]]:
-        """Get all containers in a room."""
-        return cast(list[dict[str, object]], await self._container_repo.get_containers_by_room_id(room_id))
-
-    async def get_bank_container(self, owner_id: uuid.UUID) -> dict[str, object] | None:
-        """Get a player's bank deposit box, or None if they have never opened one."""
-        return await self._container_repo.get_bank_container(owner_id)
-
-    async def get_containers_by_entity_id(self, entity_id: uuid.UUID) -> list[dict[str, object]]:
-        """Get all containers owned by an entity."""
-        return cast(list[dict[str, object]], await self._container_repo.get_containers_by_entity_id(entity_id))
-
-    async def update_container(
-        self,
-        container_id: uuid.UUID,
-        items_json: list[dict[str, object]] | None = None,
-        lock_state: str | None = None,
-        metadata_json: dict[str, object] | None = None,
-        capacity_slots: int | None = None,
-    ) -> dict[str, object] | None:
-        """Update a container."""
-        return cast(
-            dict[str, object] | None,
-            await self._container_repo.update_container(
-                container_id, items_json, lock_state, metadata_json, capacity_slots
-            ),
-        )
-
-    async def get_decayed_containers(self, current_time: datetime | None = None) -> list[dict[str, object]]:
-        """Get decayed containers."""
-        return cast(list[dict[str, object]], await self._container_repo.get_decayed_containers(current_time))
-
-    async def delete_container(self, container_id: uuid.UUID) -> bool:
-        """Delete a container."""
-        return await self._container_repo.delete_container(container_id)
-
-    # Item methods
-    async def create_item_instance(
-        self,
-        item_instance_id: str,
-        prototype_id: str,
-        data: CreateItemInstanceInput | None = None,
-    ) -> None:
-        """Create a new item instance. Delegates to ItemRepository."""
-        d = data or {}
-        return await self._item_repo.create_item_instance(
-            item_instance_id,
-            prototype_id,
-            d,
-        )
-
-    async def ensure_item_instance(
-        self,
-        item_instance_id: str,
-        prototype_id: str,
-        **kwargs: Unpack[EnsureItemInstanceInput],
-    ) -> None:
-        """
-        Ensure an item instance exists. Delegates to ItemRepository.
-
-        Accepts keyword arguments for owner_type, owner_id, quantity, metadata,
-        origin_source, and origin_metadata to stay compatible with existing
-        call sites while keeping the formal parameter count low for Lizard.
-        """
-        payload: EnsureItemInstanceInput = {
-            "owner_type": kwargs.get("owner_type", "room"),
-            "owner_id": kwargs.get("owner_id"),
-            "quantity": kwargs.get("quantity", 1),
-            "metadata": kwargs.get("metadata"),
-            "origin_source": kwargs.get("origin_source"),
-            "origin_metadata": kwargs.get("origin_metadata"),
-        }
-
-        return await self._item_repo.ensure_item_instance(item_instance_id, prototype_id, payload)
-
-    async def item_instance_exists(self, item_instance_id: str) -> bool:
-        """Check if an item instance exists. Delegates to ItemRepository."""
-        return await self._item_repo.item_instance_exists(item_instance_id)

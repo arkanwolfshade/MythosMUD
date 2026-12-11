@@ -54,6 +54,10 @@ class PlayerRepositoryProtocol(Protocol):
         """List all players."""
         ...
 
+    async def get_players_not_clearly_alive(self) -> list[Player]:
+        """Players whose DP is not clearly above zero (the death tick's candidates)."""
+        ...
+
     async def get_players_in_room(self, room_id: str) -> list[Player]:
         """Get all players in a specific room."""
         ...

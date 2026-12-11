@@ -7,6 +7,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import pytest
 from sqlalchemy.exc import IntegrityError
 
+from server.async_persistence import AsyncPersistenceLayer
 from server.config import get_config
 from server.game.player_registry import LucidityData, PlayerRegistry
 from server.services.lucidity_helpers import PlayerGoneError
@@ -17,7 +18,11 @@ from server.services.passive_lucidity_flux.service import PassiveLucidityFluxSer
 from server.tests.fixtures.shared.player_registry import lucidity_registry
 
 
-def _make_service(player_registry: PlayerRegistry | None = None, **kwargs: object) -> PassiveLucidityFluxService:
+def _make_service(
+    player_registry: PlayerRegistry | None = None,
+    persistence: AsyncPersistenceLayer | None = None,
+    **kwargs: object,
+) -> PassiveLucidityFluxService:
     config = FluxServiceConfig(
         # Every 2 ticks, whatever the configured tick rate.
         process_interval_seconds=2 * get_config().game.server_tick_rate,
@@ -25,7 +30,7 @@ def _make_service(player_registry: PlayerRegistry | None = None, **kwargs: objec
         lucidity_rate_overrides={"earth|arkham|downtown": -0.5},
         **kwargs,
     )
-    return PassiveLucidityFluxService(config=config, player_registry=player_registry)
+    return PassiveLucidityFluxService(persistence=persistence, config=config, player_registry=player_registry)
 
 
 @pytest.mark.parametrize(("tick_rate", "expected_ticks"), [(0.1, 600), (1.0, 60)])
@@ -175,10 +180,9 @@ async def test_process_tick_applies_adjustment() -> None:
     player.created_at = None
 
     session = AsyncMock()
-    players_result = MagicMock()
-    players_result.scalars.return_value.all.return_value = [player]
-    session.execute = AsyncMock(return_value=players_result)  # the players; their lucidity comes from the registry
     session.commit = AsyncMock()
+    persistence = MagicMock(spec=AsyncPersistenceLayer)
+    persistence.list_players = AsyncMock(return_value=[player])  # their lucidity comes from the registry
     harness = lucidity_registry({player_id: LucidityData(50, "lucid")})
 
     adjustment = LucidityUpdateResult(
@@ -193,6 +197,7 @@ async def test_process_tick_applies_adjustment() -> None:
 
     svc = _make_service(
         harness.registry,
+        persistence,
         context_resolver=lambda _p, _t: PassiveFluxContext(base_flux=-1.2, source="test"),
     )
 
@@ -202,6 +207,16 @@ async def test_process_tick_applies_adjustment() -> None:
     assert result["skipped"] is False
     assert result["adjustments"] == 1
     session.commit.assert_awaited_once()
+    assert result["evaluated"] == 1  # the player came through persistence: the tick's session runs no query
+
+
+@pytest.mark.asyncio
+async def test_process_tick_without_persistence_has_nobody_to_evaluate() -> None:
+    harness = lucidity_registry({})
+
+    result = await _make_service(harness.registry).process_tick(AsyncMock(), tick_count=2)
+
+    assert result == {"evaluated": 0, "adjustments": 0, "skipped": False}
 
 
 @pytest.mark.asyncio
