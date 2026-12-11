@@ -12,14 +12,12 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING, Protocol, cast
 
-from sqlalchemy import Select, select
 from sqlalchemy.exc import DatabaseError, IntegrityError, SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ...async_persistence import AsyncPersistenceLayer
 from ...config import get_config
 from ...game.player_registry import LucidityData
-from ...models.player import Player
 from ...models.player_data import PlayerData
 from ...services.lucidity_helpers import PlayerGoneError
 from ...services.lucidity_service import CatatoniaObserverProtocol, LucidityService, LucidityUpdateResult
@@ -292,7 +290,7 @@ class LucidityFluxService:  # pylint: disable=too-many-instance-attributes  # Re
         lucidity_service = LucidityService(registry, catatonia_observer=self._catatonia_observer)
 
         try:
-            all_players = await self._load_players(session)
+            all_players = await self._load_players()
             players = self._filter_active_players(all_players, timestamp)
             lucidity_records = await self._load_lucidity_records(registry, players)
             room_cache = await self._build_room_cache(players)
@@ -362,11 +360,9 @@ class LucidityFluxService:  # pylint: disable=too-many-instance-attributes  # Re
                 return None
         return None
 
-    async def _load_players(self, session: AsyncSession) -> Sequence[PlayerData]:
-        """Load players from database."""
-        stmt: Select[tuple[Player]] = select(Player)
-        result = await session.execute(stmt)
-        return result.scalars().all()
+    async def _load_players(self) -> Sequence[PlayerData]:
+        """Load every player, through persistence (none to evaluate without it)."""
+        return await self._persistence.list_players() if self._persistence is not None else []
 
     def _parse_last_active(self, last_active_raw: datetime | str | None) -> datetime | None:  # pylint: disable=too-many-return-statements  # Reason: Last active parsing requires multiple return statements
         """Parse last_active from various formats."""

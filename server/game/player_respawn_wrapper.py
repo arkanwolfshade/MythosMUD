@@ -7,7 +7,7 @@ with the PlayerRespawnService and handle multi-character scenarios.
 
 import datetime
 import uuid
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Protocol, cast
 
 from ..constants.spawn_defaults import LIMBO_ROOM_ID
 from ..exceptions import ValidationError
@@ -67,6 +67,14 @@ def _resolve_respawn_room_data(
     return room.to_dict()
 
 
+class _ActivePlayersReader(Protocol):  # pylint: disable=too-few-public-methods  # Reason: one-method read seam
+    """The one persistence read the wrapper makes (AsyncPersistenceLayer)."""
+
+    async def get_active_players_by_user_id(self, user_id: str) -> list[Player]:
+        """The user's non-deleted characters."""
+        ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
+
+
 class PlayerRespawnWrapper:
     """Wrapper service for player respawn operations."""
 
@@ -74,19 +82,9 @@ class PlayerRespawnWrapper:
         """Initialize with a persistence layer."""
         self.persistence = persistence
 
-    async def _load_active_players(self, session: "AsyncSession", user_id: str) -> list[Player]:
-        """Load all non-deleted characters for a user (multi-character support)."""
-        from sqlalchemy import select
-        from sqlalchemy.orm import selectinload
-
-        stmt = (
-            select(Player)
-            .options(selectinload(Player.user))
-            .where(Player.user_id == user_id)
-            .where(Player.is_deleted.is_(False))  # Use is_() for SQLAlchemy boolean comparison
-        )
-        result = await session.execute(stmt)
-        all_players = list(result.scalars().all())
+    async def _load_active_players(self, user_id: str) -> list[Player]:
+        """Load all non-deleted characters for a user (multi-character support), through persistence."""
+        all_players = await cast(_ActivePlayersReader, self.persistence).get_active_players_by_user_id(user_id)
         if not all_players:
             log_and_raise_enhanced(
                 ValidationError,
@@ -101,7 +99,7 @@ class PlayerRespawnWrapper:
     async def respawn_player_by_user_id(
         self,
         user_id: str,
-        session: "AsyncSession",
+        _session: "AsyncSession",
         respawn_service: "PlayerRespawnService",
         persistence: Any,  # AsyncPersistenceLayer
     ) -> dict[str, Any]:
@@ -117,7 +115,7 @@ class PlayerRespawnWrapper:
 
         Args:
             user_id: The user ID to respawn
-            session: Database session for player data access
+            _session: Unused; the players are read through persistence (kept so callers do not change)
             respawn_service: PlayerRespawnService instance
             persistence: AsyncPersistenceLayer for room data access
 
@@ -127,7 +125,7 @@ class PlayerRespawnWrapper:
         Raises:
             ValidationError: If player not found or not dead
         """
-        all_players = await self._load_active_players(session, user_id)
+        all_players = await self._load_active_players(user_id)
         player = _select_dead_player_for_respawn(all_players, user_id)
 
         player_id_uuid = uuid.UUID(str(player.player_id))
@@ -168,14 +166,12 @@ class PlayerRespawnWrapper:
             "message": "You have been resurrected and returned to the waking world",
         }
 
-    async def _load_player_for_delirium_respawn(
-        self, session: "AsyncSession", user_id: str, respawn_service: "PlayerRespawnService"
-    ) -> Player:
+    async def _load_player_for_delirium_respawn(self, user_id: str, respawn_service: "PlayerRespawnService") -> Player:
         """Pick the user's delirious character (lucidity <= -10); an account can have several characters.
 
         Lucidity is read from the player registry, through the respawn service (ADR-029 step 5b-i).
         """
-        players = await self._load_active_players(session, user_id)
+        players = await self._load_active_players(user_id)
         delirious: list[Player] = []
         for candidate in players:
             lcd = await respawn_service.current_lcd(uuid.UUID(str(candidate.player_id)))
@@ -196,7 +192,7 @@ class PlayerRespawnWrapper:
     async def respawn_player_from_delirium_by_user_id(
         self,
         user_id: str,
-        session: "AsyncSession",
+        _session: "AsyncSession",
         respawn_service: "PlayerRespawnService",
         persistence: Any,  # AsyncPersistenceLayer
     ) -> dict[str, Any]:
@@ -212,7 +208,7 @@ class PlayerRespawnWrapper:
 
         Args:
             user_id: The user ID to respawn
-            session: Database session for player data access
+            _session: Unused; the players are read through persistence (kept so callers do not change)
             respawn_service: PlayerRespawnService instance
             persistence: AsyncPersistenceLayer for room data access
 
@@ -222,7 +218,7 @@ class PlayerRespawnWrapper:
         Raises:
             ValidationError: If player not found or not delirious
         """
-        player = await self._load_player_for_delirium_respawn(session, user_id, respawn_service)
+        player = await self._load_player_for_delirium_respawn(user_id, respawn_service)
 
         player_id_uuid = uuid.UUID(str(player.player_id))
         success = await respawn_service.respawn_player_from_delirium(player_id_uuid)

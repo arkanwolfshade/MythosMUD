@@ -5,8 +5,8 @@ This service handles the mortally wounded state (0 to -10 DP), automatic DP deca
 and death detection. As documented in the Necronomicon's chapter on mortality,
 the threshold between life and death requires careful management.
 
-Decay and death are sync player registry units (ADR-029 step 6a); the per-tick candidate queries still read players
-from the database, which the sync writes keep current.
+Decay and death are sync player registry units (ADR-029 step 6a); the per-tick candidate read goes through persistence
+(``get_players_not_clearly_alive``), whose rows the sync writes keep current.
 """
 
 from __future__ import annotations
@@ -15,7 +15,6 @@ import uuid
 from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any, Protocol, cast
 
-from sqlalchemy import select, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -24,7 +23,6 @@ from server.events.event_types import PlayerDiedEvent, PlayerDPDecayEvent
 from server.exceptions import DatabaseError
 from server.game.player_registry import PlayerNotFoundError
 from server.models.game import PositionState
-from server.models.player import Player
 from server.models.player_data import PlayerData
 from server.models.player_dp import DEAD_DP, DpChange, decayed, dp_of
 from server.services.player_health_service import PlayerHealthService
@@ -49,27 +47,12 @@ DEATH_ROOM_ID_STAT = "death_room_id"
 DEATH_LOCATION_STAT = "death_location"
 
 
-# Per-tick prefilter lives in Postgres (db/procedures/players.sql): it returns every player whose
-# stats.current_dp is NOT a JSON number > 0 -- normally no rows. It is a deliberate superset of
-# "dead or mortally wounded" (odd stored values come back too), so the Python predicates
-# (Player.is_dead / is_mortally_wounded, via coerce_int) keep the final say. from_statement() maps the
-# rows onto Player entities; the tick reads their ids and rooms, and changes them through the registry.
-_DP_CHECK_CANDIDATES = select(Player).from_statement(
-    text(  # ADR-015: explicit column list -- the lint guard forbids `SELECT *`.
-        """
-        SELECT player_id, user_id, name, inventory, current_room_id,
-               respawn_room_id, experience_points, level, is_admin, profession_id,
-               created_at, last_active, stats, is_deleted, deleted_at, tutorial_instance_id
-        FROM get_players_not_clearly_alive()
-        """
-    )
-)
+class _DpCandidateReader(Protocol):  # pylint: disable=too-few-public-methods  # Reason: one-method read seam
+    """The per-tick prefilter, as persistence answers it (AsyncPersistenceLayer)."""
 
-
-async def _load_dp_check_candidates(session: AsyncSession) -> Sequence[PlayerData]:
-    """Run the prefilter; the cast is the typed seam, since from_statement() yields an untyped Result."""
-    result = await session.execute(_DP_CHECK_CANDIDATES)
-    return cast("Sequence[PlayerData]", result.scalars().all())
+    async def get_players_not_clearly_alive(self) -> Sequence[PlayerData]:
+        """Players whose stats.current_dp is NOT a JSON number > 0 (normally none): a superset of dead or dying."""
+        ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
 
 
 class PlayerDeathService:
@@ -115,32 +98,38 @@ class PlayerDeathService:
             player_combat_service_available=bool(player_combat_service),
         )
 
-    async def get_mortally_wounded_players(self, session: AsyncSession) -> list[PlayerData]:
+    async def _load_dp_check_candidates(self) -> Sequence[PlayerData]:
+        """The prefilter: Postgres drops the (normally all) healthy players, so the predicates only see odd rows.
+
+        It is a deliberate superset of "dead or mortally wounded" (odd stored values come back too), so the Python
+        predicates (is_dead / is_mortally_wounded, via coerce_int) keep the final say. The cast is the typed seam:
+        ``_async_persistence`` is untyped here.
+        """
+        if self._async_persistence is None:
+            logger.warning("DP check skipped: no persistence")
+            return []
+        return await cast("_DpCandidateReader", self._async_persistence).get_players_not_clearly_alive()
+
+    async def get_mortally_wounded_players(self, _session: AsyncSession) -> list[PlayerData]:
         """
         Get all players currently in the mortally wounded state.
 
         A player is considered mortally wounded if their DP is between 0 and -9 (inclusive).
 
         Args:
-            session: Async database session for querying players
+            _session: Unused; the candidates are read through persistence (kept so callers do not change)
 
         Returns:
             List of Player objects that are mortally wounded
         """
         try:
-            # Runs every game-second: let Postgres drop the (normally all) healthy players.
-            all_players = await _load_dp_check_candidates(session)
+            # Runs every game-second.
+            all_players = await self._load_dp_check_candidates()
 
             # Filter for mortally wounded players using Player domain logic
             mortally_wounded = [p for p in all_players if p.is_mortally_wounded()]
         except Exception as e:  # pylint: disable=broad-exception-caught  # noqa: B904  # Reason: Player stats retrieval errors unpredictable, must return empty list
             logger.error("Error getting mortally wounded players", error=str(e), exc_info=True)
-            # This session is shared across the rest of this tick's DP-decay processing
-            # (get_dead_players, etc. all receive the same session). Without a rollback here,
-            # Postgres leaves the transaction aborted and every subsequent query on it fails
-            # with InFailedSQLTransactionError, cascading this one query's failure onto
-            # completely unrelated ones for the rest of the tick.
-            await session.rollback()
             return []
 
         # Called every game-second; only log when there is something to report (#912).
@@ -153,19 +142,19 @@ class PlayerDeathService:
 
         return mortally_wounded
 
-    async def get_dead_players(self, session: AsyncSession) -> list[PlayerData]:
+    async def get_dead_players(self, _session: AsyncSession) -> list[PlayerData]:
         """
         Get all players who are dead (DP <= -10).
 
         Args:
-            session: Async database session for querying players
+            _session: Unused; the candidates are read through persistence (kept so callers do not change)
 
         Returns:
             List of Player objects that are dead
         """
         try:
-            # Runs every tick while players are online: let Postgres drop the healthy players.
-            all_players = await _load_dp_check_candidates(session)
+            # Runs every tick while players are online.
+            all_players = await self._load_dp_check_candidates()
 
             # Filter for dead players using Player domain logic
             dead_players = [p for p in all_players if p.is_dead()]
@@ -180,7 +169,7 @@ class PlayerDeathService:
 
             return dead_players
 
-        except (ValueError, AttributeError, ImportError, SQLAlchemyError, TypeError) as e:
+        except (ValueError, AttributeError, ImportError, DatabaseError, SQLAlchemyError, TypeError) as e:
             log_exception_once(
                 logger,
                 "error",
@@ -188,10 +177,6 @@ class PlayerDeathService:
                 exc=e,
                 exc_info=True,
             )
-            # See get_mortally_wounded_players: this session is shared for the rest of the
-            # tick, so a failed query here must be rolled back or every later query on it
-            # (this function included, on the next tick) inherits an aborted transaction.
-            await session.rollback()
             return []
 
     async def process_mortally_wounded_tick(self, player_id: uuid.UUID) -> DpChange | None:

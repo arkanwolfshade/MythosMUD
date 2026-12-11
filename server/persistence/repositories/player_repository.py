@@ -18,6 +18,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from server.database import get_session_maker
 from server.exceptions import DatabaseError
 from server.models.player import Player
+from server.persistence.repositories.player_repository_candidates import fetch_players_not_clearly_alive
 from server.persistence.repositories.player_repository_mappers import row_to_player
 from server.persistence.repositories.player_repository_room import (
     validate_and_fix_player_room,
@@ -355,6 +356,10 @@ class PlayerRepository:
                 details={"error": str(e)},
                 user_friendly="Failed to retrieve player list",
             )
+
+    async def get_players_not_clearly_alive(self) -> list[Player]:
+        """The players whose DP is not clearly above zero: the death tick's candidates (see the fetch's module)."""
+        return await fetch_players_not_clearly_alive()
 
     async def get_players_in_room(self, room_id: str) -> list[Player]:
         """

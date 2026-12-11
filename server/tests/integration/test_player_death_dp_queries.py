@@ -21,6 +21,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from server.models.player import Player
 from server.models.user import User
+from server.persistence.repositories.player_repository import PlayerRepository
 from server.services.player_death_service import PlayerDeathService
 
 _MISSING = object()
@@ -106,7 +107,7 @@ async def test_dp_queries_match_python_predicates_on_real_jsonb(
             )
         await session.commit()
 
-    service = PlayerDeathService()
+    service = PlayerDeathService(async_persistence=PlayerRepository(room_cache={}))
     async with session_factory() as session:
         dead = {
             names_by_id[str(p.player_id)]
@@ -132,13 +133,13 @@ async def test_dp_queries_match_python_predicates_on_real_jsonb(
             for player_id in cast("list[object]", (await session.execute(_PREFILTER_IDS_SQL)).scalars().all())
         }
         prefiltered = {name for player_id, name in names_by_id.items() if player_id in prefiltered_ids}
-        # The service maps the function's rows onto Player entities by column name. Reading every mapped
+        # The repository maps the function's rows onto Player entities by column name. Reading every mapped
         # column off the entities it returns turns a column missing from its SELECT list (or from the
-        # function) into a loud MissingGreenlet here, instead of a surprise on first access in the tick.
+        # function) into a loud failure here, instead of a surprise on first access in the tick.
         returned = [*await service.get_dead_players(session), *await service.get_mortally_wounded_players(session)]
         for player in returned:
             for column_name in Player.__table__.columns.keys():
-                assert hasattr(player, column_name)  # an unloaded column raises MissingGreenlet, not AttributeError
+                assert hasattr(player, column_name)
 
     # Parity alone would pass with a no-op filter: the point is that healthy rows never leave Postgres.
     assert prefiltered == set(_DP_CASES) - {"healthy", "alive_at_one"}

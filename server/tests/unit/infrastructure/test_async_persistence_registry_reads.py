@@ -93,6 +93,9 @@ class _Repository:
     async def list_players(self) -> list[Player]:
         return [self.database_player]
 
+    async def get_players_not_clearly_alive(self) -> list[Player]:
+        return [self.database_player]
+
     async def get_players_in_room(self, room_id: str) -> list[Player]:
         _ = room_id
         return [self.database_player]
@@ -165,10 +168,11 @@ async def test_list_reads_show_the_registrys_copy_of_players_it_holds() -> None:
         active = await layer.get_active_players_by_user_id("user-1")
         first = await layer.get_player_by_user_id("user-1")
         nobody = await layer.get_player_by_user_id("no-such-user")
+        dp_candidates = await layer.get_players_not_clearly_alive()
 
-    assert everyone == by_user == active == [reader.registry_player]
+    assert everyone == by_user == active == dp_candidates == [reader.registry_player]
     assert first is reader.registry_player and nobody is None
-    assert reader.fresh_of == [["FromTheDatabase"]] * 4  # the lookup that found nobody swaps nothing
+    assert reader.fresh_of == [["FromTheDatabase"]] * 5  # the lookup that found nobody swaps nothing
 
 
 @pytest.mark.asyncio
@@ -180,6 +184,7 @@ async def test_list_reads_are_the_rows_when_no_reader_is_wired() -> None:
         patch.object(layer, "_ensure_room_cache_loaded", new_callable=AsyncMock),
     ):
         assert await layer.list_players() == [repository.database_player]
+        assert await layer.get_players_not_clearly_alive() == [repository.database_player]
         assert await layer.get_player_by_user_id("user-1") is repository.database_player
 
 
