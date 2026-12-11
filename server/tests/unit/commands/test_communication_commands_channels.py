@@ -193,7 +193,7 @@ async def test_handle_system_command_not_admin():
     mock_player.id = player_id
     mock_player_service.resolve_player_name = AsyncMock(return_value=mock_player)
     mock_user_manager = MagicMock()
-    mock_user_manager.is_admin = MagicMock(return_value=False)  # Not admin
+    mock_user_manager.is_admin = AsyncMock(return_value=False)  # Not admin
     container.player_service = mock_player_service
     container.chat_service = AsyncMock()
     container.user_manager = mock_user_manager
@@ -222,7 +222,7 @@ async def test_handle_system_command_success():
     mock_player.id = player_id
     mock_player_service.resolve_player_name = AsyncMock(return_value=mock_player)
     mock_user_manager = MagicMock()
-    is_admin: MagicMock = MagicMock(return_value=True)  # Admin check
+    is_admin: AsyncMock = AsyncMock(return_value=True)  # Admin check
     mock_user_manager.is_admin = is_admin
     container.chat_service = mock_chat_service
     container.player_service = mock_player_service
@@ -238,7 +238,7 @@ async def test_handle_system_command_success():
 
     assert "You system: Hello" in result["result"]
     send_system_message.assert_awaited_once()
-    is_admin.assert_called_once_with(player_id)
+    is_admin.assert_awaited_once_with(player_id)
 
 
 @pytest.mark.asyncio

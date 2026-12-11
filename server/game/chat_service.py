@@ -541,9 +541,9 @@ class ChatService:  # pylint: disable=too-many-instance-attributes  # Reason: Ch
         """Remove a player's admin status."""
         return await self._moderation.remove_admin(player_id)
 
-    def is_admin(self, player_id: uuid.UUID | str) -> bool:
+    async def is_admin(self, player_id: uuid.UUID | str) -> bool:
         """Check if a player is an admin."""
-        return self._moderation.is_admin(player_id)
+        return await self._moderation.is_admin(player_id)
 
     def can_send_message(self, sender_id: str, target_id: str | None = None, channel: str | None = None) -> bool:
         """Check if a player can send a message."""

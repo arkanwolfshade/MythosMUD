@@ -8,18 +8,47 @@ This module provides handlers for mute/unmute administrative commands.
 
 # pylint: disable=too-many-locals,too-many-return-statements  # Reason: Command handlers require many intermediate variables for complex game logic and multiple return statements for early validation returns
 
+import uuid
 from collections.abc import Mapping
-from typing import Any, cast
+from typing import Any, Protocol, cast
 
 from sqlalchemy.exc import SQLAlchemyError
 
 from ..alias_storage import AliasStorage
 from ..exceptions import DatabaseError
 from ..structured_logging.enhanced_logging_config import get_logger
-from ..utils.command_parser import get_username_from_user
+from .admin_setlucidity_command import check_admin_permissions
 from .command_results import command_error
 
 logger = get_logger(__name__)
+
+
+class _PlayerRef(Protocol):  # pylint: disable=too-few-public-methods  # Reason: Protocol stub
+    """What the add_admin flow reads from a resolved player."""
+
+    id: uuid.UUID | str
+
+
+class _PlayerResolver(Protocol):  # pylint: disable=too-few-public-methods  # Reason: Protocol stub
+    """PlayerService surface used by the add_admin flow."""
+
+    async def resolve_player_name(self, player_name: str) -> _PlayerRef | None: ...  # pylint: disable=missing-function-docstring
+
+
+class _AdminGrantor(Protocol):  # pylint: disable=too-few-public-methods  # Reason: Protocol stub
+    """UserManager surface used by the add_admin flow."""
+
+    async def add_admin(self, player_id: uuid.UUID | str, player_name: str | None = None) -> bool: ...  # pylint: disable=missing-function-docstring
+
+
+def _add_admin_services(request: object) -> tuple[_AdminGrantor | None, _PlayerResolver | None]:
+    """UserManager and PlayerService from app.state, typed to what the add_admin flow uses."""
+    app = cast(object | None, getattr(request, "app", None))
+    state = cast(object | None, getattr(app, "state", None))
+    return (
+        cast(_AdminGrantor | None, getattr(state, "user_manager", None)),
+        cast(_PlayerResolver | None, getattr(state, "player_service", None)),
+    )
 
 
 def _mute_command_app(request: Any) -> Any | None:
@@ -270,7 +299,7 @@ async def handle_add_admin_command(
     Returns:
         dict: Add admin command result
     """
-    _ = alias_storage  # Intentionally unused - part of standard command handler interface
+    _ = alias_storage, current_user  # Intentionally unused - part of standard command handler interface
     # Extract args from command_data while supporting legacy and new validation payloads
     args: list[Any] = command_data.get("args", [])
     target_player = command_data.get("target_player")
@@ -280,18 +309,26 @@ async def handle_add_admin_command(
     logger.debug("Processing add_admin command", player_name=player_name, args=args)
 
     app = request.app if request else None
-    user_manager = app.state.user_manager if app else None
+    user_manager, player_service = _add_admin_services(cast(object, request))
 
-    if not user_manager:
+    if not user_manager or not player_service:
         logger.warning("Add admin command failed - no user manager", player_name=player_name)
         return command_error("Admin management is not available.")
+
+    # Only an administrator may grant administrator privileges.
+    _, permission_error = await check_admin_permissions(app, player_name, player_service)
+    if permission_error:
+        return permission_error
 
     if not target_player:
         logger.warning("Add admin command with insufficient arguments", player_name=player_name, args=args)
         return command_error("Usage: add_admin <player_name>")
 
     try:
-        success = user_manager.add_admin(target_player, get_username_from_user(current_user))
+        target = await player_service.resolve_player_name(cast(str, target_player))
+        if target is None:
+            return command_error(f"Player '{target_player}' not found.")
+        success = await user_manager.add_admin(target.id, cast(str, target_player))
         if success:
             logger.info("Admin added successfully", admin_name=player_name, target_player=target_player)
             return {"result": f"{target_player} has been granted administrator privileges."}

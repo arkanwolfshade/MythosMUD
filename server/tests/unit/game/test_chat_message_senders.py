@@ -86,7 +86,7 @@ async def test_send_system_message_validation_and_auth():
     assert missing["success"] is False
 
     player_service.get_player_by_id = AsyncMock(return_value=_player())
-    _attr(user_manager, "is_admin").return_value = False
+    user_manager.is_admin = AsyncMock(return_value=False)
     not_admin = await send_system_message(uuid.uuid4(), "hi", ctx)
     assert not_admin["success"] is False
 
@@ -97,7 +97,7 @@ async def test_send_system_message_success():
     player_service: MagicMock = MagicMock()
     player_service.get_player_by_id = AsyncMock(return_value=_player())
     user_manager: MagicMock = MagicMock()
-    _attr(user_manager, "is_admin").return_value = True
+    user_manager.is_admin = AsyncMock(return_value=True)
     rate_limiter: MagicMock = MagicMock()
     _attr(rate_limiter, "check_rate_limit").return_value = True
     chat_logger: MagicMock = MagicMock()
@@ -212,7 +212,7 @@ async def test_send_system_message_rate_limit_and_nats_fail():
     player_service: MagicMock = MagicMock()
     player_service.get_player_by_id = AsyncMock(return_value=_player())
     user_manager: MagicMock = MagicMock()
-    _attr(user_manager, "is_admin").return_value = True
+    user_manager.is_admin = AsyncMock(return_value=True)
     rate_limiter: MagicMock = MagicMock()
     chat_logger: MagicMock = MagicMock()
     room_messages: dict[str, list[ChatMessage]] = {}

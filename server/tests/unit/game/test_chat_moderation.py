@@ -32,7 +32,9 @@ def user_manager():
     manager.mute_global = AsyncMock(return_value=True)
     manager.unmute_global = AsyncMock(return_value=True)
     manager.is_globally_muted.return_value = False
-    manager.is_admin.return_value = False
+    manager.is_admin = AsyncMock(return_value=False)
+    manager.add_admin = AsyncMock(return_value=True)
+    manager.remove_admin = AsyncMock(return_value=True)
     manager.can_send_message.return_value = True
     manager.get_player_mutes.return_value = {"player_mutes": {}, "global_mutes": {}}
     manager.get_system_stats.return_value = {"admins": 1}
@@ -72,9 +74,28 @@ def test_is_channel_muted(moderation, user_manager):
 
 
 @pytest.mark.asyncio
-async def test_add_admin_returns_true(moderation, user_manager):
+async def test_add_admin_returns_true(moderation: ChatModeration, user_manager: MagicMock) -> None:
+    add_admin: AsyncMock = AsyncMock(return_value=True)
+    user_manager.add_admin = add_admin
     assert await moderation.add_admin(uuid.uuid4()) is True
-    user_manager.add_admin.assert_called_once()
+    add_admin.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_add_admin_reports_a_grant_the_user_manager_refused(
+    moderation: ChatModeration, user_manager: MagicMock
+) -> None:
+    add_admin: AsyncMock = AsyncMock(return_value=False)
+    user_manager.add_admin = add_admin
+    assert await moderation.add_admin(uuid.uuid4()) is False
+
+
+@pytest.mark.asyncio
+async def test_is_admin_awaits_the_user_manager(moderation: ChatModeration, user_manager: MagicMock) -> None:
+    is_admin: AsyncMock = AsyncMock(return_value=True)
+    user_manager.is_admin = is_admin
+    assert await moderation.is_admin(uuid.uuid4()) is True
+    is_admin.assert_awaited_once()
 
 
 def test_can_send_message(moderation, user_manager):
@@ -148,9 +169,11 @@ def test_is_player_muted_and_global(moderation, user_manager):
 
 
 @pytest.mark.asyncio
-async def test_remove_admin(moderation, user_manager):
+async def test_remove_admin(moderation: ChatModeration, user_manager: MagicMock) -> None:
+    remove_admin: AsyncMock = AsyncMock(return_value=True)
+    user_manager.remove_admin = remove_admin
     assert await moderation.remove_admin(uuid.uuid4()) is True
-    user_manager.remove_admin.assert_called_once()
+    remove_admin.assert_awaited_once()
 
 
 def test_get_player_mutes_and_stats(moderation, user_manager):

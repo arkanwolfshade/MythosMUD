@@ -337,7 +337,7 @@ async def _system_send_if_admin(
     if isinstance(bundle, str):
         return {"result": bundle}
     _, player_id = bundle
-    if not user_manager.is_admin(player_id):
+    if not await user_manager.is_admin(player_id):
         logger.warning("Non-admin player attempted to use system command", player_name=player_name)
         return command_error("You must be an admin to send system messages.")
     result_raw = await chat_service.send_system_message(player_id, message)
