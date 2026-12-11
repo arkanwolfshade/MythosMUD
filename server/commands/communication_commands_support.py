@@ -37,7 +37,7 @@ class ChatCommandsProtocol(Protocol):
 class UserManagerProtocol(Protocol):  # pylint: disable=too-few-public-methods
     """User/role checks (e.g. admin) for gated chat commands."""
 
-    def is_admin(self, player_id: object) -> bool: ...
+    async def is_admin(self, player_id: object) -> bool: ...
 
 
 class AsyncPersistenceForPose(Protocol):  # pylint: disable=too-few-public-methods

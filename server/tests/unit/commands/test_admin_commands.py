@@ -43,7 +43,7 @@ async def test_handle_admin_command_status():
     mock_player_service.resolve_player_name = AsyncMock(return_value=mock_player)
     mock_state.player_service = mock_player_service
     mock_user_manager = MagicMock()
-    mock_user_manager.is_admin = MagicMock(return_value=True)
+    mock_user_manager.is_admin = AsyncMock(return_value=True)
     mock_state.user_manager = mock_user_manager
     mock_app.state = mock_state
     mock_request.app = mock_app
@@ -397,49 +397,79 @@ async def test_handle_add_admin_command_no_user_manager():
     assert "not available" in result["result"]
 
 
+def _add_admin_request(*, caller_is_admin: bool, target: MagicMock | None) -> tuple[SimpleNamespace, AsyncMock]:
+    """A request whose services answer like the real ones: `is_admin` and `add_admin` are coroutines."""
+    caller = MagicMock(id=uuid.uuid4())
+    player_service = AsyncMock()
+    player_service.resolve_player_name = AsyncMock(side_effect=[caller, target])
+    add_admin: AsyncMock = AsyncMock(return_value=True)
+    user_manager = MagicMock()
+    user_manager.is_admin = AsyncMock(return_value=caller_is_admin)
+    user_manager.add_admin = add_admin
+    state = SimpleNamespace(user_manager=user_manager, player_service=player_service)
+    return SimpleNamespace(app=SimpleNamespace(state=state)), add_admin
+
+
 @pytest.mark.asyncio
 async def test_handle_add_admin_command_no_target():
     """Test handle_add_admin_command() with no target player."""
-    mock_request = MagicMock()
-    mock_app = MagicMock()
-    mock_state = MagicMock()
-    mock_state.user_manager = MagicMock()
-    mock_app.state = mock_state
-    mock_request.app = mock_app
+    request, add_admin = _add_admin_request(caller_is_admin=True, target=None)
 
-    result = await handle_add_admin_command({}, {"name": "TestPlayer"}, mock_request, None, "TestPlayer")
+    result = await handle_add_admin_command({}, {"name": "TestPlayer"}, request, None, "TestPlayer")
 
-    assert "result" in result
     assert "Usage" in result["result"]
+    add_admin.assert_not_awaited()
 
 
 @pytest.mark.asyncio
 async def test_handle_add_admin_command_success():
-    """Test handle_add_admin_command() successful execution."""
-    mock_request = MagicMock()
-    mock_app = MagicMock()
-    mock_state = MagicMock()
-    mock_user_manager = MagicMock()
-    add_admin_mock: MagicMock = MagicMock(return_value=True)
-    mock_user_manager.add_admin = add_admin_mock
-    mock_player_service = AsyncMock()
-    mock_current_player = MagicMock()
-    mock_current_player.id = uuid.uuid4()
-    mock_target_player = MagicMock()
-    mock_target_player.id = uuid.uuid4()
-    mock_player_service.resolve_player_name = AsyncMock(side_effect=[mock_current_player, mock_target_player])
-    mock_state.user_manager = mock_user_manager
-    mock_state.player_service = mock_player_service
-    mock_app.state = mock_state
-    mock_request.app = mock_app
+    """An admin grants admin to the target's player id, not to the name typed."""
+    target_id = uuid.uuid4()
+    request, add_admin = _add_admin_request(caller_is_admin=True, target=MagicMock(id=target_id))
 
     result = await handle_add_admin_command(
-        {"target_player": "OtherPlayer"}, {"name": "TestPlayer"}, mock_request, None, "TestPlayer"
+        {"target_player": "OtherPlayer"}, {"name": "TestPlayer"}, request, None, "TestPlayer"
     )
 
-    assert "result" in result
-    assert "admin" in result["result"].lower()
-    add_admin_mock.assert_called_once()
+    assert "granted administrator privileges" in result["result"]
+    add_admin.assert_awaited_once_with(target_id, "OtherPlayer")
+
+
+@pytest.mark.asyncio
+async def test_handle_add_admin_command_refuses_a_non_admin():
+    """Anyone could once run add_admin; only an administrator may grant administrator privileges."""
+    request, add_admin = _add_admin_request(caller_is_admin=False, target=MagicMock(id=uuid.uuid4()))
+
+    result = await handle_add_admin_command(
+        {"target_player": "OtherPlayer"}, {"name": "TestPlayer"}, request, None, "TestPlayer"
+    )
+
+    assert "permission" in result["result"]
+    add_admin.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_handle_add_admin_command_unknown_target():
+    request, add_admin = _add_admin_request(caller_is_admin=True, target=None)
+
+    result = await handle_add_admin_command(
+        {"target_player": "Nobody"}, {"name": "TestPlayer"}, request, None, "TestPlayer"
+    )
+
+    assert "not found" in result["result"]
+    add_admin.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_handle_add_admin_command_reports_a_refused_grant():
+    request, add_admin = _add_admin_request(caller_is_admin=True, target=MagicMock(id=uuid.uuid4()))
+    add_admin.return_value = False
+
+    result = await handle_add_admin_command(
+        {"target_player": "OtherPlayer"}, {"name": "TestPlayer"}, request, None, "TestPlayer"
+    )
+
+    assert "Failed to grant" in result["result"]
 
 
 @pytest.mark.asyncio
@@ -710,6 +740,7 @@ async def test_handle_mutes_command_with_mutes():
     assert "Player1" in result["result"] or "Player2" in result["result"] or "mute" in result["result"].lower()
 
 
+@pytest.mark.asyncio
 class TestComputeAdminStatus:
     """_compute_admin_status: extracted from _handle_admin_status_command in issue #787.
 
@@ -717,41 +748,41 @@ class TestComputeAdminStatus:
     both-true path; these cover the branches that leaves untested.
     """
 
-    def test_database_admin_with_no_user_manager(self):
+    async def test_database_admin_with_no_user_manager(self):
         """No user_manager means runtime status can't be checked; effective follows database."""
         player = MagicMock(id=uuid.uuid4(), is_admin=True)
-        is_db, is_runtime, is_effective = _compute_admin_status(player, None, "TestPlayer")
+        is_db, is_runtime, is_effective = await _compute_admin_status(player, None, "TestPlayer")
         assert (is_db, is_runtime, is_effective) == (True, None, True)
 
-    def test_not_admin_in_either_source(self):
+    async def test_not_admin_in_either_source(self):
         player = MagicMock(id=uuid.uuid4(), is_admin=False)
-        user_manager = MagicMock(is_admin=MagicMock(return_value=False))
-        is_db, is_runtime, is_effective = _compute_admin_status(player, user_manager, "TestPlayer")
+        user_manager = MagicMock(is_admin=AsyncMock(return_value=False))
+        is_db, is_runtime, is_effective = await _compute_admin_status(player, user_manager, "TestPlayer")
         assert (is_db, is_runtime, is_effective) == (False, False, False)
 
-    def test_runtime_admin_overrides_database_false(self):
+    async def test_runtime_admin_overrides_database_false(self):
         """Effective status is true if EITHER source says so (session cache can grant it)."""
         player = MagicMock(id=uuid.uuid4(), is_admin=False)
-        user_manager = MagicMock(is_admin=MagicMock(return_value=True))
-        is_db, is_runtime, is_effective = _compute_admin_status(player, user_manager, "TestPlayer")
+        user_manager = MagicMock(is_admin=AsyncMock(return_value=True))
+        is_db, is_runtime, is_effective = await _compute_admin_status(player, user_manager, "TestPlayer")
         assert (is_db, is_runtime, is_effective) == (False, True, True)
 
-    def test_user_manager_lookup_error_falls_back_to_database_only(self):
+    async def test_user_manager_lookup_error_falls_back_to_database_only(self):
         """A cache lookup failure must not crash the status command."""
         player = MagicMock(id=uuid.uuid4(), is_admin=True)
-        user_manager = MagicMock(is_admin=MagicMock(side_effect=AttributeError("cache miss")))
-        is_db, is_runtime, is_effective = _compute_admin_status(player, user_manager, "TestPlayer")
+        user_manager = MagicMock(is_admin=AsyncMock(side_effect=AttributeError("cache miss")))
+        is_db, is_runtime, is_effective = await _compute_admin_status(player, user_manager, "TestPlayer")
         assert (is_db, is_runtime, is_effective) == (True, None, True)
 
-    def test_falls_back_to_player_id_when_id_is_missing(self):
+    async def test_falls_back_to_player_id_when_id_is_missing(self):
         """Some player records expose player_id instead of id (see the getattr fallback)."""
         player_id = uuid.uuid4()
         player = MagicMock(spec=["player_id", "is_admin"], player_id=player_id, is_admin=False)
-        is_admin_mock: MagicMock = MagicMock(return_value=True)
+        is_admin_mock: AsyncMock = AsyncMock(return_value=True)
         user_manager = MagicMock(is_admin=is_admin_mock)
-        _, is_runtime, _ = _compute_admin_status(player, user_manager, "TestPlayer")
+        _, is_runtime, _ = await _compute_admin_status(player, user_manager, "TestPlayer")
         assert is_runtime is True
-        is_admin_mock.assert_called_once_with(player_id)
+        is_admin_mock.assert_awaited_once_with(player_id)
 
 
 class TestBuildAdminStatusMessage:

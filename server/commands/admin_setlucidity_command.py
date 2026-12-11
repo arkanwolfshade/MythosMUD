@@ -34,6 +34,14 @@ class PlayerLike(Protocol):  # pylint: disable=too-few-public-methods  # Reason:
     current_room_id: str | None
 
 
+class AdminCheckerLike(Protocol):  # pylint: disable=too-few-public-methods  # Reason: PEP 544 Protocol stub
+    """Structural shape admin commands need from the user manager."""
+
+    async def is_admin(self, player_id: str) -> bool:
+        """Whether the player is an administrator."""
+        ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
+
+
 class PlayerServiceLike(Protocol):  # pylint: disable=too-few-public-methods  # Reason: PEP 544 Protocol stub
     """Structural shape admin commands need from the player service."""
 
@@ -96,7 +104,7 @@ async def check_admin_permissions(
         return None, command_error("Current player not found.")
 
     current_user_id = str(current_player_obj.id)
-    if not user_manager.is_admin(current_user_id):
+    if not await cast(AdminCheckerLike, user_manager).is_admin(current_user_id):
         logger.warning("Admin setlucidity command denied - not admin", player_name=player_name)
         return None, command_error("You do not have permission to use this command.")
 

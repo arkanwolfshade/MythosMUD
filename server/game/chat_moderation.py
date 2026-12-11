@@ -69,14 +69,17 @@ if TYPE_CHECKING:
         def is_globally_muted(self, player_id: str) -> bool:
             """Check if player is globally muted."""
 
-        def add_admin(self, player_id: str, player_name: str) -> None:
+        async def add_admin(self, player_id: str, player_name: str) -> bool:
             """Add admin."""
+            ...
 
-        def remove_admin(self, player_id: str, player_name: str) -> None:
+        async def remove_admin(self, player_id: str, player_name: str) -> bool:
             """Remove admin."""
+            ...
 
-        def is_admin(self, player_id: str) -> bool:
+        async def is_admin(self, player_id: str) -> bool:
             """Check if player is admin."""
+            ...
 
         def can_send_message(self, sender_id: str, target_id: str | None, channel: str | None) -> bool:
             """Check if player can send message."""
@@ -240,9 +243,9 @@ class ChatModeration:
         player = await self.player_service.get_player_by_id(player_id_str)
         player_name = player.name if player else player_id_str
 
-        self.user_manager.add_admin(player_id_str, player_name)
-        logger.info("Player added as admin", player_id=player_id, player_name=player_name)
-        return True
+        added = await self.user_manager.add_admin(player_id_str, player_name)
+        logger.info("Player added as admin", player_id=player_id, player_name=player_name, added=added)
+        return added
 
     async def remove_admin(self, player_id: uuid.UUID | str) -> bool:
         """Remove a player's admin status."""
@@ -250,14 +253,13 @@ class ChatModeration:
         player = await self.player_service.get_player_by_id(player_id_str)
         player_name = player.name if player else player_id_str
 
-        self.user_manager.remove_admin(player_id_str, player_name)
-        logger.info("Player admin status removed", player_id=player_id, player_name=player_name)
-        return True
+        removed = await self.user_manager.remove_admin(player_id_str, player_name)
+        logger.info("Player admin status removed", player_id=player_id, player_name=player_name, removed=removed)
+        return removed
 
-    def is_admin(self, player_id: uuid.UUID | str) -> bool:
+    async def is_admin(self, player_id: uuid.UUID | str) -> bool:
         """Check if a player is an admin."""
-        player_id_str = normalize_player_id(player_id)
-        return bool(self.user_manager.is_admin(player_id_str))
+        return await self.user_manager.is_admin(normalize_player_id(player_id))
 
     def can_send_message(self, sender_id: str, target_id: str | None = None, channel: str | None = None) -> bool:
         """Check if a player can send a message."""
@@ -352,7 +354,7 @@ class ChatModeration:
             mute_info = self.user_manager.get_player_mutes(player_id_str)
 
             # Check if player is admin
-            is_admin = self.user_manager.is_admin(player_id_str)
+            is_admin = await self.user_manager.is_admin(player_id_str)
 
             # Build status report
             status_lines = []

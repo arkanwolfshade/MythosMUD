@@ -82,7 +82,7 @@ async def handle_admin_command(
     return command_error(f"Unknown admin subcommand '{subcommand}'.")
 
 
-def _compute_admin_status(
+async def _compute_admin_status(
     player_record: object,
     # Reason: SERIALIZATION_BOUNDARY - user_manager is resolved dynamically off app.state,
     # matching this whole module's request/app/service Any convention.
@@ -105,7 +105,7 @@ def _compute_admin_status(
             # (resolved dynamically off app.state); cast() only narrows the return value,
             # not the attribute lookup that produces it.
             # Appropriate because: same module-wide app.state-service convention as above.
-            is_admin_runtime = cast(bool, user_manager.is_admin(player_identifier))  # pyright: ignore[reportAny]
+            is_admin_runtime = cast(bool, await user_manager.is_admin(player_identifier))  # pyright: ignore[reportAny]
         except (ValueError, TypeError, AttributeError, OSError) as exc:
             logger.error(
                 "Admin status cache lookup failed",
@@ -235,7 +235,7 @@ async def _handle_admin_status_command(
         return resolved
     player_record, user_manager = resolved
 
-    is_admin_database, is_admin_runtime, is_admin_effective = _compute_admin_status(
+    is_admin_database, is_admin_runtime, is_admin_effective = await _compute_admin_status(
         player_record, user_manager, player_name
     )
     result_text = _build_admin_status_message(player_record, is_admin_database, is_admin_runtime, is_admin_effective)

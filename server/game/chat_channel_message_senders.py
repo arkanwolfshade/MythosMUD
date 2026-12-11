@@ -44,8 +44,9 @@ class ChatPlayerService(Protocol):  # pylint: disable=too-few-public-methods  # 
 class ChatUserManager(Protocol):
     """Mute and admin checks used by channel senders."""
 
-    def is_admin(self, player_id: str) -> bool:
+    async def is_admin(self, player_id: str) -> bool:
         """Return True if the player has admin chat privileges."""
+        ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
 
     def is_channel_muted(self, player_id: str, channel: str) -> bool:
         """Return True if the player is muted on this channel."""
@@ -169,7 +170,7 @@ async def _authorize_system_sender(
     if not player:
         logger.warning("Player not found for system message")
         return None, {"success": False, "error": "Player not found"}
-    if not ctx["user_manager"].is_admin(player_id):
+    if not await ctx["user_manager"].is_admin(player_id):
         logger.debug("=== CHAT SERVICE DEBUG: Player not admin ===")
         return None, {"success": False, "error": "You must be an admin to send system messages"}
     if not ctx["rate_limiter"].check_rate_limit(player_id, "system", player.name):

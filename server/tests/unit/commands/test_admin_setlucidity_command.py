@@ -12,6 +12,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from server.commands import admin_setlucidity_command as cmd
 from server.exceptions import DatabaseError
 from server.services.lucidity_service import LucidityUpdateResult
+from server.services.user_manager import UserManager
 
 
 def test_extract_command_args_from_fields() -> None:
@@ -120,7 +121,7 @@ async def test_check_admin_permissions_current_player_missing() -> None:
 async def test_check_admin_permissions_denied() -> None:
     app = MagicMock()
     app.state.user_manager = MagicMock()
-    app.state.user_manager.is_admin.return_value = False
+    app.state.user_manager.is_admin = AsyncMock(return_value=False)
     current = MagicMock(id=str(uuid.uuid4()))
     player_service = MagicMock()
     player_service.resolve_player_name = AsyncMock(return_value=current)
@@ -133,7 +134,7 @@ async def test_check_admin_permissions_denied() -> None:
 async def test_check_admin_permissions_ok() -> None:
     app = MagicMock()
     app.state.user_manager = MagicMock()
-    app.state.user_manager.is_admin.return_value = True
+    app.state.user_manager.is_admin = AsyncMock(return_value=True)
     current = MagicMock(id=str(uuid.uuid4()))
     player_service = MagicMock()
     player_service.resolve_player_name = AsyncMock(return_value=current)
@@ -290,7 +291,7 @@ async def test_handle_admin_setlucidity_success() -> None:
     request.app.state.container.player_service = player_service
     request.app.state.container.catatonia_registry = MagicMock()
     request.app.state.user_manager = MagicMock()
-    request.app.state.user_manager.is_admin.return_value = True
+    request.app.state.user_manager.is_admin = AsyncMock(return_value=True)
     admin_player = MagicMock(id=str(uuid.uuid4()))
     target_uuid = uuid.uuid4()
     target_player = MagicMock(id=str(target_uuid))
@@ -315,7 +316,7 @@ async def test_handle_admin_setlucidity_permission_denied() -> None:
     request.app.state.container = MagicMock()
     request.app.state.container.player_service = player_service
     request.app.state.user_manager = MagicMock()
-    request.app.state.user_manager.is_admin.return_value = False
+    request.app.state.user_manager.is_admin = AsyncMock(return_value=False)
     admin_player = MagicMock(id=str(uuid.uuid4()))
     player_service.resolve_player_name = AsyncMock(return_value=admin_player)
     result = await cmd._handle_admin_set_lucidity_command(
@@ -379,7 +380,7 @@ async def test_setup_command_execution_target_not_found() -> None:
     player_service.resolve_player_name = AsyncMock(side_effect=[MagicMock(id=str(uuid.uuid4())), None])
     app = MagicMock()
     app.state.user_manager = MagicMock()
-    app.state.user_manager.is_admin.return_value = True
+    app.state.user_manager.is_admin = AsyncMock(return_value=True)
     user_id, target_id, err = await cmd._setup_command_execution(app, "Admin", "Missing", player_service)
     assert user_id is not None
     assert target_id is None
@@ -437,10 +438,23 @@ async def test_handle_admin_setlucidity_target_not_found() -> None:
     request.app.state.container = MagicMock()
     request.app.state.container.player_service = player_service
     request.app.state.user_manager = MagicMock()
-    request.app.state.user_manager.is_admin.return_value = True
+    request.app.state.user_manager.is_admin = AsyncMock(return_value=True)
     admin_player = MagicMock(id=str(uuid.uuid4()))
     player_service.resolve_player_name = AsyncMock(side_effect=[admin_player, None])
     result = await cmd._handle_admin_set_lucidity_command(
         {"target_player": "Ghost", "lcd_value": 50}, {}, request, None, "Admin"
     )
     assert "not found" in result["result"]
+
+
+@pytest.mark.asyncio
+async def test_check_admin_permissions_denies_a_stranger_to_the_real_user_manager() -> None:
+    """The real `UserManager.is_admin` is a coroutine function; an unawaited call is truthy and admitted everyone."""
+    app = SimpleNamespace(state=SimpleNamespace(user_manager=UserManager()))
+    current = MagicMock(id=str(uuid.uuid4()))
+    player_service = MagicMock()
+    player_service.resolve_player_name = AsyncMock(return_value=current)
+    player, err = await cmd.check_admin_permissions(app, "Stranger", player_service)
+    assert player is None
+    assert err is not None
+    assert "permission" in err["result"]

@@ -27,6 +27,7 @@ from server.commands.communication_commands_flows import (
     flow_whisper_command,
 )
 from server.constants.message_category import MessageCategory
+from server.services.user_manager import UserManager
 
 
 def test_str_error_from_chat_result_string() -> None:
@@ -419,7 +420,7 @@ async def test_flow_system_command_blocks_non_admin_user() -> None:
     send_system_message: AsyncMock = AsyncMock()
     chat_service.send_system_message = send_system_message
     user_manager = MagicMock()
-    user_manager.is_admin = MagicMock(return_value=False)
+    user_manager.is_admin = AsyncMock(return_value=False)
 
     container = SimpleNamespace(player_service=player_service, chat_service=chat_service, user_manager=user_manager)
     request = SimpleNamespace(app=SimpleNamespace(state=SimpleNamespace(container=container)))
@@ -470,7 +471,7 @@ async def test_flow_system_command_echo_is_tagged_chat_admin() -> None:
     chat_service = MagicMock()
     chat_service.send_system_message = AsyncMock(return_value={"success": True, "message": {"id": "m1"}})
     user_manager = MagicMock()
-    user_manager.is_admin = MagicMock(return_value=True)
+    user_manager.is_admin = AsyncMock(return_value=True)
 
     out = await flow_system_command(
         {"message": "maintenance"}, _container_request(player_obj, chat_service, user_manager), "alice"
@@ -489,3 +490,19 @@ async def test_flow_say_command_failure_is_not_tagged_as_chat() -> None:
     out = await flow_say_command({"message": "hi"}, _container_request(player_obj, chat_service), "alice")
 
     assert out == {"result": "Error sending message: muted"}
+
+
+@pytest.mark.asyncio
+async def test_flow_system_command_denies_a_stranger_to_the_real_user_manager() -> None:
+    """The real `UserManager.is_admin` is a coroutine function. Called without `await` it is truthy, which let everyone in."""
+    player_obj = SimpleNamespace(player_id=uuid.uuid4())
+    chat_service = MagicMock()
+    send_system_message: AsyncMock = AsyncMock()
+    chat_service.send_system_message = send_system_message
+
+    out = await flow_system_command(
+        {"message": "forbidden system"}, _container_request(player_obj, chat_service, UserManager()), "alice"
+    )
+
+    assert out == {"result": "You must be an admin to send system messages.", "category": MessageCategory.SYSTEM_ERROR}
+    send_system_message.assert_not_awaited()
