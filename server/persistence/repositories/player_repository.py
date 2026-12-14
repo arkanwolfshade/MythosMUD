@@ -18,6 +18,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from server.database import get_session_maker
 from server.exceptions import DatabaseError
 from server.models.player import Player
+from server.models.player_data import PlayerData
 from server.persistence.repositories.player_repository_candidates import fetch_players_not_clearly_alive
 from server.persistence.repositories.player_repository_mappers import row_to_player
 from server.persistence.repositories.player_repository_room import (
@@ -275,7 +276,7 @@ class PlayerRepository:
         return players[0] if players else None
 
     @retry_with_backoff(max_attempts=3, initial_delay=1.0, max_delay=10.0)
-    async def save_player(self, player: Player) -> None:
+    async def save_player(self, player: PlayerData) -> None:
         """
         Save or update a player.
 

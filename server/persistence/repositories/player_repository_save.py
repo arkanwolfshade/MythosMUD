@@ -10,7 +10,7 @@ from typing import Any, cast
 
 from sqlalchemy import text
 
-from server.models.player import Player, PlayerInventory
+from server.models.player_data import PlayerData
 from server.schemas.shared import InventorySchemaValidationError, validate_inventory_payload
 
 UPSERT_PLAYER_SQL = text(
@@ -49,7 +49,7 @@ def _parse_equipped_raw(raw: Any) -> dict[str, Any]:
 
 class PlayerSavePreparer:
     """
-    Prepares Player objects for upsert_player procedure calls.
+    Prepares players (ORM rows or snapshots) for upsert_player procedure calls.
 
     Handles normalization, inventory validation, and params building. upsert_player writes the inventory params only
     for a new player; an existing player's inventory is the player registry's (ADR-029 step 4c-iii).
@@ -58,25 +58,12 @@ class PlayerSavePreparer:
     def __init__(self, logger: Any) -> None:
         self._logger = logger
 
-    def _normalize_is_admin(self, player: Player) -> None:
+    def _normalize_is_admin(self, player: PlayerData) -> None:
         """Ensure is_admin is an integer (PostgreSQL requires integer, not boolean)."""
         if isinstance(getattr(player, "is_admin", None), bool):
             player.is_admin = 1 if player.is_admin else 0
 
-    def _ensure_inventory_record(self, player: Player, inventory_json: str, equipped_json: str) -> None:
-        """Ensure player has inventory_record and update with current payload."""
-        record = getattr(player, "inventory_record", None)
-        if record is None:
-            player.inventory_record = PlayerInventory(
-                player_id=str(player.player_id),
-                inventory_json=inventory_json,
-                equipped_json=equipped_json,
-            )
-        else:
-            record.inventory_json = inventory_json
-            record.equipped_json = equipped_json
-
-    def _normalize_timestamps(self, player: Player) -> tuple[datetime, datetime, datetime | None]:
+    def _normalize_timestamps(self, player: PlayerData) -> tuple[datetime, datetime, datetime | None]:
         """Normalize last_active, created_at, deleted_at to UTC for procedure call."""
         last_active = getattr(player, "last_active", None)
         last_active = last_active.astimezone(UTC) if last_active and last_active.tzinfo else datetime.now(UTC)
@@ -86,7 +73,7 @@ class PlayerSavePreparer:
         deleted_at = deleted_at.astimezone(UTC) if deleted_at and deleted_at.tzinfo else None
         return last_active, created_at, deleted_at
 
-    def _upsert_string_defaults(self, player: Player) -> dict[str, Any]:
+    def _upsert_string_defaults(self, player: PlayerData) -> dict[str, str]:
         """Extract string fields with defaults for upsert_player."""
         default_room = "earth_arkhamcity_sanitarium_room_foyer_001"
         return {
@@ -95,7 +82,7 @@ class PlayerSavePreparer:
             "respawn_room_id": player.respawn_room_id or default_room,
         }
 
-    def _upsert_numeric_defaults(self, player: Player) -> dict[str, Any]:
+    def _upsert_numeric_defaults(self, player: PlayerData) -> dict[str, int | bool | None]:
         """Extract numeric/bool fields with defaults for upsert_player."""
         # Coerce is_deleted to bool so we never send None (players.is_deleted is NOT NULL)
         is_deleted = False if (getattr(player, "is_deleted", None) is None) else bool(player.is_deleted)
@@ -107,7 +94,7 @@ class PlayerSavePreparer:
             "is_deleted": is_deleted,
         }
 
-    def _prepare_inventory_payload(self, player: Player) -> tuple[str, str]:
+    def _prepare_inventory_payload(self, player: PlayerData) -> tuple[str, str]:
         """Validate and serialize inventory payload. Returns (inventory_json, equipped_json)."""
         inventory = _parse_inventory_raw(player.get_inventory())
         equipped = _parse_equipped_raw(player.get_equipped_items())
@@ -136,11 +123,10 @@ class PlayerSavePreparer:
         player.set_equipped_items(equipped)
         return inventory_json, equipped_json
 
-    def prepare(self, player: Player) -> dict[str, Any]:
+    def prepare(self, player: PlayerData) -> dict[str, object]:
         """Prepare player for upsert: normalize, validate inventory, build params."""
         self._normalize_is_admin(player)
         inventory_json, equipped_json = self._prepare_inventory_payload(player)
-        self._ensure_inventory_record(player, inventory_json, equipped_json)
         last_active, created_at, deleted_at = self._normalize_timestamps(player)
 
         strings = self._upsert_string_defaults(player)

@@ -11,8 +11,8 @@ from typing import TYPE_CHECKING, Any, cast
 from ..constants.instance_rooms import PENDING_INSTANCE_ID
 from ..exceptions import ValidationError
 from ..models import Stats
-from ..models.player import Player
 from ..models.player_mp import max_mp_of, mp_of
+from ..models.player_snapshot import PlayerSnapshot
 from ..schemas.players import PlayerRead
 from ..structured_logging.enhanced_logging_config import get_logger
 from ..utils.enhanced_error_logging import log_and_raise_enhanced
@@ -90,9 +90,9 @@ class PlayerCreationService:
         current_time = datetime.datetime.now(UTC).replace(tzinfo=None)
         player_id = uuid.uuid4()
 
-        player = Player(
-            player_id=player_id,
-            user_id=user_id,
+        player = PlayerSnapshot(
+            player_id=str(player_id),
+            user_id=str(user_id),
             name=name,
             current_room_id=starting_room_id,
             profession_id=profession_id,
@@ -159,17 +159,17 @@ class PlayerCreationService:
         starting_room_id: str,
         user_id: uuid.UUID,
         start_in_tutorial: bool,
-    ) -> Player:
-        """Construct a new Player row (stats, tutorial placement, JSONB defaults) ready to save."""
+    ) -> PlayerSnapshot:
+        """Build the new player (stats, tutorial placement) ready to save."""
         # Use naive UTC datetime for PostgreSQL TIMESTAMP WITHOUT TIME ZONE compatibility
         from datetime import UTC
 
         current_time = datetime.datetime.now(UTC).replace(tzinfo=None)
         player_id = uuid.uuid4()
 
-        player = Player(
-            player_id=player_id,
-            user_id=user_id,
+        player = PlayerSnapshot(
+            player_id=str(player_id),
+            user_id=str(user_id),
             name=name,
             current_room_id=starting_room_id,
             profession_id=profession_id,
@@ -195,10 +195,6 @@ class PlayerCreationService:
         if not mp_of(created_stats):
             created_stats["magic_points"] = max_mp_of(created_stats)
             player.set_stats(created_stats)
-
-        # Ensure JSONB fields are initialized (PostgreSQL NOT NULL constraints)
-        if not getattr(player, "inventory", None):
-            player.set_inventory([])
 
         return player
 

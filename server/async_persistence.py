@@ -231,7 +231,7 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade, AsyncPersistenceContaine
         """
         return await fetch_user_by_username_case_insensitive(username)
 
-    async def save_player(self, player: Player) -> None:
+    async def save_player(self, player: PlayerData) -> None:
         """Save a player. Delegates to PlayerRepository."""
         return await self._player_repo.save_player(player)
 
