@@ -1,7 +1,7 @@
 """
 Determination points (DP) rules, as pure functions of a player's stats (ADR-029 step 6a).
 
-Each rule returns a DpChange: the stats keys to set and what crossed a threshold. The ORM Player and the player
+Each rule returns a DpChange: the stats keys to set and what crossed a threshold. ``PlayerSnapshot`` and the player
 registry's PlayerHealthService both apply them, so damage, healing, decay and combat sync follow one set of rules
 whichever side holds the player. ``DpAdjusting`` is the service as the persistence layer sees it (it is injected at
 startup, like the corruption service, and cannot be imported there without a cycle).

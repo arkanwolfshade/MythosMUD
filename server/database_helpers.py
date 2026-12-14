@@ -145,6 +145,10 @@ async def init_db() -> None:
         # Configure all mappers before setting up relationships
         from sqlalchemy.orm import configure_mappers
 
+        from server.models import (
+            player,  # noqa: F401  # pylint: disable=unused-import  # Reason: Import required for SQLAlchemy model registration side effects, not directly used
+        )
+
         # CRITICAL: Import ALL models that use metadata before configure_mappers()
         # This allows SQLAlchemy to resolve string references in relationships
         # Do NOT import NPC models here - they use npc_metadata, not metadata
@@ -158,12 +162,11 @@ async def init_db() -> None:
             LucidityExposureState,
             PlayerLucidity,
         )
-        from server.models.player import (
-            Player,  # noqa: F401  # pylint: disable=unused-import  # Reason: Import required for SQLAlchemy model registration side effects, not directly used
-        )
         from server.models.user import (
             User,  # noqa: F401  # pylint: disable=unused-import  # Reason: Import required for SQLAlchemy model registration side effects, not directly used
         )
+
+        _ = (Invite, player, User)  # imported above to register their mappers
 
         logger.debug("Configuring SQLAlchemy mappers")
         # ARCHITECTURE FIX Phase 3.1: Relationships now defined directly in models

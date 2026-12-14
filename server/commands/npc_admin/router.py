@@ -8,12 +8,12 @@ from ...structured_logging.enhanced_logging_config import get_logger
 from ..command_results import command_error
 
 if TYPE_CHECKING:
-    from ...models.player_data import PlayerData
+    from ...models.player_snapshot import PlayerSnapshot
 
 logger = get_logger(__name__)
 
 
-def validate_npc_admin_permission(player: "PlayerData | None", player_name: str) -> bool:
+def validate_npc_admin_permission(player: "PlayerSnapshot | None", player_name: str) -> bool:
     """
     Validate that a player has NPC admin permissions.
 

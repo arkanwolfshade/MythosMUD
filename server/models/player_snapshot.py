@@ -1,9 +1,7 @@
-"""A detached, plain-Python player record, and the state logic it shares with the ORM ``Player`` (ADR-029 step 9e).
+"""The player record runtime code reads and mirrors registry changes onto (ADR-029 step 9e).
 
-The persistence layer's player reads come from the registry as copies (step 9d-1c). A copy needs no SQLAlchemy: no
-session, no lazy relationships, no change tracking. ``PlayerSnapshot`` is that copy with the same accessors as the ORM
-``Player``, so the code that reads or mirrors onto one does not care which it has (``PlayerData`` is what both are).
-The accessors' logic lives here as functions, and the ORM ``Player`` calls them too, so there is one implementation.
+A copy needs no SQLAlchemy: no session, no lazy relationships, no change tracking. The ORM ``Player`` is only the table
+mapping.
 
 Nothing here saves anything: a player's rows are written only through the registry.
 """
@@ -91,29 +89,6 @@ def dump_inventory(inventory: Sequence[Mapping[str, object]]) -> str:
     return json.dumps(list(inventory), default=default)
 
 
-def read_equipped(cached: object | None, stored_json: object | None) -> tuple[dict[str, object], bool]:
-    """The equipped mapping, and whether the caller should keep it as its cached copy.
-
-    ``cached`` is a copy already held (a dict, or JSON text); without one, ``stored_json`` (the inventory record's
-    ``equipped_json``) is parsed, and nothing readable gives an empty mapping that is not worth caching.
-    """
-    if cached is None:
-        if isinstance(stored_json, str):
-            try:
-                parsed = cast(object, json.loads(stored_json))
-            except json.JSONDecodeError, TypeError, AttributeError:
-                return {}, False
-            if isinstance(parsed, dict):
-                return cast(dict[str, object], parsed), True
-        return {}, False
-    if isinstance(cached, str):
-        try:
-            return cast(dict[str, object], json.loads(cached)), True
-        except json.JSONDecodeError, TypeError, AttributeError:
-            return {}, True
-    return cast(dict[str, object], cached), False
-
-
 def health_state(stats: Mapping[str, object]) -> str:
     """``alive`` (DP > 0), ``mortally_wounded`` (0 >= DP > -10) or ``dead`` (DP <= -10)."""
     current_dp = stats_int(stats, "current_dp", 0)
@@ -142,8 +117,8 @@ def health_percentage(stats: Mapping[str, object]) -> float:
 
 
 @dataclass(kw_only=True, eq=False, repr=False)  # eq=False: like an ORM row, a player is its own identity
-class PlayerSnapshot:  # pylint: disable=too-many-instance-attributes,too-many-public-methods  # Reason: mirrors the players row and the ORM Player's accessors one for one
-    """A detached copy of a player: the row's columns, the carried and equipped items, and the ORM Player's accessors.
+class PlayerSnapshot:  # pylint: disable=too-many-instance-attributes,too-many-public-methods  # Reason: mirrors the players row, one accessor per question callers ask of it
+    """A detached copy of a player: the row's columns, the carried and equipped items, and their accessors.
 
     Mutators change this copy only (callers mirror a registry change onto the copy they hold); nothing is saved.
     """
@@ -164,8 +139,7 @@ class PlayerSnapshot:  # pylint: disable=too-many-instance-attributes,too-many-p
     created_at: datetime | None = None
     last_active: datetime | None = None
     stats: dict[str, object] = field(default_factory=lambda: dict(_FALLBACK_STATS))  # the column default
-    equipped_json: str | None = None  # the stored equipped items, until set_equipped_items replaces them
-    _equipped_items: dict[str, object] | None = field(default=None, init=False)
+    _equipped_items: dict[str, object] = field(default_factory=dict, init=False)
 
     @override
     def __repr__(self) -> str:
@@ -191,11 +165,8 @@ class PlayerSnapshot:  # pylint: disable=too-many-instance-attributes,too-many-p
         self.inventory = dump_inventory(inventory)
 
     def get_equipped_items(self) -> dict[str, object]:
-        """The equipped mapping."""
-        equipped, keep = read_equipped(self._equipped_items, self.equipped_json)
-        if keep:
-            self._equipped_items = equipped
-        return equipped
+        """The equipped mapping (the stored one: changing it changes this copy)."""
+        return self._equipped_items
 
     def set_equipped_items(self, equipped: Mapping[str, Mapping[str, object]]) -> None:
         """Replace this copy's equipped mapping."""

@@ -9,7 +9,7 @@ import uuid
 from typing import Any, Protocol, cast
 
 from ..exceptions import DatabaseError
-from ..models.player_data import PlayerData
+from ..models.player_snapshot import PlayerSnapshot
 from ..structured_logging.enhanced_logging_config import get_logger
 from .disconnect_grace_period import cancel_grace_period
 from .envelope import build_event
@@ -109,7 +109,7 @@ class _RoomBroadcaster(Protocol):  # pylint: disable=too-few-public-methods  # R
 
 
 async def _broadcast_player_entered_game(
-    player_id: uuid.UUID, player: PlayerData, room_id: str, manager: _RoomBroadcaster
+    player_id: uuid.UUID, player: PlayerSnapshot, room_id: str, manager: _RoomBroadcaster
 ) -> None:
     """
     Broadcast a structured entry event to other occupants (excluding the newcomer).
@@ -191,7 +191,7 @@ async def _send_room_occupants_update_after_connection(player_id: uuid.UUID, roo
 
 async def handle_new_connection_setup(
     player_id: uuid.UUID,
-    player: PlayerData,
+    player: PlayerSnapshot,
     room_id: str | None,
     manager: Any,  # ConnectionManager - avoiding circular import
 ) -> None:

@@ -20,6 +20,7 @@ from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from server.models.player import Player
+from server.models.player_snapshot import health_state
 from server.models.user import User
 from server.persistence.repositories.player_repository import PlayerRepository
 from server.services.player_death_service import PlayerDeathService
@@ -110,13 +111,11 @@ async def test_dp_queries_match_python_predicates_on_real_jsonb(
     service = PlayerDeathService(async_persistence=PlayerRepository(room_cache={}))
     async with session_factory() as session:
         dead = {
-            names_by_id[str(p.player_id)]
-            for p in await service.get_dead_players(session)
-            if str(p.player_id) in names_by_id
+            names_by_id[str(p.player_id)] for p in await service.get_dead_players() if str(p.player_id) in names_by_id
         }
         wounded = {
             names_by_id[str(p.player_id)]
-            for p in await service.get_mortally_wounded_players(session)
+            for p in await service.get_mortally_wounded_players()
             if str(p.player_id) in names_by_id
         }
 
@@ -124,8 +123,10 @@ async def test_dp_queries_match_python_predicates_on_real_jsonb(
         everyone = [
             p for p in (await session.execute(select(Player))).scalars().all() if str(p.player_id) in names_by_id
         ]
-        python_dead = {names_by_id[str(p.player_id)] for p in everyone if p.is_dead()}
-        python_wounded = {names_by_id[str(p.player_id)] for p in everyone if p.is_mortally_wounded()}
+        python_dead = {names_by_id[str(p.player_id)] for p in everyone if health_state(p.stats) == "dead"}
+        python_wounded = {
+            names_by_id[str(p.player_id)] for p in everyone if health_state(p.stats) == "mortally_wounded"
+        }
 
     async with session_factory() as session:
         prefiltered_ids = {
@@ -136,7 +137,7 @@ async def test_dp_queries_match_python_predicates_on_real_jsonb(
         # The repository maps the function's rows onto Player entities by column name. Reading every mapped
         # column off the entities it returns turns a column missing from its SELECT list (or from the
         # function) into a loud failure here, instead of a surprise on first access in the tick.
-        returned = [*await service.get_dead_players(session), *await service.get_mortally_wounded_players(session)]
+        returned = [*await service.get_dead_players(), *await service.get_mortally_wounded_players()]
         for player in returned:
             for column_name in Player.__table__.columns.keys():
                 assert hasattr(player, column_name)

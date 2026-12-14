@@ -23,7 +23,6 @@ from server.container.async_persistence_access import get_container_async_persis
 from server.container.bundles.combat import make_stat_adjuster
 from server.game.effect_store import PlayerEffects
 from server.game.player_registry.player_effects import ADD_EFFECT_SQL, DELETE_EFFECTS_BY_TYPE_SQL
-from server.models.player import Player
 from server.models.player_snapshot import PlayerSnapshot
 from server.services.corruption_service import CorruptionService
 from server.services.corruption_tier_cache import corruption_tier_cache
@@ -33,7 +32,7 @@ from server.tests.fixtures.shared.player_registry import lucidity_registry
 
 def test_validate_and_fix_player_room_delegates(async_persistence_layer: AsyncPersistenceLayer):
     """Test validate_and_fix_player_room delegates to PlayerRepository."""
-    mock_player = MagicMock(spec=Player)
+    mock_player = MagicMock(spec=PlayerSnapshot)
     async_persistence_layer._player_repo.validate_and_fix_player_room = MagicMock(return_value=True)
 
     result: bool = async_persistence_layer.validate_and_fix_player_room(mock_player)
@@ -45,7 +44,7 @@ def test_validate_and_fix_player_room_delegates(async_persistence_layer: AsyncPe
 @pytest.mark.asyncio
 async def test_apply_lucidity_loss_and_gain_use_the_wired_adjuster(async_persistence_layer: AsyncPersistenceLayer):
     """Lucidity lives in player_lucidity: loss and gain are adjustments through the injected LucidityService path."""
-    mock_player = MagicMock(spec=Player)
+    mock_player = MagicMock(spec=PlayerSnapshot)
     player_id = uuid.uuid4()
     mock_player.player_id = player_id
     adjuster = AsyncMock()
@@ -63,7 +62,7 @@ async def test_apply_lucidity_loss_and_gain_use_the_wired_adjuster(async_persist
 
 @pytest.mark.asyncio
 async def test_lucidity_change_without_a_wired_adjuster_fails_loudly(async_persistence_layer: AsyncPersistenceLayer):
-    mock_player = MagicMock(spec=Player)
+    mock_player = MagicMock(spec=PlayerSnapshot)
     mock_player.player_id = uuid.uuid4()
     async_persistence_layer.set_lucidity_adjuster(None)
 
@@ -486,7 +485,7 @@ async def test_get_player_by_user_id_delegates(async_persistence_layer: AsyncPer
     """Test get_player_by_user_id delegates to PlayerRepository."""
     async_persistence_layer._ensure_room_cache_loaded = AsyncMock()
     user_id = str(uuid.uuid4())
-    mock_player = MagicMock(spec=Player)
+    mock_player = MagicMock(spec=PlayerSnapshot)
     async_persistence_layer._player_repo.get_player_by_user_id = AsyncMock(return_value=mock_player)
 
     result = await async_persistence_layer.get_player_by_user_id(user_id)

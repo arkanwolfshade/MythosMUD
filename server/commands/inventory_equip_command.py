@@ -10,7 +10,7 @@ from typing import cast
 from structlog.stdlib import BoundLogger
 
 from ..alias_storage import AliasStorage
-from ..models.player_data import PlayerData
+from ..models.player_snapshot import PlayerSnapshot
 from ..services.equipment_service import EquipmentCapacityError, EquipmentService, SlotValidationError
 from ..services.inventory_service import InventoryCapacityError, InventoryService, InventoryStack
 from ..services.inventory_websocket_events import emit_inventory_updated
@@ -42,7 +42,7 @@ class EquipCommandRuntime:
 
     persistence: object
     connection_manager: object
-    player: PlayerData
+    player: PlayerSnapshot
     room_id: str
     inventory_service: InventoryService
     equipment_service: EquipmentService
@@ -66,7 +66,7 @@ class EquipCommandWork:
 
     persistence: object
     connection_manager: object
-    player: PlayerData
+    player: PlayerSnapshot
     inventory: list[dict[str, object]]
     resolved_index_zero: int
     selected_stack: dict[str, object] | None
@@ -188,7 +188,7 @@ async def _equip_run_mutation(
 async def _equip_success_payload(
     request: object,
     connection_manager: object,
-    player: PlayerData,
+    player: PlayerSnapshot,
     room_id: str,
     target_slot: str | None,
     selected_stack: dict[str, object],

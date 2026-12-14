@@ -53,8 +53,8 @@ def test_coerce_int_unknown_type() -> None:
 
 def test_stats_int_delegates_to_coerce_int() -> None:
     """JSONB stats use the same coercion as inventory command payloads."""
-    from server.models.player import _stats_int
+    from server.models.player_snapshot import stats_int
 
-    assert _stats_int({"x": float("nan")}, "x", default=11) == 11
-    assert _stats_int({"x": 3.9}, "x", default=0) == 3
-    assert _stats_int({}, "missing", default=5) == 5
+    assert stats_int({"x": float("nan")}, "x", default=11) == 11
+    assert stats_int({"x": 3.9}, "x", default=0) == 3
+    assert stats_int({}, "missing", default=5) == 5

@@ -53,17 +53,6 @@ def player_death_service_no_dependencies():
 
 
 @pytest.fixture
-def mock_session():
-    """Create a mock async session."""
-    session = AsyncMock()
-    session.execute = AsyncMock()
-    session.get = AsyncMock()
-    session.commit = AsyncMock()
-    session.rollback = AsyncMock()
-    return session
-
-
-@pytest.fixture
 def sample_player_id():
     """Create a sample player ID."""
     return uuid.uuid4()
@@ -103,77 +92,77 @@ def _candidates(*players: MagicMock, error: Exception | None = None) -> MagicMoc
 
 
 @pytest.mark.asyncio
-async def test_get_mortally_wounded_players_empty(mock_session: AsyncMock):
+async def test_get_mortally_wounded_players_empty():
     """Test get_mortally_wounded_players() returns empty list when no mortally wounded players."""
-    result = await PlayerDeathService(async_persistence=_candidates()).get_mortally_wounded_players(mock_session)
+    result = await PlayerDeathService(async_persistence=_candidates()).get_mortally_wounded_players()
     assert result == []
 
 
 @pytest.mark.asyncio
-async def test_get_mortally_wounded_players_finds_mortally_wounded(mock_session: AsyncMock):
+async def test_get_mortally_wounded_players_finds_mortally_wounded():
     """Test get_mortally_wounded_players() finds mortally wounded players."""
     player = _player(uuid.uuid4(), mortally_wounded=True)
-    result = await PlayerDeathService(async_persistence=_candidates(player)).get_mortally_wounded_players(mock_session)
+    result = await PlayerDeathService(async_persistence=_candidates(player)).get_mortally_wounded_players()
     assert result == [player]
 
 
 @pytest.mark.asyncio
-async def test_get_mortally_wounded_players_excludes_healthy(mock_session: AsyncMock):
+async def test_get_mortally_wounded_players_excludes_healthy():
     """Test get_mortally_wounded_players() excludes healthy players."""
     service = PlayerDeathService(async_persistence=_candidates(_player(uuid.uuid4())))
-    assert await service.get_mortally_wounded_players(mock_session) == []
+    assert await service.get_mortally_wounded_players() == []
 
 
 @pytest.mark.asyncio
-async def test_get_mortally_wounded_players_excludes_dead(mock_session: AsyncMock):
+async def test_get_mortally_wounded_players_excludes_dead():
     """Test get_mortally_wounded_players() excludes dead players (dead is not mortally wounded)."""
     service = PlayerDeathService(async_persistence=_candidates(_player(uuid.uuid4(), dead=True)))
-    assert await service.get_mortally_wounded_players(mock_session) == []
+    assert await service.get_mortally_wounded_players() == []
 
 
 @pytest.mark.asyncio
-async def test_get_mortally_wounded_players_handles_error(mock_session: AsyncMock):
+async def test_get_mortally_wounded_players_handles_error():
     """Test get_mortally_wounded_players() handles errors gracefully."""
     service = PlayerDeathService(async_persistence=_candidates(error=Exception("Database error")))
-    assert await service.get_mortally_wounded_players(mock_session) == []
+    assert await service.get_mortally_wounded_players() == []
 
 
 @pytest.mark.asyncio
-async def test_get_dead_players_empty(mock_session: AsyncMock):
+async def test_get_dead_players_empty():
     """Test get_dead_players() returns empty list when no dead players."""
-    assert await PlayerDeathService(async_persistence=_candidates()).get_dead_players(mock_session) == []
+    assert await PlayerDeathService(async_persistence=_candidates()).get_dead_players() == []
 
 
 @pytest.mark.asyncio
-async def test_get_dead_players_finds_dead(mock_session: AsyncMock):
+async def test_get_dead_players_finds_dead():
     """Test get_dead_players() finds dead players."""
     player = _player(uuid.uuid4(), dead=True)
-    result = await PlayerDeathService(async_persistence=_candidates(player)).get_dead_players(mock_session)
+    result = await PlayerDeathService(async_persistence=_candidates(player)).get_dead_players()
     assert result == [player]
 
 
 @pytest.mark.asyncio
-async def test_get_dead_players_excludes_alive(mock_session: AsyncMock):
+async def test_get_dead_players_excludes_alive():
     """Test get_dead_players() excludes alive players."""
     service = PlayerDeathService(async_persistence=_candidates(_player(uuid.uuid4())))
-    assert await service.get_dead_players(mock_session) == []
+    assert await service.get_dead_players() == []
 
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("error", [ValueError("bad row"), DatabaseError("Database error")])
-async def test_get_dead_players_handles_error(mock_session: AsyncMock, error: Exception):
+async def test_get_dead_players_handles_error(error: Exception):
     """Test get_dead_players() catches persistence failures (DatabaseError among them) and returns an empty list."""
     service = PlayerDeathService(async_persistence=_candidates(error=error))
-    assert await service.get_dead_players(mock_session) == []
+    assert await service.get_dead_players() == []
 
 
 @pytest.mark.asyncio
-async def test_the_dp_check_without_persistence_finds_nobody(mock_session: AsyncMock):
+async def test_the_dp_check_without_persistence_finds_nobody():
     """No persistence layer (a wiring gap) means no candidates, and a warning rather than a crash every tick."""
     service = PlayerDeathService()
     with patch("server.services.player_death_service.logger.warning") as warning:
-        assert await service.get_dead_players(mock_session) == []
-        assert await service.get_mortally_wounded_players(mock_session) == []
+        assert await service.get_dead_players() == []
+        assert await service.get_mortally_wounded_players() == []
     assert warning.call_count == 2
 
 
@@ -430,7 +419,7 @@ async def test_get_dead_players_debug_only_when_found(dead: bool) -> None:
     player = _player(player_id, dead=dead)
     debug = MagicMock()
     with patch("server.services.player_death_service.logger.debug", debug):
-        found = await PlayerDeathService(async_persistence=_candidates(player)).get_dead_players(AsyncMock())
+        found = await PlayerDeathService(async_persistence=_candidates(player)).get_dead_players()
     assert len(found) == int(dead)
     assert debug.call_count == int(dead)
     if dead:
@@ -445,9 +434,7 @@ async def test_get_mortally_wounded_players_debug_only_when_found(wounded: bool)
     player = _player(player_id, mortally_wounded=wounded)
     debug = MagicMock()
     with patch("server.services.player_death_service.logger.debug", debug):
-        found = await PlayerDeathService(async_persistence=_candidates(player)).get_mortally_wounded_players(
-            AsyncMock()
-        )
+        found = await PlayerDeathService(async_persistence=_candidates(player)).get_mortally_wounded_players()
     assert len(found) == int(wounded)
     assert debug.call_count == int(wounded)
     if wounded:

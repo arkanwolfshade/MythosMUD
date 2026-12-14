@@ -14,7 +14,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 
 
 @pytest.mark.asyncio
@@ -143,9 +143,9 @@ async def test_get_players_batch_with_players(async_persistence_layer):
 
     player_id1 = uuid.uuid4()
     player_id2 = uuid.uuid4()
-    mock_player1 = MagicMock(spec=Player)
+    mock_player1 = MagicMock(spec=PlayerSnapshot)
     mock_player1.player_id = str(player_id1)
-    mock_player2 = MagicMock(spec=Player)
+    mock_player2 = MagicMock(spec=PlayerSnapshot)
     mock_player2.player_id = str(player_id2)
 
     async_persistence_layer._player_repo.get_players_batch = AsyncMock(return_value=[mock_player1, mock_player2])

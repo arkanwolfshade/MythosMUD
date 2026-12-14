@@ -16,15 +16,14 @@ from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any, Protocol, cast
 
 from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy.ext.asyncio import AsyncSession
 
 from server.constants.spawn_defaults import LIMBO_ROOM_ID
 from server.events.event_types import PlayerDiedEvent, PlayerDPDecayEvent
 from server.exceptions import DatabaseError
 from server.game.player_registry import PlayerNotFoundError
 from server.models.game import PositionState
-from server.models.player_data import PlayerData
 from server.models.player_dp import DEAD_DP, DpChange, decayed, dp_of
+from server.models.player_snapshot import PlayerSnapshot
 from server.services.player_health_service import PlayerHealthService
 from server.structured_logging.enhanced_logging_config import get_logger, log_exception_once
 from server.utils.room_utils import format_room_location
@@ -50,7 +49,7 @@ DEATH_LOCATION_STAT = "death_location"
 class _DpCandidateReader(Protocol):  # pylint: disable=too-few-public-methods  # Reason: one-method read seam
     """The per-tick prefilter, as persistence answers it (AsyncPersistenceLayer)."""
 
-    async def get_players_not_clearly_alive(self) -> Sequence[PlayerData]:
+    async def get_players_not_clearly_alive(self) -> Sequence[PlayerSnapshot]:
         """Players whose stats.current_dp is NOT a JSON number > 0 (normally none): a superset of dead or dying."""
         ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
 
@@ -98,7 +97,7 @@ class PlayerDeathService:
             player_combat_service_available=bool(player_combat_service),
         )
 
-    async def _load_dp_check_candidates(self) -> Sequence[PlayerData]:
+    async def _load_dp_check_candidates(self) -> Sequence[PlayerSnapshot]:
         """The prefilter: Postgres drops the (normally all) healthy players, so the predicates only see odd rows.
 
         It is a deliberate superset of "dead or mortally wounded" (odd stored values come back too), so the Python
@@ -110,14 +109,11 @@ class PlayerDeathService:
             return []
         return await cast("_DpCandidateReader", self._async_persistence).get_players_not_clearly_alive()
 
-    async def get_mortally_wounded_players(self, _session: AsyncSession) -> list[PlayerData]:
+    async def get_mortally_wounded_players(self) -> list[PlayerSnapshot]:
         """
         Get all players currently in the mortally wounded state.
 
         A player is considered mortally wounded if their DP is between 0 and -9 (inclusive).
-
-        Args:
-            _session: Unused; the candidates are read through persistence (kept so callers do not change)
 
         Returns:
             List of Player objects that are mortally wounded
@@ -142,12 +138,9 @@ class PlayerDeathService:
 
         return mortally_wounded
 
-    async def get_dead_players(self, _session: AsyncSession) -> list[PlayerData]:
+    async def get_dead_players(self) -> list[PlayerSnapshot]:
         """
         Get all players who are dead (DP <= -10).
-
-        Args:
-            _session: Unused; the candidates are read through persistence (kept so callers do not change)
 
         Returns:
             List of Player objects that are dead

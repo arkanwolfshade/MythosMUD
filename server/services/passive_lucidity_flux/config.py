@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Any
 from .models import PassiveFluxContext
 
 if TYPE_CHECKING:
-    from ...models.player_data import PlayerData
+    from ...models.player_snapshot import PlayerSnapshot
 
 
 @dataclass
@@ -22,7 +22,7 @@ class FluxServiceConfig:
     # DEFAULT_ENVIRONMENT_CONFIG and lucidity_drain_rate overrides are LCD per minute, applied per run.
     process_interval_seconds: float = 60.0
     adaptive_window_minutes: int = 10
-    context_resolver: Callable[[PlayerData, datetime], PassiveFluxContext] | None = None
+    context_resolver: Callable[[PlayerSnapshot, datetime], PassiveFluxContext] | None = None
     now_provider: Callable[[], datetime] | None = None
     lucidity_rate_overrides: dict[str, float] | None = None
 

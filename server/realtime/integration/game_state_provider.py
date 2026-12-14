@@ -15,7 +15,7 @@ from collections.abc import Callable
 from typing import TYPE_CHECKING, Any, Protocol, cast
 
 from ...constants.npc_disposition import NpcOccupant
-from ...models.player_data import PlayerData
+from ...models.player_snapshot import PlayerSnapshot
 from ...services.exit_hallucination import get_hallucinated_exits
 from ...services.lucidity_tier_cache import lucidity_tier_cache
 from ...services.npc_instance_service import get_npc_instance_service
@@ -99,7 +99,7 @@ class GameStateProvider:
         self.send_personal_message = send_personal_message_callback
         self.get_app = get_app
 
-    async def get_player(self, player_id: uuid.UUID) -> PlayerData | None:
+    async def get_player(self, player_id: uuid.UUID) -> PlayerSnapshot | None:
         """
         Get a player from the persistence layer (async version).
 
@@ -111,9 +111,9 @@ class GameStateProvider:
         """
         async_persistence = self.get_async_persistence()
         player = await async_persistence.get_player_by_id(player_id)
-        return cast("PlayerData | None", player)
+        return cast("PlayerSnapshot | None", player)
 
-    async def get_players_batch(self, player_ids: list[uuid.UUID]) -> dict[uuid.UUID, PlayerData]:
+    async def get_players_batch(self, player_ids: list[uuid.UUID]) -> dict[uuid.UUID, PlayerSnapshot]:
         """
         Get multiple players from the persistence layer in a single batch operation.
 
@@ -142,7 +142,7 @@ class GameStateProvider:
                 requested_count=len(player_ids),
                 loaded_count=len(players),
             )
-            return cast("dict[uuid.UUID, PlayerData]", players)
+            return cast("dict[uuid.UUID, PlayerSnapshot]", players)
         except Exception as e:  # pylint: disable=broad-exception-caught  # noqa: B904  # Reason: Player batch loading errors unpredictable, must continue processing
             logger.debug("Error loading players in batch", player_count=len(player_ids), error=str(e))
             return {}
@@ -402,7 +402,9 @@ class GameStateProvider:
 
         return occupants, player_names_list, npc_list
 
-    def _get_fallback_player_data(self, player: PlayerData, player_id: uuid.UUID, room_id: str) -> dict[str, object]:
+    def _get_fallback_player_data(
+        self, player: PlayerSnapshot, player_id: uuid.UUID, room_id: str
+    ) -> dict[str, object]:
         """Get fallback player data when PlayerService is unavailable."""
         stats_data = {}
         if hasattr(player, "get_stats"):
@@ -438,7 +440,7 @@ class GameStateProvider:
         return None
 
     async def _build_client_player_data(
-        self, player_service: "_PlayerServiceLike", player: PlayerData, player_id: uuid.UUID
+        self, player_service: "_PlayerServiceLike", player: PlayerSnapshot, player_id: uuid.UUID
     ) -> dict[str, object]:
         """Convert a player to client-facing schema data via PlayerService (server-authoritative)."""
         # Server authority: fetch player from persistence for authoritative stats (current_dp, etc.)
@@ -471,7 +473,7 @@ class GameStateProvider:
         return player_data_for_client
 
     async def _get_player_data_for_client(
-        self, player: PlayerData, player_id: uuid.UUID, room_id: str
+        self, player: PlayerSnapshot, player_id: uuid.UUID, room_id: str
     ) -> dict[str, object]:
         """Get complete player data using PlayerService or fallback."""
         try:
@@ -563,7 +565,11 @@ class GameStateProvider:
         return player.lucidity.tier, player.lucidity.lcd
 
     async def send_initial_game_state(
-        self, player_id: uuid.UUID, player: PlayerData, room_id: str, online_players: dict[uuid.UUID, dict[str, object]]
+        self,
+        player_id: uuid.UUID,
+        player: PlayerSnapshot,
+        room_id: str,
+        online_players: dict[uuid.UUID, dict[str, object]],
     ) -> None:
         """
         Send initial game_state event to a newly connected player.

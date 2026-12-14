@@ -20,7 +20,7 @@ from anyio import Lock
 from fastapi import WebSocket
 
 from ..exceptions import DatabaseError
-from ..models.player_data import PlayerData
+from ..models.player_snapshot import PlayerSnapshot
 from ..structured_logging.enhanced_logging_config import get_logger
 from .connection_models import ConnectionMetadata
 from .connection_statistics import (
@@ -452,22 +452,22 @@ def stop_health_checks_impl(manager: ConnectionManager) -> None:
 # ============================================================================
 
 
-async def get_player_impl(manager: ConnectionManager, player_id: UUID) -> PlayerData | None:
+async def get_player_impl(manager: ConnectionManager, player_id: UUID) -> PlayerSnapshot | None:
     """Get a player from the persistence layer (async version)."""
     from .connection_delegates import delegate_game_state_provider
 
     return cast(
-        PlayerData | None,
+        PlayerSnapshot | None,
         await delegate_game_state_provider(manager.game_state_provider, "get_player", None, player_id),
     )
 
 
-async def get_players_batch_impl(manager: ConnectionManager, player_ids: list[UUID]) -> dict[UUID, PlayerData]:
+async def get_players_batch_impl(manager: ConnectionManager, player_ids: list[UUID]) -> dict[UUID, PlayerSnapshot]:
     """Get multiple players from the persistence layer in a single batch operation."""
     from .connection_delegates import delegate_game_state_provider
 
-    result: dict[UUID, PlayerData] = cast(
-        dict[UUID, PlayerData],
+    result: dict[UUID, PlayerSnapshot] = cast(
+        dict[UUID, PlayerSnapshot],
         await delegate_game_state_provider(manager.game_state_provider, "get_players_batch", {}, player_ids),
     )
     return result
@@ -520,7 +520,7 @@ async def get_room_occupants_impl(manager: ConnectionManager, room_id: str) -> l
 
 
 async def send_initial_game_state_impl(
-    manager: ConnectionManager, player_id: UUID, player: PlayerData, room_id: str
+    manager: ConnectionManager, player_id: UUID, player: PlayerSnapshot, room_id: str
 ) -> None:
     """Send initial game_state event to a newly connected player."""
     from .connection_delegates import delegate_game_state_provider

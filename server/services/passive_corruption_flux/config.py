@@ -16,7 +16,7 @@ from ..passive_lucidity_flux.config import lookup_profile, normalize_environment
 from .models import PassiveCorruptionFluxContext
 
 if TYPE_CHECKING:
-    from ...models.player_data import PlayerData
+    from ...models.player_snapshot import PlayerSnapshot
 
 __all__ = [
     "DEFAULT_ENVIRONMENT_CONFIG",
@@ -43,7 +43,7 @@ class CorruptionFluxServiceConfig:
     environment_config: dict[str, object] | None = None
     # Wall-clock cadence; the tick modulus is derived from game.server_tick_rate (#914).
     process_interval_seconds: float = 0.6
-    context_resolver: Callable[[PlayerData, datetime], PassiveCorruptionFluxContext] | None = None
+    context_resolver: Callable[[PlayerSnapshot, datetime], PassiveCorruptionFluxContext] | None = None
     now_provider: Callable[[], datetime] | None = None
     corruption_overrides: dict[str, CorruptionOverride] | None = None
 

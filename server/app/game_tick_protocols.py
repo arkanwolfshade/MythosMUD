@@ -11,7 +11,6 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Protocol, cast
 
 from fastapi import FastAPI
-from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..structured_logging.enhanced_logging_config import get_logger
 
@@ -19,8 +18,8 @@ if TYPE_CHECKING:
     from ..async_persistence import AsyncPersistenceLayer
     from ..events.event_types import PlayerDPDecayEvent
     from ..models.combat import CombatInstance
-    from ..models.player_data import PlayerData
     from ..models.player_dp import DpChange
+    from ..models.player_snapshot import PlayerSnapshot
     from ..services.passive_lucidity_flux_service import PassiveLucidityFluxService
 
 __all__ = [
@@ -85,9 +84,9 @@ class _TickDeathService(Protocol):
 
     async def process_mortally_wounded_tick(self, player_id: uuid.UUID) -> DpChange | None: ...
 
-    async def get_mortally_wounded_players(self, session: AsyncSession) -> list[PlayerData]: ...
+    async def get_mortally_wounded_players(self) -> list[PlayerSnapshot]: ...
 
-    async def get_dead_players(self, session: AsyncSession) -> list[PlayerData]: ...
+    async def get_dead_players(self) -> list[PlayerSnapshot]: ...
 
 
 class _TickRespawnService(Protocol):

@@ -21,7 +21,6 @@ from server.commands.inventory_equip_command import (
     _equip_try_inventory_swap,
     handle_equip_command,
 )
-from server.models.player_data import PlayerData
 from server.models.player_snapshot import PlayerSnapshot
 from server.services.equipment_service import SlotValidationError
 from server.tests.fixtures.shared.player_registry import RegistryHarness, install_player_registry
@@ -265,7 +264,7 @@ def _stateful_player(inventory: list[dict[str, object]]) -> MagicMock:
     return player
 
 
-def _sample_runtime(player: PlayerData) -> EquipCommandRuntime:
+def _sample_runtime(player: PlayerSnapshot) -> EquipCommandRuntime:
     return EquipCommandRuntime(
         persistence=MagicMock(),
         connection_manager=MagicMock(),

@@ -109,7 +109,7 @@ class MagicCommandHandler:
 
         await self._interrupt_rest_for_cast(player, player_name, spell_name)
 
-        # The ORM Player's id is a str; casting state and the player registry are keyed by UUID.
+        # A player's id is a str; casting state and the player registry are keyed by UUID.
         result = await self.magic_service.cast_spell(uuid.UUID(str(player.player_id)), spell_name, target_name)
 
         return await self._build_cast_response(player, result, spell_name, target_name)
