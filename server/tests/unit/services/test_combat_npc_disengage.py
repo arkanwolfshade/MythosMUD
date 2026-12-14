@@ -116,24 +116,34 @@ class FakeNpcService:
 
 
 @dataclass
-class FakeCombatService:
-    npc_service: FakeNpcService | None
-    ended: list[tuple[uuid.UUID, str]] = field(default_factory=lambda: cast(list[tuple[uuid.UUID, str]], []))
-
-    def get_npc_combat_integration_service(self) -> FakeNpcService | None:
-        return self.npc_service
-
-    async def end_combat(self, combat_id: uuid.UUID, reason: str = "Combat ended") -> None:
-        self.ended.append((combat_id, reason))
-
-
-@dataclass
 class FakeLifecycle:
     despawned: list[tuple[str, str]] = field(default_factory=lambda: cast(list[tuple[str, str]], []))
 
     def despawn_npc(self, npc_id: str, reason: str = "manual") -> bool:
         self.despawned.append((npc_id, reason))
         return True
+
+
+@dataclass
+class FakeCombatService:
+    npc_service: FakeNpcService | None
+    ended: list[tuple[uuid.UUID, str]] = field(default_factory=lambda: cast(list[tuple[uuid.UUID, str]], []))
+    # A combat the NPC is still in when it is asked (one an attack it queued opened in the gap), and the lifecycle
+    # whose despawns are counted at each end_combat call.
+    leftover: CombatInstance | None = None
+    lifecycle: FakeLifecycle | None = None
+    despawns_seen_at_each_end: list[int] = field(default_factory=lambda: cast(list[int], []))
+
+    def get_npc_combat_integration_service(self) -> FakeNpcService | None:
+        return self.npc_service
+
+    async def get_combat_by_participant(self, participant_id: uuid.UUID) -> CombatInstance | None:
+        _ = participant_id
+        return self.leftover
+
+    async def end_combat(self, combat_id: uuid.UUID, reason: str = "Combat ended") -> None:
+        self.ended.append((combat_id, reason))
+        self.despawns_seen_at_each_end.append(len(self.lifecycle.despawned) if self.lifecycle else 0)
 
 
 def _service(npc_service: FakeNpcService | None) -> CombatService:
@@ -165,6 +175,24 @@ async def test_disengage_announces_ends_the_combat_and_despawns_the_npc() -> Non
     ]
     assert cast(FakeCombatService, cast(object, service)).ended == [(combat.combat_id, "Ghoul disengaged")]
     assert lifecycle.despawned == [(NPC_STRING_ID, "disengaged")]
+
+
+@pytest.mark.asyncio
+async def test_disengage_ends_a_combat_the_npc_was_pulled_into_while_it_withdrew() -> None:
+    """The NPC thread's own attack can open a second combat after the first ends and before the despawn.
+
+    Nothing ends a combat when its NPC leaves, so the player stayed in a phantom fight and `go east` was refused.
+    """
+    npc = _npc(disengage_at_target_dp_ratio=0.25)
+    first, second = _combat(npc), _combat(npc)
+    lifecycle = FakeLifecycle()
+    fake_service = FakeCombatService(FakeNpcService(FakeMessaging()), leftover=second, lifecycle=lifecycle)
+
+    await disengage(cast(CombatService, cast(object, fake_service)), first, npc, lifecycle)
+
+    assert fake_service.ended == [(first.combat_id, "Ghoul disengaged"), (second.combat_id, "Ghoul disengaged")]
+    # the second combat is ended once the NPC is gone, so no later attack can reopen it
+    assert fake_service.despawns_seen_at_each_end == [0, 1]
 
 
 @dataclass

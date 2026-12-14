@@ -89,6 +89,11 @@ async def disengage(
     ponytail: ends the whole combat, so in a multi-foe fight the other foes stop too; removing only this NPC from the
     roster needs an NPC counterpart of CombatService.remove_participant.
     """
-    await combat_service.end_combat(combat.combat_id, f"{npc.name} disengaged")
+    reason = f"{npc.name} disengaged"
+    await combat_service.end_combat(combat.combat_id, reason)
     await _announce(combat_service, combat, npc)
     _despawn(combat_service, npc, lifecycle)
+    # The NPC thread's own attack can open a fresh combat in the gap above; nothing ends a combat when its NPC
+    # despawns, so the player would stay held in a fight with nobody. Ended after the despawn so it cannot reopen.
+    if (leftover := await combat_service.get_combat_by_participant(npc.participant_id)) is not None:
+        await combat_service.end_combat(leftover.combat_id, reason)
