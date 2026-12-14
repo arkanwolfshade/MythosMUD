@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING, Protocol
 
 if TYPE_CHECKING:
     from server.models.player import Player
+    from server.models.player_data import PlayerData
     from server.models.room import Room
 
 
@@ -46,7 +47,7 @@ class PlayerRepositoryProtocol(Protocol):
         """Get an active player by name (case-insensitive)."""
         ...
 
-    async def save_player(self, player: Player) -> None:
+    async def save_player(self, player: PlayerData) -> None:
         """Save a player to the database."""
         ...
 

@@ -163,7 +163,7 @@ class PlayerSnapshot:  # pylint: disable=too-many-instance-attributes,too-many-p
     deleted_at: datetime | None = None
     created_at: datetime | None = None
     last_active: datetime | None = None
-    stats: dict[str, object] = field(default_factory=dict[str, object])
+    stats: dict[str, object] = field(default_factory=lambda: dict(_FALLBACK_STATS))  # the column default
     equipped_json: str | None = None  # the stored equipped items, until set_equipped_items replaces them
     _equipped_items: dict[str, object] | None = field(default=None, init=False)
 
