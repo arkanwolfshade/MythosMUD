@@ -16,7 +16,7 @@ from typing import Protocol, cast
 
 from structlog.stdlib import BoundLogger
 
-from ..models.player_data import PlayerData
+from ..models.player_snapshot import PlayerSnapshot
 from ..models.room import Room
 from ..npc.behaviors import NPCBase
 from ..schemas.players.player import PlayerRead
@@ -35,7 +35,7 @@ class PersistenceProtocol(Protocol):
     Runtime code still accepts legacy sync ``get_player`` / ``get_room`` via duck typing.
     """
 
-    async def get_player_by_id(self, player_id: uuid.UUID) -> PlayerData | None:
+    async def get_player_by_id(self, player_id: uuid.UUID) -> PlayerSnapshot | None:
         """Get a player by ID."""
 
         ...
@@ -45,7 +45,7 @@ class PersistenceProtocol(Protocol):
 
         ...
 
-    async def get_players_in_room(self, room_id: str) -> Sequence[PlayerData]:
+    async def get_players_in_room(self, room_id: str) -> Sequence[PlayerSnapshot]:
         """Get all players in a room."""
 
         ...
@@ -82,7 +82,7 @@ class TargetResolutionService:  # pylint: disable=too-few-public-methods  # Reas
         self.persistence = persistence
         self.player_service = player_service
 
-    async def _get_player_from_persistence(self, player_id_uuid: uuid.UUID) -> PlayerData | None:
+    async def _get_player_from_persistence(self, player_id_uuid: uuid.UUID) -> PlayerSnapshot | None:
         """Get player from persistence layer, handling both async and sync methods."""
         raw: object = self.persistence
         if hasattr(raw, "get_player_by_id"):
@@ -90,19 +90,19 @@ class TargetResolutionService:  # pylint: disable=too-few-public-methods  # Reas
             if inspect.iscoroutinefunction(lookup):
                 logger.debug("Using async get_player_by_id", player_id=player_id_uuid)
                 afn = cast(Callable[[uuid.UUID], Awaitable[object]], lookup)
-                return cast(PlayerData | None, await afn(player_id_uuid))
+                return cast(PlayerSnapshot | None, await afn(player_id_uuid))
             logger.debug("Using sync get_player_by_id", player_id=player_id_uuid)
             sfn = cast(Callable[[uuid.UUID], object], lookup)
-            return cast(PlayerData | None, sfn(player_id_uuid))
+            return cast(PlayerSnapshot | None, sfn(player_id_uuid))
         if hasattr(raw, "get_player"):
             lookup = cast(object, getattr(raw, "get_player"))  # noqa: B009
             if inspect.iscoroutinefunction(lookup):
                 logger.debug("Using async get_player", player_id=player_id_uuid)
                 afn = cast(Callable[[uuid.UUID], Awaitable[object]], lookup)
-                return cast(PlayerData | None, await afn(player_id_uuid))
+                return cast(PlayerSnapshot | None, await afn(player_id_uuid))
             logger.debug("Using sync get_player", player_id=player_id_uuid)
             sfn = cast(Callable[[uuid.UUID], object], lookup)
-            return cast(PlayerData | None, sfn(player_id_uuid))
+            return cast(PlayerSnapshot | None, sfn(player_id_uuid))
         logger.error(
             "Persistence layer has neither get_player nor get_player_by_id",
             persistence_type=type(self.persistence).__name__,
@@ -110,7 +110,7 @@ class TargetResolutionService:  # pylint: disable=too-few-public-methods  # Reas
         return None
 
     def _validate_player_and_room(
-        self, player: PlayerData | None, player_id_uuid: uuid.UUID
+        self, player: PlayerSnapshot | None, player_id_uuid: uuid.UUID
     ) -> tuple[str | None, TargetResolutionResult | None]:
         """Validate player exists and is in a room. Returns (room_id, error_result)."""
         if not player:
@@ -263,7 +263,7 @@ class TargetResolutionService:  # pylint: disable=too-few-public-methods  # Reas
         )
         return self._build_target_result(matches, target_name, room_id, disambiguation_suffix)
 
-    async def _fetch_players_in_room(self, room_id: str) -> list[PlayerData]:
+    async def _fetch_players_in_room(self, room_id: str) -> list[PlayerSnapshot]:
         """Load players in room via persistence (async or sync ``get_players_in_room``)."""
         raw: object = self.persistence
         method: object = cast(object, getattr(raw, "get_players_in_room"))  # noqa: B009
@@ -290,7 +290,7 @@ class TargetResolutionService:  # pylint: disable=too-few-public-methods  # Reas
             sfn = cast(Callable[[str], object], method)
             players_raw = await asyncio.to_thread(sfn, room_id)
             logger.debug("_search_players_in_room: Thread pool method completed", room_id=room_id)
-        return list(cast(Sequence[PlayerData], players_raw))
+        return list(cast(Sequence[PlayerSnapshot], players_raw))
 
     async def _search_players_in_room(
         self, room_id: str, target_name: str, disambiguation_suffix: str | None = None

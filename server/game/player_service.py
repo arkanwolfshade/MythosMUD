@@ -14,8 +14,6 @@ from typing import TYPE_CHECKING, Any, cast
 from ..alias_storage import AliasStorage
 
 if TYPE_CHECKING:
-    from sqlalchemy.ext.asyncio import AsyncSession
-
     # Removed: from ..persistence import PersistenceLayer - now using async_persistence parameter
     from ..async_persistence import AsyncPersistenceLayer
     from ..services.player_respawn_service import PlayerRespawnService
@@ -609,7 +607,6 @@ class PlayerService:  # pylint: disable=too-many-instance-attributes,too-many-pu
     async def respawn_player_by_user_id(  # pylint: disable=too-many-locals  # Reason: Respawn requires many intermediate variables for complex respawn logic
         self,
         user_id: str,
-        session: "AsyncSession",
         respawn_service: "PlayerRespawnService",
         persistence: Any,  # AsyncPersistenceLayer
     ) -> dict[str, Any]:
@@ -625,7 +622,6 @@ class PlayerService:  # pylint: disable=too-many-instance-attributes,too-many-pu
 
         Args:
             user_id: The user ID to respawn
-            session: Database session for player data access
             respawn_service: PlayerRespawnService instance
             persistence: AsyncPersistenceLayer for room data access
 
@@ -635,12 +631,11 @@ class PlayerService:  # pylint: disable=too-many-instance-attributes,too-many-pu
         Raises:
             ValidationError: If player not found or not dead
         """
-        return await self._respawn_wrapper.respawn_player_by_user_id(user_id, session, respawn_service, persistence)
+        return await self._respawn_wrapper.respawn_player_by_user_id(user_id, respawn_service, persistence)
 
     async def respawn_player_from_delirium_by_user_id(  # pylint: disable=too-many-locals  # Reason: Delirium respawn requires many intermediate variables for complex respawn logic
         self,
         user_id: str,
-        session: "AsyncSession",
         respawn_service: "PlayerRespawnService",
         persistence: Any,  # AsyncPersistenceLayer
     ) -> dict[str, Any]:
@@ -656,7 +651,6 @@ class PlayerService:  # pylint: disable=too-many-instance-attributes,too-many-pu
 
         Args:
             user_id: The user ID to respawn
-            session: Database session for player data access
             respawn_service: PlayerRespawnService instance
             persistence: AsyncPersistenceLayer for room data access
 
@@ -667,7 +661,7 @@ class PlayerService:  # pylint: disable=too-many-instance-attributes,too-many-pu
             ValidationError: If player not found or not delirious
         """
         return await self._respawn_wrapper.respawn_player_from_delirium_by_user_id(
-            user_id, session, respawn_service, persistence
+            user_id, respawn_service, persistence
         )
 
     async def convert_player_to_schema(self, player: Any) -> PlayerRead:

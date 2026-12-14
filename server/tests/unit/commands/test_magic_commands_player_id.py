@@ -1,4 +1,4 @@
-"""Magic commands hand services a UUID: the ORM Player's id is a str, and casting state and the registry key by UUID.
+"""Magic commands hand services a UUID: a player's id is a str, and casting state and the registry key by UUID.
 
 A Power Drain's transfer failed on it: ``mutate_many`` sorts the ids it is given, and a str does not sort with a UUID.
 """

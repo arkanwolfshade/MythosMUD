@@ -4,7 +4,8 @@ Player respawn API endpoints.
 This module handles endpoints for respawning players after death or delirium.
 """
 
-from typing import TYPE_CHECKING, Any
+from collections.abc import Awaitable, Callable
+from typing import TYPE_CHECKING, NoReturn
 
 from fastapi import Depends, Request
 
@@ -24,7 +25,7 @@ if TYPE_CHECKING:
 logger = get_logger(__name__)
 
 
-def _handle_respawn_validation_error(e: ValidationError, _request: Request, current_user: User) -> None:
+def _handle_respawn_validation_error(e: ValidationError, _request: Request, current_user: User) -> NoReturn:
     """
     Convert ValidationError to appropriate HTTPException for respawn.
 
@@ -50,7 +51,7 @@ def _handle_respawn_validation_error(e: ValidationError, _request: Request, curr
     raise LoggedHTTPException(status_code=500, detail="Failed to respawn player", user_id=user_id) from e
 
 
-def _handle_delirium_respawn_validation_error(e: ValidationError, _request: Request, current_user: User) -> None:
+def _handle_delirium_respawn_validation_error(e: ValidationError, _request: Request, current_user: User) -> NoReturn:
     """
     Convert ValidationError to appropriate HTTPException for delirium respawn.
 
@@ -80,43 +81,20 @@ async def _run_player_respawn(
     current_user: User,
     request: Request,
     operation: str,
-    respawn_callable: Any,
-    validation_handler: Any,
-    unexpected_detail: str,
+    respawn_callable: Callable[[str], Awaitable[dict[str, object]]],
+    validation_handler: Callable[[ValidationError, Request, User], NoReturn],
 ) -> RespawnResponse:
-    """Execute a respawn service call inside a DB session with shared error handling."""
-    from ..database import get_async_session
-
+    """Execute a respawn service call with shared error handling."""
     user_id = str(current_user.id)
     try:
-        async for session in get_async_session():
-            try:
-                result = await respawn_callable(user_id=user_id, session=session)
-                return RespawnResponse(**result)
-            except ValidationError as exc:
-                validation_handler(exc, request, current_user)
-            except LoggedHTTPException:
-                raise
-            except Exception as exc:  # pylint: disable=broad-exception-caught  # noqa: B904
-                logger.error(
-                    f"Error in {operation} endpoint",
-                    error=str(exc),
-                    exc_info=True,
-                    user_id=user_id,
-                    operation=operation,
-                )
-                raise LoggedHTTPException(
-                    status_code=500,
-                    detail=f"Failed to process {operation.replace('_', ' ')} request",
-                    user_id=user_id,
-                    operation=operation,
-                ) from exc
-        raise LoggedHTTPException(status_code=500, detail="No database session available", user_id=user_id)
+        return RespawnResponse.model_validate(await respawn_callable(user_id))
+    except ValidationError as exc:
+        validation_handler(exc, request, current_user)
     except LoggedHTTPException:
         raise
-    except Exception as exc:  # pylint: disable=broad-exception-caught  # noqa: B904
+    except Exception as exc:  # pylint: disable=broad-exception-caught  # noqa: B904  # Reason: any failure must reach the client as a logged 500
         logger.error(
-            f"Unexpected error in {operation} endpoint",
+            "Error in respawn endpoint",
             error=str(exc),
             exc_info=True,
             user_id=user_id,
@@ -124,7 +102,7 @@ async def _run_player_respawn(
         )
         raise LoggedHTTPException(
             status_code=500,
-            detail=unexpected_detail,
+            detail=f"Failed to process {operation.replace('_', ' ')} request",
             user_id=user_id,
             operation=operation,
         ) from exc
@@ -156,10 +134,9 @@ async def respawn_player_from_delirium(
     """
     logger.info("Delirium respawn request received", user_id=current_user.id, username=current_user.username)
 
-    async def _respawn(user_id: str, session: Any) -> dict[str, Any]:
+    async def _respawn(user_id: str) -> dict[str, object]:
         return await player_service.respawn_player_from_delirium_by_user_id(
             user_id=user_id,
-            session=session,
             respawn_service=respawn_service,
             persistence=persistence,
         )
@@ -170,7 +147,6 @@ async def respawn_player_from_delirium(
         "respawn_player_from_delirium",
         _respawn,
         _handle_delirium_respawn_validation_error,
-        "Unexpected error during delirium respawn",
     )
 
 
@@ -200,10 +176,9 @@ async def respawn_player(
     """
     logger.info("Respawn request received", user_id=current_user.id, username=current_user.username)
 
-    async def _respawn(user_id: str, session: Any) -> dict[str, Any]:
+    async def _respawn(user_id: str) -> dict[str, object]:
         return await player_service.respawn_player_by_user_id(
             user_id=user_id,
-            session=session,
             respawn_service=respawn_service,
             persistence=persistence,
         )
@@ -214,5 +189,4 @@ async def respawn_player(
         "respawn_player",
         _respawn,
         _handle_respawn_validation_error,
-        "Unexpected error during respawn",
     )

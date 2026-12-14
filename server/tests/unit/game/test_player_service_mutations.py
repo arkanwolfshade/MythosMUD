@@ -482,3 +482,22 @@ async def test_update_player_location_refuses_instance_template(
 
     get_player.assert_not_awaited()
     save_player.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("method", ["respawn_player_by_user_id", "respawn_player_from_delirium_by_user_id"])
+async def test_respawn_by_user_id_is_delegated_to_the_wrapper(player_service: PlayerService, method: str) -> None:
+    """Both respawns hand the wrapper the user, the respawn service and persistence, and no database session."""
+    respawn_service, persistence = MagicMock(), MagicMock()
+    delegate = AsyncMock(return_value={"success": True})
+
+    with patch(f"server.game.player_respawn_wrapper.PlayerRespawnWrapper.{method}", delegate):
+        if method == "respawn_player_by_user_id":
+            result = await player_service.respawn_player_by_user_id("user-1", respawn_service, persistence)
+        else:
+            result = await player_service.respawn_player_from_delirium_by_user_id(
+                "user-1", respawn_service, persistence
+            )
+
+    assert result == {"success": True}
+    delegate.assert_awaited_once_with("user-1", respawn_service, persistence)

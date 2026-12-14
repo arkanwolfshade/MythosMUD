@@ -37,7 +37,7 @@ async def create_test_player(
             current_room_id="earth_arkhamcity_sanitarium_room_foyer_001",
         )
         if stats is not None:
-            player.set_stats(stats)
+            player.stats = stats
         session.add(player)
         await session.commit()
     return player_id

@@ -33,7 +33,7 @@ logger = get_logger("server.game_tick")
 
 if TYPE_CHECKING:
     from ..game.player_registry import PlayerRegistry
-    from ..models.player_data import PlayerData
+    from ..models.player_snapshot import PlayerSnapshot
     from ..services.corpse_lifecycle_service import CorpseConnectionManagerLike
 
 __all__ = [
@@ -53,7 +53,7 @@ __all__ = [
 ]
 
 
-async def _player_in_active_combat(container: _TickContainer, player: PlayerData) -> bool:
+async def _player_in_active_combat(container: _TickContainer, player: PlayerSnapshot) -> bool:
     """Return True when the player is in an active combat (skip passive DP decay)."""
     if container.combat_service is None:
         return False
@@ -95,7 +95,7 @@ async def _create_bleed_out_corpse(container: _TickContainer, player_uuid: uuid.
 
 
 async def _handle_player_death_threshold(
-    container: _TickContainer, player: PlayerData, new_dp: int, stats: Mapping[str, object]
+    container: _TickContainer, player: PlayerSnapshot, new_dp: int, stats: Mapping[str, object]
 ) -> None:
     """Move player to limbo and publish authoritative DP when death threshold is reached."""
     logger.info(
@@ -128,7 +128,7 @@ async def _handle_player_death_threshold(
     )
 
 
-async def _process_mortally_wounded_player(container: _TickContainer, player: PlayerData) -> None:
+async def _process_mortally_wounded_player(container: _TickContainer, player: PlayerSnapshot) -> None:
     """
     Process a single mortally wounded player's DP decay and death check.
 
@@ -175,13 +175,13 @@ def is_game_second_tick(tick_count: int) -> bool:
     return not tick_count % ticks_per_second
 
 
-async def _process_mortally_wounded_players(container: _TickContainer, session: AsyncSession, tick_count: int) -> None:
+async def _process_mortally_wounded_players(container: _TickContainer, tick_count: int) -> None:
     """Process all mortally wounded players."""
     if not container.player_death_service or not is_game_second_tick(tick_count):
         return
 
     death_service = container.player_death_service
-    mortally_wounded = await death_service.get_mortally_wounded_players(session)
+    mortally_wounded = await death_service.get_mortally_wounded_players()
 
     if not mortally_wounded:
         return
@@ -305,14 +305,14 @@ async def _process_mp_regeneration(container: _TickContainer, _session: AsyncSes
         logger.error("Error processing MP regeneration", tick_count=tick_count, error=str(mp_regen_error))
 
 
-async def _process_dead_players(container: _TickContainer, session: AsyncSession) -> None:
+async def _process_dead_players(container: _TickContainer) -> None:
     """Process dead players and move them to limbo if needed."""
     if not container.player_death_service or not container.player_respawn_service:
         return
 
     death_service = container.player_death_service
     respawn_service = container.player_respawn_service
-    dead_players = await death_service.get_dead_players(session)
+    dead_players = await death_service.get_dead_players()
 
     if not dead_players:
         return
@@ -337,12 +337,12 @@ async def _process_session_dp_decay_and_death(
     container: _TickContainer, session: AsyncSession, tick_count: int
 ) -> None:
     """Process DP decay and death for a single database session."""
-    await _process_mortally_wounded_players(container, session, tick_count)
+    await _process_mortally_wounded_players(container, tick_count)
     await _process_passive_lucidity_flux(container, session, tick_count)
     await process_catatonia_decay(container, session, tick_count)
     await _process_passive_corruption_flux(container, session, tick_count)
     await _process_mp_regeneration(container, session, tick_count)
-    await _process_dead_players(container, session)
+    await _process_dead_players(container)
 
 
 async def process_dp_decay_and_death(app: FastAPI, tick_count: int) -> None:

@@ -197,8 +197,7 @@ async def test_process_dead_players_moves_to_limbo() -> None:
     container: MagicMock = MagicMock()
     container.player_death_service = player_death_service
     container.player_respawn_service = player_respawn_service
-    session: AsyncMock = AsyncMock()
-    await _process_dead_players(container, session)
+    await _process_dead_players(container)
     move_player_to_limbo.assert_awaited_once_with(player_id, "room-1")
 
 
@@ -500,7 +499,7 @@ async def test_mortally_wounded_decay_runs_once_per_second(
     config: MagicMock = MagicMock()
     config.game.server_tick_rate = tick_rate
     with patch("server.app.game_tick_death.get_config", return_value=config):
-        await _process_mortally_wounded_players(container, AsyncMock(), tick_count)
+        await _process_mortally_wounded_players(container, tick_count)
     assert get_mortally_wounded_players.await_count == int(should_decay)
 
 

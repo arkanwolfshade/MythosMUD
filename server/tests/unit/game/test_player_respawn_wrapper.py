@@ -37,7 +37,7 @@ def _wrapper_for(*players: MagicMock) -> PlayerRespawnWrapper:
 async def test_respawn_player_by_user_id_no_players() -> None:
     wrapper = _wrapper_for()
     with pytest.raises(ValidationError):
-        _ = await wrapper.respawn_player_by_user_id("user-1", MagicMock(), MagicMock(), MagicMock())
+        _ = await wrapper.respawn_player_by_user_id("user-1", MagicMock(), MagicMock())
 
 
 @pytest.mark.asyncio
@@ -46,7 +46,7 @@ async def test_respawn_player_by_user_id_not_dead() -> None:
     alive.get_stats.return_value = {"current_dp": 50}
     wrapper = _wrapper_for(alive)
     with pytest.raises(ValidationError):
-        _ = await wrapper.respawn_player_by_user_id("user-1", MagicMock(), MagicMock(), MagicMock())
+        _ = await wrapper.respawn_player_by_user_id("user-1", MagicMock(), MagicMock())
 
 
 @pytest.mark.asyncio
@@ -60,7 +60,7 @@ async def test_respawn_player_by_user_id_success() -> None:
     room.to_dict.return_value = {"id": "room-spawn", "name": "Arkham"}
     persistence = MagicMock()
     persistence.get_room_by_id.return_value = room
-    result = await wrapper.respawn_player_by_user_id("user-1", MagicMock(), respawn_service, persistence)
+    result = await wrapper.respawn_player_by_user_id("user-1", respawn_service, persistence)
     assert result["success"] is True
     assert result["player"]["name"] == "Corpse"
 
@@ -79,7 +79,7 @@ async def test_respawn_player_by_user_id_reports_what_the_registry_holds() -> No
     persistence = MagicMock()
     persistence.get_room_by_id.return_value = None
 
-    result = await wrapper.respawn_player_by_user_id("user-1", MagicMock(), respawn_service, persistence)
+    result = await wrapper.respawn_player_by_user_id("user-1", respawn_service, persistence)
 
     assert result["player"]["current_room_id"] == "room-spawn"
     assert (result["player"]["dp"], result["player"]["max_dp"]) == (30, 30)
@@ -100,7 +100,7 @@ async def test_respawn_player_by_user_id_multiple_dead_picks_most_recent() -> No
     # Reason: TEST_MOCK - persistence is a MagicMock; attribute access is inherently Any.
     # Appropriate because: same unsuppressed mock convention as the other tests in this file.
     persistence.get_room_by_id.return_value = None
-    result = await wrapper.respawn_player_by_user_id("user-1", MagicMock(), respawn_service, persistence)
+    result = await wrapper.respawn_player_by_user_id("user-1", respawn_service, persistence)
     assert result["player"]["name"] == "Newer"
 
 
@@ -122,9 +122,7 @@ def _respawn_service(*characters: tuple[MagicMock, int | None]) -> MagicMock:
 async def test_respawn_from_delirium_player_not_found() -> None:
     wrapper = _wrapper_for()
     with pytest.raises(ValidationError):
-        _ = await wrapper.respawn_player_from_delirium_by_user_id(
-            "user-1", MagicMock(), _respawn_service(), MagicMock()
-        )
+        _ = await wrapper.respawn_player_from_delirium_by_user_id("user-1", _respawn_service(), MagicMock())
 
 
 @pytest.mark.asyncio
@@ -132,9 +130,7 @@ async def test_respawn_from_delirium_not_delirious() -> None:
     characters = ((_dead_player("Fine"), 50), (_dead_player("NoRecord"), None))
     wrapper = _wrapper_for(*(player for player, _ in characters))
     with pytest.raises(ValidationError):
-        _ = await wrapper.respawn_player_from_delirium_by_user_id(
-            "user-1", MagicMock(), _respawn_service(*characters), MagicMock()
-        )
+        _ = await wrapper.respawn_player_from_delirium_by_user_id("user-1", _respawn_service(*characters), MagicMock())
 
 
 @pytest.mark.asyncio
@@ -146,7 +142,7 @@ async def test_respawn_from_delirium_picks_the_delirious_character_among_several
     persistence = MagicMock()
     persistence.get_room_by_id.return_value = None
 
-    result = await wrapper.respawn_player_from_delirium_by_user_id("user-1", MagicMock(), respawn_service, persistence)
+    result = await wrapper.respawn_player_from_delirium_by_user_id("user-1", respawn_service, persistence)
 
     respawn_service.respawn_player_from_delirium.assert_awaited_once_with(delirious.player_id)
     assert result["player"]["name"] == "Delirious"
@@ -162,7 +158,7 @@ async def test_respawn_from_delirium_prefers_the_most_recently_active_delirious_
     persistence = MagicMock()
     persistence.get_room_by_id.return_value = None
 
-    result = await wrapper.respawn_player_from_delirium_by_user_id("user-1", MagicMock(), respawn_service, persistence)
+    result = await wrapper.respawn_player_from_delirium_by_user_id("user-1", respawn_service, persistence)
 
     assert result["player"]["name"] == "Newer"
 
@@ -174,6 +170,6 @@ async def test_respawn_from_delirium_success() -> None:
     respawn_service = _respawn_service((player, -15))
     persistence = MagicMock()
     persistence.get_room_by_id.return_value = None
-    result = await wrapper.respawn_player_from_delirium_by_user_id("user-1", MagicMock(), respawn_service, persistence)
+    result = await wrapper.respawn_player_from_delirium_by_user_id("user-1", respawn_service, persistence)
     assert result["success"] is True
     assert "lucidity" in result["player"]

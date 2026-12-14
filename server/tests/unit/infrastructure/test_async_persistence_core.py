@@ -17,7 +17,7 @@ import pytest
 
 from server.async_persistence import AsyncPersistenceLayer
 from server.exceptions import DatabaseError
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.models.profession import Profession
 from server.models.user import User
 
@@ -68,7 +68,7 @@ async def test_close(async_persistence_layer):
 async def test_get_player_by_name_delegates(async_persistence_layer):
     """Test get_player_by_name delegates to PlayerRepository."""
     async_persistence_layer._ensure_room_cache_loaded = AsyncMock()
-    mock_player = MagicMock(spec=Player)
+    mock_player = MagicMock(spec=PlayerSnapshot)
     async_persistence_layer._player_repo.get_player_by_name = AsyncMock(return_value=mock_player)
 
     result = await async_persistence_layer.get_player_by_name("TestPlayer")
@@ -93,7 +93,7 @@ async def test_get_player_by_id_delegates(async_persistence_layer):
     """Test get_player_by_id delegates to PlayerRepository."""
     async_persistence_layer._ensure_room_cache_loaded = AsyncMock()
     player_id = uuid.uuid4()
-    mock_player = MagicMock(spec=Player)
+    mock_player = MagicMock(spec=PlayerSnapshot)
     async_persistence_layer._player_repo.get_player_by_id = AsyncMock(return_value=mock_player)
 
     result = await async_persistence_layer.get_player_by_id(player_id)
@@ -107,7 +107,7 @@ async def test_get_players_by_user_id_delegates(async_persistence_layer):
     """Test get_players_by_user_id delegates to PlayerRepository."""
     async_persistence_layer._ensure_room_cache_loaded = AsyncMock()
     user_id = str(uuid.uuid4())
-    mock_players: list[Any] = [MagicMock(spec=Player), MagicMock(spec=Player)]
+    mock_players: list[Any] = [MagicMock(spec=PlayerSnapshot), MagicMock(spec=PlayerSnapshot)]
     async_persistence_layer._player_repo.get_players_by_user_id = AsyncMock(return_value=mock_players)
 
     result = await async_persistence_layer.get_players_by_user_id(user_id)
@@ -121,7 +121,7 @@ async def test_get_active_players_by_user_id_delegates(async_persistence_layer):
     """Test get_active_players_by_user_id delegates to PlayerRepository."""
     async_persistence_layer._ensure_room_cache_loaded = AsyncMock()
     user_id = str(uuid.uuid4())
-    mock_players: list[Any] = [MagicMock(spec=Player)]
+    mock_players: list[Any] = [MagicMock(spec=PlayerSnapshot)]
     async_persistence_layer._player_repo.get_active_players_by_user_id = AsyncMock(return_value=mock_players)
 
     result = await async_persistence_layer.get_active_players_by_user_id(user_id)
@@ -195,7 +195,7 @@ async def test_get_user_by_username_case_insensitive_database_error(async_persis
 @pytest.mark.asyncio
 async def test_save_player_delegates(async_persistence_layer):
     """Test save_player delegates to PlayerRepository."""
-    mock_player = MagicMock(spec=Player)
+    mock_player = MagicMock(spec=PlayerSnapshot)
     async_persistence_layer._player_repo.save_player = AsyncMock()
 
     await async_persistence_layer.save_player(mock_player)
@@ -207,7 +207,7 @@ async def test_save_player_delegates(async_persistence_layer):
 async def test_list_players_delegates(async_persistence_layer):
     """Test list_players delegates to PlayerRepository."""
     async_persistence_layer._ensure_room_cache_loaded = AsyncMock()
-    mock_players: list[Any] = [MagicMock(spec=Player), MagicMock(spec=Player)]
+    mock_players: list[Any] = [MagicMock(spec=PlayerSnapshot), MagicMock(spec=PlayerSnapshot)]
     async_persistence_layer._player_repo.list_players = AsyncMock(return_value=mock_players)
 
     result = await async_persistence_layer.list_players()
@@ -263,7 +263,7 @@ async def test_async_list_rooms_delegates(async_persistence_layer):
 async def test_get_players_in_room_delegates(async_persistence_layer):
     """Test get_players_in_room delegates to PlayerRepository."""
     async_persistence_layer._ensure_room_cache_loaded = AsyncMock()
-    mock_players: list[Any] = [MagicMock(spec=Player)]
+    mock_players: list[Any] = [MagicMock(spec=PlayerSnapshot)]
     async_persistence_layer._player_repo.get_players_in_room = AsyncMock(return_value=mock_players)
 
     result = await async_persistence_layer.get_players_in_room("test_room_id")

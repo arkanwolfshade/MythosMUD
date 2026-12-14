@@ -38,7 +38,6 @@ from .async_persistence_types import (
     PlayerEffectsWriting,
 )
 from .events import EventBus
-from .models.player_data import PlayerData
 from .models.player_snapshot import PlayerSnapshot
 from .models.profession import Profession
 from .models.user import User
@@ -231,7 +230,7 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade, AsyncPersistenceContaine
         """
         return await fetch_user_by_username_case_insensitive(username)
 
-    async def save_player(self, player: PlayerData) -> None:
+    async def save_player(self, player: PlayerSnapshot) -> None:
         """Save a player. Delegates to PlayerRepository."""
         return await self._player_repo.save_player(player)
 
@@ -380,7 +379,7 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade, AsyncPersistenceContaine
             player_id, delta, reason_code=reason_code, **options
         )
 
-    async def gain_occult_knowledge(self, player: PlayerData, amount: int, source: str = "unknown") -> None:
+    async def gain_occult_knowledge(self, player: PlayerSnapshot, amount: int, source: str = "unknown") -> None:
         """Add occult knowledge to a player, as one player registry unit."""
         await self._adjust_stat(
             uuid.UUID(str(player.player_id)), "occult_knowledge", amount, f"{source}: occult knowledge gain"
@@ -397,12 +396,12 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade, AsyncPersistenceContaine
             raise RuntimeError("Health service not wired (the combat bundle sets it); cannot change DP")
         return self._health_service
 
-    async def heal_player(self, player: PlayerData, amount: int) -> None:
+    async def heal_player(self, player: PlayerSnapshot, amount: int) -> None:
         """Heal a player through PlayerHealthService, mirroring the new DP onto ``player``."""
         change = await self._health().heal(uuid.UUID(str(player.player_id)), amount)
         player.apply_stat_changes(change.changes)
 
-    async def damage_player(self, player: PlayerData, amount: int, damage_type: str = "physical") -> None:
+    async def damage_player(self, player: PlayerSnapshot, amount: int, damage_type: str = "physical") -> None:
         """Damage a player through PlayerHealthService, mirroring the new DP onto ``player``."""
         change = await self._health().damage(uuid.UUID(str(player.player_id)), amount, damage_type)
         player.apply_stat_changes(change.changes)

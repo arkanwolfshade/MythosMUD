@@ -20,7 +20,7 @@ from server.commands.npc_admin_commands import (
     handle_npc_stats_command,
     validate_npc_admin_permission,
 )
-from server.models.player_data import PlayerData
+from server.models.player_snapshot import PlayerSnapshot
 
 
 @pytest.mark.asyncio
@@ -429,7 +429,7 @@ async def test_validate_npc_admin_permission_exception():
     # Mock the logger to avoid logging configuration issues in parallel test execution
     # This prevents WarningOnlyFilter errors that occur when logging happens during exception handling
     with patch("server.commands.npc_admin.router.logger") as mock_logger:
-        result = validate_npc_admin_permission(cast(PlayerData, cast(object, mock_player)), "TestPlayer")
+        result = validate_npc_admin_permission(cast(PlayerSnapshot, cast(object, mock_player)), "TestPlayer")
         assert result is False
         # Verify error was logged
         mock_logger.error.assert_called_once()

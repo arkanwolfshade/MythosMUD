@@ -16,8 +16,6 @@ from ..structured_logging.enhanced_logging_config import get_logger
 from ..utils.enhanced_error_logging import log_and_raise_enhanced
 
 if TYPE_CHECKING:
-    from sqlalchemy.ext.asyncio import AsyncSession
-
     from ..async_persistence import AsyncPersistenceLayer
     from ..services.player_respawn_service import PlayerRespawnService
 
@@ -99,7 +97,6 @@ class PlayerRespawnWrapper:
     async def respawn_player_by_user_id(
         self,
         user_id: str,
-        _session: "AsyncSession",
         respawn_service: "PlayerRespawnService",
         persistence: Any,  # AsyncPersistenceLayer
     ) -> dict[str, Any]:
@@ -115,7 +112,6 @@ class PlayerRespawnWrapper:
 
         Args:
             user_id: The user ID to respawn
-            _session: Unused; the players are read through persistence (kept so callers do not change)
             respawn_service: PlayerRespawnService instance
             persistence: AsyncPersistenceLayer for room data access
 
@@ -195,7 +191,6 @@ class PlayerRespawnWrapper:
     async def respawn_player_from_delirium_by_user_id(
         self,
         user_id: str,
-        _session: "AsyncSession",
         respawn_service: "PlayerRespawnService",
         persistence: Any,  # AsyncPersistenceLayer
     ) -> dict[str, Any]:
@@ -211,7 +206,6 @@ class PlayerRespawnWrapper:
 
         Args:
             user_id: The user ID to respawn
-            _session: Unused; the players are read through persistence (kept so callers do not change)
             respawn_service: PlayerRespawnService instance
             persistence: AsyncPersistenceLayer for room data access
 

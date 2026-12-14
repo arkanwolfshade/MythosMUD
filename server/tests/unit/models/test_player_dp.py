@@ -1,4 +1,4 @@
-"""The DP rules (ADR-029 step 6a): pure functions of a player's stats, shared by the ORM Player and the registry."""
+"""The DP rules (ADR-029 step 6a): pure functions of a player's stats, shared by PlayerSnapshot and the registry."""
 
 from __future__ import annotations
 

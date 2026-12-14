@@ -14,7 +14,6 @@ import pytest
 from sqlalchemy.exc import SQLAlchemyError
 
 from server.exceptions import DatabaseError
-from server.models.player import Player
 from server.models.player_snapshot import PlayerSnapshot
 from server.models.room import Room
 from server.persistence.repositories.player_repository import PlayerRepository
@@ -105,7 +104,7 @@ def player_repository():
 @pytest.fixture
 def mock_player():
     """Create a mock player for save operations."""
-    player = MagicMock(spec=Player)
+    player = MagicMock(spec=PlayerSnapshot)
     player.player_id = str(uuid.uuid4())
     player.user_id = str(uuid.uuid4())
     player.name = "TestPlayer"
@@ -469,7 +468,7 @@ async def test_get_active_players_by_user_id_success(player_repository):
 async def test_get_player_by_user_id_success(player_repository):
     """Test get_player_by_user_id returns first active player."""
     user_id = "user123"
-    mock_player = MagicMock(spec=Player)
+    mock_player = MagicMock(spec=PlayerSnapshot)
 
     with patch.object(player_repository, "get_active_players_by_user_id", return_value=[mock_player]):
         result = await player_repository.get_player_by_user_id(user_id)

@@ -6,7 +6,7 @@ from collections.abc import Mapping
 from typing import cast
 from uuid import UUID
 
-from ..models.player_data import PlayerData
+from ..models.player_snapshot import PlayerSnapshot
 from ..services.inventory_service import InventoryStack
 from .container_helpers_inventory_logging import logger
 from .inventory_service_helpers import get_shared_services
@@ -115,7 +115,7 @@ async def _apply_container_component_to_slot(
 
 async def get_container_data_for_inventory(
     request: object,
-    player: PlayerData,
+    player: PlayerSnapshot,
     equipped_view: dict[str, dict[str, object]],
 ) -> tuple[dict[str, list[dict[str, object]]], dict[str, int], dict[str, str]]:
     """Get container contents, capacities, and lock states for equipped containers."""

@@ -19,6 +19,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from server.async_persistence import AsyncPersistenceLayer
 from server.game.player_registry import PlayerRegistry, SessionFactory
 from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.models.user import User
 
 ITEM_PROTOTYPE_ID = "furniture.sanitarium.lost_and_found_chest"
@@ -147,7 +148,7 @@ async def test_save_player_still_writes_a_new_players_starting_inventory(
     persistence = AsyncPersistenceLayer(_skip_room_cache=True)
     try:
         candle = _stack("candle")
-        new_player = Player(player_id=str(player_id), user_id=str(user_id), name=f"amulet_{str(player_id)[:8]}")
+        new_player = PlayerSnapshot(player_id=str(player_id), user_id=str(user_id), name=f"amulet_{str(player_id)[:8]}")
         new_player.set_inventory([candle])
         await persistence.save_player(new_player)
 

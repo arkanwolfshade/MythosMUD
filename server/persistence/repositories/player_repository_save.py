@@ -10,7 +10,7 @@ from typing import Any, cast
 
 from sqlalchemy import text
 
-from server.models.player_data import PlayerData
+from server.models.player_snapshot import PlayerSnapshot
 from server.schemas.shared import InventorySchemaValidationError, validate_inventory_payload
 
 UPSERT_PLAYER_SQL = text(
@@ -58,12 +58,12 @@ class PlayerSavePreparer:
     def __init__(self, logger: Any) -> None:
         self._logger = logger
 
-    def _normalize_is_admin(self, player: PlayerData) -> None:
+    def _normalize_is_admin(self, player: PlayerSnapshot) -> None:
         """Ensure is_admin is an integer (PostgreSQL requires integer, not boolean)."""
         if isinstance(getattr(player, "is_admin", None), bool):
             player.is_admin = 1 if player.is_admin else 0
 
-    def _normalize_timestamps(self, player: PlayerData) -> tuple[datetime, datetime, datetime | None]:
+    def _normalize_timestamps(self, player: PlayerSnapshot) -> tuple[datetime, datetime, datetime | None]:
         """Normalize last_active, created_at, deleted_at to UTC for procedure call."""
         last_active = getattr(player, "last_active", None)
         last_active = last_active.astimezone(UTC) if last_active and last_active.tzinfo else datetime.now(UTC)
@@ -73,7 +73,7 @@ class PlayerSavePreparer:
         deleted_at = deleted_at.astimezone(UTC) if deleted_at and deleted_at.tzinfo else None
         return last_active, created_at, deleted_at
 
-    def _upsert_string_defaults(self, player: PlayerData) -> dict[str, str]:
+    def _upsert_string_defaults(self, player: PlayerSnapshot) -> dict[str, str]:
         """Extract string fields with defaults for upsert_player."""
         default_room = "earth_arkhamcity_sanitarium_room_foyer_001"
         return {
@@ -82,7 +82,7 @@ class PlayerSavePreparer:
             "respawn_room_id": player.respawn_room_id or default_room,
         }
 
-    def _upsert_numeric_defaults(self, player: PlayerData) -> dict[str, int | bool | None]:
+    def _upsert_numeric_defaults(self, player: PlayerSnapshot) -> dict[str, int | bool | None]:
         """Extract numeric/bool fields with defaults for upsert_player."""
         # Coerce is_deleted to bool so we never send None (players.is_deleted is NOT NULL)
         is_deleted = False if (getattr(player, "is_deleted", None) is None) else bool(player.is_deleted)
@@ -94,7 +94,7 @@ class PlayerSavePreparer:
             "is_deleted": is_deleted,
         }
 
-    def _prepare_inventory_payload(self, player: PlayerData) -> tuple[str, str]:
+    def _prepare_inventory_payload(self, player: PlayerSnapshot) -> tuple[str, str]:
         """Validate and serialize inventory payload. Returns (inventory_json, equipped_json)."""
         inventory = _parse_inventory_raw(player.get_inventory())
         equipped = _parse_equipped_raw(player.get_equipped_items())
@@ -123,7 +123,7 @@ class PlayerSavePreparer:
         player.set_equipped_items(equipped)
         return inventory_json, equipped_json
 
-    def prepare(self, player: PlayerData) -> dict[str, object]:
+    def prepare(self, player: PlayerSnapshot) -> dict[str, object]:
         """Prepare player for upsert: normalize, validate inventory, build params."""
         self._normalize_is_admin(player)
         inventory_json, equipped_json = self._prepare_inventory_payload(player)

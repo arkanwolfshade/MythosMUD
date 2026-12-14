@@ -17,6 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from server.game.instance_state import place_in_instance
 from server.game.player_registry import PlayerRegistry, RegistrySettings, SessionFactory
 from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.models.user import User
 
 ROOM = "instance_abc_earth_demo_zone_room_square_001"
@@ -64,7 +65,9 @@ async def test_tutorial_placement_commits_the_room_and_the_instance(
     player_id, user_id = await _create_player(session_factory)
     registry = _registry(session_factory)
     try:
-        copy = Player(player_id=str(player_id), name="Placed", tutorial_instance_id="instance_abc")
+        copy = PlayerSnapshot(
+            player_id=str(player_id), user_id=str(user_id), name="Placed", tutorial_instance_id="instance_abc"
+        )
 
         await place_in_instance(registry, copy, ROOM)
 

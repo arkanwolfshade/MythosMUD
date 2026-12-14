@@ -12,9 +12,8 @@ from __future__ import annotations
 # runtime imports are acyclic via SQLAlchemy string relationship targets.
 # pylint: disable=too-few-public-methods,too-many-lines  # Reason: SQLAlchemy models are data classes; Player aggregates stats, combat, lucidity, containers - splitting would fragment domain cohesion
 import json
-from collections.abc import Mapping, Sequence
 from datetime import UTC, datetime
-from typing import TYPE_CHECKING, cast, override
+from typing import TYPE_CHECKING, override
 
 from sqlalchemy import BigInteger, Boolean, DateTime, ForeignKey, Integer, String, Text, event, func
 from sqlalchemy.dialects.postgresql import JSONB, UUID
@@ -22,17 +21,6 @@ from sqlalchemy.ext.mutable import MutableDict, MutableList
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .base import Base  # ARCHITECTURE FIX Phase 3.1: Use shared Base
-from .player_dp import DpChange, decayed, restored, set_to
-from .player_snapshot import (
-    combat_stats,
-    dump_inventory,
-    health_percentage,
-    health_state,
-    read_equipped,
-    read_inventory,
-    read_stats,
-    stats_int,
-)
 
 if TYPE_CHECKING:
     from .corruption import CorruptionAdjustmentLog, CorruptionCooldown
@@ -48,15 +36,15 @@ if TYPE_CHECKING:
     from .user import User
 
 
-_stats_int = stats_int  # the name the model's tests import
-
-
 class Player(Base):
     """
     Player model for game data.
 
     Stores all game-specific data for a user including stats,
     inventory, current location, and experience.
+
+    A plain table mapping: runtime code reads players as ``PlayerSnapshot`` (ADR-029 step 9e) and does not
+    import this class.
     """
 
     __tablename__ = "players"  # pyright: ignore[reportUnannotatedClassAttribute]  # SQLAlchemy declarative convention
@@ -153,121 +141,10 @@ class Player(Base):
         nullable=False,
     )
 
-    def __init__(self, *args: object, **kwargs: object) -> None:
-        """Initialize Player instance."""
-        super().__init__(*args, **kwargs)
-        # Initialize instance attributes
-        self._equipped_items: dict[str, object] | None = None
-
     @override
     def __repr__(self) -> str:
         """String representation of the player."""
         return f"<Player(player_id={self.player_id}, name={self.name}, level={self.level})>"
-
-    def get_stats(self) -> dict[str, object]:
-        """Get player stats as dictionary.
-
-        Returns a MutableDict instance that automatically tracks mutations
-        for proper SQLAlchemy change detection and persistence. Legacy rows may still have stats as a JSON string
-        until the load hook normalizes them; a row without ``position`` is given ``standing``.
-        """
-        stats, changed = read_stats(cast(object, self.stats))
-        if changed:
-            try:
-                self.set_stats(stats)
-            except json.JSONDecodeError, TypeError, AttributeError:
-                pass  # fall back silently if the update fails during read-time normalization
-        return stats
-
-    def set_stats(self, stats: dict[str, object]) -> None:
-        """Set player stats from dictionary.
-
-        Accepts both plain dict and MutableDict instances.
-        SQLAlchemy automatically converts plain dicts to MutableDict.
-        """
-        # With MutableDict.as_mutable(JSONB), SQLAlchemy automatically handles conversion
-        self.stats = stats
-
-    def get_inventory(self) -> list[dict[str, object]]:
-        """Get player inventory as list (from JSON text, the database form, or an in-memory list)."""
-        return read_inventory(getattr(self, "inventory", "[]"))
-
-    def set_inventory(self, inventory: Sequence[Mapping[str, object]]) -> None:
-        """Set player inventory from list."""
-        self.inventory = dump_inventory(inventory)
-
-    def get_equipped_items(self) -> dict[str, object]:
-        """Return equipped items mapping.
-
-        On load, _equipped_items may be None; populate from inventory_record.equipped_json
-        if present (player_inventories table).
-        """
-        record = cast(object | None, getattr(self, "inventory_record", None))
-        stored = cast(object | None, getattr(record, "equipped_json", None)) if record else None
-        equipped, keep = read_equipped(cast(object | None, getattr(self, "_equipped_items", None)), stored)
-        if keep:
-            self._equipped_items = equipped
-        return equipped
-
-    def set_equipped_items(self, equipped: Mapping[str, Mapping[str, object]]) -> None:
-        """Assign equipped items mapping."""
-        self._equipped_items = dict(equipped)
-
-    def is_alive(self) -> bool:
-        """Check if player is alive (DP > 0)."""
-        return _stats_int(self.get_stats(), "current_dp", 0) > 0
-
-    def is_mortally_wounded(self) -> bool:
-        """Check if player is mortally wounded (0 >= DP > -10)."""
-        return bool(0 >= _stats_int(self.get_stats(), "current_dp", 0) > -10)
-
-    def is_dead(self) -> bool:
-        """Check if player is dead (DP <= -10)."""
-        return bool(_stats_int(self.get_stats(), "current_dp", 0) <= -10)
-
-    def get_health_state(self) -> str:
-        """``alive`` (DP > 0), ``mortally_wounded`` (0 >= DP > -10) or ``dead`` (DP <= -10)."""
-        return health_state(self.get_stats())
-
-    def is_admin_user(self) -> bool:
-        """Check if player has admin privileges."""
-        return bool(self.is_admin)
-
-    def set_admin_status(self, admin_status: bool) -> None:
-        """Set player's admin status."""
-        self.is_admin = 1 if admin_status else 0
-
-    def get_combat_stats(self) -> dict[str, int]:
-        """Get current_dp, max_dp and dexterity for CombatParticipantData."""
-        return combat_stats(self.get_stats())
-
-    def get_health_percentage(self) -> float:
-        """Get player determination points (DP) as percentage."""
-        return health_percentage(self.get_stats())
-
-    def apply_stat_changes(self, changes: Mapping[str, object]) -> None:
-        """Set these stats keys (a DpChange's changes, mirrored from the registry onto this copy)."""
-        stats = self.get_stats()
-        stats.update(changes)
-        self.set_stats(stats)
-
-    def _apply(self, change: DpChange) -> DpChange:
-        self.apply_stat_changes(change.changes)
-        return change
-
-    def apply_dp_decay(self, amount: int = 1) -> tuple[int, int, bool]:
-        """Bleed ``amount`` DP while mortally wounded (player_dp.decayed); returns (old_dp, new_dp, posture_changed)."""
-        change = self._apply(decayed(self.get_stats(), amount))
-        return (change.old_dp, change.new_dp, "position" in change.changes)
-
-    def restore_to_full_health(self) -> int:
-        """Full DP and standing, on respawn (player_dp.restored); returns the previous DP."""
-        return self._apply(restored(self.get_stats())).old_dp
-
-    def apply_dp_change(self, new_dp: int) -> tuple[int, bool, bool]:
-        """Set an absolute DP (player_dp.set_to); returns (old_dp, became_mortally_wounded, became_dead)."""
-        change = self._apply(set_to(self.get_stats(), new_dp))
-        return (change.old_dp, change.became_mortally_wounded, change.became_dead)
 
     lucidity: Mapped[PlayerLucidity] = relationship(
         "PlayerLucidity",
