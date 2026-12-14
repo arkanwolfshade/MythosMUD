@@ -26,10 +26,7 @@
   { "command": "unmute", "line": "unmute Nobodyxyz" },
   { "command": "mute_global", "line": "mute_global Nobodyxyz" },
   { "command": "unmute_global", "line": "unmute_global Nobodyxyz" },
-  {
-    "command": "add_admin",
-    "skip": "reports granting administrator to a name that does not exist, so it may persist; needs a real target first"
-  },
+  { "command": "add_admin", "line": "add_admin Nobodyxyz" },
   { "command": "admin", "line": "admin set strength Nobodyxyz 50" },
   { "command": "mutes", "line": "mutes" },
   { "command": "summon", "line": "summon artifact.miskatonic.codex 1" },
