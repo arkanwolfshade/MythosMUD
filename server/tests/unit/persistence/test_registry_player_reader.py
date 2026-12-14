@@ -1,4 +1,4 @@
-"""Players read through the registry are the same ``Player`` the repository builds (ADR-029 step 9d-1c).
+"""Players read through the registry are the same snapshot the repository builds (ADR-029 steps 9d-1c, 9e-9b).
 
 The persistence layer's by-id, by-name and batch reads now answer from the player registry. Every reader and test that
 used them is unchanged, so the snapshot has to match the repository's row mapping field for field, and a reader that
@@ -14,7 +14,7 @@ from types import SimpleNamespace
 import pytest
 
 from server.game.player_registry.player_reader import RegistryPlayerReader, player_from_view
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.persistence.repositories.player_repository_mappers import row_to_player
 from server.tests.fixtures.shared.player_registry import LucidityHarness, aggregate, lucidity_registry, raw_row
 
@@ -27,7 +27,7 @@ def _as_the_database_returns_it(raw: dict[str, object]) -> SimpleNamespace:
     return SimpleNamespace(inventory_json=raw["inventory"], **raw)
 
 
-def _fields(player: Player) -> dict[str, object]:
+def _fields(player: PlayerSnapshot) -> dict[str, object]:
     return {
         "player_id": player.player_id,
         "user_id": player.user_id,
@@ -65,6 +65,7 @@ def test_a_snapshot_matches_what_the_repository_builds_from_the_same_row(overrid
     from_registry = player_from_view(aggregate(raw))
     from_row = row_to_player(_as_the_database_returns_it(raw))
 
+    assert type(from_registry) is PlayerSnapshot and type(from_row) is PlayerSnapshot
     assert _fields(from_registry) == _fields(from_row)
 
 
@@ -147,10 +148,10 @@ async def test_inside_a_unit_that_does_not_hold_the_player_the_database_read_ans
     """The registry refuses to load a second player mid-unit, so a reader there gets the read it always had."""
     first, second, harness = _two()
     reader = RegistryPlayerReader(harness.registry)
-    fallback = Player(player_id=str(second), user_id="u", name="FromTheDatabase")
+    fallback = PlayerSnapshot(player_id=str(second), user_id="u", name="FromTheDatabase")
     asked: list[uuid.UUID] = []
 
-    async def database_read(player_id: uuid.UUID) -> Player | None:
+    async def database_read(player_id: uuid.UUID) -> PlayerSnapshot | None:
         asked.append(player_id)
         return fallback
 
@@ -166,9 +167,9 @@ async def test_inside_a_unit_that_does_not_hold_the_player_the_database_read_ans
 async def test_a_name_looked_up_inside_a_unit_that_does_not_hold_the_player_falls_back_too() -> None:
     first, second, harness = _two()
     harness.db.row = {"player_id": str(second)}
-    fallback = Player(player_id=str(second), user_id="u", name="FromTheDatabase")
+    fallback = PlayerSnapshot(player_id=str(second), user_id="u", name="FromTheDatabase")
 
-    async def database_read(name: str) -> Player | None:
+    async def database_read(name: str) -> PlayerSnapshot | None:
         return fallback if name == "seeker" else None
 
     async with harness.registry.mutate(first):
@@ -195,10 +196,10 @@ async def test_a_batch_reads_the_players_that_are_not_loaded_in_one_database_que
     _ = await harness.registry.get(first)
     asked: list[list[uuid.UUID]] = []
 
-    def stored(player_id: uuid.UUID) -> Player:
-        return Player(player_id=str(player_id), user_id="u", name="FromTheDatabase")
+    def stored(player_id: uuid.UUID) -> PlayerSnapshot:
+        return PlayerSnapshot(player_id=str(player_id), user_id="u", name="FromTheDatabase")
 
-    async def database_batch(ids: list[uuid.UUID]) -> list[Player]:
+    async def database_batch(ids: list[uuid.UUID]) -> list[PlayerSnapshot]:
         asked.append(ids)
         return [stored(player_id) for player_id in ids]
 
@@ -209,7 +210,7 @@ async def test_a_batch_reads_the_players_that_are_not_loaded_in_one_database_que
     assert harness.registry.peek(second) is None  # not loaded, so not held for the idle TTL
 
 
-async def _nobody_else_batch(_ids: list[uuid.UUID]) -> list[Player]:
+async def _nobody_else_batch(_ids: list[uuid.UUID]) -> list[PlayerSnapshot]:
     raise AssertionError("the database read must not be used")
 
 
@@ -217,11 +218,11 @@ async def _nobody_else_batch(_ids: list[uuid.UUID]) -> list[Player]:
 async def test_fresh_swaps_in_the_registrys_copy_of_held_players_only_and_keeps_the_order() -> None:
     """A list read's rows come back in order; the ones the registry holds are its copy, the rest are untouched."""
     first, second, harness = _two()
-    stranger = Player(player_id=str(uuid.uuid4()), user_id="u", name="OnlyInTheDatabase")
+    stranger = PlayerSnapshot(player_id=str(uuid.uuid4()), user_id="u", name="OnlyInTheDatabase")
     _ = await harness.registry.get(first)
     rows = [
-        Player(player_id=str(second), user_id="u", name="Row2"),
-        Player(player_id=str(first), user_id="u", name="StaleRow"),  # str id, as callers' rows have
+        PlayerSnapshot(player_id=str(second), user_id="u", name="Row2"),
+        PlayerSnapshot(player_id=str(first), user_id="u", name="StaleRow"),  # str id, as callers' rows have
         stranger,
     ]
 

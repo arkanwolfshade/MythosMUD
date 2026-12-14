@@ -14,8 +14,8 @@ import uuid
 from typing import TYPE_CHECKING, Protocol
 
 if TYPE_CHECKING:
-    from server.models.player import Player
     from server.models.player_data import PlayerData
+    from server.models.player_snapshot import PlayerSnapshot
     from server.models.room import Room
 
 
@@ -27,23 +27,23 @@ class PlayerRepositoryProtocol(Protocol):
     Implemented by server.persistence.repositories.player_repository.PlayerRepository.
     """
 
-    async def get_player_by_id(self, player_id: uuid.UUID) -> Player | None:
+    async def get_player_by_id(self, player_id: uuid.UUID) -> PlayerSnapshot | None:
         """Get a player by ID."""
         ...
 
-    async def get_player_by_user_id(self, user_id: str) -> Player | None:
+    async def get_player_by_user_id(self, user_id: str) -> PlayerSnapshot | None:
         """Get the first active player for a user ID."""
         ...
 
-    async def get_players_by_user_id(self, user_id: str) -> list[Player]:
+    async def get_players_by_user_id(self, user_id: str) -> list[PlayerSnapshot]:
         """Get all players (including deleted) for a user ID."""
         ...
 
-    async def get_active_players_by_user_id(self, user_id: str) -> list[Player]:
+    async def get_active_players_by_user_id(self, user_id: str) -> list[PlayerSnapshot]:
         """Get active (non-deleted) players for a user ID."""
         ...
 
-    async def get_player_by_name(self, name: str) -> Player | None:
+    async def get_player_by_name(self, name: str) -> PlayerSnapshot | None:
         """Get an active player by name (case-insensitive)."""
         ...
 
@@ -51,19 +51,19 @@ class PlayerRepositoryProtocol(Protocol):
         """Save a player to the database."""
         ...
 
-    async def list_players(self) -> list[Player]:
+    async def list_players(self) -> list[PlayerSnapshot]:
         """List all players."""
         ...
 
-    async def get_players_not_clearly_alive(self) -> list[Player]:
+    async def get_players_not_clearly_alive(self) -> list[PlayerSnapshot]:
         """Players whose DP is not clearly above zero (the death tick's candidates)."""
         ...
 
-    async def get_players_in_room(self, room_id: str) -> list[Player]:
+    async def get_players_in_room(self, room_id: str) -> list[PlayerSnapshot]:
         """Get all players in a specific room."""
         ...
 
-    async def get_players_batch(self, player_ids: list[uuid.UUID]) -> list[Player]:
+    async def get_players_batch(self, player_ids: list[uuid.UUID]) -> list[PlayerSnapshot]:
         """Get multiple players by IDs in a single query."""
         ...
 
@@ -75,7 +75,7 @@ class PlayerRepositoryProtocol(Protocol):
         """Delete a player from the database."""
         ...
 
-    def validate_and_fix_player_room(self, player: Player) -> bool:
+    def validate_and_fix_player_room(self, player: PlayerSnapshot) -> bool:
         """Validate player's current room and fix if invalid."""
         ...
 

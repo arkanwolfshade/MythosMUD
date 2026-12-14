@@ -5,7 +5,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from server.database import get_session_maker
 from server.exceptions import DatabaseError
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.persistence.repositories.player_repository_mappers import row_to_player
 from server.utils.error_logging import log_and_raise
 
@@ -23,7 +23,7 @@ _NOT_CLEARLY_ALIVE_SQL = text(
 )
 
 
-async def fetch_players_not_clearly_alive() -> list[Player]:
+async def fetch_players_not_clearly_alive() -> list[PlayerSnapshot]:
     """The players the death tick has to look at; each row is mapped onto a Player (no room repair, no inventory)."""
     try:
         async with get_session_maker()() as session:

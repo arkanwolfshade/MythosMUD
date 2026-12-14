@@ -14,7 +14,7 @@ from unittest.mock import patch
 
 import pytest
 
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.models.room import Room
 from server.persistence.repositories.player_repository import PlayerRepository
 
@@ -63,7 +63,7 @@ class _ReadSession:
         self.commits += 1
 
 
-type _Read = Callable[[PlayerRepository], Awaitable[Player | list[Player] | None]]
+type _Read = Callable[[PlayerRepository], Awaitable[PlayerSnapshot | list[PlayerSnapshot] | None]]
 
 READS: dict[str, _Read] = {
     "by_name": lambda repo: repo.get_player_by_name("Seeker"),

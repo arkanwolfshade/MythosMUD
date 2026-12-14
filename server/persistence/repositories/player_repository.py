@@ -17,8 +17,8 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from server.database import get_session_maker
 from server.exceptions import DatabaseError
-from server.models.player import Player
 from server.models.player_data import PlayerData
+from server.models.player_snapshot import PlayerSnapshot
 from server.persistence.repositories.player_repository_candidates import fetch_players_not_clearly_alive
 from server.persistence.repositories.player_repository_mappers import row_to_player
 from server.persistence.repositories.player_repository_room import (
@@ -58,7 +58,7 @@ class PlayerRepository:
         self._logger = get_logger(__name__)
         self._save_preparer = PlayerSavePreparer(self._logger)
 
-    def validate_and_fix_player_room(self, player: Player) -> bool:
+    def validate_and_fix_player_room(self, player: PlayerSnapshot) -> bool:
         """
         Validate player's current room and fix if invalid.
 
@@ -73,7 +73,7 @@ class PlayerRepository:
         """
         return validate_and_fix_player_room(self._room_cache, player, self._logger)
 
-    async def get_player_by_name(self, name: str) -> Player | None:
+    async def get_player_by_name(self, name: str) -> PlayerSnapshot | None:
         """
         Get an active player by name (case-insensitive, excludes deleted characters).
 
@@ -120,7 +120,7 @@ class PlayerRepository:
             )
 
     @retry_with_backoff(max_attempts=3, initial_delay=1.0, max_delay=10.0)
-    async def get_player_by_id(self, player_id: uuid.UUID) -> Player | None:
+    async def get_player_by_id(self, player_id: uuid.UUID) -> PlayerSnapshot | None:
         """
         Get a player by ID.
 
@@ -163,7 +163,7 @@ class PlayerRepository:
                 user_friendly="Failed to retrieve player information",
             )
 
-    async def get_players_by_user_id(self, user_id: str) -> list[Player]:
+    async def get_players_by_user_id(self, user_id: str) -> list[PlayerSnapshot]:
         """
         Get all players (including deleted) for a user ID.
 
@@ -176,7 +176,7 @@ class PlayerRepository:
             user_id: User ID
 
         Returns:
-            list[Player]: List of player objects (may be empty)
+            list[PlayerSnapshot]: List of player objects (may be empty)
 
         Raises:
             DatabaseError: If database operation fails
@@ -210,7 +210,7 @@ class PlayerRepository:
                 user_friendly="Failed to retrieve player information",
             )
 
-    async def get_active_players_by_user_id(self, user_id: str) -> list[Player]:
+    async def get_active_players_by_user_id(self, user_id: str) -> list[PlayerSnapshot]:
         """
         Get active (non-deleted) players for a user ID.
 
@@ -222,7 +222,7 @@ class PlayerRepository:
             user_id: User ID
 
         Returns:
-            list[Player]: List of active player objects (may be empty)
+            list[PlayerSnapshot]: List of active player objects (may be empty)
 
         Raises:
             DatabaseError: If database operation fails
@@ -256,7 +256,7 @@ class PlayerRepository:
                 user_friendly="Failed to retrieve player information",
             )
 
-    async def get_player_by_user_id(self, user_id: str) -> Player | None:
+    async def get_player_by_user_id(self, user_id: str) -> PlayerSnapshot | None:
         """
         Get the first active player by user ID (backward compatibility).
 
@@ -321,12 +321,12 @@ class PlayerRepository:
                 user_friendly="Failed to save player",
             )
 
-    async def list_players(self) -> list[Player]:
+    async def list_players(self) -> list[PlayerSnapshot]:
         """
         List all players.
 
         Returns:
-            list[Player]: List of all players
+            list[PlayerSnapshot]: List of all players
 
         Raises:
             DatabaseError: If database operation fails
@@ -358,11 +358,11 @@ class PlayerRepository:
                 user_friendly="Failed to retrieve player list",
             )
 
-    async def get_players_not_clearly_alive(self) -> list[Player]:
+    async def get_players_not_clearly_alive(self) -> list[PlayerSnapshot]:
         """The players whose DP is not clearly above zero: the death tick's candidates (see the fetch's module)."""
         return await fetch_players_not_clearly_alive()
 
-    async def get_players_in_room(self, room_id: str) -> list[Player]:
+    async def get_players_in_room(self, room_id: str) -> list[PlayerSnapshot]:
         """
         Get all players in a specific room.
 
@@ -370,7 +370,7 @@ class PlayerRepository:
             room_id: Room identifier
 
         Returns:
-            list[Player]: List of players in the room
+            list[PlayerSnapshot]: List of players in the room
 
         Raises:
             DatabaseError: If database operation fails
@@ -480,7 +480,7 @@ class PlayerRepository:
                 user_friendly="Failed to delete player",
             )
 
-    async def get_players_batch(self, player_ids: list[uuid.UUID]) -> list[Player]:
+    async def get_players_batch(self, player_ids: list[uuid.UUID]) -> list[PlayerSnapshot]:
         """
         Get multiple players by IDs in a single query.
 
@@ -488,7 +488,7 @@ class PlayerRepository:
             player_ids: List of player UUIDs
 
         Returns:
-            list[Player]: List of players found (may be fewer than requested)
+            list[PlayerSnapshot]: List of players found (may be fewer than requested)
 
         Raises:
             DatabaseError: If database operation fails

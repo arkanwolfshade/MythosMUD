@@ -24,6 +24,7 @@ from server.container.bundles.combat import make_stat_adjuster
 from server.game.effect_store import PlayerEffects
 from server.game.player_registry.player_effects import ADD_EFFECT_SQL, DELETE_EFFECTS_BY_TYPE_SQL
 from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.services.corruption_service import CorruptionService
 from server.services.corruption_tier_cache import corruption_tier_cache
 from server.services.player_health_service import PlayerHealthService
@@ -155,8 +156,8 @@ async def test_gain_occult_knowledge_starts_from_zero_in_one_registry_unit(
     assert harness.db.commits == 1
 
 
-def _stored_player(player_id: uuid.UUID, stats: dict[str, object]) -> Player:
-    return Player(player_id=str(player_id), user_id=str(uuid.uuid4()), name="Healthy", stats=stats)
+def _stored_player(player_id: uuid.UUID, stats: dict[str, object]) -> PlayerSnapshot:
+    return PlayerSnapshot(player_id=str(player_id), user_id=str(uuid.uuid4()), name="Healthy", stats=stats)
 
 
 @pytest.mark.asyncio

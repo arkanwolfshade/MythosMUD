@@ -564,6 +564,12 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
          `get_stats()` and the no-stats `create_player` path relied on that. 9e-9b: the repository mapper and the
          registry reader return snapshots, the persistence annotations and the respawn wrapper follow, and the tests
          that build ORM rows move.
+         As shipped (9e-9b): `row_to_player` and `player_from_view` return `PlayerSnapshot` and attach no
+         `inventory_record`; the repositories, the persistence layer, its protocol and the respawn wrapper are
+         annotated to match. `created_at` and `last_active` are `NOT NULL` columns that the snapshot types as
+         optional, so the two readers that need a value (the character list and the delirium respawn pick) cast.
+         `save_player` still takes `PlayerData`, so tests that save an ORM row are unchanged and move with 9e-10;
+         only tests the type checker rejected moved here.
        - 9e-10, cleanup: annotations are renamed to `PlayerSnapshot` and `models/player_data.py` goes, the ORM `Player`
          loses its accessor methods and becomes a plain table mapping (the parity tests go with them), and the lint
          forbids runtime code outside persistence from importing it.
@@ -593,6 +599,7 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
 | 1.0.1 | 2026-10-26 | §6: step 2 ships the machinery plus the `players`-row part; other parts land with their callers |
 | 1.0.2 | 2026-10-26 | §6: step 3 splits into 3a (lucidity) and 3b (effects). §7: K and N were set in step 2 (4 and 5); lucidity's drift was measured (2 of 4 dev characters disagreed) and resolved by backfilling missing `player_lucidity` rows from `stats.lucidity` |
 | 1.0.3 | 2026-10-27 | §6: step 3b splits into 3b-i (move to `player_effects`) and 3b-ii (drop `players.status_effects`). §7: no data migration was needed; the column held only short-lived tick state, which 3b-i stopped reading |
+| 1.0.42 | 2026-12-14 | §6 9e-9b as shipped: every player read returns `PlayerSnapshot`; no runtime code builds an ORM `Player` |
 | 1.0.41 | 2026-12-11 | §6 9e-9 sliced in two; 9e-9a (writes) as shipped: character creation builds a `PlayerSnapshot`, `save_player` takes `PlayerData`, `_ensure_inventory_record` removed |
 | 1.0.40 | 2026-12-11 | §6 9e-8 as shipped: the three ORM queries moved behind persistence; the container facade left `async_persistence.py` |
 | 1.0.39 | 2026-12-09 | §6 9e-7 as shipped: the command sweep is a Playwright spec with a case list a unit test keeps whole |

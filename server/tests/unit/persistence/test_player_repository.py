@@ -15,6 +15,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from server.exceptions import DatabaseError
 from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 from server.models.room import Room
 from server.persistence.repositories.player_repository import PlayerRepository
 
@@ -193,7 +194,7 @@ async def test_get_player_by_name_success(player_repository):
         result = await player_repository.get_player_by_name("TestPlayer")
 
         assert result is not None
-        assert isinstance(result, Player)
+        assert isinstance(result, PlayerSnapshot)
         assert result.name == "TestPlayer"
 
 
