@@ -1,6 +1,6 @@
 # ADR-029: Authoritative In-Memory Player Registry
 
-**Version 1.0.32** · MythosMUD · 2026-12-07
+**Version 1.0.44** · MythosMUD · 2026-12-14
 
 ---
 
@@ -15,7 +15,7 @@ Read `[NOTE]` only if additional context is needed.
 ## 1. Overview
 
 **[SPEC]**
-**Status:** Accepted (design); implementation pending, delivered as a stacked PR series (§6)
+**Status:** Accepted and implemented; the delivery in §6 finished 2026-12-14, and §7 lists what stays open
 **Date:** 2026-10-26
 **Amends:** ADR-005 (repository pattern: player repositories become private to the registry), ADR-019 (player
 effects: `player_effects` is the only effects store)
@@ -216,7 +216,8 @@ view = registry.peek(player_id)   # live object, read-only Protocol type; no loc
   rejected. There is no production server, so intermediate PRs may coexist with old paths. One narrow exception, taken
   in step 9d-1c once the cost of moving about 170 reader call sites one by one was measured: the persistence layer's
   by-id, by-name and batch reads answer from the registry with a detached `Player` snapshot (never the registry's own
-  object, and never saved). It is transitional and goes with the ORM `Player` in step 9e.
+  object, and never saved). Step 9e removed the ORM `Player` from these reads, which now return `PlayerSnapshot`;
+  the seam itself stays (§7).
 
 ## 5. Consequences
 
@@ -590,11 +591,13 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
 - The status-effect tick still asks the database which online players have an effect
   (`get_player_ids_with_effects`), and the DP checks still select candidates with SQL. Both could read the pinned
   aggregates instead; until then the effects query trails a lazy countdown by up to one sweep.
-- Step 9e: the 67 files that still import the ORM `Player`, and the seam of step 9d-1c that returns it. A caller that
-  moves to `PlayerView` directly must still run outside a unit that does not hold the player, or pass the held
-  aggregate in; the seam avoids the problem by falling back to the database read.
+- The read seam of step 9d-1c remains: by-id, by-name and batch reads return a detached `PlayerSnapshot` rather
+  than a `PlayerView`. A caller that moves to `PlayerView` directly must still run outside a unit that does not
+  hold the player, or pass the held aggregate in; the seam avoids the problem by falling back to the database
+  read.
 - The seam's by-name read is one name lookup plus, for an offline player, a full load (about four queries), where the
   repository did one joined query. Online players are already loaded, so only the name lookup remains.
+- DP and MP are written synchronously. Making them lazy was deferred from step 8 and is tracked in issue #1202.
 
 ## 8. Changelog
 
@@ -606,6 +609,7 @@ Stacked PRs (`gh stack`), each green on its own, with correctness required once 
 | 1.0.1 | 2026-10-26 | §6: step 2 ships the machinery plus the `players`-row part; other parts land with their callers |
 | 1.0.2 | 2026-10-26 | §6: step 3 splits into 3a (lucidity) and 3b (effects). §7: K and N were set in step 2 (4 and 5); lucidity's drift was measured (2 of 4 dev characters disagreed) and resolved by backfilling missing `player_lucidity` rows from `stats.lucidity` |
 | 1.0.3 | 2026-10-27 | §6: step 3b splits into 3b-i (move to `player_effects`) and 3b-ii (drop `players.status_effects`). §7: no data migration was needed; the column held only short-lived tick state, which 3b-i stopped reading |
+| 1.0.44 | 2026-12-14 | Status and §7 brought up to date after step 9: the header, the §4 note on the read seam, and the open items |
 | 1.0.43 | 2026-12-14 | §6 9e-10 as shipped: the ORM `Player` is a table mapping only, `PlayerData` removed, import guard added; step 9 complete |
 | 1.0.42 | 2026-12-14 | §6 9e-9b as shipped: every player read returns `PlayerSnapshot`; no runtime code builds an ORM `Player` |
 | 1.0.41 | 2026-12-11 | §6 9e-9 sliced in two; 9e-9a (writes) as shipped: character creation builds a `PlayerSnapshot`, `save_player` takes `PlayerData`, `_ensure_inventory_record` removed |
