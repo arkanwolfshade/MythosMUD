@@ -1,13 +1,13 @@
 """
 Row-to-player mapping utilities for PlayerRepository.
 
-Maps procedure result rows to Player domain objects.
+Maps procedure result rows to PlayerSnapshot records.
 """
 
 import json
 from typing import Any
 
-from server.models.player import Player, PlayerInventory
+from server.models.player_snapshot import PlayerSnapshot
 
 
 class InventoryPayload:
@@ -34,10 +34,9 @@ def _parse_equipped_safely(equipped_json: str) -> dict[str, Any]:
         return {}
 
 
-def _defaulted_strings(row: Any) -> tuple[str, str, str, str]:
-    """Extract string fields with defaults: inventory_json, equipped_json, current_room_id, inventory."""
+def _defaulted_strings(row: Any) -> tuple[str, str, str]:
+    """Extract string fields with defaults: equipped_json, current_room_id, inventory."""
     return (
-        row.inventory_json or "[]",
         row.equipped_json or "{}",
         row.current_room_id or "earth_arkhamcity_sanitarium_room_foyer_001",
         row.inventory or "[]",
@@ -55,15 +54,15 @@ def _defaulted_numerics(row: Any) -> tuple[int, int, int, int, bool]:
     )
 
 
-def row_to_player(row: Any) -> Player:
-    """Map a procedure result row to a Player domain object."""
+def row_to_player(row: Any) -> PlayerSnapshot:
+    """Map a procedure result row to a PlayerSnapshot."""
     player_id = row.player_id
     user_id = row.user_id
     stats = _coerce_row_stats(row)
-    inv_json, equipped_json, current_room_id, inventory = _defaulted_strings(row)
+    equipped_json, current_room_id, inventory = _defaulted_strings(row)
     exp, level, is_admin, profession_id, is_deleted = _defaulted_numerics(row)
 
-    player = Player(
+    player = PlayerSnapshot(
         player_id=str(player_id),
         user_id=str(user_id),
         name=row.name,
@@ -80,11 +79,6 @@ def row_to_player(row: Any) -> Player:
         is_deleted=is_deleted,
         deleted_at=row.deleted_at,
         tutorial_instance_id=row.tutorial_instance_id,
-    )
-    player.inventory_record = PlayerInventory(
-        player_id=str(player_id),
-        inventory_json=inv_json,
-        equipped_json=equipped_json,
     )
     player.set_equipped_items(_parse_equipped_safely(equipped_json))
     return player

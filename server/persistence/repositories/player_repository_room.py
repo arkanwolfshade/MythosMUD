@@ -9,7 +9,7 @@ from collections.abc import Mapping
 from structlog.stdlib import BoundLogger
 
 from server.constants.instance_rooms import is_instance_room_id
-from server.models.player import Player
+from server.models.player_snapshot import PlayerSnapshot
 
 FALLBACK_ROOM_ID = "earth_arkhamcity_sanitarium_room_foyer_001"
 
@@ -34,12 +34,12 @@ def orphaned_room_fallback(room_cache: Mapping[str, object], room_id: str, tutor
     return FALLBACK_ROOM_ID if FALLBACK_ROOM_ID in room_cache else None
 
 
-def should_skip_room_validation(room_cache: Mapping[str, object], player: Player) -> bool:
+def should_skip_room_validation(room_cache: Mapping[str, object], player: PlayerSnapshot) -> bool:
     """Return True if room validation should be skipped (cache empty, in an instance, or in the tutorial)."""
     return _is_exempt(room_cache, player.current_room_id, getattr(player, "tutorial_instance_id", None))
 
 
-def validate_and_fix_player_room(room_cache: Mapping[str, object], player: Player, logger: BoundLogger) -> bool:
+def validate_and_fix_player_room(room_cache: Mapping[str, object], player: PlayerSnapshot, logger: BoundLogger) -> bool:
     """
     Validate player's current room and fix it on this copy if invalid.
 

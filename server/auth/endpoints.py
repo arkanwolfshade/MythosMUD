@@ -7,6 +7,7 @@ custom invite code validation.
 """
 
 import uuid
+from datetime import UTC, datetime
 from typing import TYPE_CHECKING, Annotated, NoReturn, TypedDict, cast
 
 from fastapi import APIRouter, Depends, HTTPException, Request
@@ -174,8 +175,6 @@ async def _check_username_exists(session: AsyncSession, username: str, _request:
 
 def _create_user_object(user_create_clean: UserCreate) -> User:
     """Create and configure a new User object."""
-    from datetime import UTC, datetime
-
     from .argon2_utils import hash_password
 
     hashed_password = hash_password(user_create_clean.password)
@@ -412,8 +411,8 @@ async def _get_user_characters(user: User, async_persistence: AsyncPersistenceLa
                 profession_id=player.profession_id,
                 profession_name=profession_name,
                 level=player.level,
-                created_at=player.created_at,
-                last_active=player.last_active,
+                created_at=cast(datetime, player.created_at),  # NOT NULL column: a read player has it
+                last_active=cast(datetime, player.last_active),  # NOT NULL column
             )
         )
 

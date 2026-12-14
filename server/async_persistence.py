@@ -38,8 +38,8 @@ from .async_persistence_types import (
     PlayerEffectsWriting,
 )
 from .events import EventBus
-from .models.player import Player
 from .models.player_data import PlayerData
+from .models.player_snapshot import PlayerSnapshot
 from .models.profession import Profession
 from .models.user import User
 from .persistence.protocols import PlayerRepositoryProtocol, RoomRepositoryProtocol
@@ -186,34 +186,34 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade, AsyncPersistenceContaine
         """
         self._logger.debug("AsyncPersistenceLayer.close() called - no cleanup needed (sessions managed by context)")
 
-    async def get_player_by_name(self, name: str) -> Player | None:
+    async def get_player_by_name(self, name: str) -> PlayerSnapshot | None:
         """Get a player by name: the player registry's copy once wired, else PlayerRepository's."""
         if self._player_reader is not None:
             return await self._player_reader.by_name(name, self._player_repo.get_player_by_name)
         await self._ensure_room_cache_loaded()  # validate_and_fix_player_room checks the cache
         return await self._player_repo.get_player_by_name(name)
 
-    async def get_player_by_id(self, player_id: uuid.UUID) -> Player | None:
+    async def get_player_by_id(self, player_id: uuid.UUID) -> PlayerSnapshot | None:
         """Get a player by ID: the player registry's copy once wired, else PlayerRepository's."""
         if self._player_reader is not None:
             return await self._player_reader.by_id(player_id, self._player_repo.get_player_by_id)
         await self._ensure_room_cache_loaded()  # validate_and_fix_player_room checks the cache
         return await self._player_repo.get_player_by_id(player_id)
 
-    def _fresh(self, players: list[Player]) -> list[Player]:
+    def _fresh(self, players: list[PlayerSnapshot]) -> list[PlayerSnapshot]:
         return self._player_reader.fresh(players) if self._player_reader is not None else players
 
-    async def get_players_by_user_id(self, user_id: str) -> list[Player]:
+    async def get_players_by_user_id(self, user_id: str) -> list[PlayerSnapshot]:
         """Get all players (including deleted) for a user ID. Delegates to PlayerRepository."""
         await self._ensure_room_cache_loaded()  # validate_and_fix_player_room checks the cache
         return self._fresh(await self._player_repo.get_players_by_user_id(user_id))
 
-    async def get_active_players_by_user_id(self, user_id: str) -> list[Player]:
+    async def get_active_players_by_user_id(self, user_id: str) -> list[PlayerSnapshot]:
         """Get active (non-deleted) players for a user ID. Delegates to PlayerRepository."""
         await self._ensure_room_cache_loaded()  # validate_and_fix_player_room checks the cache
         return self._fresh(await self._player_repo.get_active_players_by_user_id(user_id))
 
-    async def get_player_by_user_id(self, user_id: str) -> Player | None:
+    async def get_player_by_user_id(self, user_id: str) -> PlayerSnapshot | None:
         """Get the first active player by user ID (backward compatibility). Delegates to PlayerRepository."""
         await self._ensure_room_cache_loaded()  # validate_and_fix_player_room checks the cache
         player = await self._player_repo.get_player_by_user_id(user_id)
@@ -235,12 +235,12 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade, AsyncPersistenceContaine
         """Save a player. Delegates to PlayerRepository."""
         return await self._player_repo.save_player(player)
 
-    async def list_players(self) -> list[Player]:
+    async def list_players(self) -> list[PlayerSnapshot]:
         """List all players. Delegates to PlayerRepository."""
         await self._ensure_room_cache_loaded()  # validate_and_fix_player_room checks the cache
         return self._fresh(await self._player_repo.list_players())
 
-    async def get_players_not_clearly_alive(self) -> list[Player]:
+    async def get_players_not_clearly_alive(self) -> list[PlayerSnapshot]:
         """The death tick's candidates: players whose DP is not clearly above zero. Delegates to PlayerRepository."""
         return self._fresh(await self._player_repo.get_players_not_clearly_alive())
 
@@ -289,12 +289,12 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade, AsyncPersistenceContaine
         # for consistency with the async API surface
         return self._room_repo.list_rooms()
 
-    async def get_players_in_room(self, room_id: str) -> list[Player]:
+    async def get_players_in_room(self, room_id: str) -> list[PlayerSnapshot]:
         """Get all players in a specific room. Delegates to PlayerRepository."""
         await self._ensure_room_cache_loaded()  # validate_and_fix_player_room checks the cache
         return await self._player_repo.get_players_in_room(room_id)
 
-    async def get_players_batch(self, player_ids: list[uuid.UUID]) -> dict[uuid.UUID, Player]:
+    async def get_players_batch(self, player_ids: list[uuid.UUID]) -> dict[uuid.UUID, PlayerSnapshot]:
         """
         Get multiple players by IDs in a single batch query.
 
@@ -339,7 +339,7 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade, AsyncPersistenceContaine
         """Get a profession by ID. Delegates to ProfessionRepository."""
         return await self._profession_repo.get_profession_by_id(profession_id)
 
-    def validate_and_fix_player_room(self, player: Player) -> bool:
+    def validate_and_fix_player_room(self, player: PlayerSnapshot) -> bool:
         """Validate and fix player room if needed. Delegates to PlayerRepository."""
         return self._player_repo.validate_and_fix_player_room(player)
 
@@ -350,11 +350,11 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade, AsyncPersistenceContaine
             raise RuntimeError("Lucidity reader not wired; cannot read lucidity")
         return await self._lucidity_reader(player_id)
 
-    async def apply_lucidity_loss(self, player: Player, amount: int, source: str = "unknown") -> None:
+    async def apply_lucidity_loss(self, player: PlayerSnapshot, amount: int, source: str = "unknown") -> None:
         """Lower a player's lucidity through LucidityService (tiers, catatonia, delirium, the adjustment log)."""
         await self._adjust_lucidity(uuid.UUID(str(player.player_id)), -amount, source)
 
-    async def apply_lucidity_gain(self, player: Player, amount: int, source: str = "unknown") -> None:
+    async def apply_lucidity_gain(self, player: PlayerSnapshot, amount: int, source: str = "unknown") -> None:
         """Raise a player's lucidity through LucidityService."""
         await self._adjust_lucidity(uuid.UUID(str(player.player_id)), amount, source)
 
@@ -366,7 +366,7 @@ class AsyncPersistenceLayer(AsyncPersistenceRoomFacade, AsyncPersistenceContaine
             raise RuntimeError("Lucidity adjuster not wired; cannot change lucidity")
         await self._lucidity_adjuster(player_id, delta, source)
 
-    async def apply_fear(self, player: Player, amount: int, source: str = "unknown") -> None:
+    async def apply_fear(self, player: PlayerSnapshot, amount: int, source: str = "unknown") -> None:
         """Add fear to a player, as one player registry unit."""
         await self._adjust_stat(uuid.UUID(str(player.player_id)), "fear", amount, f"{source}: fear increase")
 

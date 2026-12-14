@@ -20,6 +20,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from server.game.player_registry import PlayerRegistry, RegistrySettings, SessionFactory
 from server.game.player_registry.player_reader import RegistryPlayerReader
 from server.models.player import Player, PlayerInventory
+from server.models.player_snapshot import PlayerSnapshot
 from server.models.user import User
 from server.persistence.repositories.player_repository import PlayerRepository
 
@@ -72,7 +73,7 @@ async def _cleanup(session_factory: async_sessionmaker[AsyncSession], player_id:
         await session.commit()
 
 
-def _fields(player: Player) -> dict[str, object]:
+def _fields(player: PlayerSnapshot) -> dict[str, object]:
     return {
         "player_id": player.player_id,
         "user_id": player.user_id,

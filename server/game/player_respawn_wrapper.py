@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING, Any, Protocol, cast
 
 from ..constants.spawn_defaults import LIMBO_ROOM_ID
 from ..exceptions import ValidationError
-from ..models.player import Player
+from ..models.player_snapshot import PlayerSnapshot
 from ..structured_logging.enhanced_logging_config import get_logger
 from ..utils.enhanced_error_logging import log_and_raise_enhanced
 
@@ -24,14 +24,14 @@ if TYPE_CHECKING:
 logger = get_logger(__name__)
 
 
-def _is_eligible_for_respawn(p: Player) -> bool:
+def _is_eligible_for_respawn(p: PlayerSnapshot) -> bool:
     """A player is eligible for respawn if dead, or stranded in limbo."""
     if p.is_dead():
         return True
     return str(p.current_room_id or "") == LIMBO_ROOM_ID
 
 
-def _select_dead_player_for_respawn(all_players: list[Player], user_id: str) -> Player:
+def _select_dead_player_for_respawn(all_players: list[PlayerSnapshot], user_id: str) -> PlayerSnapshot:
     """Pick the most-recently-active eligible (dead/limbo) character for this user."""
     dead_players = [p for p in all_players if _is_eligible_for_respawn(p)]
     if not dead_players:
@@ -70,7 +70,7 @@ def _resolve_respawn_room_data(
 class _ActivePlayersReader(Protocol):  # pylint: disable=too-few-public-methods  # Reason: one-method read seam
     """The one persistence read the wrapper makes (AsyncPersistenceLayer)."""
 
-    async def get_active_players_by_user_id(self, user_id: str) -> list[Player]:
+    async def get_active_players_by_user_id(self, user_id: str) -> list[PlayerSnapshot]:
         """The user's non-deleted characters."""
         ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
 
@@ -82,7 +82,7 @@ class PlayerRespawnWrapper:
         """Initialize with a persistence layer."""
         self.persistence = persistence
 
-    async def _load_active_players(self, user_id: str) -> list[Player]:
+    async def _load_active_players(self, user_id: str) -> list[PlayerSnapshot]:
         """Load all non-deleted characters for a user (multi-character support), through persistence."""
         all_players = await cast(_ActivePlayersReader, self.persistence).get_active_players_by_user_id(user_id)
         if not all_players:
@@ -166,13 +166,15 @@ class PlayerRespawnWrapper:
             "message": "You have been resurrected and returned to the waking world",
         }
 
-    async def _load_player_for_delirium_respawn(self, user_id: str, respawn_service: "PlayerRespawnService") -> Player:
+    async def _load_player_for_delirium_respawn(
+        self, user_id: str, respawn_service: "PlayerRespawnService"
+    ) -> PlayerSnapshot:
         """Pick the user's delirious character (lucidity <= -10); an account can have several characters.
 
         Lucidity is read from the player registry, through the respawn service (ADR-029 step 5b-i).
         """
         players = await self._load_active_players(user_id)
-        delirious: list[Player] = []
+        delirious: list[PlayerSnapshot] = []
         for candidate in players:
             lcd = await respawn_service.current_lcd(uuid.UUID(str(candidate.player_id)))
             if lcd is not None and lcd <= -10:
@@ -187,7 +189,8 @@ class PlayerRespawnWrapper:
                 user_friendly="Player must be delirious to respawn",
             )
         # The one that just fell is the one the player is looking at: the most recently active.
-        return max(delirious, key=lambda candidate: candidate.last_active)
+        # last_active is a NOT NULL column, so a player that was read has one.
+        return max(delirious, key=lambda candidate: cast(datetime.datetime, candidate.last_active))
 
     async def respawn_player_from_delirium_by_user_id(
         self,
