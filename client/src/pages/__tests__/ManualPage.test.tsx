@@ -27,13 +27,27 @@ vi.mock('../../utils/config.js', () => ({
 }));
 
 // GET /v1/api/help always sends every optional list (empty by default), so fixtures are completed the same way.
-const complete = <T extends object>(entry: T) => ({
-  aliases: [],
+// A concrete entry type, not a generic `T`: the fixtures differ in shape, so TS normalizes them to a union with
+// `aliases?: undefined` etc., and intersecting that with the `[]` defaults reduced every entry to `never`.
+interface CommandFixture {
+  name: string;
+  category: string;
+  summary: string;
+  usage: string[];
+  aliases?: string[];
+  admin_only?: boolean;
+  arguments?: object[];
+  examples?: object[];
+  see_also?: string[];
+  details_html?: string[];
+}
+const complete = (entry: CommandFixture) => ({
+  aliases: [] as string[],
   admin_only: false,
-  arguments: [],
-  examples: [],
-  see_also: [],
-  details_html: [],
+  arguments: [] as object[],
+  examples: [] as object[],
+  see_also: [] as string[],
+  details_html: [] as string[],
   ...entry,
 });
 
