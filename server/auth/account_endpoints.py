@@ -79,11 +79,9 @@ class _ConnectionManager(Protocol):
 
     async def disconnect_websocket(self, player_id: uuid.UUID) -> None:
         """Close the character's sockets like a dropped link (grace period applies)."""
-        ...
 
     async def force_disconnect_player(self, player_id: uuid.UUID) -> None:
         """Remove the character from the live game."""
-        ...
 
 
 class _Character(Protocol):
@@ -93,7 +91,7 @@ class _Character(Protocol):
 class _Persistence(Protocol):
     async def get_active_players_by_user_id(self, user_id: str) -> Sequence[_Character]:
         """List the account's characters."""
-        ...
+        raise NotImplementedError
 
 
 async def _connected_characters(

@@ -36,3 +36,67 @@ def test_validate_key_refuses_missing_or_dev_key(monkeypatch: pytest.MonkeyPatch
     monkeypatch.setenv("MYTHOSMUD_RECOVERY_CODE_KEY", value)
     with pytest.raises(ValueError, match="MYTHOSMUD_RECOVERY_CODE_KEY"):
         _ = recovery_codes.validate_recovery_code_key()
+
+
+REAL_KEY = "q7Zk2vXn9RtLw4HbYc8EsUa3MdFg6JpV"  # 32 chars, not a placeholder or test prefix
+PLACEHOLDERS = [
+    "CHANGE_THIS_TO_PRODUCTION_RECOVERY_CODE_KEY",
+    "local-recovery-code-key-change-this-in-production",
+    "test-recovery-code-key-for-development",
+    "e2e-test-recovery-code-key",
+    "short-but-random-k3y",
+]
+
+
+def _declare(monkeypatch: pytest.MonkeyPatch, *, logging: str | None = None, mythos: str | None = None) -> None:
+    """Set exactly the environment variables the process would carry (None = unset)."""
+    for name, value in (("LOGGING_ENVIRONMENT", logging), ("MYTHOSMUD_ENV", mythos)):
+        if value is None:
+            monkeypatch.delenv(name, raising=False)
+        else:
+            monkeypatch.setenv(name, value)
+
+
+# Fail closed: only a positive "I am not production" relaxes the rule.
+@pytest.mark.parametrize(
+    ("logging", "mythos"),
+    [
+        ("production", None),
+        (None, "production"),
+        (None, None),  # nothing declared
+        ("staging", None),  # not a known non-production name
+        ("", None),
+        ("local", "production"),  # one source says production: refuse
+        ("production", "local"),
+    ],
+)
+@pytest.mark.parametrize("value", PLACEHOLDERS)
+def test_a_placeholder_key_is_refused_unless_a_non_production_environment_is_declared(
+    monkeypatch: pytest.MonkeyPatch, logging: str | None, mythos: str | None, value: str
+) -> None:
+    _declare(monkeypatch, logging=logging, mythos=mythos)
+    monkeypatch.setenv("MYTHOSMUD_RECOVERY_CODE_KEY", value)
+    with pytest.raises(ValueError, match="real secret"):
+        _ = recovery_codes.validate_recovery_code_key()
+
+
+@pytest.mark.parametrize(
+    ("logging", "mythos"),
+    [("local", None), ("e2e_test", None), ("unit_test", None), (None, "local"), (" Local ", "e2e_test")],
+)
+def test_a_declared_non_production_environment_keeps_accepting_placeholder_keys(
+    monkeypatch: pytest.MonkeyPatch, logging: str | None, mythos: str | None
+) -> None:
+    _declare(monkeypatch, logging=logging, mythos=mythos)
+    monkeypatch.setenv("MYTHOSMUD_RECOVERY_CODE_KEY", "test-recovery-code-key-for-development")
+    assert recovery_codes.validate_recovery_code_key() == "test-recovery-code-key-for-development"
+
+
+@pytest.mark.parametrize("logging", ["production", None, "local"])
+@pytest.mark.parametrize("value", [REAL_KEY, "q7Zk2vXn9RtLw4Hb-test-Yc8EsUa3MdFg6JpV"])
+def test_a_real_key_is_accepted_whatever_the_environment(
+    monkeypatch: pytest.MonkeyPatch, logging: str | None, value: str
+) -> None:
+    _declare(monkeypatch, logging=logging)
+    monkeypatch.setenv("MYTHOSMUD_RECOVERY_CODE_KEY", value)
+    assert recovery_codes.validate_recovery_code_key() == value

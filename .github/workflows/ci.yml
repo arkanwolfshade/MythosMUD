@@ -379,6 +379,7 @@ jobs:
             # Use environment variables that are already set in the job env section
             cat > .env.unit_test << 'EOF'
           SERVER_PORT=54768
+          LOGGING_ENVIRONMENT=unit_test
           EOF
             echo "POSTGRES_SEARCH_PATH=mythos_unit" >> .env.unit_test
             echo "DATABASE_URL=${DATABASE_URL}" >> .env.unit_test
