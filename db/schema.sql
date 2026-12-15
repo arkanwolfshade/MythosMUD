@@ -66,6 +66,7 @@ ALTER TABLE IF EXISTS ONLY lucidity_cooldowns DROP CONSTRAINT IF EXISTS lucidity
 ALTER TABLE IF EXISTS ONLY lucidity_adjustment_log DROP CONSTRAINT IF EXISTS lucidity_adjustment_log_player_id_fkey;
 ALTER TABLE IF EXISTS ONLY item_instances DROP CONSTRAINT IF EXISTS item_instances_prototype_id_fkey;
 ALTER TABLE IF EXISTS ONLY item_component_states DROP CONSTRAINT IF EXISTS item_component_states_item_instance_id_fkey;
+ALTER TABLE IF EXISTS ONLY user_recovery_codes DROP CONSTRAINT IF EXISTS user_recovery_codes_user_id_fkey;
 ALTER TABLE IF EXISTS ONLY invites DROP CONSTRAINT IF EXISTS invites_used_by_user_id_fkey;
 ALTER TABLE IF EXISTS ONLY invites DROP CONSTRAINT IF EXISTS invites_created_by_user_fkey;
 ALTER TABLE IF EXISTS ONLY id_map_players DROP CONSTRAINT IF EXISTS id_map_players_user_uuid_fkey;
@@ -91,6 +92,7 @@ DROP INDEX IF EXISTS ix_container_contents_item_instance_id;
 DROP INDEX IF EXISTS ix_container_contents_container_id;
 DROP INDEX IF EXISTS idx_zone_configs_zone;
 DROP INDEX IF EXISTS idx_zone_configs_subzone;
+DROP INDEX IF EXISTS idx_user_recovery_codes_user_id;
 DROP INDEX IF EXISTS idx_users_username_lower_unique;
 DROP INDEX IF EXISTS idx_users_username;
 DROP INDEX IF EXISTS idx_users_is_admin;
@@ -169,6 +171,7 @@ ALTER TABLE IF EXISTS ONLY zones DROP CONSTRAINT IF EXISTS zones_stable_id_key;
 ALTER TABLE IF EXISTS ONLY zones DROP CONSTRAINT IF EXISTS zones_pkey;
 ALTER TABLE IF EXISTS ONLY zone_configurations DROP CONSTRAINT IF EXISTS zone_configurations_zone_id_subzone_id_key;
 ALTER TABLE IF EXISTS ONLY zone_configurations DROP CONSTRAINT IF EXISTS zone_configurations_pkey;
+ALTER TABLE IF EXISTS ONLY user_recovery_codes DROP CONSTRAINT IF EXISTS user_recovery_codes_pkey;
 ALTER TABLE IF EXISTS ONLY users DROP CONSTRAINT IF EXISTS users_pkey;
 ALTER TABLE IF EXISTS ONLY corruption_cooldowns DROP CONSTRAINT IF EXISTS uq_corruption_cooldown_player_action;
 ALTER TABLE IF EXISTS ONLY subzones DROP CONSTRAINT IF EXISTS subzones_zone_id_stable_id_key;
@@ -239,6 +242,7 @@ ALTER TABLE IF EXISTS ONLY account_sanctions DROP CONSTRAINT IF EXISTS account_s
 ALTER TABLE IF EXISTS skill_use_log ALTER COLUMN id DROP DEFAULT;
 DROP TABLE IF EXISTS zones;
 DROP TABLE IF EXISTS zone_configurations;
+DROP TABLE IF EXISTS user_recovery_codes;
 DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS subzones;
 DROP TABLE IF EXISTS spells;
@@ -4988,6 +4992,18 @@ CREATE TABLE subzones (
 
 
 --
+-- Name: user_recovery_codes; Type: TABLE; Schema: mythos_dev; Owner: -
+--
+
+CREATE TABLE user_recovery_codes (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    user_id uuid NOT NULL,
+    ciphertext text NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+--
 -- Name: users; Type: TABLE; Schema: mythos_dev; Owner: -
 --
 
@@ -5003,7 +5019,9 @@ CREATE TABLE users (
     hashed_password character varying(255) DEFAULT ''::character varying NOT NULL,
     is_active boolean DEFAULT true NOT NULL,
     is_superuser boolean DEFAULT false NOT NULL,
-    is_verified boolean DEFAULT false NOT NULL
+    is_verified boolean DEFAULT false NOT NULL,
+    auth_epoch integer DEFAULT 0 NOT NULL,
+    security_notice text
 );
 
 
@@ -5600,6 +5618,14 @@ ALTER TABLE ONLY corruption_cooldowns
 
 
 --
+-- Name: user_recovery_codes user_recovery_codes_pkey; Type: CONSTRAINT; Schema: mythos_dev; Owner: -
+--
+
+ALTER TABLE ONLY user_recovery_codes
+    ADD CONSTRAINT user_recovery_codes_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: users users_pkey; Type: CONSTRAINT; Schema: mythos_dev; Owner: -
 --
 
@@ -6172,6 +6198,13 @@ CREATE INDEX idx_subzones_zone ON subzones USING btree (zone_id);
 
 
 --
+-- Name: idx_user_recovery_codes_user_id; Type: INDEX; Schema: mythos_dev; Owner: -
+--
+
+CREATE INDEX idx_user_recovery_codes_user_id ON user_recovery_codes USING btree (user_id);
+
+
+--
 -- Name: idx_users_email; Type: INDEX; Schema: mythos_dev; Owner: -
 --
 
@@ -6651,6 +6684,14 @@ ALTER TABLE ONLY subzones
 
 ALTER TABLE ONLY zone_configurations
     ADD CONSTRAINT zone_configurations_subzone_id_fkey FOREIGN KEY (subzone_id) REFERENCES subzones(id) ON DELETE CASCADE;
+
+
+--
+-- Name: user_recovery_codes user_recovery_codes_user_id_fkey; Type: FK CONSTRAINT; Schema: mythos_dev; Owner: -
+--
+
+ALTER TABLE ONLY user_recovery_codes
+    ADD CONSTRAINT user_recovery_codes_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE;
 
 
 --

@@ -14,13 +14,18 @@ from starlette.types import ASGIApp, Receive, Scope, Send
 from ..exceptions import RateLimitError
 from ..utils.rate_limiter import auth_login_limiter
 
-# Must match POST routes mounted under _register_v1_routers. Add any new
-# unauthenticated auth POST here or the limiter will not apply (startup assert fails if missing).
+# Must match POST routes mounted under _register_v1_routers. Add any new auth POST that checks a
+# password or recovery code here, or the limiter will not apply (startup assert fails if missing).
 AUTH_RATE_LIMITED_PATHS = frozenset(
     {
         "/v1/auth/login",
         "/v1/auth/jwt/login",
         "/v1/auth/register",
+        "/v1/auth/recover",
+        "/v1/auth/password",
+        "/v1/auth/recovery-codes",
+        "/v1/auth/recovery-codes/regenerate",
+        "/v1/auth/account/delete",
     }
 )
 

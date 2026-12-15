@@ -88,6 +88,7 @@ be used in production**.
 - `MYTHOSMUD_JWT_SECRET=test-jwt-secret-for-ci-workflow`
 - `MYTHOSMUD_RESET_TOKEN_SECRET=test-reset-token-secret-for-ci-workflow`
 - `MYTHOSMUD_VERIFICATION_TOKEN_SECRET=test-verification-token-secret-for-ci-workflow`
+- `MYTHOSMUD_RECOVERY_CODE_KEY=test-recovery-code-key-for-ci-workflow`
 
 ### Using GitHub Secrets (CI Builds)
 
@@ -103,6 +104,7 @@ When building the Docker image in GitHub Actions workflows, use GitHub Secrets v
       --build-arg MYTHOSMUD_JWT_SECRET="${{ secrets.MYTHOSMUD_JWT_SECRET }}" \
       --build-arg MYTHOSMUD_RESET_TOKEN_SECRET="${{ secrets.MYTHOSMUD_RESET_TOKEN_SECRET }}" \
       --build-arg MYTHOSMUD_VERIFICATION_TOKEN_SECRET="${{ secrets.MYTHOSMUD_VERIFICATION_TOKEN_SECRET }}" \
+      --build-arg MYTHOSMUD_RECOVERY_CODE_KEY="${{ secrets.MYTHOSMUD_RECOVERY_CODE_KEY }}" \
       -t mythosmud-gha-runner \
       -f Dockerfile.github-runner .
 ```

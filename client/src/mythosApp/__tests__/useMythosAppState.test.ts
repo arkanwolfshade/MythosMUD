@@ -1,4 +1,4 @@
-import { renderHook } from '@testing-library/react';
+import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useMythosAppState } from '../useMythosAppState';
@@ -42,6 +42,21 @@ describe('useMythosAppState', () => {
     unmount();
 
     expect(hoisted.memoryStop).toHaveBeenCalledTimes(1);
+  });
+
+  it('holds an account notice until it is cleared', () => {
+    const { result } = renderHook(() => useMythosAppState());
+    expect(result.current.accountNotice).toBeNull();
+
+    act(() => {
+      result.current.setAccountNotice({ codes: [], notice: 'Password changed.' });
+    });
+    expect(result.current.accountNotice).toEqual({ codes: [], notice: 'Password changed.' });
+
+    act(() => {
+      result.current.setAccountNotice(null);
+    });
+    expect(result.current.accountNotice).toBeNull();
   });
 
   it('wires auth session restore and auth form handlers', () => {

@@ -59,6 +59,7 @@ jobs:
       MYTHOSMUD_RESET_TOKEN_SECRET: ${{ secrets.MYTHOSMUD_RESET_TOKEN_SECRET_CI || 'test-reset-token-secret-for-development' }}
       # codeql[hardcoded-credential]: Test verification token secret defaults for CI environment only, not used in production
       MYTHOSMUD_VERIFICATION_TOKEN_SECRET: ${{ secrets.MYTHOSMUD_VERIFICATION_TOKEN_SECRET_CI || 'test-verification-token-secret-for-development' }}
+      MYTHOSMUD_RECOVERY_CODE_KEY: ${{ secrets.MYTHOSMUD_RECOVERY_CODE_KEY_CI || 'test-recovery-code-key-for-development' }}
     steps:
       # Block mode (#1150 triage): only the hosts below may be reached; anything else fails the job instead of
       # raising an after-the-fact audit alert. Built from Harden-Runner's per-connection log over 15 CI runs.
@@ -387,6 +388,7 @@ jobs:
             echo "MYTHOSMUD_JWT_SECRET=${MYTHOSMUD_JWT_SECRET}" >> .env.unit_test
             echo "MYTHOSMUD_RESET_TOKEN_SECRET=${MYTHOSMUD_RESET_TOKEN_SECRET}" >> .env.unit_test
             echo "MYTHOSMUD_VERIFICATION_TOKEN_SECRET=${MYTHOSMUD_VERIFICATION_TOKEN_SECRET}" >> .env.unit_test
+            echo "MYTHOSMUD_RECOVERY_CODE_KEY=${MYTHOSMUD_RECOVERY_CODE_KEY}" >> .env.unit_test
           fi
       - name: Check OpenAPI spec and tag table are current
         # No continue-on-error: a drifted spec/table must fail the build (#638, per ADR-022 §6).

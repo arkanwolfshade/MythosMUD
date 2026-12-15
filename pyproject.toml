@@ -14,6 +14,7 @@ dependencies = [
     "pydantic>=2.12.5",
     "pydantic-settings>=2.15",
     "argon2-cffi>=25.1.0",
+    "cryptography>=50.0.0", # AES-256-GCM: account recovery codes encrypted at rest
     "PyJWT>=2.14.0",  # JWT for auth_utils and fastapi-users; >=2.14.0 fixes 7 advisories (GHSA-9v7f-9g4p-ffgj et al.)
     "faker>=40.1.0",
     "python-dotenv>=1.2.1",

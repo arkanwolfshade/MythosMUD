@@ -124,8 +124,10 @@ async def test_user_manager_on_after_forgot_password():
         is_verified=True,
     )
 
-    # Should not raise
-    await manager.on_after_forgot_password(user, "reset_token")
+    with patch("server.auth.users.logger") as logger:
+        await manager.on_after_forgot_password(user, "reset_token")
+
+    assert "reset_token" not in str(logger.mock_calls)
 
 
 @pytest.mark.asyncio
@@ -144,8 +146,11 @@ async def test_user_manager_on_after_request_verify():
         is_verified=False,
     )
 
-    # Should not raise
-    await manager.on_after_request_verify(user, "verify_token")
+    with patch("server.auth.users.logger") as logger:
+        await manager.on_after_request_verify(user, "verify_token")
+
+    assert logger.mock_calls
+    assert "verify_token" not in str(logger.mock_calls)
 
 
 def test_user_manager_parse_id_uuid():

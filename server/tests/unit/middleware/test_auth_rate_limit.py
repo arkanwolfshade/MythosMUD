@@ -9,6 +9,7 @@ from starlette.requests import Request
 from server.app.factory import create_app
 from server.exceptions import RateLimitError
 from server.middleware.auth_rate_limit import (
+    AUTH_RATE_LIMITED_PATHS,
     assert_auth_rate_limit_paths_registered,
     auth_client_key,
     auth_rate_limit_response,
@@ -70,10 +71,23 @@ def test_auth_client_key_rejects_non_ip_xff(monkeypatch: pytest.MonkeyPatch) -> 
 
 def test_assert_auth_rate_limit_paths_registered_ok() -> None:
     app = FastAPI()
-    app.add_api_route("/v1/auth/login", _ok_post, methods=["POST"])
-    app.add_api_route("/v1/auth/jwt/login", _ok_post, methods=["POST"])
-    app.add_api_route("/v1/auth/register", _ok_post, methods=["POST"])
+    for path in AUTH_RATE_LIMITED_PATHS:
+        app.add_api_route(path, _ok_post, methods=["POST"])
     assert_auth_rate_limit_paths_registered(app)
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/v1/auth/recover",
+        "/v1/auth/password",
+        "/v1/auth/recovery-codes",
+        "/v1/auth/recovery-codes/regenerate",
+        "/v1/auth/account/delete",
+    ],
+)
+def test_endpoints_that_check_a_secret_are_rate_limited(path: str) -> None:
+    assert is_auth_rate_limited_path(path) is True
 
 
 def test_assert_auth_rate_limit_paths_registered_missing() -> None:

@@ -38,6 +38,16 @@ def test_user_update_rejects_unknown_field() -> None:
         _ = UserUpdate.model_validate({"username": "newname", "unexpected_field": "nope"})
 
 
+_ISSUED_CODES = ["AAAA-BBBB-CCCC"]
+
+
+@pytest.fixture(autouse=True)
+def _issue_codes_without_a_database():
+    """Code issuance has its own database tests; here the session is a mock."""
+    with patch("server.auth.endpoints.issue_recovery_codes", AsyncMock(return_value=_ISSUED_CODES)):
+        yield
+
+
 def _mock_invite_manager() -> MagicMock:
     """A MagicMock invite manager whose validate_invite awaits to a truthy invite."""
     manager = MagicMock()
@@ -261,7 +271,8 @@ async def test_register_user_no_email(mock_request: MagicMock, mock_session: Mag
                 "server.async_persistence.get_async_persistence", return_value=mock_async_persistence, create=True
             ):
                 with patch("server.auth.endpoints._generate_jwt_token", return_value="test_token"):
-                    mock_session.add = MagicMock()
+                    added: list[User] = []
+                    mock_session.add = MagicMock(side_effect=added.append)
 
                     response = await register_user(
                         user_create=user_create,
@@ -270,8 +281,9 @@ async def test_register_user_no_email(mock_request: MagicMock, mock_session: Mag
                         session=mock_session,
                     )
 
-                    # Should generate email
-                    assert user_create.email == "newuser@wolfshade.org"
+                    # A placeholder address is generated and the new codes come back once
+                    assert added[0].email.endswith("@users.example.org")
+                    assert response.recovery_codes == _ISSUED_CODES
                     assert response.access_token == "test_token"
 
 

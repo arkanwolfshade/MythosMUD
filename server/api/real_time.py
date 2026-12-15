@@ -17,6 +17,7 @@ from unittest.mock import Mock
 from fastapi import APIRouter, Request, WebSocket
 from structlog.stdlib import BoundLogger
 
+from ..auth.session_revocation import AUTH_EPOCH_CLAIM, token_session_is_current
 from ..auth_utils import decode_access_token
 from ..exceptions import LoggedHTTPException
 from ..models.player_snapshot import PlayerSnapshot
@@ -302,6 +303,8 @@ async def _resolve_player_id_from_token(websocket: WebSocket, payload: dict[str,
         raise LoggedHTTPException(status_code=403, detail="Character does not belong to user", user_id=user_id)
     if player.is_deleted:
         raise LoggedHTTPException(status_code=404, detail="Character has been deleted", user_id=user_id)
+    if not await token_session_is_current(user_id, payload.get(AUTH_EPOCH_CLAIM)):
+        raise LoggedHTTPException(status_code=401, detail="Invalid or missing token", user_id=user_id)
     # player.player_id is a SQLAlchemy Column[str] but returns UUID at runtime
     player_id_value = cast(uuid.UUID | str, player.player_id)
     return uuid.UUID(str(player_id_value))

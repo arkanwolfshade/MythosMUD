@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.14"
 resolution-markers = [
     "python_full_version >= '3.15'",
@@ -1159,6 +1159,7 @@ dependencies = [
     { name = "asyncpg" },
     { name = "bleach" },
     { name = "click" },
+    { name = "cryptography" },
     { name = "defusedxml" },
     { name = "faker" },
     { name = "fastapi" },
@@ -1257,6 +1258,7 @@ requires-dist = [
     { name = "basedpyright", marker = "extra == 'dev'", specifier = "==1.40.1" },
     { name = "bleach", specifier = ">=6.4.0" },
     { name = "click", specifier = ">=8.1.8" },
+    { name = "cryptography", specifier = ">=50.0.0" },
     { name = "debugpy", marker = "extra == 'dev'", specifier = ">=1.8.19" },
     { name = "defusedxml", specifier = ">=0.7.1" },
     { name = "faker", specifier = ">=40.1.0" },

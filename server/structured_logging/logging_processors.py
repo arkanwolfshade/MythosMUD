@@ -82,6 +82,7 @@ def sanitize_sensitive_data(_logger: object, _name: str, event_dict: EventDict) 
         r"\bsession_id\b",  # May contain sensitive session data
         r"\bcookie\b",
         r"\bcsrf\b",  # CSRF token
+        r"^(client_ip|remote_addr|ip_address)$",  # Client addresses are never persisted (no PII)
     ]
     safe_fields = {
         "subzone_key",

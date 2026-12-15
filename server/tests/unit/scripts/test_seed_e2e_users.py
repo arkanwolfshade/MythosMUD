@@ -16,7 +16,10 @@ import uuid
 from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime
 from pathlib import Path
+from types import ModuleType
 from typing import Protocol, cast
+
+import pytest
 
 from server.persistence.repositories.player_repository_save import UPSERT_PLAYER_SQL as SERVER_UPSERT_PLAYER_SQL
 
@@ -30,7 +33,10 @@ class _SeedScript(Protocol):
     e2e_user_id: Callable[[str], uuid.UUID]
     e2e_player_id: Callable[[str], uuid.UUID]
     UPSERT_PLAYER_SQL: str
+    E2E_INVITE_CODE: str
     _ensure_player_for_user: Callable[..., Awaitable[None]]
+    _seed_e2e_users: Callable[[], Awaitable[None]]
+    asyncpg: ModuleType
 
 
 def _load_script() -> _SeedScript:
@@ -53,13 +59,18 @@ class _RecordingConnection:
 
     def __init__(self) -> None:
         self.executed: list[tuple[object, ...]] = []
+        self.queries: list[str] = []
 
     async def fetchrow(self, _query: str, *_args: object) -> None:
         return None
 
-    async def execute(self, _query: str, *args: object) -> str:
+    async def execute(self, query: str, *args: object) -> str:
+        self.queries.append(query)
         self.executed.append(args)
         return "CALL"
+
+    async def close(self) -> None:
+        return None
 
 
 def test_ids_are_stable_across_imports() -> None:
@@ -112,3 +123,22 @@ async def test_the_positional_upsert_matches_the_procedure_the_server_calls() ->
     assert sql.count("$") == len(args)
     assert all(f"${n}::" in sql for n in range(1, len(args) + 1))
     assert len(args) == len(SERVER_UPSERT_PLAYER_SQL.compile().params)
+
+
+async def test_every_seed_makes_the_registration_invite_usable_again(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The account spec spends the invite, so the next run has to get an unused one back."""
+    script = _load_script()
+    conn = _RecordingConnection()
+
+    async def connect(*_args: object, **_kwargs: object) -> _RecordingConnection:
+        return conn
+
+    monkeypatch.setattr(script.asyncpg, "connect", connect)
+
+    await script._seed_e2e_users()
+
+    sql, args = conn.queries[-1], conn.executed[-1]
+    assert "INSERT INTO invites" in sql
+    assert "DO UPDATE SET is_active = true, used_by_user_id = NULL" in sql
+    assert args[1] == script.E2E_INVITE_CODE
+    assert cast(datetime, args[2]) > datetime.now(UTC)

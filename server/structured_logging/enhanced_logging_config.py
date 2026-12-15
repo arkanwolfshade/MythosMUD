@@ -257,6 +257,11 @@ def setup_enhanced_logging(
     _logging_state.signature = config_signature
 
 
+def _is_not_websocket_access_line(record: logging.LogRecord) -> bool:
+    """uvicorn.error reports each WebSocket with the client's address and query string; drop those."""
+    return '"WebSocket %s"' not in str(record.msg)
+
+
 def _configure_enhanced_uvicorn_logging() -> None:
     """Configure uvicorn to use our enhanced StructLog system."""
     config_logger = get_logger("uvicorn.enhanced")
@@ -266,12 +271,15 @@ def _configure_enhanced_uvicorn_logging() -> None:
     uvicorn_access_logger.handlers = []
     uvicorn_access_logger.propagate = True
     uvicorn_access_logger.setLevel(logging.DEBUG)
+    # Its every line starts with the client's address; the logging middleware records requests without one.
+    uvicorn_access_logger.disabled = True
 
     # Configure uvicorn's error logger
     uvicorn_error_logger = logging.getLogger("uvicorn.error")
     uvicorn_error_logger.handlers = []
     uvicorn_error_logger.propagate = True
     uvicorn_error_logger.setLevel(logging.DEBUG)
+    uvicorn_error_logger.addFilter(_is_not_websocket_access_line)
 
     # Configure uvicorn's main logger
     uvicorn_logger = logging.getLogger("uvicorn")

@@ -81,7 +81,7 @@ checked). Regenerate this table with `grep -nE '^CREATE TABLE' db/schema.sql` if
 
 | Domain | Tables | Key FK edges |
 | --- | --- | --- |
-| Identity & auth | `users`, `id_map_users`, `id_map_players`, `invites`, `account_sanctions`, `muting_rules` | `id_map_players.user_uuid → users`, `invites.created_by_user_id/used_by_user_id → users`, `account_sanctions.user_id → users`, `account_sanctions.issued_by_player_id/lifted_by_player_id → players` |
+| Identity & auth | `users`, `user_recovery_codes`, `id_map_users`, `id_map_players`, `invites`, `account_sanctions`, `muting_rules` | `user_recovery_codes.user_id → users`, `id_map_players.user_uuid → users`, `invites.created_by_user_id/used_by_user_id → users`, `account_sanctions.user_id → users`, `account_sanctions.issued_by_player_id/lifted_by_player_id → players` |
 | Player core | `players`, `player_channel_preferences`, `player_inventories`, `player_exploration` | `players.user_id → users`; the rest → `players.player_id`, cascade on delete |
 | World | `zones`, `subzones`, `rooms`, `room_links`, `zone_configurations`, `calendar_holidays`, `calendar_npc_schedules` | `subzones.zone_id → zones`, `rooms.subzone_id → subzones`, `room_links.from_room_id/to_room_id → rooms`, `zone_configurations.zone_id/subzone_id → zones/subzones` |
 | Items & containers | `item_prototypes`, `item_instances`, `item_component_states`, `containers`, `container_contents` | `item_instances.prototype_id → item_prototypes`, `containers.entity_id/owner_id → players`, `container_contents.container_id/item_instance_id → containers/item_instances` |

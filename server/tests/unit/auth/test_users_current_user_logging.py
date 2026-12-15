@@ -84,11 +84,7 @@ async def test_get_current_user_with_logging_no_request():
             result = await inner_function(None)
 
             assert result == mock_user
-            # Should log "No request" when request is None
-            mock_debug.assert_called_once()
-            assert mock_debug.call_args is not None
-            call_kwargs = cast(dict[str, object], mock_debug.call_args.kwargs)
-            assert call_kwargs.get("auth_preview") == "No request"
+            mock_debug.assert_called_once_with("Authentication attempt", has_auth_header=False)
 
 
 @pytest.mark.asyncio
@@ -195,7 +191,6 @@ async def test_get_current_user_with_logging_long_auth_header():
         is_verified=True,
     )
 
-    # Create a very long auth header (> 50 chars)
     long_token = "a" * 100
     mock_request = MagicMock()
     mock_request.headers = {"Authorization": f"Bearer {long_token}"}
@@ -213,14 +208,8 @@ async def test_get_current_user_with_logging_long_auth_header():
             result = await inner_function(mock_request)
 
             assert result == mock_user
-            mock_debug.assert_called_once()
-            # Check that auth_preview was truncated
-            assert mock_debug.call_args is not None
-            call_kwargs = cast(dict[str, object], mock_debug.call_args.kwargs)
-            auth_preview = call_kwargs.get("auth_preview", "")
-            assert isinstance(auth_preview, str)
-            assert len(auth_preview) <= 53  # 50 chars + "..."
-            assert "..." in auth_preview
+            # No part of the bearer token may reach the log
+            mock_debug.assert_called_once_with("Authentication attempt", has_auth_header=True)
 
 
 @pytest.mark.asyncio
@@ -254,7 +243,4 @@ async def test_get_current_user_with_logging_no_auth_header():
             result = await inner_function(mock_request)
 
             assert result == mock_user
-            mock_debug.assert_called_once()
-            assert mock_debug.call_args is not None
-            call_kwargs = cast(dict[str, object], mock_debug.call_args.kwargs)
-            assert call_kwargs.get("auth_preview") == "Not provided"
+            mock_debug.assert_called_once_with("Authentication attempt", has_auth_header=False)

@@ -49,6 +49,11 @@ from .pydantic_error_handler import PydanticErrorHandler
 
 logger = get_logger(__name__)
 
+# Account actions (server/auth/account_endpoints.py) write their refusals for the user to read.
+ACCOUNT_OPERATIONS = frozenset(
+    {"recover_account", "change_password", "view_recovery_codes", "regenerate_recovery_codes", "delete_account"}
+)
+
 _SENSITIVE_EXCEPTION_PATTERNS = (
     "traceback",
     "stack",
@@ -358,6 +363,10 @@ class StandardizedErrorResponse:  # pylint: disable=too-few-public-methods  # Re
             # This is safe to show directly to the user and much more helpful than
             # the generic "Invalid input provided".
             return sanitized_detail or ErrorMessages.INVALID_INPUT
+
+        # The generic text for the status code ("Access denied") would hide why a password was refused.
+        if operation in ACCOUNT_OPERATIONS and sanitized_detail:
+            return sanitized_detail
 
         return self.USER_FRIENDLY_MESSAGES.get(error_type, ErrorMessages.INTERNAL_ERROR)
 

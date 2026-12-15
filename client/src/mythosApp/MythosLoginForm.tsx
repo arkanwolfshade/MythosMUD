@@ -1,4 +1,5 @@
-import type { KeyboardEvent, RefObject } from 'react';
+import { useState, type KeyboardEvent, type RefObject } from 'react';
+import { RecoverAccountForm } from '../components/account/RecoverAccountForm.js';
 
 export interface MythosLoginFormProps {
   usernameInputRef: RefObject<HTMLInputElement | null>;
@@ -130,6 +131,17 @@ function LoginActions({
 
 export function MythosLoginForm(props: MythosLoginFormProps) {
   const { error, isRegistering, isSubmitting } = props;
+  const [isRecovering, setIsRecovering] = useState(false);
+
+  if (isRecovering) {
+    return (
+      <RecoverAccountForm
+        onBack={() => {
+          setIsRecovering(false);
+        }}
+      />
+    );
+  }
 
   return (
     <div className="login-container">
@@ -146,6 +158,19 @@ export function MythosLoginForm(props: MythosLoginFormProps) {
           toggleMode={props.toggleMode}
           setShowDemo={props.setShowDemo}
         />
+        {isRegistering ? null : (
+          <div className="mode-toggle">
+            <button
+              type="button"
+              onClick={() => {
+                setIsRecovering(true);
+              }}
+              className="text-mythos-terminal-text-secondary hover:text-mythos-terminal-primary transition-colors"
+            >
+              Forgot password?
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

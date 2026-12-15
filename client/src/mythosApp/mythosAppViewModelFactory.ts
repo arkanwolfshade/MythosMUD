@@ -27,6 +27,8 @@ function buildStateViewModel(state: AppState) {
     isSubmitting: state.isSubmitting,
     isRegistering: state.isRegistering,
     isLoggingOut: state.isLoggingOut,
+    accountNotice: state.accountNotice,
+    setAccountNotice: state.setAccountNotice,
     usernameInputRef: state.usernameInputRef,
     authToken: state.authToken,
     selectedCharacterName: state.selectedCharacterName,

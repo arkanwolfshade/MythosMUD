@@ -4,6 +4,7 @@ import type { Profession } from '../components/ProfessionCard.tsx';
 import type { Stats } from '../hooks/useStatsRolling.js';
 import type { CharacterInfo } from '../types/auth.js';
 import { memoryMonitor } from '../utils/memoryMonitor.js';
+import type { AccountNotice } from './applyAuthenticatedSession.js';
 import type { CreationStep } from './creationTypes.js';
 import { useAuthSessionRestore } from './useAuthSessionRestore.js';
 import { useMythosAuthForm } from './useMythosAuthForm.js';
@@ -26,6 +27,7 @@ interface AuthSlice {
   isSubmitting: boolean;
   isRegistering: boolean;
   isLoggingOut: boolean;
+  accountNotice: AccountNotice | null;
 }
 
 interface CreationSlice {
@@ -51,6 +53,7 @@ const INITIAL_AUTH_SLICE: AuthSlice = {
   isSubmitting: false,
   isRegistering: false,
   isLoggingOut: false,
+  accountNotice: null,
 };
 
 const INITIAL_CREATION_SLICE: CreationSlice = {
@@ -169,6 +172,12 @@ function useAuthSliceSetters(authSlice: AuthSlice, patchAuthSlice: (patch: Parti
       },
       [authSlice, patchAuthSlice]
     ),
+    setAccountNotice: useCallback(
+      (value: SetStateAction<AuthSlice['accountNotice']>) => {
+        makeAuthSetter('accountNotice', authSlice, patchAuthSlice)(value);
+      },
+      [authSlice, patchAuthSlice]
+    ),
   };
 }
 
@@ -268,6 +277,7 @@ export function useMythosAppState() {
       setCharacters: state.setCharacters,
       setCreationStep: state.setCreationStep,
       setShowCharacterSelection: state.setShowCharacterSelection,
+      setAccountNotice: state.setAccountNotice,
     }),
     [state]
   );
