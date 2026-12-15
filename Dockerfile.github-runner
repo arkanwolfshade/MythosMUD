@@ -177,6 +177,7 @@ ARG MYTHOSMUD_JWT_SECRET=test-jwt-secret-for-ci-workflow
 ARG MYTHOSMUD_RESET_TOKEN_SECRET=test-reset-token-secret-for-ci-workflow
 # hadolint ignore=DL3064
 ARG MYTHOSMUD_VERIFICATION_TOKEN_SECRET=test-verification-token-secret-for-ci-workflow
+ARG MYTHOSMUD_RECOVERY_CODE_KEY=test-recovery-code-key-for-ci-workflow
 
 # Database URL uses test password for CI container self-contained setup.
 # This is acceptable for test/CI images but should NEVER be used in production.
@@ -188,7 +189,8 @@ ENV DATABASE_URL="postgresql+asyncpg://postgres:${POSTGRES_PASSWORD}@localhost:5
     MYTHOSMUD_SECRET_KEY="${MYTHOSMUD_SECRET_KEY}" \
     MYTHOSMUD_JWT_SECRET="${MYTHOSMUD_JWT_SECRET}" \
     MYTHOSMUD_RESET_TOKEN_SECRET="${MYTHOSMUD_RESET_TOKEN_SECRET}" \
-    MYTHOSMUD_VERIFICATION_TOKEN_SECRET="${MYTHOSMUD_VERIFICATION_TOKEN_SECRET}"
+    MYTHOSMUD_VERIFICATION_TOKEN_SECRET="${MYTHOSMUD_VERIFICATION_TOKEN_SECRET}" \
+    MYTHOSMUD_RECOVERY_CODE_KEY="${MYTHOSMUD_RECOVERY_CODE_KEY}"
 
 # Default shell for interactive troubleshooting.
 CMD ["/bin/bash"]

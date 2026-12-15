@@ -11,6 +11,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { AccountSettings } from './account/AccountSettings';
 import { SettingsToggles } from './SettingsToggles';
 
 export interface MainMenuModalProps {
@@ -37,7 +38,9 @@ export interface MainMenuModalProps {
   playerId?: string | null;
 }
 
-type MenuView = 'main' | 'settings';
+type MenuView = 'main' | 'settings' | 'account';
+
+const VIEW_TITLE: Record<MenuView, string> = { main: 'Main Menu', settings: 'Settings', account: 'Account' };
 
 const PRIMARY_BUTTON_CLASS =
   'w-full px-4 py-3 bg-mythos-terminal-primary text-white rounded hover:bg-mythos-terminal-primary/80 transition-colors text-left font-medium';
@@ -68,7 +71,8 @@ function useMenuEscape(view: MenuView, setView: (view: MenuView) => void, onClos
   useEffect(() => {
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
-      if (view === 'settings') setView('main');
+      if (view === 'account') setView('settings');
+      else if (view === 'settings') setView('main');
       else onClose();
     };
 
@@ -174,9 +178,12 @@ function MainMenuView(props: MainMenuViewProps) {
   );
 }
 
-type SettingsViewProps = Pick<MainMenuModalProps, 'onClose' | 'onResetLayoutClick'> & { onBack: () => void };
+type SettingsViewProps = Pick<MainMenuModalProps, 'onClose' | 'onResetLayoutClick'> & {
+  onBack: () => void;
+  onAccountClick: () => void;
+};
 
-function SettingsView({ onClose, onResetLayoutClick, onBack }: SettingsViewProps) {
+function SettingsView({ onClose, onResetLayoutClick, onBack, onAccountClick }: SettingsViewProps) {
   return (
     <div className="space-y-3">
       <button onClick={onBack} className={NEUTRAL_BUTTON_CLASS} style={{ pointerEvents: 'auto' }} type="button">
@@ -197,6 +204,10 @@ function SettingsView({ onClose, onResetLayoutClick, onBack }: SettingsViewProps
         </button>
       ) : null}
 
+      <button onClick={onAccountClick} className={NEUTRAL_BUTTON_CLASS} style={{ pointerEvents: 'auto' }} type="button">
+        Account
+      </button>
+
       <SettingsToggles />
     </div>
   );
@@ -206,7 +217,14 @@ function SettingsView({ onClose, onResetLayoutClick, onBack }: SettingsViewProps
 function MainMenuDialog(props: Omit<MainMenuModalProps, 'isOpen'>) {
   const { onClose, onLogoutClick, onResetLayoutClick, currentRoom, playerId } = props;
   const [view, setView] = useState<MenuView>('main');
-  useMenuEscape(view, setView, onClose);
+  const [sessionRevoked, setSessionRevoked] = useState(false);
+  const signOut = () => {
+    onLogoutClick();
+    onClose();
+  };
+  // Once the server has revoked this session, every way out of the menu has to log out.
+  const dismiss = sessionRevoked ? signOut : onClose;
+  useMenuEscape(sessionRevoked ? 'main' : view, setView, dismiss);
 
   return (
     <div
@@ -217,7 +235,7 @@ function MainMenuDialog(props: Omit<MainMenuModalProps, 'isOpen'>) {
       <button
         type="button"
         className="absolute inset-0 cursor-default bg-black bg-opacity-75 border-0 p-0"
-        onClick={onClose}
+        onClick={dismiss}
         aria-label="Dismiss menu (backdrop)"
       />
       <div
@@ -229,11 +247,11 @@ function MainMenuDialog(props: Omit<MainMenuModalProps, 'isOpen'>) {
       >
         <div className="flex items-center justify-between mb-6">
           <h2 id="main-menu-title" className="text-2xl font-bold text-mythos-terminal-text">
-            {view === 'main' ? 'Main Menu' : 'Settings'}
+            {VIEW_TITLE[view]}
           </h2>
           <button
             type="button"
-            onClick={onClose}
+            onClick={dismiss}
             className="text-mythos-terminal-text hover:text-mythos-terminal-error text-2xl leading-none"
             aria-label="Close menu"
           >
@@ -241,7 +259,14 @@ function MainMenuDialog(props: Omit<MainMenuModalProps, 'isOpen'>) {
           </button>
         </div>
 
-        {view === 'main' ? (
+        {view === 'account' ? (
+          <AccountSettings
+            onSessionRevoked={() => {
+              setSessionRevoked(true);
+            }}
+            onSignedOut={signOut}
+          />
+        ) : view === 'main' ? (
           <MainMenuView
             onClose={onClose}
             onLogoutClick={onLogoutClick}
@@ -250,7 +275,12 @@ function MainMenuDialog(props: Omit<MainMenuModalProps, 'isOpen'>) {
             onSettingsClick={() => setView('settings')}
           />
         ) : (
-          <SettingsView onClose={onClose} onResetLayoutClick={onResetLayoutClick} onBack={() => setView('main')} />
+          <SettingsView
+            onClose={onClose}
+            onResetLayoutClick={onResetLayoutClick}
+            onBack={() => setView('main')}
+            onAccountClick={() => setView('account')}
+          />
         )}
 
         <div className="mt-6 text-xs text-mythos-terminal-text/50 text-center">

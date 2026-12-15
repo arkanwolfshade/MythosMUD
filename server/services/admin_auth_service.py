@@ -366,9 +366,7 @@ class AdminAuthService:
         else:
             session = AdminSession(user_id, username, role, ip_address)
             self.active_sessions[user_id] = session
-            logger.info(
-                "Admin session created", user_id=user_id, username=username, role=role.value, ip_address=ip_address
-            )
+            logger.info("Admin session created", user_id=user_id, username=username, role=role.value)
 
     def _log_audit_event(
         self, user_id: str, username: str, action: AdminAction, result: str, request: Request | None = None
@@ -413,7 +411,6 @@ class AdminAuthService:
             username=username,
             action=action.value,
             result=result,
-            ip_address=ip_address,
         )
 
     def get_active_sessions(self) -> list[dict[str, Any]]:

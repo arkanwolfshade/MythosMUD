@@ -25,7 +25,7 @@ import sys
 import uuid
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import cast
 
 import asyncpg
@@ -51,6 +51,8 @@ hash_password: Callable[[str], str] = cast(Callable[[str], str], _hash_password_
 DEFAULT_RESPAWN_ROOM: str = cast(str, _default_respawn_room)  # pyright: ignore[reportUnnecessaryCast]
 
 E2E_PASSWORD = "Cthulhu1"
+# Reset to unused on every seed, for the spec that registers an account through the UI.
+E2E_INVITE_CODE = "e2e-account-recovery"
 
 # The E2E accounts get the same ids on every seed (#969). make test-playwright's integration stage deletes
 # users/players under a still-running E2E server; re-seeding with fresh uuid4s left that server holding ids that
@@ -228,6 +230,17 @@ async def _seed_e2e_users() -> None:
                     player_is_admin=spec.player_is_admin,
                     now=now,
                 )
+        _ = await conn.execute(
+            """
+            INSERT INTO invites (id, invite_code, is_active, expires_at, created_at)
+            VALUES ($1, $2, true, $3, $4)
+            ON CONFLICT (id) DO UPDATE SET is_active = true, used_by_user_id = NULL, expires_at = EXCLUDED.expires_at
+            """,
+            uuid.uuid5(_E2E_ID_NAMESPACE, f"invite:{E2E_INVITE_CODE}"),
+            E2E_INVITE_CODE,
+            now + timedelta(days=30),
+            now,
+        )
     finally:
         await conn.close()
 

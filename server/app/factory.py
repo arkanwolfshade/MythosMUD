@@ -31,7 +31,9 @@ from ..api.real_time import realtime_router
 from ..api.rooms import room_router
 from ..api.skills import skills_router
 from ..api.system_monitoring import system_monitoring_router
+from ..auth.account_endpoints import account_router
 from ..auth.endpoints import UserCreate, UserRead, UserUpdate, auth_router
+from ..auth.recovery_codes import validate_recovery_code_key
 from ..auth.users import auth_backend, fastapi_users
 from ..command_handler_unified import router as command_router
 from ..config import get_config
@@ -260,6 +262,7 @@ def _register_v1_routers(app: FastAPI) -> None:
     """Mount all versioned API routers under /v1."""
     v1_router = APIRouter(prefix="/v1")
     v1_router.include_router(auth_router)
+    v1_router.include_router(account_router)
     v1_router.include_router(fastapi_users.get_auth_router(auth_backend), prefix="/auth/jwt", tags=["auth"])
     # UserCreate is Mythos-shaped (optional email); FU bound expects BaseUserCreate.
     v1_router.include_router(
@@ -343,5 +346,6 @@ def create_app() -> FastAPI:
 
     _register_v1_routers(app)
     assert_auth_rate_limit_paths_registered(app)
+    _ = validate_recovery_code_key()
 
     return app

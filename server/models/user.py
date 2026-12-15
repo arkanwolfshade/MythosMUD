@@ -18,6 +18,7 @@ from fastapi_users.db import SQLAlchemyBaseUserTableUUID
 from sqlalchemy import (  # pylint: disable=unused-import  # func used in insert_default/onupdate
     Boolean,
     DateTime,
+    Integer,
     String,
     event,
     func,
@@ -64,6 +65,12 @@ class User(SQLAlchemyBaseUserTableUUID, Base):
 
     # Admin flag (separate from is_superuser)
     is_admin: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+
+    # Bumped on password change/recovery; tokens carrying an older value are rejected.
+    auth_epoch: Mapped[int] = mapped_column(Integer, default=0, server_default="0", nullable=False)
+
+    # Shown once at the next login, then cleared.
+    security_notice: Mapped[str | None] = mapped_column(String, nullable=True)
 
     # User status fields (is_active, is_superuser, is_verified are inherited from base)
 

@@ -76,17 +76,16 @@ class UserManager(UUIDIDMixin, BaseUserManager[User, uuid.UUID]):
         # Auto-verify bogus emails for privacy protection
         if user.email and is_bogus_email(user.email):
             user.is_verified = True
-            logger.info("Auto-verified bogus email for user", username=user.username, email=user.email)
+            logger.info("Auto-verified bogus email for user", username=user.username)
 
     @override
     async def on_after_forgot_password(self, user: User, token: str, request: Request | None = None) -> None:
-        """Handle forgot password logic."""
-        logger.info("User has forgot their password", username=user.username, reset_token=token)
+        """No-op: recovery uses recovery codes, and the reset token must never be logged."""
 
     @override
     async def on_after_request_verify(self, user: User, token: str, request: Request | None = None) -> None:
         """Handle username verification logic."""
-        logger.info("Verification requested for user", username=user.username, verification_token=token)
+        logger.info("Verification requested for user", username=user.username)
 
     @override
     def parse_id(self, value: object) -> uuid.UUID:
@@ -219,10 +218,7 @@ def get_current_user_with_logging() -> DependsParam:
         try:
             # Log the request details
             auth_header = request.headers.get("Authorization", "Not provided") if request else "No request"
-            auth_preview = (
-                auth_header[:50] + "..." if auth_header != "Not provided" and len(auth_header) > 50 else auth_header
-            )
-            logger.debug("Authentication attempt - Auth header", auth_preview=auth_preview)
+            logger.debug("Authentication attempt", has_auth_header=auth_header not in ("Not provided", "No request"))
 
             # Get the raw dependency result. fastapi_users.current_user() returns an untyped
             # callable, so the await yields Any; the annotation pins the contract this

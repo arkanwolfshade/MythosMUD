@@ -347,7 +347,6 @@ def create_enhanced_error_context(
             "user_agent": request.headers.get("user-agent", ""),
             "content_type": request.headers.get("content-type", ""),
             "content_length": request.headers.get("content-length", ""),
-            "remote_addr": getattr(request.client, "host", "") if request.client else "",
             "query_params": dict(request.query_params),
             **kwargs,
         }
@@ -357,7 +356,6 @@ def create_enhanced_error_context(
             "path": str(websocket.url),
             "connection_type": "websocket",
             "user_agent": websocket.headers.get("user-agent", ""),
-            "remote_addr": getattr(websocket.client, "host", "") if websocket.client else "",
             "query_params": dict(websocket.query_params),
             **kwargs,
         }
@@ -369,7 +367,6 @@ def create_enhanced_error_context(
             "user_agent": "",
             "content_type": "",
             "content_length": "",
-            "remote_addr": "",
             **kwargs,
         }
         request_id = "unknown"

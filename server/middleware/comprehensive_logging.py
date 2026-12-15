@@ -135,7 +135,6 @@ class ComprehensiveLoggingMiddleware:
             "HTTP request started",
             method=request.method,
             url=str(request.url),
-            client_ip=request.client.host if request.client else "unknown",
             user_agent=request.headers.get("user-agent", "unknown"),
         )
 
@@ -148,7 +147,6 @@ class ComprehensiveLoggingMiddleware:
                 "content-type": request.headers.get("content-type", "Not provided"),
                 "authorization": auth_preview,
             },
-            client=request.client.host if request.client else "Unknown",
         )
 
     def _log_request_success_with_status(self, request: Request, status_code: int, process_time: float) -> None:
@@ -159,7 +157,6 @@ class ComprehensiveLoggingMiddleware:
             url=str(request.url),
             status_code=status_code,
             process_time=process_time,
-            client_ip=request.client.host if request.client else "unknown",
         )
 
         logger.debug(
@@ -178,6 +175,5 @@ class ComprehensiveLoggingMiddleware:
             method=request.method,
             error=str(error),
             process_time=process_time,
-            client_ip=request.client.host if request.client else "unknown",
             exc_info=True,
         )

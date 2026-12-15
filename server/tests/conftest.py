@@ -46,6 +46,8 @@ if not os.environ.get("MYTHOSMUD_RESET_TOKEN_SECRET"):
     os.environ["MYTHOSMUD_RESET_TOKEN_SECRET"] = "test-reset-token-secret-for-testing-only-secure-value"
 if not os.environ.get("MYTHOSMUD_VERIFICATION_TOKEN_SECRET"):
     os.environ["MYTHOSMUD_VERIFICATION_TOKEN_SECRET"] = "test-verification-token-secret-for-testing-only-secure-value"
+if not os.environ.get("MYTHOSMUD_RECOVERY_CODE_KEY"):
+    os.environ["MYTHOSMUD_RECOVERY_CODE_KEY"] = "test-recovery-code-key-for-testing-only-secure-value"
 if "SERVER_PORT" not in os.environ:
     os.environ["SERVER_PORT"] = "54768"
 if "SERVER_HOST" not in os.environ:

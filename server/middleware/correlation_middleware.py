@@ -80,14 +80,11 @@ class CorrelationMiddleware:  # pylint: disable=too-few-public-methods  # Reason
         query_string = scope.get("query_string", b"").decode("utf-8", errors="replace")
         request_id = path + ("?" + query_string if query_string else "")
         user_agent = _get_header(scope, "user-agent") or ""
-        client = scope.get("client")
-        remote_addr = client[0] if client else "unknown"
 
         bind_request_context(
             correlation_id=correlation_id,
             request_id=request_id,
             user_agent=user_agent,
-            remote_addr=remote_addr,
             method=method,
             path=path,
         )
@@ -97,7 +94,6 @@ class CorrelationMiddleware:  # pylint: disable=too-few-public-methods  # Reason
             method=method,
             path=path,
             user_agent=user_agent,
-            remote_addr=remote_addr,
         )
 
         status_code = 500

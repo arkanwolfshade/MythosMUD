@@ -2,6 +2,7 @@ import type { KeyboardEvent, RefObject } from 'react';
 import type { Profession } from '../components/ProfessionCard.tsx';
 import type { CharacterInfo } from '../types/auth.js';
 import type { Stats } from '../hooks/useStatsRolling.js';
+import type { AccountNotice } from './applyAuthenticatedSession.js';
 import type { CreationStep } from './creationTypes.js';
 
 export interface MythosAppViewModel {
@@ -28,6 +29,8 @@ export interface MythosAppViewModel {
   isSubmitting: boolean;
   isRegistering: boolean;
   isLoggingOut: boolean;
+  accountNotice: AccountNotice | null;
+  setAccountNotice: (v: AccountNotice | null) => void;
   usernameInputRef: RefObject<HTMLInputElement | null>;
   authToken: string;
   selectedCharacterName: string;

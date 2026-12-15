@@ -3,6 +3,7 @@ import { MythosLoginForm } from './MythosLoginForm.js';
 import { AppCreationFlowViews } from './AppCreationFlowViews.js';
 import { AppDemoView } from './AppDemoView.js';
 import { AppSessionOutroViews } from './AppSessionOutroViews.js';
+import { AccountNoticeScreen } from '../components/account/AccountNoticeScreen.js';
 import '../App.css';
 import { API_V1_BASE } from '../utils/config.js';
 import { CharacterSelectionScreen, LoadingFallback } from './appLazyScreens.js';
@@ -34,6 +35,20 @@ export function AppRootViews(vm: MythosAppViewModel) {
           handleRegisterClick={vm.handleRegisterClick}
           toggleMode={vm.toggleMode}
           setShowDemo={vm.setShowDemo}
+        />
+      </div>
+    );
+  }
+
+  if (vm.accountNotice) {
+    return (
+      <div className="App">
+        <AccountNoticeScreen
+          codes={vm.accountNotice.codes}
+          notice={vm.accountNotice.notice}
+          onDone={() => {
+            vm.setAccountNotice(null);
+          }}
         />
       </div>
     );

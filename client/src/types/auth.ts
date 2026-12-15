@@ -20,4 +20,8 @@ export interface LoginResponse {
   user_id: string;
   characters: CharacterInfo[];
   refresh_token?: string;
+  /** Sent once, in the registration response. */
+  recovery_codes?: string[];
+  /** Password change or recovery since the last login. */
+  security_notice?: string | null;
 }

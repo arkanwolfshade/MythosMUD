@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import json
 import uuid
+from typing import cast
 from unittest.mock import MagicMock
 
+import pytest
 from fastapi import HTTPException, Request
 from starlette.datastructures import URL, Headers
 
@@ -69,6 +71,40 @@ def test_handle_logged_http_exception() -> None:
     assert response.status_code == 403
     body = _response_body(response)
     assert "forbidden zone" not in body["error"]["message"]
+
+
+# The operation names server/auth/account_endpoints.py passes to LoggedHTTPException.
+@pytest.mark.parametrize(
+    "operation",
+    ["recover_account", "change_password", "view_recovery_codes", "regenerate_recovery_codes", "delete_account"],
+)
+def test_account_refusals_keep_their_own_message(operation: str) -> None:
+    handler = StandardizedErrorResponse()
+    exc = LoggedHTTPException(status_code=403, detail="Incorrect password", operation=operation)
+
+    response = handler.handle_exception(exc)
+
+    assert response.status_code == 403
+    assert _response_body(response)["error"]["message"] == "Incorrect password"
+
+
+def test_other_operations_still_get_the_generic_message() -> None:
+    handler = StandardizedErrorResponse()
+    exc = LoggedHTTPException(status_code=403, detail="Incorrect password", operation="list_players")
+
+    message = cast(str, _response_body(handler.handle_exception(exc))["error"]["message"])
+
+    assert "Incorrect password" not in message
+
+
+def test_an_account_refusal_never_carries_a_stack_trace() -> None:
+    handler = StandardizedErrorResponse()
+    detail = 'Traceback (most recent call last): File "C:\\app\\server\\auth.py", line 9'
+    exc = LoggedHTTPException(status_code=400, detail=detail, operation="delete_account")
+
+    message = cast(str, _response_body(handler.handle_exception(exc))["error"]["message"])
+
+    assert "Traceback" not in message and "auth.py" not in message
 
 
 def test_handle_http_exception_not_found() -> None:

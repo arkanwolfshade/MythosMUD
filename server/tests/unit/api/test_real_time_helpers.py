@@ -237,9 +237,32 @@ async def test_resolve_player_id_from_token_with_character_id() -> None:
     persistence.get_player_by_id = AsyncMock(return_value=player)
     websocket = MagicMock()
     websocket.query_params = {"character_id": str(player_id)}
-    with patch("server.container.async_persistence_access.get_container_async_persistence", return_value=persistence):
+    with (
+        patch("server.container.async_persistence_access.get_container_async_persistence", return_value=persistence),
+        patch("server.api.real_time.token_session_is_current", AsyncMock(return_value=True)),
+    ):
         resolved = await real_time._resolve_player_id_from_token(websocket, {"sub": user_id})
     assert resolved == player_id
+
+
+@pytest.mark.asyncio
+async def test_resolve_player_id_from_token_rejects_revoked_session() -> None:
+    """A token issued before a password change cannot open a WebSocket."""
+    player_id = uuid.uuid4()
+    user_id = str(uuid.uuid4())
+    persistence = MagicMock()
+    persistence.get_player_by_id = AsyncMock(
+        return_value=MagicMock(player_id=player_id, user_id=user_id, is_deleted=False)
+    )
+    websocket = MagicMock()
+    websocket.query_params = {"character_id": str(player_id)}
+    with (
+        patch("server.container.async_persistence_access.get_container_async_persistence", return_value=persistence),
+        patch("server.api.real_time.token_session_is_current", AsyncMock(return_value=False)),
+    ):
+        with pytest.raises(LoggedHTTPException) as exc_info:
+            _ = await real_time._resolve_player_id_from_token(websocket, {"sub": user_id, "ae": 0})
+    assert exc_info.value.status_code == 401
 
 
 @pytest.mark.asyncio

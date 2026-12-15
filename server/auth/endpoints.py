@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING, Annotated, NoReturn, TypedDict, cast
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.security import OAuth2PasswordRequestForm
 from fastapi_users import schemas
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, ValidationInfo, field_validator
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -27,17 +27,18 @@ from ..schemas.auth import InviteRead
 from ..schemas.players import CharacterInfo
 from ..schemas.shared.base import SecureBaseModel
 from ..structured_logging.enhanced_logging_config import get_logger
+from .account_service import issue_recovery_codes, take_security_notice
 from .dependencies import get_current_active_user, get_current_superuser
+from .email_utils import placeholder_email
 from .invites import InviteManager, capture_invite, get_invite_manager, reserve_invite
+from .password_policy import NewPassword
+from .session_revocation import AUTH_EPOCH_CLAIM
 from .token_epoch import get_auth_epoch
 from .users import UserManager, get_user_manager, validate_jwt_secret
 
 if TYPE_CHECKING:
     from ..container import ApplicationContainer
 logger = get_logger("auth.endpoints")
-
-# Maximum password length to prevent DoS attacks (matches argon2_utils.py)
-MAX_PASSWORD_LENGTH = 1024
 
 # Create router for auth endpoints
 auth_router = APIRouter(prefix="/auth", tags=["auth"])
@@ -55,30 +56,24 @@ class UserUpdate(SecureBaseModel, schemas.BaseUserUpdate):
 
     username: str | None = None
 
+    # PATCH /users/me needs only a bearer token. A password change goes through
+    # account_endpoints, which re-checks the current password and revokes sessions.
+    @field_validator("password", "email", mode="before")
+    @classmethod
+    def reject_credential_fields(cls, v: object, info: ValidationInfo) -> None:
+        """Refuse the fields FastAPI Users' base schema would otherwise let through."""
+        if v is not None:
+            raise ValueError(f"{info.field_name} cannot be changed here")
 
-# Mythos registration allows optional email (generated in _ensure_user_email). FastAPI Users
+
+# No email is collected (a placeholder is generated). FastAPI Users
 # get_register_router requires BaseUserCreate; factory.py casts at the call site.
 class UserCreate(SecureBaseModel):
     """Schema for user creation with invite code validation."""
 
     username: str
-    password: str
+    password: NewPassword
     invite_code: str
-    email: str | None = None
-
-    # Add password validation to reject empty passwords and enforce length limits
-    @field_validator("password")
-    @classmethod
-    def validate_password(cls, v: str) -> str:
-        """Validate password length and content."""
-        if not v or not v.strip():
-            raise ValueError("Password cannot be empty")
-        if len(v) < 8:
-            raise ValueError("Password must be at least 8 characters long")
-        # Enforce maximum length to prevent DoS attacks (matches argon2_utils.py)
-        if len(v) > MAX_PASSWORD_LENGTH:
-            raise ValueError(f"Password must not exceed {MAX_PASSWORD_LENGTH} characters")  # pylint: disable=redefined-outer-name  # Reason: MAX_PASSWORD_LENGTH is a module-level constant, not being redefined; Pylint false positive
-        return v
 
     # Invite-only registration: reject absent/whitespace-only codes at the schema boundary
     # (server/api/real_time.py's websocket_player_id_fallback_allowed() config-gated pattern was
@@ -112,6 +107,8 @@ class LoginResponse(BaseModel):
     token_type: str = "bearer"
     user_id: str
     characters: list[CharacterInfo] = Field(default_factory=list, description="List of active characters")
+    recovery_codes: list[str] = Field(default_factory=list, description="Shown once, at registration")
+    security_notice: str | None = Field(default=None, description="Password change or recovery since the last login")
 
 
 class CurrentUserInfo(TypedDict):
@@ -135,26 +132,6 @@ def _check_shutdown_status(request: Request, operation: str = "register_user") -
             operation=operation,
             reason="server_shutdown",
         )
-
-
-def _ensure_user_email(user_create: UserCreate) -> None:
-    """Generate email if not provided."""
-    if not user_create.email:
-        user_create.email = f"{user_create.username}@wolfshade.org"
-        logger.info("Generated simple bogus email", username=user_create.username, email=user_create.email)
-
-
-def _build_clean_user_create(user_create: UserCreate) -> UserCreate:
-    """Rebuild UserCreate via keyword args.
-
-    Not **dict: mixing email (str|None) into a dict widens values to str|None.
-    """
-    return UserCreate(
-        username=user_create.username,
-        password=user_create.password,
-        invite_code=user_create.invite_code,
-        email=user_create.email,
-    )
 
 
 async def _check_username_exists(session: AsyncSession, username: str, _request: Request) -> None:
@@ -182,13 +159,14 @@ def _create_user_object(user_create_clean: UserCreate) -> User:
     user = User()
     user.username = user_create_clean.username
     user.display_name = user_create_clean.username
-    # User.email is non-null; UserCreate.email is optional (filled by _ensure_user_email).
-    user.email = user_create_clean.email or f"{user_create_clean.username}@wolfshade.org"
+    # FastAPI Users requires a non-null email; no real one is ever collected.
+    user.email = placeholder_email()
     user.hashed_password = hashed_password
     user.is_active = True
     user.is_superuser = False
     user.is_verified = False
     user.is_admin = False
+    user.auth_epoch = 0
     user.created_at = datetime.now(UTC).replace(tzinfo=None)
     user.updated_at = datetime.now(UTC).replace(tzinfo=None)
 
@@ -218,10 +196,8 @@ def _handle_integrity_error(e: IntegrityError, username: str, _request: Request)
     ) from e
 
 
-async def _persist_new_user(
-    session: AsyncSession, user_create: UserCreate, user_create_clean: UserCreate, request: Request
-) -> User:
-    """Reserve the invite, create and flush the user, capture the invite, commit.
+async def _persist_new_user(session: AsyncSession, user_create: UserCreate, request: Request) -> tuple[User, list[str]]:
+    """Reserve the invite, create and flush the user, capture the invite, issue codes, commit.
 
     The DB-transaction core of register_user, split out so register_user itself stays a thin
     prep/response wrapper. Raises on any failure; the caller has nothing left to do afterward
@@ -230,14 +206,15 @@ async def _persist_new_user(
     try:
         await reserve_invite(session, user_create.invite_code)
 
-        await _check_username_exists(session, user_create_clean.username, request)
+        await _check_username_exists(session, user_create.username, request)
 
-        user = _create_user_object(user_create_clean)
+        user = _create_user_object(user_create)
 
         session.add(user)
         await session.flush()
 
         await capture_invite(session, user, user_create.invite_code)
+        codes = await issue_recovery_codes(session, user.id)
 
         await session.commit()
         await session.refresh(user)
@@ -245,7 +222,7 @@ async def _persist_new_user(
     except LoggedHTTPException:
         raise
     except IntegrityError as e:
-        _handle_integrity_error(e, user_create_clean.username, request)
+        _handle_integrity_error(e, user_create.username, request)
     except HTTPException:
         raise
     except Exception as e:
@@ -253,11 +230,11 @@ async def _persist_new_user(
             "Unexpected error during registration",
             error=str(e),
             error_type=type(e).__name__,
-            username=user_create_clean.username,
+            username=user_create.username,
         )
         raise e
 
-    return user
+    return user, codes
 
 
 def _generate_jwt_token(user: User) -> str:
@@ -266,16 +243,11 @@ def _generate_jwt_token(user: User) -> str:
         "sub": str(user.id),
         "aud": ["fastapi-users:auth"],
         "srv": get_auth_epoch(),
+        AUTH_EPOCH_CLAIM: user.auth_epoch,
     }
     jwt_secret = validate_jwt_secret()
     access_token = create_access_token(data, secret_key=jwt_secret)
-    logger.debug(
-        "JWT token generated for user",
-        username=user.username,
-        data=data,
-        jwt_secret=jwt_secret,
-        token_preview=access_token[:50],
-    )
+    logger.debug("JWT token generated for user", username=user.username)
     return access_token
 
 
@@ -299,15 +271,12 @@ async def register_user(
 
     logger.info("Registration attempt", username=user_create.username)
 
-    _ensure_user_email(user_create)
-
     # Early rejection (better logging, differentiated invalid/expired/used messages, fails
     # before any user object is built). Non-locking - authoritative enforcement against
     # concurrent reuse is the reserve/capture pair below.
     _ = await invite_manager.validate_invite(user_create.invite_code, request)
 
-    user_create_clean = _build_clean_user_create(user_create)
-    user = await _persist_new_user(session, user_create, user_create_clean, request)
+    user, codes = await _persist_new_user(session, user_create, request)
 
     access_token = _generate_jwt_token(user)
     logger.info("Registration successful", username=user.username, user_id=user.id, character_count=0)
@@ -316,6 +285,7 @@ async def register_user(
         access_token=access_token,
         user_id=str(user.id),
         characters=[],
+        recovery_codes=codes,
     )
 
 
@@ -451,12 +421,18 @@ async def login_user(
 
     characters = await _get_user_characters(user, async_persistence)
 
+    notice = None
+    if user.security_notice:
+        notice = await take_security_notice(session, user.id)
+        await session.commit()
+
     logger.info("Login successful for user", username=user.username, character_count=len(characters))
 
     return LoginResponse(
         access_token=access_token,
         user_id=str(user.id),
         characters=characters,
+        security_notice=notice,
     )
 
 

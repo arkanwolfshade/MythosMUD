@@ -9,12 +9,19 @@ type SetBool = Dispatch<SetStateAction<boolean>>;
 type SetChars = Dispatch<SetStateAction<CharacterInfo[]>>;
 type SetStep = Dispatch<SetStateAction<CreationStep | null>>;
 
+/** What the user must see before the game: first recovery codes and/or a security notice. */
+export interface AccountNotice {
+  codes: string[];
+  notice: string | null;
+}
+
 export interface AuthSessionSetters {
   setAuthToken: Dispatch<SetStateAction<string>>;
   setIsAuthenticated: SetBool;
   setCharacters: SetChars;
   setCreationStep: SetStep;
   setShowCharacterSelection: SetBool;
+  setAccountNotice: Dispatch<SetStateAction<AccountNotice | null>>;
 }
 
 export function persistTokensAndApplySession(
@@ -28,6 +35,9 @@ export function persistTokensAndApplySession(
   if (refreshToken) {
     secureTokenStorage.setRefreshToken(refreshToken, username);
   }
+  const codes = data.recovery_codes ?? [];
+  const notice = data.security_notice ?? null;
+  setters.setAccountNotice(codes.length > 0 || notice ? { codes, notice } : null);
   setters.setAuthToken(token);
   setters.setIsAuthenticated(true);
   const charactersList = data.characters || [];
