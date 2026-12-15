@@ -1,10 +1,11 @@
 # ADR-019: Player Effects System
 
-> 1 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **Quest Design Guidelines** (0 connections) — `docs/QUEST_DESIGN_GUIDELINES.md`
+- **ADR-019: Player Effects System** (1 connections) — `docs/architecture/decisions/ADR-019-player-effects-system.md`
+- **ADR-028: Instanced Content and First Exposure** (1 connections) — `docs/architecture/decisions/ADR-028-instanced-content-and-first-exposure.md`
 
 ## Relationships
 
@@ -12,11 +13,12 @@
 
 ## Source Files
 
-- `docs/QUEST_DESIGN_GUIDELINES.md`
+- `docs/architecture/decisions/ADR-019-player-effects-system.md`
+- `docs/architecture/decisions/ADR-028-instanced-content-and-first-exposure.md`
 
 ## Audit Trail
 
-- EXTRACTED: 0 (0%)
+- EXTRACTED: 1 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

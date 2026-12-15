@@ -1,23 +1,22 @@
 # Enhanced Logging System Guide
 
-> 2 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **test_create_strike_command()** (2 connections) — `server/tests/unit/utils/test_command_factories.py`
-- **Test create_strike_command delegates to combat factory.** (1 connections) — `server/tests/unit/utils/test_command_factories.py`
+- **Enhanced Logging System Guide** (0 connections) — `server/structured_logging/README.md`
 
 ## Relationships
 
-- [test_who_commands.py](test_who_commands.py.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `server/tests/unit/utils/test_command_factories.py`
+- `server/structured_logging/README.md`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 0 (0%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

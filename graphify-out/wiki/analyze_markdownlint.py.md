@@ -1,25 +1,24 @@
 # analyze_markdownlint.py
 
-> 2 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **test_get_player_room_from_online_players_malformed_entry()** (3 connections) — `server/tests/unit/realtime/test_message_filtering.py`
-- **A cache entry with no usable current_room_id yields None instead of raising.…** (1 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- **main()** (1 connections) — `scripts/analyze_markdownlint.py`
+- **analyze_markdownlint.py** (1 connections) — `scripts/analyze_markdownlint.py`
 
 ## Relationships
 
-- [Chaosium CoC Catalog](Chaosium_CoC_Catalog.md) (1 shared connections)
-- [WebSocketManager](WebSocketManager.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `server/tests/unit/realtime/test_message_filtering.py`
+- `scripts/analyze_markdownlint.py`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (67%)
-- INFERRED: 1 (33%)
+- EXTRACTED: 1 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,62 +1,74 @@
 # LoggedHTTPException
 
-> 143 nodes · cohesion 0.02
+> 267 nodes
 
 ## Key Concepts
 
-- **handle_transfer_items_exceptions()** (29 connections) — `server/api/container_exception_handlers.py`
-- **test_container_exception_handlers.py** (27 connections) — `server/tests/unit/api/test_container_exception_handlers.py`
-- **handle_open_container_exceptions()** (24 connections) — `server/api/container_exception_handlers.py`
-- **container_exception_handlers.py** (22 connections) — `server/api/container_exception_handlers.py`
-- **handle_close_container_exceptions()** (21 connections) — `server/api/container_exception_handlers.py`
-- **handle_loot_all_exceptions()** (20 connections) — `server/api/container_exception_handlers.py`
-- **create_error_context()** (17 connections) — `server/api/container_helpers.py`
-- **TestHandleTransferItemsExceptions** (12 connections) — `server/tests/unit/api/test_container_exception_handlers.py`
-- **_raise_container_http()** (10 connections) — `server/api/container_exception_handlers.py`
-- **TestHandleOpenContainerExceptions** (10 connections) — `server/tests/unit/api/test_container_exception_handlers.py`
-- **TestHandleLootAllExceptions** (9 connections) — `server/tests/unit/api/test_container_exception_handlers.py`
-- **Exception** (7 connections)
-- **_raise_unexpected_container_error()** (7 connections) — `server/api/container_exception_handlers.py`
-- **TestExceptionChaining** (7 connections) — `server/tests/unit/api/test_container_exception_handlers.py`
-- **TestExceptionHandlerContext** (7 connections) — `server/tests/unit/api/test_container_exception_handlers.py`
-- **TestExceptionHandlerLoggerCalls** (7 connections) — `server/tests/unit/api/test_container_exception_handlers.py`
-- **TestHandleCloseContainerExceptions** (7 connections) — `server/tests/unit/api/test_container_exception_handlers.py`
-- **TestHandleTransferItemsExceptionsEdgeCases** (7 connections) — `server/tests/unit/api/test_container_exception_handlers.py`
-- **_raise_for_transfer_service_error()** (6 connections) — `server/api/container_exception_handlers.py`
-- **UUID** (5 connections)
-- **TestHandleCloseContainerExceptionsEdgeCases** (5 connections) — `server/tests/unit/api/test_container_exception_handlers.py`
-- **.test_handle_open_container_exceptions_open_by_another_player()** (5 connections) — `server/tests/unit/api/test_container_exception_handlers.py`
-- **TestHandleOpenContainerExceptionsEdgeCases** (5 connections) — `server/tests/unit/api/test_container_exception_handlers.py`
-- **TestCreateErrorContext** (5 connections) — `server/tests/unit/api/test_container_helpers.py`
-- **.test_handle_close_container_exceptions_chains_exception()** (4 connections) — `server/tests/unit/api/test_container_exception_handlers.py`
-- *... and 118 more nodes in this community*
+- **LoggedHTTPException** (376 connections) — `server/exceptions.py`
+- **PlayerService** (125 connections) — `server/game/player_service.py`
+- **_User** (74 connections) — `server/tests/unit/api/test_container_endpoints_loot.py`
+- **test_players_api_coverage.py** (59 connections) — `server/tests/unit/api/test_players_api_coverage.py`
+- **api/players.py** (56 connections) — `server/api/players.py`
+- **PlayerRead** (41 connections) — `server/schemas/players/player.py`
+- **_user()** (32 connections) — `server/tests/unit/api/test_players_api_coverage.py`
+- **create_character_with_stats()** (31 connections) — `server/api/character_creation.py`
+- **asyncio** (30 connections)
+- **get_player_quests()** (18 connections) — `server/api/players.py`
+- **players/player.py** (18 connections) — `server/schemas/players/player.py`
+- **_start_login_grace_period_body()** (16 connections) — `server/api/players.py`
+- **FastAPIRequest** (16 connections)
+- **test_player_schemas.py** (16 connections) — `server/tests/unit/schemas/test_player_schemas.py`
+- **get_player()** (15 connections) — `server/api/players.py`
+- **select_character()** (15 connections) — `server/api/players.py`
+- **UUID** (15 connections)
+- **delete_player()** (14 connections) — `server/api/players.py`
+- **_execute_create_character()** (13 connections) — `server/api/character_creation.py`
+- **delete_character()** (13 connections) — `server/api/players.py`
+- **_validate_character_access()** (13 connections) — `server/api/players.py`
+- **UUID** (13 connections)
+- **test_players_quests.py** (13 connections) — `server/tests/unit/api/test_players_quests.py`
+- **create_player()** (12 connections) — `server/api/players.py`
+- **get_player_skills()** (12 connections) — `server/api/players.py`
+- *... and 242 more nodes in this community*
 
 ## Relationships
 
-- [test_command_factories.py](test_command_factories.py.md) (39 shared connections)
-- [test_security_validator.py](test_security_validator.py.md) (14 shared connections)
-- [test_look_player.py](test_look_player.py.md) (10 shared connections)
-- [useGameConnectionRefactored.ts](useGameConnectionRefactored.ts.md) (8 shared connections)
-- [container_endpoints_basic.py](container_endpoints_basic.py.md) (5 shared connections)
-- [test_lucidity_recovery_commands.py](test_lucidity_recovery_commands.py.md) (5 shared connections)
-- [NPCCombatIntegrationService](NPCCombatIntegrationService.md) (4 shared connections)
-- [generate_arkham_grid.py](generate_arkham_grid.py.md) (4 shared connections)
-- [CombatParticipant](CombatParticipant.md) (4 shared connections)
-- [Room](Room.md) (2 shared connections)
-- [AttributeError](AttributeError.md) (2 shared connections)
-- [useMythosAppActions.ts](useMythosAppActions.ts.md) (2 shared connections)
+- [models/user.py](models-user.py.md) (39 shared connections)
+- [endpoints.py](endpoints.py.md) (37 shared connections)
+- [container_endpoints_basic.py](container_endpoints_basic.py.md) (36 shared connections)
+- [players/__init__.py](players-__init__.py.md) (34 shared connections)
+- [server/dependencies.py](server-dependencies.py.md) (34 shared connections)
+- [roll_character_stats](roll_character_stats.md) (30 shared connections)
+- [test_player_respawn_api.py](test_player_respawn_api.py.md) (27 shared connections)
+- [rooms.py](rooms.py.md) (27 shared connections)
+- [_Request](_Request.md) (19 shared connections)
+- [player_service.py](player_service.py.md) (18 shared connections)
+- [RoomService](RoomService.md) (17 shared connections)
+- [User](User.md) (17 shared connections)
 
 ## Source Files
 
-- `server/api/container_exception_handlers.py`
-- `server/api/container_helpers.py`
-- `server/tests/unit/api/test_container_exception_handlers.py`
-- `server/tests/unit/api/test_container_helpers.py`
+- `server/api/character_creation.py`
+- `server/api/players.py`
+- `server/api/tutorial_skip.py`
+- `server/exceptions.py`
+- `server/game/magic/mp_regeneration_service.py`
+- `server/game/magic/spell_effects.py`
+- `server/game/player_service.py`
+- `server/schemas/players/player.py`
+- `server/tests/fixtures/shared/player_registry.py`
+- `server/tests/unit/api/test_character_creation.py`
+- `server/tests/unit/api/test_container_endpoints_loot.py`
+- `server/tests/unit/api/test_players_api_coverage.py`
+- `server/tests/unit/api/test_players_quests.py`
+- `server/tests/unit/schemas/test_player_schemas.py`
+- `server/tests/unit/test_exceptions.py`
+- `server/tests/unit/test_exceptions_comprehensive.py`
 
 ## Audit Trail
 
-- EXTRACTED: 272 (83%)
-- INFERRED: 56 (17%)
+- EXTRACTED: 1025 (83%)
+- INFERRED: 205 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

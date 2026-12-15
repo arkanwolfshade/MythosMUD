@@ -1,45 +1,66 @@
 # Cosmic Horror.md
 
-> 24 nodes · cohesion 0.08
+> 26 nodes
 
 ## Key Concepts
 
-- **Test Suite Analyzer Subagent** (12 connections) — `.claude/agents/test-analyzer.md`
-- **Capabilities** (5 connections) — `.claude/agents/test-analyzer.md`
-- **Example Scenarios** (4 connections) — `.claude/agents/test-analyzer.md`
-- **Coverage Requirements** (3 connections) — `.claude/agents/test-analyzer.md`
-- **Test Quality Standards** (3 connections) — `.claude/agents/test-analyzer.md`
-- **test-analyzer.md** (1 connections) — `.claude/agents/test-analyzer.md`
-- **Best Practices** (1 connections) — `.claude/agents/test-analyzer.md`
-- **Coverage Analysis** (1 connections) — `.claude/agents/test-analyzer.md`
-- **Coverage Gap Analysis** (1 connections) — `.claude/agents/test-analyzer.md`
-- **Critical Files Requiring High Coverage** (1 connections) — `.claude/agents/test-analyzer.md`
-- **Critical Path Coverage** (1 connections) — `.claude/agents/test-analyzer.md`
-- **Forbidden Test Patterns** (1 connections) — `.claude/agents/test-analyzer.md`
-- **Gap Identification** (1 connections) — `.claude/agents/test-analyzer.md`
-- **Integration** (1 connections) — `.claude/agents/test-analyzer.md`
-- **Methodology** (1 connections) — `.claude/agents/test-analyzer.md`
-- **Notes** (1 connections) — `.claude/agents/test-analyzer.md`
-- **Output Format** (1 connections) — `.claude/agents/test-analyzer.md`
-- **Overall Coverage** (1 connections) — `.claude/agents/test-analyzer.md`
-- **Purpose** (1 connections) — `.claude/agents/test-analyzer.md`
-- **Recommendations** (1 connections) — `.claude/agents/test-analyzer.md`
-- **Required Test Patterns** (1 connections) — `.claude/agents/test-analyzer.md`
-- **Test Quality Assessment** (1 connections) — `.claude/agents/test-analyzer.md`
-- **Test Quality Review** (1 connections) — `.claude/agents/test-analyzer.md`
-- **Usage** (1 connections) — `.claude/agents/test-analyzer.md`
+- **Cosmic Horror.md** (21 connections) — `data/MythosMUD-Obsidian/wiki/concepts/Cosmic Horror.md`
+- **Nameless Horrors - 2nd Edition.md** (8 connections) — `data/MythosMUD-Obsidian/wiki/sources/Nameless Horrors - 2nd Edition.md`
+- **Church of Sunyata.md** (7 connections) — `data/MythosMUD-Obsidian/wiki/entities/Church of Sunyata.md`
+- **Bleak Prospect.md** (7 connections) — `data/MythosMUD-Obsidian/wiki/world/Bleak Prospect.md`
+- **The Faceless Men.md** (6 connections) — `data/MythosMUD-Obsidian/wiki/entities/The Faceless Men.md`
+- **The Hungry Void.md** (6 connections) — `data/MythosMUD-Obsidian/wiki/concepts/The Hungry Void.md`
+- **The Old Gods (nameless patrons).md** (6 connections) — `data/MythosMUD-Obsidian/wiki/entities/The Old Gods (nameless patrons).md`
+- **Dreamlands.md** (6 connections) — `data/MythosMUD-Obsidian/wiki/world/Dreamlands.md`
+- **ZyMedBio.md** (5 connections) — `data/MythosMUD-Obsidian/wiki/entities/ZyMedBio.md`
+- **Dark Young of Shub-Niggurath.md** (4 connections) — `data/MythosMUD-Obsidian/wiki/entities/Dark Young of Shub-Niggurath.md`
+- **Fungi from Yuggoth.md** (4 connections) — `data/MythosMUD-Obsidian/wiki/entities/Fungi from Yuggoth.md`
+- **Ghoul.md** (4 connections) — `data/MythosMUD-Obsidian/wiki/entities/Ghoul.md`
+- **Evocations of the Inner God.md** (3 connections) — `data/MythosMUD-Obsidian/wiki/concepts/Evocations of the Inner God.md`
+- **Flying Polyp.md** (3 connections) — `data/MythosMUD-Obsidian/wiki/entities/Flying Polyp.md`
+- **Dreamlands** (2 connections) — `data/MythosMUD-Obsidian/wiki/world/Dreamlands.md`
+- **S. Petersen's Field Guide to Lovecraftian Horrors** (2 connections) — `data/MythosMUD-Obsidian/wiki/sources/S. Petersen's Field Guide to Lovecraftian Horrors.md`
+- **Evocations of the Inner God** (1 connections) — `data/MythosMUD-Obsidian/wiki/concepts/Evocations of the Inner God.md`
+- **The Hungry Void** (1 connections) — `data/MythosMUD-Obsidian/wiki/concepts/The Hungry Void.md`
+- **Church of Sunyata** (1 connections) — `data/MythosMUD-Obsidian/wiki/entities/Church of Sunyata.md`
+- **Dark Young of Shub-Niggurath** (1 connections) — `data/MythosMUD-Obsidian/wiki/entities/Dark Young of Shub-Niggurath.md`
+- **Flying Polyp** (1 connections) — `data/MythosMUD-Obsidian/wiki/entities/Flying Polyp.md`
+- **Fungi from Yuggoth** (1 connections) — `data/MythosMUD-Obsidian/wiki/entities/Fungi from Yuggoth.md`
+- **Ghoul** (1 connections) — `data/MythosMUD-Obsidian/wiki/entities/Ghoul.md`
+- **The Faceless Men** (1 connections) — `data/MythosMUD-Obsidian/wiki/entities/The Faceless Men.md`
+- **The Old Gods (nameless patrons)** (1 connections) — `data/MythosMUD-Obsidian/wiki/entities/The Old Gods (nameless patrons).md`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [Chaosium CoC Catalog.md](Chaosium_CoC_Catalog.md.md) (14 shared connections)
+- [Petersen's Abominations.md](Petersen's_Abominations.md.md) (6 shared connections)
+- [Geography Overview.md](Geography_Overview.md.md) (3 shared connections)
+- [Chaosium CoC Catalog](Chaosium_CoC_Catalog.md) (2 shared connections)
+- [Lucidity.md](Lucidity.md.md) (2 shared connections)
+- [Nameless Horrors - 2nd Edition (source summary)](Nameless_Horrors_-_2nd_Edition_source_summary.md) (1 shared connections)
 
 ## Source Files
 
-- `.claude/agents/test-analyzer.md`
+- `data/MythosMUD-Obsidian/wiki/concepts/Cosmic Horror.md`
+- `data/MythosMUD-Obsidian/wiki/concepts/Evocations of the Inner God.md`
+- `data/MythosMUD-Obsidian/wiki/concepts/The Hungry Void.md`
+- `data/MythosMUD-Obsidian/wiki/entities/Church of Sunyata.md`
+- `data/MythosMUD-Obsidian/wiki/entities/Dark Young of Shub-Niggurath.md`
+- `data/MythosMUD-Obsidian/wiki/entities/Flying Polyp.md`
+- `data/MythosMUD-Obsidian/wiki/entities/Fungi from Yuggoth.md`
+- `data/MythosMUD-Obsidian/wiki/entities/Ghoul.md`
+- `data/MythosMUD-Obsidian/wiki/entities/The Faceless Men.md`
+- `data/MythosMUD-Obsidian/wiki/entities/The Old Gods (nameless patrons).md`
+- `data/MythosMUD-Obsidian/wiki/entities/ZyMedBio.md`
+- `data/MythosMUD-Obsidian/wiki/sources/Nameless Horrors - 2nd Edition.md`
+- `data/MythosMUD-Obsidian/wiki/sources/S. Petersen's Field Guide to Lovecraftian Horrors.md`
+- `data/MythosMUD-Obsidian/wiki/world/Bleak Prospect.md`
+- `data/MythosMUD-Obsidian/wiki/world/Dreamlands.md`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
+- EXTRACTED: 66 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

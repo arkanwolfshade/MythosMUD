@@ -1,23 +1,23 @@
 # server/structured_logging/__init__.py
 
-> 2 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **test_add_room_drop_zero_quantity()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager_drops.py`
-- **Test add_room_drop() handles zero quantity gracefully.** (1 connections) — `server/tests/unit/realtime/test_room_subscription_manager_drops.py`
+- **server/structured_logging/__init__.py** (1 connections) — `server/structured_logging/__init__.py`
+- **Structured logging package for MythosMUD. This package provides enhanced…** (1 connections) — `server/structured_logging/__init__.py`
 
 ## Relationships
 
-- [Teach Impeccable Skill](Teach_Impeccable_Skill.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `server/tests/unit/realtime/test_room_subscription_manager_drops.py`
+- `server/structured_logging/__init__.py`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 1 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

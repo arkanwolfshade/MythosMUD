@@ -1,24 +1,23 @@
 # install_ci_dependencies.sh
 
-> 3 nodes · cohesion 0.67
+> 2 nodes
 
 ## Key Concepts
 
-- **test_is_player_disconnecting_false()** (2 connections) — `server/tests/unit/realtime/test_player_event_handlers_utils.py`
-- **test_is_player_disconnecting_true()** (2 connections) — `server/tests/unit/realtime/test_player_event_handlers_utils.py`
-- **Test is_player_disconnecting() returns True when player is disconnecting.** (1 connections) — `server/tests/unit/realtime/test_player_event_handlers_utils.py`
+- **install_ci_dependencies.sh** (1 connections) — `scripts/install_ci_dependencies.sh`
+- **install_ci_dependencies.sh script** (1 connections) — `scripts/install_ci_dependencies.sh`
 
 ## Relationships
 
-- [TaskRegistry](TaskRegistry.md) (2 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `server/tests/unit/realtime/test_player_event_handlers_utils.py`
+- `scripts/install_ci_dependencies.sh`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 1 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,10 +1,11 @@
 # ADR Structure (Status/Context/Decision)
 
-> 1 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **Innsmouth** (0 connections) — `data/MythosMUD-Obsidian/raw/sources/Geography & Major Locations.md`
+- **ADR Structure (Status/Context/Decision)** (1 connections) — `.cursor/skills/mythosmud-adr-authoring/SKILL.md`
+- **MythosMUD ADR Authoring Skill** (1 connections) — `.cursor/skills/mythosmud-adr-authoring/SKILL.md`
 
 ## Relationships
 
@@ -12,11 +13,11 @@
 
 ## Source Files
 
-- `data/MythosMUD-Obsidian/raw/sources/Geography & Major Locations.md`
+- `.cursor/skills/mythosmud-adr-authoring/SKILL.md`
 
 ## Audit Trail
 
-- EXTRACTED: 0 (0%)
+- EXTRACTED: 1 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

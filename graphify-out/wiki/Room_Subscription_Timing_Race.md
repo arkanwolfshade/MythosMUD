@@ -1,25 +1,25 @@
 # Room Subscription Timing Race
 
-> 2 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **test_evaluate_inequality_true()** (3 connections) — `server/tests/unit/npc/test_behavior_engine.py`
-- **Test _evaluate_inequality() returns True for non-matching condition.** (1 connections) — `server/tests/unit/npc/test_behavior_engine.py`
+- **Room Subscription Timing Race** (1 connections) — `e2e-tests/scenarios/scenario-01-basic-connection.md`
+- **Connection Message Not Broadcast** (1 connections) — `e2e-tests/TEST_RESULTS_scenario-01-rerun.md`
 
 ## Relationships
 
-- [TestValidatorIntegration](TestValidatorIntegration.md) (1 shared connections)
-- [.cursor/hooks/record_edited_file.py](cursor-hooks-record_edited_file.py.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `server/tests/unit/npc/test_behavior_engine.py`
+- `e2e-tests/TEST_RESULTS_scenario-01-rerun.md`
+- `e2e-tests/scenarios/scenario-01-basic-connection.md`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 0 (0%)
+- INFERRED: 1 (100%)
 - AMBIGUOUS: 0 (0%)
 
 ---

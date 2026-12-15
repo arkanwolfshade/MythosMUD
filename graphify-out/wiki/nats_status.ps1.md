@@ -1,10 +1,10 @@
 # nats_status.ps1
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **unit/schemas/__init__.py** (0 connections) — `server/tests/unit/schemas/__init__.py`
+- **nats_status.ps1** (0 connections) — `scripts/nats_status.ps1`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `server/tests/unit/schemas/__init__.py`
+- `scripts/nats_status.ps1`
 
 ## Audit Trail
 

@@ -1,10 +1,10 @@
 # NATS Manual Acknowledgment Guide
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **apply_player_skills_migration.py** (0 connections) — `scripts/apply_player_skills_migration.py`
+- **NATS Manual Acknowledgment Guide** (0 connections) — `docs/NATS_MANUAL_ACKNOWLEDGMENT_GUIDE.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/apply_player_skills_migration.py`
+- `docs/NATS_MANUAL_ACKNOWLEDGMENT_GUIDE.md`
 
 ## Audit Trail
 

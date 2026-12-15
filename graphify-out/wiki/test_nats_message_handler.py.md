@@ -1,69 +1,67 @@
 # test_nats_message_handler.py
 
-> 149 nodes · cohesion 0.03
+> 330 nodes
 
 ## Key Concepts
 
-- **Spell** (141 connections) — `server/models/spell.py`
-- **SpellEffectType** (47 connections) — `server/models/spell.py`
-- **SpellSchool** (37 connections) — `server/models/spell.py`
-- **SpellTargetType** (34 connections) — `server/models/spell.py`
-- **SpellRangeType** (32 connections) — `server/models/spell.py`
-- **test_spell.py** (30 connections) — `server/tests/unit/models/test_spell.py`
-- **spell.py** (29 connections) — `server/models/spell.py`
-- **test_spell_targeting.py** (28 connections) — `server/tests/unit/game/magic/test_spell_targeting.py`
-- **test_magic_healing_events.py** (20 connections) — `server/tests/unit/game/magic/test_magic_healing_events.py`
-- **test_spell_costs.py** (20 connections) — `server/tests/unit/game/magic/test_spell_costs.py`
-- **test_spell_registry.py** (18 connections) — `server/tests/unit/game/magic/test_spell_registry.py`
-- **spell_costs.py** (16 connections) — `server/game/magic/spell_costs.py`
-- **spell_registry.py** (16 connections) — `server/game/magic/spell_registry.py`
-- **magic_healing_events.py** (15 connections) — `server/game/magic/magic_healing_events.py`
-- **MagicServiceHealingMixin** (14 connections) — `server/game/magic/magic_healing_events.py`
-- **_HealingService** (12 connections) — `server/tests/unit/game/magic/test_magic_healing_events.py`
-- **spell_materials.py** (11 connections) — `server/game/magic/spell_materials.py`
-- **_spell()** (10 connections) — `server/tests/unit/game/magic/test_spell_costs.py`
-- **test_get_combat_target_auto_selects_opponent()** (10 connections) — `server/tests/unit/game/magic/test_spell_targeting.py`
-- **_spell()** (9 connections) — `server/tests/unit/game/magic/test_spell_registry.py`
-- **_spell()** (8 connections) — `server/tests/unit/game/magic/test_magic_healing_events.py`
-- **self_spell()** (8 connections) — `server/tests/unit/game/magic/test_spell_targeting.py`
-- **test_spell_with_materials()** (8 connections) — `server/tests/unit/models/test_spell.py`
-- **._publish_dp_event()** (7 connections) — `server/game/magic/magic_healing_events.py`
-- **._send_healing_update_event()** (7 connections) — `server/game/magic/magic_healing_events.py`
-- *... and 124 more nodes in this community*
+- **test_nats_message_handler.py** (72 connections) — `server/tests/unit/realtime/test_nats_message_handler.py`
+- **NATSError** (57 connections) — `server/services/nats_exceptions.py`
+- **asyncio** (55 connections)
+- **NATSPublishError** (41 connections) — `server/services/nats_exceptions.py`
+- **nats_exceptions.py** (39 connections) — `server/services/nats_exceptions.py`
+- **test_nats_message_handler_subzone_events.py** (36 connections) — `server/tests/unit/realtime/test_nats_message_handler_subzone_events.py`
+- **asyncio** (24 connections)
+- **NATSSubscribeError** (23 connections) — `server/services/nats_exceptions.py`
+- **combat_service_events.py** (19 connections) — `server/services/combat_service_events.py`
+- **NATSServiceSubscriptionMixin** (18 connections) — `server/services/nats_service_subscriptions.py`
+- **nats_service_subscriptions.py** (18 connections) — `server/services/nats_service_subscriptions.py`
+- **NATSConnectionError** (14 connections) — `server/services/nats_exceptions.py`
+- **NATSUnsubscribeError** (14 connections) — `server/services/nats_exceptions.py`
+- **NATSHealthCheckError** (13 connections) — `server/services/nats_exceptions.py`
+- **test_nats_exceptions.py** (13 connections) — `server/tests/unit/services/test_nats_exceptions.py`
+- **TestExceptionHierarchy** (11 connections) — `server/tests/unit/services/test_nats_exceptions.py`
+- **combat_cleanup_handler.py** (11 connections) — `server/services/combat_cleanup_handler.py`
+- **nats_message_handler_subscriptions.py** (10 connections) — `server/realtime/nats_message_handler_subscriptions.py`
+- **CombatCleanupHandler** (9 connections) — `server/services/combat_cleanup_handler.py`
+- **TestNATSConnectionError** (8 connections) — `server/tests/unit/services/test_nats_exceptions.py`
+- **TestNATSHealthCheckError** (8 connections) — `server/tests/unit/services/test_nats_exceptions.py`
+- **TestNATSPublishError** (8 connections) — `server/tests/unit/services/test_nats_exceptions.py`
+- **TestNATSSubscribeError** (8 connections) — `server/tests/unit/services/test_nats_exceptions.py`
+- **publish_npc_died_event()** (8 connections) — `server/services/combat_service_events.py`
+- **.__init__()** (7 connections) — `server/services/nats_exceptions.py`
+- *... and 305 more nodes in this community*
 
 ## Relationships
 
-- [RoomService](RoomService.md) (38 shared connections)
-- [test_item.py](test_item.py.md) (27 shared connections)
-- [test_e2e_reset_players.py](test_e2e_reset_players.py.md) (26 shared connections)
-- [test_event_bus_lifecycle.py](test_event_bus_lifecycle.py.md) (19 shared connections)
-- [GameClientV2ContainerView.tsx](GameClientV2ContainerView.tsx.md) (17 shared connections)
-- [handle_whisper_command](handle_whisper_command.md) (16 shared connections)
-- [fastapi_integration.py](fastapi_integration.py.md) (14 shared connections)
-- [InventorySchemaValidationError](InventorySchemaValidationError.md) (12 shared connections)
-- [_str_id](_str_id.md) (10 shared connections)
-- [Room](Room.md) (8 shared connections)
-- [AsciiMapRenderer](AsciiMapRenderer.md) (8 shared connections)
-- [test_active_lucidity_service.py](test_active_lucidity_service.py.md) (7 shared connections)
+- [NATSService](NATSService.md) (34 shared connections)
+- [NpcDisposition](NpcDisposition.md) (19 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (17 shared connections)
+- [test_combat_event_publisher.py](test_combat_event_publisher.py.md) (15 shared connections)
+- [NATSSubjectManager](NATSSubjectManager.md) (12 shared connections)
+- [models/combat.py](models-combat.py.md) (7 shared connections)
+- [chat_service.py](chat_service.py.md) (6 shared connections)
+- [CombatParticipant](CombatParticipant.md) (5 shared connections)
+- [ValueError](ValueError.md) (5 shared connections)
+- [combat_turn_participant_actions.py](combat_turn_participant_actions.py.md) (4 shared connections)
+- [CombatService](CombatService.md) (4 shared connections)
+- [CircuitBreaker](CircuitBreaker.md) (4 shared connections)
 
 ## Source Files
 
-- `server/game/magic/magic_healing_events.py`
-- `server/game/magic/spell_costs.py`
-- `server/game/magic/spell_materials.py`
-- `server/game/magic/spell_registry.py`
-- `server/models/spell.py`
-- `server/tests/unit/game/magic/test_magic_healing_events.py`
-- `server/tests/unit/game/magic/test_magic_service.py`
-- `server/tests/unit/game/magic/test_spell_costs.py`
-- `server/tests/unit/game/magic/test_spell_registry.py`
-- `server/tests/unit/game/magic/test_spell_targeting.py`
-- `server/tests/unit/models/test_spell.py`
+- `server/realtime/nats_message_handler_subscriptions.py`
+- `server/services/combat_cleanup_handler.py`
+- `server/services/combat_service_events.py`
+- `server/services/nats_exceptions.py`
+- `server/services/nats_service_subscriptions.py`
+- `server/tests/unit/realtime/test_nats_message_handler.py`
+- `server/tests/unit/realtime/test_nats_message_handler_subzone_events.py`
+- `server/tests/unit/services/test_combat_status_segments.py`
+- `server/tests/unit/services/test_nats_exceptions.py`
 
 ## Audit Trail
 
-- EXTRACTED: 423 (72%)
-- INFERRED: 161 (28%)
+- EXTRACTED: 594 (88%)
+- INFERRED: 79 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

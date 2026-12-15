@@ -1,12 +1,13 @@
 # Historical DDL Final Status
 
-> 3 nodes · cohesion 0.67
+> 4 nodes
 
 ## Key Concepts
 
-- **load_seed_data()** (2 connections) — `scripts/load_seed_via_asyncpg.py`
-- **load_seed_via_asyncpg.py** (1 connections) — `scripts/load_seed_via_asyncpg.py`
-- **Load all seed data files.** (1 connections) — `scripts/load_seed_via_asyncpg.py`
+- **Historical DDL Final Status** (2 connections) — `db/verification/ddl_final_status.md`
+- **Historical DDL Verification Summary** (2 connections) — `db/verification/ddl_verification_summary.md`
+- **mythos_dev players UUID Schema Variation** (1 connections) — `db/verification/ddl_verification_summary.md`
+- **Historical DDL Partial Status** (1 connections) — `db/verification/ddl_status.md`
 
 ## Relationships
 
@@ -14,12 +15,14 @@
 
 ## Source Files
 
-- `scripts/load_seed_via_asyncpg.py`
+- `db/verification/ddl_final_status.md`
+- `db/verification/ddl_status.md`
+- `db/verification/ddl_verification_summary.md`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 1 (33%)
+- INFERRED: 2 (67%)
 - AMBIGUOUS: 0 (0%)
 
 ---

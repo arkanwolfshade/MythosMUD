@@ -1,23 +1,24 @@
 # What Are They?
 
-> 2 nodes · cohesion 1.00
+> 3 nodes
 
 ## Key Concepts
 
-- **apply_container_migrations.py** (1 connections) — `scripts/apply_container_migrations.py`
-- **Apply container schema normalization migrations to mythos_dev database. This…** (1 connections) — `scripts/apply_container_migrations.py`
+- **What Are They?** (3 connections) — `docs/archive/anyio_vs_asyncio_comparison.md`
+- **`anyio` (Third-Party Library)** (1 connections) — `docs/archive/anyio_vs_asyncio_comparison.md`
+- **`asyncio` (Python Standard Library)** (1 connections) — `docs/archive/anyio_vs_asyncio_comparison.md`
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [AnyIO vs Asyncio: High-Level Comparison and Decision Guide](AnyIO_vs_Asyncio-_High-Level_Comparison_and_Decision_Guide.md) (1 shared connections)
 
 ## Source Files
 
-- `scripts/apply_container_migrations.py`
+- `docs/archive/anyio_vs_asyncio_comparison.md`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,10 +1,10 @@
 # seed.sql
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **6. Related ADRs** (1 connections) — `docs/architecture/decisions/ADR-024-server-authoritative-perceived-reality.md`
+- **seed.sql** (0 connections) — `data/db/seed.sql`
 
 ## Relationships
 
@@ -12,11 +12,11 @@
 
 ## Source Files
 
-- `docs/architecture/decisions/ADR-024-server-authoritative-perceived-reality.md`
+- `data/db/seed.sql`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
+- EXTRACTED: 0 (0%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

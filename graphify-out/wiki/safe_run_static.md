@@ -1,43 +1,67 @@
 # safe_run_static
 
-> 19 nodes · cohesion 0.15
+> 52 nodes
 
 ## Key Concepts
 
-- **RoomOccupancyMixin** (12 connections) — `server/game/movement_room_occupancy.py`
-- **UUID** (7 connections)
-- **.add_player_to_room()** (6 connections) — `server/game/movement_room_occupancy.py`
-- **.remove_player_from_room()** (5 connections) — `server/game/movement_room_occupancy.py`
-- **._validate_add_player_ids()** (5 connections) — `server/game/movement_room_occupancy.py`
-- **._validate_remove_player_params()** (5 connections) — `server/game/movement_room_occupancy.py`
-- **.get_player_room()** (4 connections) — `server/game/movement_room_occupancy.py`
-- **._persist_added_player_room()** (4 connections) — `server/game/movement_room_occupancy.py`
-- **.get_room_players()** (3 connections) — `server/game/movement_room_occupancy.py`
-- **.validate_player_location()** (3 connections) — `server/game/movement_room_occupancy.py`
-- **Validate parameters for remove_player_from_room operation.** (1 connections) — `server/game/movement_room_occupancy.py`
-- **Remove a player from a room (for logout, teleportation, etc.). Args: player_id:…** (1 connections) — `server/game/movement_room_occupancy.py`
-- **Get the room ID where a player is currently located. Args: player_id: The ID of…** (1 connections) — `server/game/movement_room_occupancy.py`
-- **Get all players currently in a room. Args: room_id: The ID of the room to check…** (1 connections) — `server/game/movement_room_occupancy.py`
-- **Validate that a player is in the specified room. Args: player_id: The ID of the…** (1 connections) — `server/game/movement_room_occupancy.py`
-- **Room occupancy API; the host (MovementService) provides _persistence, _lock and…** (1 connections) — `server/game/movement_room_occupancy.py`
-- **Validate player and room IDs for add_player_to_room.** (1 connections) — `server/game/movement_room_occupancy.py`
-- **Update player current_room_id in persistence after room add.** (1 connections) — `server/game/movement_room_occupancy.py`
-- **Add a player to a room (for initial placement, teleportation, etc.). Args:…** (1 connections) — `server/game/movement_room_occupancy.py`
+- **safe_run_static()** (35 connections) — `scripts/utils/safe_subprocess.py`
+- **safe_subprocess.py** (22 connections) — `scripts/utils/safe_subprocess.py`
+- **worktree-ops.py** (11 connections) — `scripts/worktree-ops.py`
+- **grype.py** (9 connections) — `scripts/grype.py`
+- **get_project_root()** (8 connections) — `scripts/worktree-ops.py`
+- **get_current_worktree()** (7 connections) — `scripts/worktree-ops.py`
+- **run_test_ci.py** (7 connections) — `scripts/run_test_ci.py`
+- **install_dependencies()** (6 connections) — `scripts/worktree-ops.py`
+- **main()** (6 connections) — `scripts/worktree-ops.py`
+- **run_format()** (6 connections) — `scripts/worktree-ops.py`
+- **run_lint()** (6 connections) — `scripts/worktree-ops.py`
+- **run_tests()** (6 connections) — `scripts/worktree-ops.py`
+- **show_status()** (6 connections) — `scripts/worktree-ops.py`
+- **_run_grype_scan()** (5 connections) — `scripts/grype.py`
+- **sqlint.py** (5 connections) — `scripts/sqlint.py`
+- **main()** (4 connections) — `scripts/grype.py`
+- **_resolve_sqlint_cmd()** (4 connections) — `scripts/sqlint.py`
+- **run_command()** (4 connections) — `scripts/worktree-ops.py`
+- **_handle_grype_result()** (3 connections) — `scripts/grype.py`
+- **merge_windows_machine_user_path_into_environ()** (3 connections) — `scripts/grype.py`
+- **repo_root()** (3 connections) — `scripts/grype.py`
+- **_resolve_grype_executable()** (3 connections) — `scripts/grype.py`
+- **_is_tool_crash()** (3 connections) — `scripts/sqlint.py`
+- **install.py** (3 connections) — `scripts/install.py`
+- **_grype_command()** (2 connections) — `scripts/grype.py`
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [endpoints.py](endpoints.py.md) (7 shared connections)
-- [AttributeError](AttributeError.md) (2 shared connections)
-- [test_container_persistence_extended_row_helpers.py](test_container_persistence_extended_row_helpers.py.md) (1 shared connections)
-- [_find_item_in_equipped](_find_item_in_equipped.md) (1 shared connections)
+- [safe_run](safe_run.md) (10 shared connections)
+- [pylint.py](pylint.py.md) (5 shared connections)
+- [manual_dependency_analysis.py](manual_dependency_analysis.py.md) (4 shared connections)
+- [compare_linting_results.py](compare_linting_results.py.md) (3 shared connections)
+- [lint_imports.py](lint_imports.py.md) (3 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (2 shared connections)
+- [logging_file_setup.py](logging_file_setup.py.md) (1 shared connections)
+- [correct_patterns.py](correct_patterns.py.md) (1 shared connections)
+- [quality_fragmentation_lizard.py](quality_fragmentation_lizard.py.md) (1 shared connections)
+- [TestRunner](TestRunner.md) (1 shared connections)
 
 ## Source Files
 
-- `server/game/movement_room_occupancy.py`
+- `scripts/bandit.py`
+- `scripts/build.py`
+- `scripts/format.py`
+- `scripts/grype.py`
+- `scripts/install.py`
+- `scripts/lint.py`
+- `scripts/run.py`
+- `scripts/run_test_ci.py`
+- `scripts/sqlfluff.py`
+- `scripts/sqlint.py`
+- `scripts/utils/safe_subprocess.py`
+- `scripts/worktree-ops.py`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (100%)
+- EXTRACTED: 122 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

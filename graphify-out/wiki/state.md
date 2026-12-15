@@ -1,46 +1,63 @@
 # .state
 
-> 24 nodes · cohesion 0.08
+> 38 nodes
 
 ## Key Concepts
 
-- **Dependency Upgrade Strategy Specification** (12 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/DEPENDENCY_UPGRADE_SPEC.md`
-- **Critical Dependencies Requiring Special Attention** (4 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/DEPENDENCY_UPGRADE_SPEC.md`
-- **Implementation Phases** (4 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/DEPENDENCY_UPGRADE_SPEC.md`
-- **Safety Measures** (4 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/DEPENDENCY_UPGRADE_SPEC.md`
-- **Monitoring and Validation** (3 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/DEPENDENCY_UPGRADE_SPEC.md`
-- **DEPENDENCY_UPGRADE_SPEC.md** (1 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/DEPENDENCY_UPGRADE_SPEC.md`
-- **argon2-cffi (23.1.0 → 25.1.0)** (1 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/DEPENDENCY_UPGRADE_SPEC.md`
-- **Automated Testing** (1 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/DEPENDENCY_UPGRADE_SPEC.md`
-- **Deliverables** (1 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/DEPENDENCY_UPGRADE_SPEC.md`
-- **During Upgrade** (1 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/DEPENDENCY_UPGRADE_SPEC.md`
-- **Manual Validation** (1 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/DEPENDENCY_UPGRADE_SPEC.md`
-- **Overview** (1 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/DEPENDENCY_UPGRADE_SPEC.md`
-- **Phase 1: Patch Updates (Low Risk)** (1 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/DEPENDENCY_UPGRADE_SPEC.md`
-- **Phase 2: Minor Updates (Medium Risk)** (1 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/DEPENDENCY_UPGRADE_SPEC.md`
-- **Phase 3: Major Updates (High Risk)** (1 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/DEPENDENCY_UPGRADE_SPEC.md`
-- **Post-Upgrade** (1 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/DEPENDENCY_UPGRADE_SPEC.md`
-- **Pre-Upgrade** (1 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/DEPENDENCY_UPGRADE_SPEC.md`
-- **protobuf (4.25.8 → 6.32.0)** (1 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/DEPENDENCY_UPGRADE_SPEC.md`
-- **pytest-asyncio (0.24.0 → 1.1.0)** (1 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/DEPENDENCY_UPGRADE_SPEC.md`
-- **Risk Assessment** (1 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/DEPENDENCY_UPGRADE_SPEC.md`
-- **Rollback Procedures** (1 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/DEPENDENCY_UPGRADE_SPEC.md`
-- **Scope** (1 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/DEPENDENCY_UPGRADE_SPEC.md`
-- **Success Criteria** (1 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/DEPENDENCY_UPGRADE_SPEC.md`
-- **Timeline** (1 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/DEPENDENCY_UPGRADE_SPEC.md`
+- **message_category.py** (55 connections) — `server/constants/message_category.py`
+- **handle_emote_command()** (17 connections) — `server/commands/emote_commands.py`
+- **emote_commands.py** (17 connections) — `server/commands/emote_commands.py`
+- **test_command_handler_unified_helpers.py** (13 connections) — `server/tests/unit/commands/test_command_handler_unified_helpers.py`
+- **test_emote_commands.py** (9 connections) — `server/tests/unit/commands/test_emote_commands.py`
+- **test_npc_disposition.py** (9 connections) — `server/tests/unit/constants/test_npc_disposition.py`
+- **TestHandleSpecialCommandRouting** (7 connections) — `server/tests/unit/commands/test_command_handler_unified_helpers.py`
+- **Any** (6 connections)
+- **_get_emote_services()** (5 connections) — `server/commands/emote_commands.py`
+- **_handle_emote_result()** (5 connections) — `server/commands/emote_commands.py`
+- **test_handle_emote_command()** (5 connections) — `server/tests/unit/commands/test_emote_commands.py`
+- **test_handle_emote_command_predefined_emote()** (5 connections) — `server/tests/unit/commands/test_emote_commands.py`
+- **_extract_emote_action()** (4 connections) — `server/commands/emote_commands.py`
+- **_format_emote_messages()** (4 connections) — `server/commands/emote_commands.py`
+- **_validate_player_for_emote()** (4 connections) — `server/commands/emote_commands.py`
+- **test_handle_emote_command_no_chat_service()** (4 connections) — `server/tests/unit/commands/test_emote_commands.py`
+- **test_handle_emote_command_no_message()** (4 connections) — `server/tests/unit/commands/test_emote_commands.py`
+- **test_every_disposition_has_an_npc_category()** (4 connections) — `server/tests/unit/constants/test_npc_disposition.py`
+- **asyncio** (4 connections)
+- **test_dispositions_mirror_npc_definition_types()** (3 connections) — `server/tests/unit/constants/test_npc_disposition.py`
+- **Emote command handlers for MythosMUD. This module contains handlers for the…** (1 connections) — `server/commands/emote_commands.py`
+- **Handle the result from chat service after sending emote. Args: result: Result…** (1 connections) — `server/commands/emote_commands.py`
+- **Handle the emote command for performing emotes. Args: command_data: Command…** (1 connections) — `server/commands/emote_commands.py`
+- **Extract action from command_data. Args: command_data: Command data dictionary…** (1 connections) — `server/commands/emote_commands.py`
+- **Get chat service, player service, and emote service from app state. Args:…** (1 connections) — `server/commands/emote_commands.py`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [command_handler_unified.py](command_handler_unified.py.md) (11 shared connections)
+- [MessageCategory](MessageCategory.md) (11 shared connections)
+- [NpcDisposition](NpcDisposition.md) (11 shared connections)
+- [command_error](command_error.md) (10 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (3 shared connections)
+- [test_communication_commands_flows.py](test_communication_commands_flows.py.md) (3 shared connections)
+- [AttributeError](AttributeError.md) (3 shared connections)
+- [test_who_commands.py](test_who_commands.py.md) (2 shared connections)
+- [AliasGraph](AliasGraph.md) (2 shared connections)
+- [posture_notify.py](posture_notify.py.md) (2 shared connections)
+- [ErrorType](ErrorType.md) (2 shared connections)
+- [test_command_aliases.py](test_command_aliases.py.md) (2 shared connections)
 
 ## Source Files
 
-- `docs/archive/DEPENDENCY_UPGRADE_SPEC/DEPENDENCY_UPGRADE_SPEC.md`
+- `server/commands/emote_commands.py`
+- `server/constants/message_category.py`
+- `server/tests/unit/commands/test_command_handler_unified_helpers.py`
+- `server/tests/unit/commands/test_emote_commands.py`
+- `server/tests/unit/constants/test_npc_disposition.py`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 138 (95%)
+- INFERRED: 8 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

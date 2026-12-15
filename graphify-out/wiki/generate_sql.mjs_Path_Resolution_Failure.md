@@ -1,10 +1,10 @@
 # generate_sql.mjs Path Resolution Failure
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Delight Skill** (0 connections) — `.cursor/skills/delight/SKILL.md`
+- **generate_sql.mjs Path Resolution Failure** (0 connections) — `scripts/static_data/temp_debug.txt`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `.cursor/skills/delight/SKILL.md`
+- `scripts/static_data/temp_debug.txt`
 
 ## Audit Trail
 

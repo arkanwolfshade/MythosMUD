@@ -1,57 +1,60 @@
 # test_player_death_service.py
 
-> 36 nodes · cohesion 0.11
+> 115 nodes
 
 ## Key Concepts
 
-- **spell_effects_support.py** (20 connections) — `server/game/magic/spell_effects_support.py`
-- **test_spell_effects_support.py** (13 connections) — `server/tests/unit/game/magic/test_spell_effects_support.py`
-- **process_create_object_effect()** (11 connections) — `server/game/magic/spell_effects_support.py`
-- **process_stat_modify_effect()** (11 connections) — `server/game/magic/spell_effects_support.py`
-- **apply_stat_modifications()** (10 connections) — `server/game/magic/spell_effects_stats.py`
-- **_apply_stat_modify_to_player()** (8 connections) — `server/game/magic/spell_effects_support.py`
-- **test_spell_effects_stats.py** (8 connections) — `server/tests/unit/game/magic/test_spell_effects_stats.py`
-- **_spell()** (8 connections) — `server/tests/unit/game/magic/test_spell_effects_support.py`
-- **_build_stat_modifications()** (7 connections) — `server/game/magic/spell_effects_support.py`
-- **_create_object_for_room()** (7 connections) — `server/game/magic/spell_effects_support.py`
-- **_target()** (7 connections) — `server/tests/unit/game/magic/test_spell_effects_support.py`
-- **Any** (6 connections)
-- **_create_object_for_player()** (5 connections) — `server/game/magic/spell_effects_support.py`
-- **test_process_create_object_for_player()** (5 connections) — `server/tests/unit/game/magic/test_spell_effects_support.py`
-- **test_process_create_object_missing_prototype()** (5 connections) — `server/tests/unit/game/magic/test_spell_effects_support.py`
-- **test_process_stat_modify_rejects_non_player()** (5 connections) — `server/tests/unit/game/magic/test_spell_effects_support.py`
-- **test_process_stat_modify_success()** (5 connections) — `server/tests/unit/game/magic/test_spell_effects_support.py`
-- **asyncio** (4 connections)
-- **test_create_object_for_room_placeholder()** (4 connections) — `server/tests/unit/game/magic/test_spell_effects_support.py`
-- **test_build_stat_modifications_missing()** (3 connections) — `server/tests/unit/game/magic/test_spell_effects_support.py`
-- **test_build_stat_modifications_shorthand()** (3 connections) — `server/tests/unit/game/magic/test_spell_effects_support.py`
-- **test_apply_stat_modifications_bad_string_skipped()** (2 connections) — `server/tests/unit/game/magic/test_spell_effects_stats.py`
-- **test_apply_stat_modifications_basic()** (2 connections) — `server/tests/unit/game/magic/test_spell_effects_stats.py`
-- **test_apply_stat_modifications_clamps_to_bounds()** (2 connections) — `server/tests/unit/game/magic/test_spell_effects_stats.py`
-- **test_apply_stat_modifications_skips_invalid_stat()** (2 connections) — `server/tests/unit/game/magic/test_spell_effects_stats.py`
-- *... and 11 more nodes in this community*
+- **test_player_death_service.py** (61 connections) — `server/tests/unit/services/test_player_death_service.py`
+- **PlayerDeathService** (41 connections) — `server/services/player_death_service.py`
+- **asyncio** (27 connections)
+- **_registry_service()** (18 connections) — `server/tests/unit/services/test_player_death_service.py`
+- **_candidates()** (14 connections) — `server/tests/unit/services/test_player_death_service.py`
+- **_Bus** (10 connections) — `server/tests/unit/services/test_player_death_service.py`
+- **_player()** (10 connections) — `server/tests/unit/services/test_player_death_service.py`
+- **.handle_player_death()** (8 connections) — `server/services/player_death_service.py`
+- **test_get_dead_players_debug_only_when_found()** (7 connections) — `server/tests/unit/services/test_player_death_service.py`
+- **test_get_dead_players_handles_error()** (7 connections) — `server/tests/unit/services/test_player_death_service.py`
+- **test_get_mortally_wounded_players_debug_only_when_found()** (7 connections) — `server/tests/unit/services/test_player_death_service.py`
+- **_Combat** (6 connections) — `server/tests/unit/services/test_player_death_service.py`
+- **._publish_death_event()** (6 connections) — `server/services/player_death_service.py`
+- **test_get_dead_players_excludes_alive()** (6 connections) — `server/tests/unit/services/test_player_death_service.py`
+- **test_get_dead_players_finds_dead()** (6 connections) — `server/tests/unit/services/test_player_death_service.py`
+- **test_get_mortally_wounded_players_excludes_dead()** (6 connections) — `server/tests/unit/services/test_player_death_service.py`
+- **test_get_mortally_wounded_players_excludes_healthy()** (6 connections) — `server/tests/unit/services/test_player_death_service.py`
+- **test_get_mortally_wounded_players_finds_mortally_wounded()** (6 connections) — `server/tests/unit/services/test_player_death_service.py`
+- **test_get_mortally_wounded_players_handles_error()** (6 connections) — `server/tests/unit/services/test_player_death_service.py`
+- **fixture** (6 connections)
+- **._load_dp_check_candidates()** (5 connections) — `server/services/player_death_service.py`
+- **test_get_dead_players_empty()** (5 connections) — `server/tests/unit/services/test_player_death_service.py`
+- **test_get_mortally_wounded_players_empty()** (5 connections) — `server/tests/unit/services/test_player_death_service.py`
+- **test_handle_player_death_lays_the_player_down_and_records_the_room()** (5 connections) — `server/tests/unit/services/test_player_death_service.py`
+- **UUID** (5 connections)
+- *... and 90 more nodes in this community*
 
 ## Relationships
 
-- [RoomService](RoomService.md) (13 shared connections)
-- [test_nats_message_handler.py](test_nats_message_handler.py.md) (7 shared connections)
-- [Room](Room.md) (5 shared connections)
-- [test_inventory_mutation_guard_internal.py](test_inventory_mutation_guard_internal.py.md) (2 shared connections)
-- [InventorySchemaValidationError](InventorySchemaValidationError.md) (2 shared connections)
-- [AsciiMapRenderer](AsciiMapRenderer.md) (1 shared connections)
-- [container_endpoints_basic.py](container_endpoints_basic.py.md) (1 shared connections)
+- [player_snapshot.py](player_snapshot.py.md) (11 shared connections)
+- [PlayerSnapshot](PlayerSnapshot.md) (7 shared connections)
+- [DatabaseError](DatabaseError.md) (3 shared connections)
+- [test_container_bundles.py](test_container_bundles.py.md) (2 shared connections)
+- [server/models/__init__.py](server-models-__init__.py.md) (2 shared connections)
+- [PlayerAggregate](PlayerAggregate.md) (2 shared connections)
+- [lucidity_registry](lucidity_registry.md) (2 shared connections)
+- [LucidityHarness](LucidityHarness.md) (2 shared connections)
+- [ApplicationContainer](ApplicationContainer.md) (1 shared connections)
+- [server/dependencies.py](server-dependencies.py.md) (1 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (1 shared connections)
+- [PlayerRegistry](PlayerRegistry.md) (1 shared connections)
 
 ## Source Files
 
-- `server/game/magic/spell_effects_stats.py`
-- `server/game/magic/spell_effects_support.py`
-- `server/tests/unit/game/magic/test_spell_effects_stats.py`
-- `server/tests/unit/game/magic/test_spell_effects_support.py`
+- `server/services/player_death_service.py`
+- `server/tests/unit/services/test_player_death_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 98 (95%)
-- INFERRED: 5 (5%)
+- EXTRACTED: 242 (96%)
+- INFERRED: 9 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

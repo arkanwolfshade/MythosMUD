@@ -1,10 +1,10 @@
 # Scenario 22 Administrative Summon
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **lizard.py** (0 connections) — `scripts/lizard.py`
+- **Scenario 22 Administrative Summon** (0 connections) — `e2e-tests/scenarios/scenario-22-summon-command.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/lizard.py`
+- `e2e-tests/scenarios/scenario-22-summon-command.md`
 
 ## Audit Trail
 

@@ -1,11 +1,12 @@
 # professions.sql
 
-> 2 nodes · cohesion 1.00
+> 3 nodes
 
 ## Key Concepts
 
-- **analyze_markdownlint.py** (1 connections) — `scripts/analyze_markdownlint.py`
-- **main()** (1 connections) — `scripts/analyze_markdownlint.py`
+- **professions.sql** (2 connections) — `db/procedures/professions.sql`
+- **schema_name.get_all_professions()** (1 connections) — `db/procedures/professions.sql`
+- **schema_name.get_profession_by_id()** (1 connections) — `db/procedures/professions.sql`
 
 ## Relationships
 
@@ -13,11 +14,11 @@
 
 ## Source Files
 
-- `scripts/analyze_markdownlint.py`
+- `db/procedures/professions.sql`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

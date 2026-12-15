@@ -1,48 +1,64 @@
 # MessageCategory
 
-> 39 nodes · cohesion 0.09
+> 55 nodes
 
 ## Key Concepts
 
-- **world()** (17 connections) — `server/tests/unit/data/test_arkham_street_grid.py`
-- **test_arkham_street_grid.py** (14 connections) — `server/tests/unit/data/test_arkham_street_grid.py`
-- **_arkham()** (9 connections) — `server/tests/unit/data/test_arkham_street_grid.py`
-- **_streets()** (7 connections) — `server/tests/unit/data/test_arkham_street_grid.py`
-- **_read_dml()** (5 connections) — `server/tests/unit/data/test_arkham_street_grid.py`
-- **Room** (5 connections) — `server/tests/unit/data/test_arkham_street_grid.py`
-- **TestMinimapReach** (5 connections) — `server/tests/unit/data/test_arkham_street_grid.py`
-- **TestStreetGeometry** (5 connections) — `server/tests/unit/data/test_arkham_street_grid.py`
-- **TestConnectivity** (4 connections) — `server/tests/unit/data/test_arkham_street_grid.py`
-- **.test_the_whole_arkham_grid_is_one_component()** (4 connections) — `server/tests/unit/data/test_arkham_street_grid.py`
-- **.test_no_arkham_room_lacks_coordinates()** (4 connections) — `server/tests/unit/data/test_arkham_street_grid.py`
-- **.test_stable_id_subzone_matches_the_room_it_is_filed_under()** (4 connections) — `server/tests/unit/data/test_arkham_street_grid.py`
-- **.test_no_room_invents_a_map_symbol_it_does_not_need()** (4 connections) — `server/tests/unit/data/test_arkham_street_grid.py`
-- **.test_the_sanitarium_is_compact_enough_to_navigate()** (4 connections) — `server/tests/unit/data/test_arkham_street_grid.py`
-- **.test_exit_direction_matches_geometry()** (4 connections) — `server/tests/unit/data/test_arkham_street_grid.py`
-- **.test_no_street_exit_passes_through_another_room()** (4 connections) — `server/tests/unit/data/test_arkham_street_grid.py`
-- **_copy_block()** (3 connections) — `server/tests/unit/data/test_arkham_street_grid.py`
-- **.test_innsmouth_is_still_reachable_on_foot()** (3 connections) — `server/tests/unit/data/test_arkham_street_grid.py`
-- **.test_the_sanitarium_opens_onto_derby_and_parsonage()** (3 connections) — `server/tests/unit/data/test_arkham_street_grid.py`
-- **TestCoordinates** (3 connections) — `server/tests/unit/data/test_arkham_street_grid.py`
-- **.test_no_two_arkham_rooms_share_a_cell()** (3 connections) — `server/tests/unit/data/test_arkham_street_grid.py`
-- **.test_connected_rooms_sit_on_adjacent_cells()** (3 connections) — `server/tests/unit/data/test_arkham_street_grid.py`
-- **.test_intersections_have_two_to_four_exits()** (3 connections) — `server/tests/unit/data/test_arkham_street_grid.py`
-- **.test_segments_have_exactly_two_exits_on_one_axis()** (3 connections) — `server/tests/unit/data/test_arkham_street_grid.py`
-- **TestIdentifiers** (2 connections) — `server/tests/unit/data/test_arkham_street_grid.py`
-- *... and 14 more nodes in this community*
+- **MessageCategory** (97 connections) — `server/constants/message_category.py`
+- **test_combat_status_message_categories.py** (47 connections) — `server/tests/unit/services/test_combat_status_message_categories.py`
+- **CombatMessagingIntegration** (18 connections) — `server/services/combat_messaging/integration.py`
+- **asyncio** (13 connections)
+- **test_phantom_combat_line_matches_real_npc_category_and_never_mints_its_own()** (10 connections) — `server/tests/unit/services/test_combat_status_message_categories.py`
+- **_first_awaited_args()** (8 connections) — `server/tests/unit/services/test_combat_status_message_categories.py`
+- **test_npc_attacked_and_took_damage_are_combat_hit()** (8 connections) — `server/tests/unit/services/test_combat_status_message_categories.py`
+- **_sent_personal()** (7 connections) — `server/tests/unit/services/test_combat_status_message_categories.py`
+- **_sent_room()** (7 connections) — `server/tests/unit/services/test_combat_status_message_categories.py`
+- **test_combat_attack_categories_follow_each_recipients_perspective()** (7 connections) — `server/tests/unit/services/test_combat_status_message_categories.py`
+- **test_combat_state_notices_are_combat_status()** (7 connections) — `server/tests/unit/services/test_combat_status_message_categories.py`
+- **test_player_attacked_is_combat_hurt()** (7 connections) — `server/tests/unit/services/test_combat_status_message_categories.py`
+- **_dispatched()** (6 connections) — `server/tests/unit/services/test_combat_status_message_categories.py`
+- **_published_data()** (6 connections) — `server/tests/unit/services/test_combat_status_message_categories.py`
+- **test_combat_ended_is_combat_status()** (6 connections) — `server/tests/unit/services/test_combat_status_message_categories.py`
+- **test_mortally_wounded_lines_are_combat_status_for_both_recipients()** (6 connections) — `server/tests/unit/services/test_combat_status_message_categories.py`
+- **test_player_death_lines_are_combat_death_for_both_recipients()** (6 connections) — `server/tests/unit/services/test_combat_status_message_categories.py`
+- **test_catatonia_is_status_lucidity()** (5 connections) — `server/tests/unit/services/test_combat_status_message_categories.py`
+- **test_dp_decay_is_status_health()** (5 connections) — `server/tests/unit/services/test_combat_status_message_categories.py`
+- **test_lucidity_change_is_status_lucidity()** (5 connections) — `server/tests/unit/services/test_combat_status_message_categories.py`
+- **test_npc_death_line_is_combat_death()** (5 connections) — `server/tests/unit/services/test_combat_status_message_categories.py`
+- **test_rescue_update_is_status_rescue()** (5 connections) — `server/tests/unit/services/test_combat_status_message_categories.py`
+- **test_message_category.py** (5 connections) — `server/tests/unit/constants/test_message_category.py`
+- **_data()** (4 connections) — `server/tests/unit/services/test_combat_status_message_categories.py`
+- **_participant()** (4 connections) — `server/tests/unit/services/test_combat_status_message_categories.py`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [start_grace_period](start_grace_period.md) (3 shared connections)
+- [test_combat_event_publisher.py](test_combat_event_publisher.py.md) (18 shared connections)
+- [NpcDisposition](NpcDisposition.md) (12 shared connections)
+- [.state](state.md) (11 shared connections)
+- [test_lucidity_event_dispatcher.py](test_lucidity_event_dispatcher.py.md) (8 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (7 shared connections)
+- [processing.py](processing.py.md) (7 shared connections)
+- [test_websocket_handler_commands.py](test_websocket_handler_commands.py.md) (7 shared connections)
+- [AttributeError](AttributeError.md) (5 shared connections)
+- [posture_notify.py](posture_notify.py.md) (4 shared connections)
+- [test_look_room.py](test_look_room.py.md) (4 shared connections)
+- [NATSMessageHandler](NATSMessageHandler.md) (4 shared connections)
+- [test_combat_messaging_integration.py](test_combat_messaging_integration.py.md) (4 shared connections)
 
 ## Source Files
 
-- `server/tests/unit/data/test_arkham_street_grid.py`
+- `server/constants/message_category.py`
+- `server/services/combat_messaging/__init__.py`
+- `server/services/combat_messaging/integration.py`
+- `server/services/combat_messaging_integration.py`
+- `server/tests/unit/constants/test_message_category.py`
+- `server/tests/unit/services/test_combat_status_message_categories.py`
 
 ## Audit Trail
 
-- EXTRACTED: 71 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 172 (72%)
+- INFERRED: 66 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

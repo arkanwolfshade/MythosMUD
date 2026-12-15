@@ -1,10 +1,10 @@
 # temp_init_npc_unit_test.py
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **MythosMUD Test Writing Skill** (0 connections) — `.cursor/skills/mythosmud-test-writing/SKILL.md`
+- **temp_init_npc_unit_test.py** (0 connections) — `scripts/temp_init_npc_unit_test.py`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `.cursor/skills/mythosmud-test-writing/SKILL.md`
+- `scripts/temp_init_npc_unit_test.py`
 
 ## Audit Trail
 

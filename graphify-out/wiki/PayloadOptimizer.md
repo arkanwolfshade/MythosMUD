@@ -1,51 +1,53 @@
 # PayloadOptimizer
 
-> 37 nodes · cohesion 0.05
+> 29 nodes
 
 ## Key Concepts
 
-- **Phase 3, Task 3.2: NATS Subject Manager Usage Review** (13 connections) — `e2e-tests/PHASE_3_TASK_2_SUBJECT_MANAGER_REVIEW.md`
-- **Architecture Strengths** (5 connections) — `e2e-tests/PHASE_3_TASK_2_SUBJECT_MANAGER_REVIEW.md`
-- **Refactoring Opportunities** (5 connections) — `e2e-tests/PHASE_3_TASK_2_SUBJECT_MANAGER_REVIEW.md`
-- **chat_whisper_player Pattern** (3 connections) — `e2e-tests/PHASE_3_CODE_REVIEW_FINDINGS.md`
-- **NATSSubjectManager** (3 connections) — `e2e-tests/PHASE_3_CODE_REVIEW_FINDINGS.md`
-- **Dependency Injection Analysis** (3 connections) — `e2e-tests/PHASE_3_TASK_2_SUBJECT_MANAGER_REVIEW.md`
-- **Recommendations** (3 connections) — `e2e-tests/PHASE_3_TASK_2_SUBJECT_MANAGER_REVIEW.md`
-- **Code Quality Assessment** (2 connections) — `e2e-tests/PHASE_3_TASK_2_SUBJECT_MANAGER_REVIEW.md`
-- **Current Architecture Analysis** (2 connections) — `e2e-tests/PHASE_3_TASK_2_SUBJECT_MANAGER_REVIEW.md`
-- **Dual-Path Subject Construction** (2 connections) — `e2e-tests/PHASE_3_TASK_2_SUBJECT_MANAGER_REVIEW.md`
-- **Migration Status** (2 connections) — `e2e-tests/PHASE_3_TASK_2_SUBJECT_MANAGER_REVIEW.md`
-- **Performance Implications** (2 connections) — `e2e-tests/PHASE_3_TASK_2_SUBJECT_MANAGER_REVIEW.md`
-- **Subject Manager Usage Patterns** (2 connections) — `e2e-tests/PHASE_3_TASK_2_SUBJECT_MANAGER_REVIEW.md`
-- **Usage Patterns Analysis** (2 connections) — `e2e-tests/PHASE_3_TASK_2_SUBJECT_MANAGER_REVIEW.md`
-- **Legacy Whisper Subscription Bug** (1 connections) — `e2e-tests/PHASE_3_CODE_REVIEW_FINDINGS.md`
-- **Phase 3 Comprehensive Code Review** (1 connections) — `e2e-tests/PHASE_3_COMPLETE_SUMMARY.md`
-- **PHASE_3_TASK_2_SUBJECT_MANAGER_REVIEW.md** (1 connections) — `e2e-tests/PHASE_3_TASK_2_SUBJECT_MANAGER_REVIEW.md`
-- **1. Resilience Through Redundancy** (1 connections) — `e2e-tests/PHASE_3_TASK_2_SUBJECT_MANAGER_REVIEW.md`
-- **2. Centralized Pattern Management** (1 connections) — `e2e-tests/PHASE_3_TASK_2_SUBJECT_MANAGER_REVIEW.md`
-- **3. Error Handling** (1 connections) — `e2e-tests/PHASE_3_TASK_2_SUBJECT_MANAGER_REVIEW.md`
-- **4. Logging and Observability** (1 connections) — `e2e-tests/PHASE_3_TASK_2_SUBJECT_MANAGER_REVIEW.md`
-- **Conclusion** (1 connections) — `e2e-tests/PHASE_3_TASK_2_SUBJECT_MANAGER_REVIEW.md`
-- **Current Implementation Quality: **EXCELLENT** (9/10)** (1 connections) — `e2e-tests/PHASE_3_TASK_2_SUBJECT_MANAGER_REVIEW.md`
-- **Current Injection Pattern** (1 connections) — `e2e-tests/PHASE_3_TASK_2_SUBJECT_MANAGER_REVIEW.md`
-- **Current Usage Statistics** (1 connections) — `e2e-tests/PHASE_3_TASK_2_SUBJECT_MANAGER_REVIEW.md`
-- *... and 12 more nodes in this community*
+- **PayloadOptimizer** (23 connections) — `server/realtime/payload_optimizer.py`
+- **test_payload_optimizer.py** (20 connections) — `server/tests/unit/realtime/test_payload_optimizer.py`
+- **get_payload_optimizer()** (9 connections) — `server/realtime/payload_optimizer.py`
+- **payload_optimizer.py** (6 connections) — `server/realtime/payload_optimizer.py`
+- **optimizer()** (4 connections) — `server/tests/unit/realtime/test_payload_optimizer.py`
+- **_CompareExplodes** (3 connections) — `server/tests/unit/realtime/test_payload_optimizer.py`
+- **test_create_incremental_update_fallback_on_error()** (3 connections) — `server/tests/unit/realtime/test_payload_optimizer.py`
+- **test_get_payload_size_measures_non_json_values()** (3 connections) — `server/tests/unit/realtime/test_payload_optimizer.py`
+- **.__init__()** (2 connections) — `server/realtime/payload_optimizer.py`
+- **test_compress_payload_round_trip_metadata()** (2 connections) — `server/tests/unit/realtime/test_payload_optimizer.py`
+- **test_create_incremental_update_detects_changes()** (2 connections) — `server/tests/unit/realtime/test_payload_optimizer.py`
+- **test_create_incremental_update_empty_when_unchanged()** (2 connections) — `server/tests/unit/realtime/test_payload_optimizer.py`
+- **test_create_incremental_update_no_previous_returns_full()** (2 connections) — `server/tests/unit/realtime/test_payload_optimizer.py`
+- **test_get_payload_optimizer_returns_singleton()** (2 connections) — `server/tests/unit/realtime/test_payload_optimizer.py`
+- **test_get_payload_size_returns_byte_length()** (2 connections) — `server/tests/unit/realtime/test_payload_optimizer.py`
+- **test_optimize_payload_compresses_large_payload()** (2 connections) — `server/tests/unit/realtime/test_payload_optimizer.py`
+- **test_optimize_payload_force_compression_when_beneficial()** (2 connections) — `server/tests/unit/realtime/test_payload_optimizer.py`
+- **test_optimize_payload_raises_when_compressed_still_too_large()** (2 connections) — `server/tests/unit/realtime/test_payload_optimizer.py`
+- **test_optimize_payload_raises_when_uncompressible_and_oversized()** (2 connections) — `server/tests/unit/realtime/test_payload_optimizer.py`
+- **test_optimize_payload_rejects_oversized_payload_with_datetime()** (2 connections) — `server/tests/unit/realtime/test_payload_optimizer.py`
+- **test_optimize_payload_returns_small_payload_unchanged()** (2 connections) — `server/tests/unit/realtime/test_payload_optimizer.py`
+- **.__eq__()** (1 connections) — `server/tests/unit/realtime/test_payload_optimizer.py`
+- **fixture** (1 connections)
+- **Payload optimization for WebSocket messages. This module provides utilities for…** (1 connections) — `server/realtime/payload_optimizer.py`
+- **Optimizes payloads for WebSocket transmission. Features: - Size limit…** (1 connections) — `server/realtime/payload_optimizer.py`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [.optimize_payload](optimize_payload.md) (4 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (4 shared connections)
+- [_optimize_payload](_optimize_payload.md) (1 shared connections)
+- [PersonalMessageSender](PersonalMessageSender.md) (1 shared connections)
+- [object](object.md) (1 shared connections)
 
 ## Source Files
 
-- `e2e-tests/PHASE_3_CODE_REVIEW_FINDINGS.md`
-- `e2e-tests/PHASE_3_COMPLETE_SUMMARY.md`
-- `e2e-tests/PHASE_3_TASK_2_SUBJECT_MANAGER_REVIEW.md`
-- `e2e-tests/PHASE_3_TASK_3_DOCUMENTATION_REVIEW.md`
+- `server/realtime/payload_optimizer.py`
+- `server/tests/unit/realtime/test_payload_optimizer.py`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 47 (81%)
+- INFERRED: 11 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

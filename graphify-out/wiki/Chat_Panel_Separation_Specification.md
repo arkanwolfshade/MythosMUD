@@ -1,25 +1,34 @@
 # Chat Panel Separation Specification
 
-> 4 nodes · cohesion 0.50
+> 6 nodes
 
 ## Key Concepts
 
-- **5. Consequences** (4 connections) — `docs/architecture/decisions/ADR-026-item-catalog-metadata-contracts.md`
-- **Negative** (1 connections) — `docs/architecture/decisions/ADR-026-item-catalog-metadata-contracts.md`
-- **Neutral** (1 connections) — `docs/architecture/decisions/ADR-026-item-catalog-metadata-contracts.md`
-- **Positive** (1 connections) — `docs/architecture/decisions/ADR-026-item-catalog-metadata-contracts.md`
+- **CHAT_PANEL_SEPARATION_SPEC.md** (11 connections) — `docs/archive/ADVANCED_CHAT_CHANNELS_SPEC/CHAT_PANEL_SEPARATION_SPEC.md`
+- **Current State Analysis** (3 connections) — `docs/archive/ADVANCED_CHAT_CHANNELS_SPEC/CHAT_PANEL_SEPARATION_SPEC.md`
+- **Conclusion** (1 connections) — `docs/archive/ADVANCED_CHAT_CHANNELS_SPEC/CHAT_PANEL_SEPARATION_SPEC.md`
+- **Current Integration Points** (1 connections) — `docs/archive/ADVANCED_CHAT_CHANNELS_SPEC/CHAT_PANEL_SEPARATION_SPEC.md`
+- **Existing Structure** (1 connections) — `docs/archive/ADVANCED_CHAT_CHANNELS_SPEC/CHAT_PANEL_SEPARATION_SPEC.md`
+- **Overview** (1 connections) — `docs/archive/ADVANCED_CHAT_CHANNELS_SPEC/CHAT_PANEL_SEPARATION_SPEC.md`
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [Technical Implementation](Technical_Implementation.md) (1 shared connections)
+- [UI/UX Considerations](UI-UX_Considerations.md) (1 shared connections)
+- [Implementation Phases](Implementation_Phases.md) (1 shared connections)
+- [1. Enhanced ChatPanel (New Chat Input Panel)](1._Enhanced_ChatPanel_New_Chat_Input_Panel.md) (1 shared connections)
+- [Testing Strategy](Testing_Strategy.md) (1 shared connections)
+- [Migration Considerations](Migration_Considerations.md) (1 shared connections)
+- [Success Criteria](Success_Criteria.md) (1 shared connections)
+- [Risk Assessment](Risk_Assessment.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/architecture/decisions/ADR-026-item-catalog-metadata-contracts.md`
+- `docs/archive/ADVANCED_CHAT_CHANNELS_SPEC/CHAT_PANEL_SEPARATION_SPEC.md`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

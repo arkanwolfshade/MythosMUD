@@ -1,10 +1,10 @@
 # Click Best-Practices Remediation
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **sync_obsidian_graphify.ps1** (0 connections) — `scripts/sync_obsidian_graphify.ps1`
+- **Click Best-Practices Remediation** (0 connections) — `.cursor/plans/click_best-practices_remediation_ff0b0a95.plan.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/sync_obsidian_graphify.ps1`
+- `.cursor/plans/click_best-practices_remediation_ff0b0a95.plan.md`
 
 ## Audit Trail
 

@@ -1,10 +1,10 @@
 # MythosMUD Deployment
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Code Practice Rules Reference Doc** (0 connections) — `.cursor/plans/code_practice_rules_reference_doc.plan.md`
+- **MythosMUD Deployment Guide** (0 connections) — `docs/deployment.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `.cursor/plans/code_practice_rules_reference_doc.plan.md`
+- `docs/deployment.md`
 
 ## Audit Trail
 

@@ -1,54 +1,54 @@
 # test_quest_service_collect.py
 
-> 26 nodes · cohesion 0.13
+> 37 nodes
 
 ## Key Concepts
 
-- **test_connection_event_helpers.py** (13 connections) — `server/tests/unit/realtime/test_connection_event_helpers.py`
-- **connection_event_helpers.py** (10 connections) — `server/realtime/connection_event_helpers.py`
-- **subscribe_to_room_events_impl()** (10 connections) — `server/realtime/connection_event_helpers.py`
-- **unsubscribe_from_room_events_impl()** (10 connections) — `server/realtime/connection_event_helpers.py`
-- **asyncio** (8 connections)
-- **test_subscribe_to_room_events_impl_attribute_error()** (5 connections) — `server/tests/unit/realtime/test_connection_event_helpers.py`
-- **test_subscribe_to_room_events_impl_database_error()** (5 connections) — `server/tests/unit/realtime/test_connection_event_helpers.py`
-- **test_unsubscribe_from_room_events_impl_attribute_error()** (5 connections) — `server/tests/unit/realtime/test_connection_event_helpers.py`
-- **test_unsubscribe_from_room_events_impl_database_error()** (5 connections) — `server/tests/unit/realtime/test_connection_event_helpers.py`
-- **test_subscribe_to_room_events_impl_no_event_bus()** (4 connections) — `server/tests/unit/realtime/test_connection_event_helpers.py`
-- **test_subscribe_to_room_events_impl_success()** (4 connections) — `server/tests/unit/realtime/test_connection_event_helpers.py`
-- **test_unsubscribe_from_room_events_impl_no_event_bus()** (4 connections) — `server/tests/unit/realtime/test_connection_event_helpers.py`
-- **test_unsubscribe_from_room_events_impl_success()** (4 connections) — `server/tests/unit/realtime/test_connection_event_helpers.py`
-- **Any** (2 connections)
-- **Event subscription helpers for connection manager. This module provides helper…** (1 connections) — `server/realtime/connection_event_helpers.py`
-- **Subscribe to room movement events for occupant broadcasting.** (1 connections) — `server/realtime/connection_event_helpers.py`
-- **Unsubscribe from room movement events.** (1 connections) — `server/realtime/connection_event_helpers.py`
-- **Unit tests for connection event helpers. Tests the connection_event_helpers…** (1 connections) — `server/tests/unit/realtime/test_connection_event_helpers.py`
-- **Test unsubscribe_from_room_events_impl() handles AttributeError.** (1 connections) — `server/tests/unit/realtime/test_connection_event_helpers.py`
-- **Test subscribe_to_room_events_impl() successfully subscribes to events.** (1 connections) — `server/tests/unit/realtime/test_connection_event_helpers.py`
-- **Test subscribe_to_room_events_impl() handles missing event bus.** (1 connections) — `server/tests/unit/realtime/test_connection_event_helpers.py`
-- **Test subscribe_to_room_events_impl() handles DatabaseError.** (1 connections) — `server/tests/unit/realtime/test_connection_event_helpers.py`
-- **Test subscribe_to_room_events_impl() handles AttributeError.** (1 connections) — `server/tests/unit/realtime/test_connection_event_helpers.py`
-- **Test unsubscribe_from_room_events_impl() successfully unsubscribes from events.** (1 connections) — `server/tests/unit/realtime/test_connection_event_helpers.py`
-- **Test unsubscribe_from_room_events_impl() handles missing event bus.** (1 connections) — `server/tests/unit/realtime/test_connection_event_helpers.py`
-- *... and 1 more nodes in this community*
+- **test_quest_service_collect.py** (27 connections) — `server/tests/unit/game/test_quest_service_collect.py`
+- **_Player** (20 connections) — `server/tests/unit/game/test_quest_service_collect.py`
+- **_MockDefRepo** (15 connections) — `server/tests/unit/game/test_quest_service_collect.py`
+- **_make_collect_quest_row()** (11 connections) — `server/tests/unit/game/test_quest_service_collect.py`
+- **asyncio** (10 connections)
+- **_daisies()** (9 connections) — `server/tests/unit/game/test_quest_service_collect.py`
+- **test_a_failed_turn_in_commit_keeps_the_items_and_the_quest_active()** (7 connections) — `server/tests/unit/game/test_quest_service_collect.py`
+- **test_collect_n_auto_complete_keeps_items()** (7 connections) — `server/tests/unit/game/test_quest_service_collect.py`
+- **test_start_quest_collect_n_seeds_progress_from_holdings()** (7 connections) — `server/tests/unit/game/test_quest_service_collect.py`
+- **test_sync_collect_progress_nested_container()** (7 connections) — `server/tests/unit/game/test_quest_service_collect.py`
+- **test_sync_collect_progress_updates_on_inventory_change()** (7 connections) — `server/tests/unit/game/test_quest_service_collect.py`
+- **test_turn_in_collect_n_consumes_items()** (7 connections) — `server/tests/unit/game/test_quest_service_collect.py`
+- **test_start_quest_rejects_auto_complete_with_turn_in()** (6 connections) — `server/tests/unit/game/test_quest_service_collect.py`
+- **test_start_quest_rejects_turn_in_without_entities()** (6 connections) — `server/tests/unit/game/test_quest_service_collect.py`
+- **test_turn_in_short_of_items_consumes_nothing()** (6 connections) — `server/tests/unit/game/test_quest_service_collect.py`
+- **test_sync_collect_progress_skips_an_unknown_player()** (5 connections) — `server/tests/unit/game/test_quest_service_collect.py`
+- **mock_def_repo()** (4 connections) — `server/tests/unit/game/test_quest_service_collect.py`
+- **.__init__()** (4 connections) — `server/tests/unit/game/test_quest_service_collect.py`
+- **.service()** (3 connections) — `server/tests/unit/game/test_quest_service_collect.py`
+- **.quest()** (2 connections) — `server/tests/unit/game/test_quest_service_collect.py`
+- **UUID** (2 connections)
+- **.__init__()** (1 connections) — `server/tests/unit/game/test_quest_service_collect.py`
+- **.carried()** (1 connections) — `server/tests/unit/game/test_quest_service_collect.py`
+- **fixture** (1 connections)
+- **Unit tests for QuestService collect_n sync, auto-complete, and turn-in…** (1 connections) — `server/tests/unit/game/test_quest_service_collect.py`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [LoggingPatternLinter](LoggingPatternLinter.md) (4 shared connections)
-- [PlayerEnteredRoom](PlayerEnteredRoom.md) (4 shared connections)
-- [Room](Room.md) (2 shared connections)
-- [BaseEvent](BaseEvent.md) (2 shared connections)
-- [security.ts](security.ts.md) (2 shared connections)
-- [AttributeError](AttributeError.md) (1 shared connections)
+- [PlayerAggregate](PlayerAggregate.md) (6 shared connections)
+- [FakeDatabase](FakeDatabase.md) (4 shared connections)
+- [QuestService](QuestService.md) (3 shared connections)
+- [PlayerQuestsPart](PlayerQuestsPart.md) (3 shared connections)
+- [PlayerRegistry](PlayerRegistry.md) (2 shared connections)
+- [asyncio](asyncio.md) (1 shared connections)
+- [quest_service.py](quest_service.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/realtime/connection_event_helpers.py`
-- `server/tests/unit/realtime/test_connection_event_helpers.py`
+- `server/tests/unit/game/test_quest_service_collect.py`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (93%)
-- INFERRED: 4 (7%)
+- EXTRACTED: 101 (97%)
+- INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

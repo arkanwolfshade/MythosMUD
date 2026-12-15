@@ -1,23 +1,25 @@
 # test_validate_player_in_room_cache_not_found
 
-> 2 nodes · cohesion 1.00
+> 3 nodes
 
 ## Key Concepts
 
-- **test_validate_attack_strength_weak_weapon()** (2 connections) — `server/tests/unit/validators/test_combat_validator.py`
-- **Test validate_attack_strength with weak weapon.** (1 connections) — `server/tests/unit/validators/test_combat_validator.py`
+- **test_validate_player_in_room_cache_not_found()** (3 connections) — `server/tests/unit/game/test_room_service.py`
+- **test_validate_player_in_room_with_cache_false()** (3 connections) — `server/tests/unit/game/test_room_service.py`
+- **Test validate_player_in_room() returns False when player not in room.** (2 connections) — `server/tests/unit/game/test_room_service.py`
 
 ## Relationships
 
-- [🔍 Specific File Reviews](🔍_Specific_File_Reviews.md) (1 shared connections)
+- [asyncio](asyncio.md) (2 shared connections)
+- [test_room_service.py](test_room_service.py.md) (2 shared connections)
 
 ## Source Files
 
-- `server/tests/unit/validators/test_combat_validator.py`
+- `server/tests/unit/game/test_room_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

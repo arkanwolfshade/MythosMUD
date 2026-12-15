@@ -1,27 +1,30 @@
 # NumPy Code Review - MythosMUD Codebase
 
-> 6 nodes · cohesion 0.33
+> 8 nodes
 
 ## Key Concepts
 
-- **Test Suite Analysis** (6 connections) — `docs/archive/TEST_MODERNIZATION_PLAN.md`
-- **Current Test Organization** (1 connections) — `docs/archive/TEST_MODERNIZATION_PLAN.md`
-- **Dependency Access Patterns** (1 connections) — `docs/archive/TEST_MODERNIZATION_PLAN.md`
-- **Pattern 1: Direct app.state Access (Broken - 445 instances)** (1 connections) — `docs/archive/TEST_MODERNIZATION_PLAN.md`
-- **Pattern 2: Using Real Lifespan (Works - Limited)** (1 connections) — `docs/archive/TEST_MODERNIZATION_PLAN.md`
-- **Pattern 3: Fixture-Based Mocking (Mixed)** (1 connections) — `docs/archive/TEST_MODERNIZATION_PLAN.md`
+- **NumPy Code Review - MythosMUD Codebase** (6 connections) — `docs/archive/NUMPY_CODE_REVIEW.md`
+- **Summary of Recommendations** (4 connections) — `docs/archive/NUMPY_CODE_REVIEW.md`
+- **Code Quality Improvements Achieved** (1 connections) — `docs/archive/NUMPY_CODE_REVIEW.md`
+- **Completed Actions** (1 connections) — `docs/archive/NUMPY_CODE_REVIEW.md`
+- **Conclusion** (1 connections) — `docs/archive/NUMPY_CODE_REVIEW.md`
+- **Executive Summary** (1 connections) — `docs/archive/NUMPY_CODE_REVIEW.md`
+- **✅ Implementation Status** (1 connections) — `docs/archive/NUMPY_CODE_REVIEW.md`
+- **Testing Considerations** (1 connections) — `docs/archive/NUMPY_CODE_REVIEW.md`
 
 ## Relationships
 
-- [NPCCombatIntegrationBase](NPCCombatIntegrationBase.md) (1 shared connections)
+- [LOGGING_BEST_PRACTICES.md](LOGGING_BEST_PRACTICES.md.md) (1 shared connections)
+- [Findings](Findings.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/TEST_MODERNIZATION_PLAN.md`
+- `docs/archive/NUMPY_CODE_REVIEW.md`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

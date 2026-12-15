@@ -1,10 +1,10 @@
 # Semgrep Security Rules
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **AI READING INSTRUCTION** (0 connections) — `docs/architecture/decisions/ADR-020-websocket-authentication-and-csrf.md`
+- **Semgrep Security Rules** (0 connections) — `.codacy/tools-configs/semgrep.yaml`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/architecture/decisions/ADR-020-websocket-authentication-and-csrf.md`
+- `.codacy/tools-configs/semgrep.yaml`
 
 ## Audit Trail
 

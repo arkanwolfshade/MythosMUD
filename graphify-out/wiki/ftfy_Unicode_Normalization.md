@@ -1,24 +1,23 @@
 # ftfy Unicode Normalization
 
-> 2 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **test_profession_get_requirement_display_text_multiple_requirements()** (3 connections) — `server/tests/unit/models/test_profession.py`
-- **Test get_requirement_display_text formats multiple requirements correctly.** (1 connections) — `server/tests/unit/models/test_profession.py`
+- **ftfy Unicode Normalization** (1 connections) — `docs/archive/SECURITY_SANITIZATION_ENHANCEMENT_PLANNING.md`
+- **Sanitization Over Validation** (1 connections) — `docs/archive/SECURITY_SANITIZATION_ENHANCEMENT_PLANNING.md`
 
 ## Relationships
 
-- [properties](properties.md) (1 shared connections)
-- [required](required.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `server/tests/unit/models/test_profession.py`
+- `docs/archive/SECURITY_SANITIZATION_ENHANCEMENT_PLANNING.md`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 1 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,24 +1,48 @@
 # test_magic_commands.py
 
-> 2 nodes · cohesion 1.00
+> 84 nodes
 
 ## Key Concepts
 
-- **test_list_room_drops_empty()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager_drops.py`
-- **Test list_room_drops() returns empty list when no drops.** (1 connections) — `server/tests/unit/realtime/test_room_subscription_manager_drops.py`
+- **test_magic_commands.py** (49 connections) — `server/tests/unit/commands/test_magic_commands.py`
+- **asyncio** (29 connections)
+- **fixture** (7 connections)
+- **Enum** (5 connections)
+- **handler()** (4 connections) — `server/tests/unit/commands/test_magic_commands.py`
+- **test_handle_cast_command_wrapper_no_magic_service()** (4 connections) — `server/tests/unit/commands/test_magic_commands.py`
+- **test_handle_learn_command_wrapper_success()** (4 connections) — `server/tests/unit/commands/test_magic_commands.py`
+- **test_handle_spell_command_wrapper_success()** (4 connections) — `server/tests/unit/commands/test_magic_commands.py`
+- **test_handle_spells_command_wrapper_no_spell_registry()** (4 connections) — `server/tests/unit/commands/test_magic_commands.py`
+- **test_handle_stop_command_wrapper_success()** (4 connections) — `server/tests/unit/commands/test_magic_commands.py`
+- **MockEffectType** (3 connections) — `server/tests/unit/commands/test_magic_commands.py`
+- **MockRangeType** (3 connections) — `server/tests/unit/commands/test_magic_commands.py`
+- **MockSchool** (3 connections) — `server/tests/unit/commands/test_magic_commands.py`
+- **MockTargetType** (3 connections) — `server/tests/unit/commands/test_magic_commands.py`
+- **mock_chat_service()** (3 connections) — `server/tests/unit/commands/test_magic_commands.py`
+- **mock_magic_service()** (3 connections) — `server/tests/unit/commands/test_magic_commands.py`
+- **mock_player()** (3 connections) — `server/tests/unit/commands/test_magic_commands.py`
+- **mock_player_spell_repository()** (3 connections) — `server/tests/unit/commands/test_magic_commands.py`
+- **mock_spell_learning_service()** (3 connections) — `server/tests/unit/commands/test_magic_commands.py`
+- **mock_spell_registry()** (3 connections) — `server/tests/unit/commands/test_magic_commands.py`
+- **test_announce_spell_cast_chat_error()** (3 connections) — `server/tests/unit/commands/test_magic_commands.py`
+- **test_announce_spell_cast_no_chat_service()** (3 connections) — `server/tests/unit/commands/test_magic_commands.py`
+- **test_announce_spell_cast_no_player_id()** (3 connections) — `server/tests/unit/commands/test_magic_commands.py`
+- **test_handle_cast_command_blocked_when_incapacitated()** (3 connections) — `server/tests/unit/commands/test_magic_commands.py`
+- **test_handle_cast_command_cast_failure()** (3 connections) — `server/tests/unit/commands/test_magic_commands.py`
+- *... and 59 more nodes in this community*
 
 ## Relationships
 
-- [Teach Impeccable Skill](Teach_Impeccable_Skill.md) (1 shared connections)
+- [MagicCommandHandler](MagicCommandHandler.md) (13 shared connections)
 
 ## Source Files
 
-- `server/tests/unit/realtime/test_room_subscription_manager_drops.py`
+- `server/tests/unit/commands/test_magic_commands.py`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 134 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,10 +1,10 @@
 # 20260914_npc_catalog_core_era_dev.sql
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Configuration Refactoring Complete** (0 connections) — `docs/archive/CONFIGURATION_REFACTORING_COMPLETE.md`
+- **20260914_npc_catalog_core_era_dev.sql** (0 connections) — `data/npc_catalog/generated/20260914_npc_catalog_core_era_dev.sql`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/archive/CONFIGURATION_REFACTORING_COMPLETE.md`
+- `data/npc_catalog/generated/20260914_npc_catalog_core_era_dev.sql`
 
 ## Audit Trail
 

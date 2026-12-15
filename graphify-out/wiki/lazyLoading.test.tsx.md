@@ -1,10 +1,10 @@
 # lazyLoading.test.tsx
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **7. Changelog** (0 connections) — `docs/architecture/decisions/ADR-019-player-effects-system.md`
+- **lazyLoading.test.tsx** (0 connections) — `client/src/components/map/__tests__/lazyLoading.test.tsx`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/architecture/decisions/ADR-019-player-effects-system.md`
+- `client/src/components/map/__tests__/lazyLoading.test.tsx`
 
 ## Audit Trail
 

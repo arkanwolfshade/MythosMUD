@@ -1,11 +1,13 @@
 # Lucidity System Expansion Scenarios
 
-> 2 nodes · cohesion 1.00
+> 4 nodes
 
 ## Key Concepts
 
-- **Architecture Remediation Implementation Summary** (1 connections) — `docs/archive/ARCHITECTURE_IMPLEMENTATION_SUMMARY.md`
-- **Architecture Remediation Plan** (1 connections) — `docs/archive/ARCHITECTURE_REMEDIATION_PLAN.md`
+- **Lucidity System Expansion Scenarios** (2 connections) — `e2e-tests/scenarios/lucidity-system-expansion/README.md`
+- **Catatonia Grounding Ritual Scenario** (2 connections) — `e2e-tests/scenarios/lucidity-system-expansion/scenario-01-catatonia-grounding.md`
+- **player_lucidity Ledger** (2 connections) — `e2e-tests/scenarios/lucidity-system-expansion/scenario-01-catatonia-grounding.md`
+- **Sanitarium Failover Escalation** (2 connections) — `e2e-tests/scenarios/lucidity-system-expansion/scenario-02-sanitarium-failover.md`
 
 ## Relationships
 
@@ -13,13 +15,14 @@
 
 ## Source Files
 
-- `docs/archive/ARCHITECTURE_IMPLEMENTATION_SUMMARY.md`
-- `docs/archive/ARCHITECTURE_REMEDIATION_PLAN.md`
+- `e2e-tests/scenarios/lucidity-system-expansion/README.md`
+- `e2e-tests/scenarios/lucidity-system-expansion/scenario-01-catatonia-grounding.md`
+- `e2e-tests/scenarios/lucidity-system-expansion/scenario-02-sanitarium-failover.md`
 
 ## Audit Trail
 
-- EXTRACTED: 0 (0%)
-- INFERRED: 1 (100%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

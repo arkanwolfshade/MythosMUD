@@ -1,47 +1,48 @@
 # properties
 
-> 31 nodes · cohesion 0.10
+> 45 nodes
 
 ## Key Concepts
 
-- **ReactNodeUpgradeAnalyzer** (16 connections) — `scripts/react_node_upgrade_analyzer.py`
-- **.generate_react_node_upgrade_plan()** (9 connections) — `scripts/react_node_upgrade_analyzer.py`
-- **.analyze_node_ecosystem()** (6 connections) — `scripts/react_node_upgrade_analyzer.py`
-- **.analyze_react_ecosystem()** (6 connections) — `scripts/react_node_upgrade_analyzer.py`
-- **._categorize_update()** (6 connections) — `scripts/react_node_upgrade_analyzer.py`
-- **.analyze_build_tools()** (5 connections) — `scripts/react_node_upgrade_analyzer.py`
-- **._assess_node_risk()** (4 connections) — `scripts/react_node_upgrade_analyzer.py`
-- **._assess_react_risk()** (4 connections) — `scripts/react_node_upgrade_analyzer.py`
-- **main()** (3 connections) — `scripts/react_node_upgrade_analyzer.py`
-- **Any** (3 connections)
-- **._calculate_priority()** (3 connections) — `scripts/react_node_upgrade_analyzer.py`
-- **._format_build_tools_priority()** (3 connections) — `scripts/react_node_upgrade_analyzer.py`
-- **._format_node_features()** (3 connections) — `scripts/react_node_upgrade_analyzer.py`
-- **._format_react_features()** (3 connections) — `scripts/react_node_upgrade_analyzer.py`
-- **._format_upgrade_opportunities()** (3 connections) — `scripts/react_node_upgrade_analyzer.py`
-- **react_node_upgrade_analyzer.py** (2 connections) — `scripts/react_node_upgrade_analyzer.py`
-- **Analyze Node.js ecosystem upgrade opportunities** (1 connections) — `scripts/react_node_upgrade_analyzer.py`
-- **Specialized analyzer for React/Node.js ecosystem upgrades** (1 connections) — `scripts/react_node_upgrade_analyzer.py`
-- **Analyze build tools and development dependencies** (1 connections) — `scripts/react_node_upgrade_analyzer.py`
-- **Categorize update by semver** (1 connections) — `scripts/react_node_upgrade_analyzer.py`
-- **Assess risk for React ecosystem updates** (1 connections) — `scripts/react_node_upgrade_analyzer.py`
-- **Assess risk for Node.js ecosystem updates** (1 connections) — `scripts/react_node_upgrade_analyzer.py`
-- **Calculate priority score for updates** (1 connections) — `scripts/react_node_upgrade_analyzer.py`
-- **Generate comprehensive React/Node upgrade plan** (1 connections) — `scripts/react_node_upgrade_analyzer.py`
-- **Format React features for display** (1 connections) — `scripts/react_node_upgrade_analyzer.py`
-- *... and 6 more nodes in this community*
+- **properties** (11 connections) — `server/help/help_schema.json`
+- **properties** (7 connections) — `server/help/help_schema.json`
+- **properties** (7 connections) — `server/help/help_schema.json`
+- **required** (6 connections) — `server/help/help_schema.json`
+- **items** (5 connections) — `server/help/help_schema.json`
+- **items** (5 connections) — `server/help/help_schema.json`
+- **type** (4 connections) — `server/help/help_schema.json`
+- **summary** (4 connections) — `server/help/help_schema.json`
+- **usage** (4 connections) — `server/help/help_schema.json`
+- **items** (3 connections) — `server/help/help_schema.json`
+- **arguments** (3 connections) — `server/help/help_schema.json`
+- **category** (3 connections) — `server/help/help_schema.json`
+- **details_html** (3 connections) — `server/help/help_schema.json`
+- **examples** (3 connections) — `server/help/help_schema.json`
+- **group** (3 connections) — `server/help/help_schema.json`
+- **name** (3 connections) — `server/help/help_schema.json`
+- **title** (3 connections) — `server/help/help_schema.json`
+- **items** (3 connections) — `server/help/help_schema.json`
+- **additionalProperties** (2 connections) — `server/help/help_schema.json`
+- **minLength** (2 connections) — `server/help/help_schema.json`
+- **admin_only** (2 connections) — `server/help/help_schema.json`
+- **id** (2 connections) — `server/help/help_schema.json`
+- **name** (2 connections) — `server/help/help_schema.json`
+- **type** (1 connections) — `server/help/help_schema.json`
+- **type** (1 connections) — `server/help/help_schema.json`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [required](required.md) (5 shared connections)
+- [$ref]($ref.md) (3 shared connections)
 
 ## Source Files
 
-- `scripts/react_node_upgrade_analyzer.py`
+- `server/help/help_schema.json`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (100%)
+- EXTRACTED: 60 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

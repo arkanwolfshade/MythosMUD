@@ -1,10 +1,10 @@
 # Scenario 42 Quest Log Visible After Login
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **load_graphify_env.ps1** (0 connections) — `scripts/load_graphify_env.ps1`
+- **Scenario 42 Quest Log Visible After Login** (0 connections) — `e2e-tests/scenarios/scenario-42-quest-log-visible-after-login.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/load_graphify_env.ps1`
+- `e2e-tests/scenarios/scenario-42-quest-log-visible-after-login.md`
 
 ## Audit Trail
 

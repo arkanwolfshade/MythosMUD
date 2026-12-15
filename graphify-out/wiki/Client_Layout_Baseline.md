@@ -1,10 +1,10 @@
 # Client Layout Baseline
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **MythosMUD Full-Stack Feature** (0 connections) — `.cursor/skills/mythosmud-full-stack-feature/SKILL.md`
+- **Client Layout Baseline** (0 connections) — `docs/CLIENT_LAYOUT_BASELINE.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `.cursor/skills/mythosmud-full-stack-feature/SKILL.md`
+- `docs/CLIENT_LAYOUT_BASELINE.md`
 
 ## Audit Trail
 

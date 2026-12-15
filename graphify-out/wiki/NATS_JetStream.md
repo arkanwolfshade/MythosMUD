@@ -1,24 +1,23 @@
 # NATS JetStream
 
-> 2 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **test_profession_meets_stat_requirements_one_not_met()** (3 connections) — `server/tests/unit/models/test_profession.py`
-- **Test meets_stat_requirements returns False when one requirement is not met.** (1 connections) — `server/tests/unit/models/test_profession.py`
+- **NATS JetStream** (1 connections) — `docs/archive/NATS_CODE_REVIEW.md`
+- **NATS Message Acknowledgment** (1 connections) — `docs/archive/NATS_CODE_REVIEW.md`
 
 ## Relationships
 
-- [properties](properties.md) (1 shared connections)
-- [required](required.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `server/tests/unit/models/test_profession.py`
+- `docs/archive/NATS_CODE_REVIEW.md`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 1 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

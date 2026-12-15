@@ -1,10 +1,10 @@
 # Structured Concurrency Patterns
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **create_e2e_test_players.sql** (0 connections) — `scripts/create_e2e_test_players.sql`
+- **Structured Concurrency Patterns** (0 connections) — `docs/STRUCTURED_CONCURRENCY_PATTERNS.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/create_e2e_test_players.sql`
+- `docs/STRUCTURED_CONCURRENCY_PATTERNS.md`
 
 ## Audit Trail
 

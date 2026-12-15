@@ -1,27 +1,27 @@
 # .__init__
 
-> 3 nodes · cohesion 0.67
+> 3 nodes
 
 ## Key Concepts
 
-- **Fixture Optimization Complete** (2 connections) — `docs/archive/FIXTURE_OPTIMIZATION_COMPLETE.md`
-- **E2E Testing Setup Status** (1 connections) — `docs/archive/E2E_TESTING_SETUP_STATUS.md`
-- **Test Suite Post-Merge Refactoring** (1 connections) — `docs/archive/MERGE_REFACTORING_SUMMARY.md`
+- **.__init__()** (5 connections) — `server/services/user_manager.py`
+- **PlayerMuteRepository** (1 connections)
+- **Initialize the user manager. Mutes live in the player_mutes table (#681). The…** (1 connections) — `server/services/user_manager.py`
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [AsyncPersistenceLayer](AsyncPersistenceLayer.md) (1 shared connections)
+- [PlayerRegistry](PlayerRegistry.md) (1 shared connections)
+- [UserManager](UserManager.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/E2E_TESTING_SETUP_STATUS.md`
-- `docs/archive/FIXTURE_OPTIMIZATION_COMPLETE.md`
-- `docs/archive/MERGE_REFACTORING_SUMMARY.md`
+- `server/services/user_manager.py`
 
 ## Audit Trail
 
-- EXTRACTED: 0 (0%)
-- INFERRED: 2 (100%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

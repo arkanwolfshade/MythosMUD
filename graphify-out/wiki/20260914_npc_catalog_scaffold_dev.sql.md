@@ -1,10 +1,10 @@
 # 20260914_npc_catalog_scaffold_dev.sql
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Dependency Upgrade Tasks** (0 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/tasks.md`
+- **20260914_npc_catalog_scaffold_dev.sql** (0 connections) — `data/npc_catalog/generated/20260914_npc_catalog_scaffold_dev.sql`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/archive/DEPENDENCY_UPGRADE_SPEC/tasks.md`
+- `data/npc_catalog/generated/20260914_npc_catalog_scaffold_dev.sql`
 
 ## Audit Trail
 

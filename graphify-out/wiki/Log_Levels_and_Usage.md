@@ -1,25 +1,27 @@
 # Log Levels and Usage
 
-> 4 nodes · cohesion 0.50
+> 6 nodes
 
 ## Key Concepts
 
-- **Recommendation for MythosMUD** (4 connections) — `docs/archive/anyio_vs_asyncio_comparison.md`
-- **Option 1: Full Migration (Recommended for Long-Term)** (1 connections) — `docs/archive/anyio_vs_asyncio_comparison.md`
-- **Option 2: Hybrid Approach (Pragmatic)** (1 connections) — `docs/archive/anyio_vs_asyncio_comparison.md`
-- **Option 3: Stay with asyncio (Status Quo)** (1 connections) — `docs/archive/anyio_vs_asyncio_comparison.md`
+- **Log Levels and Usage** (6 connections) — `docs/archive/LOGGING_BEST_PRACTICES.md`
+- **CRITICAL** (1 connections) — `docs/archive/LOGGING_BEST_PRACTICES.md`
+- **DEBUG** (1 connections) — `docs/archive/LOGGING_BEST_PRACTICES.md`
+- **ERROR** (1 connections) — `docs/archive/LOGGING_BEST_PRACTICES.md`
+- **INFO** (1 connections) — `docs/archive/LOGGING_BEST_PRACTICES.md`
+- **WARNING** (1 connections) — `docs/archive/LOGGING_BEST_PRACTICES.md`
 
 ## Relationships
 
-- [log_room_broadcast_result](log_room_broadcast_result.md) (1 shared connections)
+- [Enhanced Logging Best Practices for MythosMUD](Enhanced_Logging_Best_Practices_for_MythosMUD.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/anyio_vs_asyncio_comparison.md`
+- `docs/archive/LOGGING_BEST_PRACTICES.md`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

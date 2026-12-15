@@ -1,35 +1,44 @@
 # type
 
-> 14 nodes · cohesion 0.14
+> 22 nodes
 
 ## Key Concepts
 
-- **Generate Comprehensive Report** (8 connections) — `.claude/skills/audit/SKILL.md`
-- **Detailed Findings by Severity** (5 connections) — `.claude/skills/audit/SKILL.md`
-- **Audit Skill** (3 connections) — `.claude/skills/audit/SKILL.md`
-- **Anti-Patterns Verdict** (1 connections) — `.claude/skills/audit/SKILL.md`
-- **Critical Issues** (1 connections) — `.claude/skills/audit/SKILL.md`
-- **Diagnostic Scan** (1 connections) — `.claude/skills/audit/SKILL.md`
-- **Executive Summary** (1 connections) — `.claude/skills/audit/SKILL.md`
-- **High-Severity Issues** (1 connections) — `.claude/skills/audit/SKILL.md`
-- **Low-Severity Issues** (1 connections) — `.claude/skills/audit/SKILL.md`
-- **Medium-Severity Issues** (1 connections) — `.claude/skills/audit/SKILL.md`
-- **Patterns & Systemic Issues** (1 connections) — `.claude/skills/audit/SKILL.md`
-- **Positive Findings** (1 connections) — `.claude/skills/audit/SKILL.md`
-- **Recommendations by Priority** (1 connections) — `.claude/skills/audit/SKILL.md`
-- **Suggested Commands for Fixes** (1 connections) — `.claude/skills/audit/SKILL.md`
+- **type** (6 connections) — `schemas/items/item_prototype.schema.json`
+- **minLength** (4 connections) — `schemas/items/item_prototype.schema.json`
+- **flags** (4 connections) — `schemas/items/item_prototype.schema.json`
+- **wear_slots** (4 connections) — `schemas/items/item_prototype.schema.json`
+- **items** (3 connections) — `schemas/items/item_prototype.schema.json`
+- **items** (3 connections) — `schemas/items/item_prototype.schema.json`
+- **items** (3 connections) — `schemas/items/item_prototype.schema.json`
+- **damage_types** (3 connections) — `schemas/items/item_prototype.schema.json`
+- **effect_components** (3 connections) — `schemas/items/item_prototype.schema.json`
+- **spells** (3 connections) — `schemas/items/item_prototype.schema.json`
+- **tags** (3 connections) — `schemas/items/item_prototype.schema.json`
+- **items** (3 connections) — `schemas/items/item_prototype.schema.json`
+- **items** (3 connections) — `schemas/items/item_prototype.schema.json`
+- **items** (3 connections) — `schemas/items/item_prototype.schema.json`
+- **type** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **type** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **type** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **uniqueItems** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **type** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **type** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **type** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **uniqueItems** (1 connections) — `schemas/items/item_prototype.schema.json`
 
 ## Relationships
 
-- [test_passive_corruption_flux_service.py](test_passive_corruption_flux_service.py.md) (1 shared connections)
+- [properties](properties.md) (6 shared connections)
+- [enum](enum.md) (2 shared connections)
 
 ## Source Files
 
-- `.claude/skills/audit/SKILL.md`
+- `schemas/items/item_prototype.schema.json`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
+- EXTRACTED: 32 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

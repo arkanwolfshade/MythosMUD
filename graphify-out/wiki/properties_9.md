@@ -1,53 +1,48 @@
 # properties
 
-> 33 nodes · cohesion 0.06
+> 37 nodes
 
 ## Key Concepts
 
-- **Async Audit Executive Summary** (20 connections) — `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Asyncio Code Review** (7 connections) — `docs/archive/ASYNCIO_CODE_REVIEW.md`
-- **Critical Findings** (5 connections) — `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Alternative Approaches Considered** (4 connections) — `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Cost-Benefit Analysis** (4 connections) — `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Recommendations** (4 connections) — `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Next Steps** (3 connections) — `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Success Metrics** (3 connections) — `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
-- **asyncpg Connection Pool Leak** (2 connections) — `docs/archive/ASYNCIO_CODE_REVIEW.md`
-- **Benefit** (1 connections) — `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Break-Even** (1 connections) — `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Contact** (1 connections) — `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Cost** (1 connections) — `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Decision Matrix** (1 connections) — `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Effort Breakdown** (1 connections) — `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
-- **If Approved** (1 connections) — `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
-- **If Deferred** (1 connections) — `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Immediate (This Week)** (1 connections) — `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
-- **🔴 Issue #1: Event Loop Blocking (CONFIRMED PERFORMANCE KILLER)** (1 connections) — `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
-- **🔴 Issue #2: F-String Logging (WIDESPREAD)** (1 connections) — `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
-- **🔴 Issue #3: Connection Pool Resource Leaks** (1 connections) — `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
-- **🔴 Issues #4-6: Additional Critical Items** (1 connections) — `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Long-Term (Month 2)** (1 connections) — `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Option A: Do Nothing** (1 connections) — `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Option B: Quick Hack (asyncio.to_thread everywhere)** (1 connections) — `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
-- *... and 8 more nodes in this community*
+- **properties** (7 connections) — `schemas/unified_room_schema.json`
+- **capacity_slots** (6 connections) — `schemas/unified_room_schema.json`
+- **container** (6 connections) — `schemas/unified_room_schema.json`
+- **lock_state** (5 connections) — `schemas/unified_room_schema.json`
+- **enum** (4 connections) — `schemas/unified_room_schema.json`
+- **allowed_roles** (4 connections) — `schemas/unified_room_schema.json`
+- **enabled** (4 connections) — `schemas/unified_room_schema.json`
+- **weight_limit** (4 connections) — `schemas/unified_room_schema.json`
+- **key_item_id** (3 connections) — `schemas/unified_room_schema.json`
+- **items** (2 connections) — `schemas/unified_room_schema.json`
+- **required** (2 connections) — `schemas/unified_room_schema.json`
+- **description** (1 connections) — `schemas/unified_room_schema.json`
+- **type** (1 connections) — `schemas/unified_room_schema.json`
+- **default** (1 connections) — `schemas/unified_room_schema.json`
+- **description** (1 connections) — `schemas/unified_room_schema.json`
+- **maximum** (1 connections) — `schemas/unified_room_schema.json`
+- **minimum** (1 connections) — `schemas/unified_room_schema.json`
+- **type** (1 connections) — `schemas/unified_room_schema.json`
+- **additionalProperties** (1 connections) — `schemas/unified_room_schema.json`
+- **description** (1 connections) — `schemas/unified_room_schema.json`
+- **type** (1 connections) — `schemas/unified_room_schema.json`
+- **default** (1 connections) — `schemas/unified_room_schema.json`
+- **description** (1 connections) — `schemas/unified_room_schema.json`
+- **type** (1 connections) — `schemas/unified_room_schema.json`
+- **type** (1 connections) — `schemas/unified_room_schema.json`
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [test_connection_helpers_impl.py](test_connection_helpers_impl.py.md) (6 shared connections)
-- [subzone_schema.json](subzone_schema.json.md) (1 shared connections)
-- [NATS Code Review - Branch: feature/sqlite-to-postgresql](NATS_Code_Review_-_Branch-_feature-sqlite-to-postgresql.md) (1 shared connections)
-- [submitAuth.ts](submitAuth.ts.md) (1 shared connections)
-- [enum](enum.md) (1 shared connections)
+- [properties](properties.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/ASYNCIO_CODE_REVIEW.md`
-- `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
+- `schemas/unified_room_schema.json`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 37 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

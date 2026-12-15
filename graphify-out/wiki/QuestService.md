@@ -1,61 +1,60 @@
 # QuestService
 
-> 79 nodes · cohesion 0.04
+> 118 nodes
 
 ## Key Concepts
 
-- **command_handler_unified.py** (55 connections) — `server/command_handler_unified.py`
-- **process_command_unified()** (19 connections) — `server/command_handler_unified.py`
-- **_handle_special_command_routing()** (17 connections) — `server/command_handler_unified.py`
-- **handle_command()** (13 connections) — `server/command_handler_unified.py`
-- **test_command_handler_unified.py** (13 connections) — `server/tests/unit/commands/test_command_handler_unified.py`
-- **test_command_aliases.py** (12 connections) — `server/tests/unit/commands/test_command_aliases.py`
-- **_ensure_alias_storage()** (10 connections) — `server/command_handler_unified.py`
-- **CommandRequest** (9 connections) — `server/command_handler_unified.py`
-- **_run_expanded_alias()** (9 connections) — `server/command_handler_unified.py`
-- **TestProcessAliasExpansion** (8 connections) — `server/tests/unit/commands/test_command_aliases.py`
-- **process_command()** (7 connections) — `server/command_handler_unified.py`
-- **asyncio** (7 connections)
-- **TestHandleSpecialCommandRouting** (7 connections) — `server/tests/unit/commands/test_command_aliases.py`
-- **asyncio** (7 connections)
-- **get_help_content()** (6 connections) — `server/command_handler_unified.py`
-- **CommandExecutionRequest** (6 connections)
-- **TestHandleCommand** (6 connections) — `server/tests/unit/commands/test_command_handler_unified.py`
-- **TestProcessCommandUnified** (6 connections) — `server/tests/unit/commands/test_command_handler_unified.py`
-- **_as_user_dict()** (5 connections) — `server/command_handler_unified.py`
-- **TestEnsureAliasStorage** (5 connections) — `server/tests/unit/commands/test_command_aliases.py`
-- **.test_handle_command_success()** (5 connections) — `server/tests/unit/commands/test_command_handler_unified.py`
-- **.test_handle_command_unauthorized()** (5 connections) — `server/tests/unit/commands/test_command_handler_unified.py`
-- **TestLegacyFunctions** (5 connections) — `server/tests/unit/commands/test_command_handler_unified.py`
-- **.test_handle_special_command_routing_alias_command()** (4 connections) — `server/tests/unit/commands/test_command_aliases.py`
-- **.test_handle_special_command_routing_alias_command_no_storage()** (4 connections) — `server/tests/unit/commands/test_command_aliases.py`
-- *... and 54 more nodes in this community*
+- **QuestService** (96 connections) — `server/game/quest/quest_service.py`
+- **test_quest_service.py** (73 connections) — `server/tests/unit/game/test_quest_service.py`
+- **_Quests** (52 connections) — `server/tests/unit/game/test_quest_service.py`
+- **_MockDefRepo** (46 connections) — `server/tests/unit/game/test_quest_service.py`
+- **asyncio** (43 connections)
+- **_make_definition_row()** (27 connections) — `server/tests/unit/game/test_quest_service.py`
+- **_message()** (17 connections) — `server/tests/unit/game/test_quest_service.py`
+- **quest_service()** (13 connections) — `server/tests/unit/game/test_quest_service.py`
+- **test_turn_in_inventory_full_blocks_item_reward()** (9 connections) — `server/tests/unit/game/test_quest_service.py`
+- **_make_turn_in_definition_row()** (8 connections) — `server/tests/unit/game/test_quest_service.py`
+- **test_abandon_no_instance()** (8 connections) — `server/tests/unit/game/test_quest_service.py`
+- **test_abandon_not_active()** (8 connections) — `server/tests/unit/game/test_quest_service.py`
+- **test_abandon_success()** (8 connections) — `server/tests/unit/game/test_quest_service.py`
+- **test_start_quest_already_active()** (8 connections) — `server/tests/unit/game/test_quest_service.py`
+- **test_start_quest_already_completed()** (8 connections) — `server/tests/unit/game/test_quest_service.py`
+- **test_start_quest_prereq_not_met()** (8 connections) — `server/tests/unit/game/test_quest_service.py`
+- **test_start_quest_reaccept_after_abandon()** (8 connections) — `server/tests/unit/game/test_quest_service.py`
+- **test_start_quest_success()** (8 connections) — `server/tests/unit/game/test_quest_service.py`
+- **test_turn_in_auto_complete_returns_error()** (8 connections) — `server/tests/unit/game/test_quest_service.py`
+- **test_turn_in_no_active_instance_returns_error()** (8 connections) — `server/tests/unit/game/test_quest_service.py`
+- **test_turn_in_wrong_entity_returns_error()** (8 connections) — `server/tests/unit/game/test_quest_service.py`
+- **_DefinitionRow** (7 connections) — `server/tests/unit/game/test_quest_service.py`
+- **_complete_tutorial_with_rewards()** (7 connections) — `server/tests/unit/game/test_quest_service.py`
+- **_make_kill_definition_row()** (7 connections) — `server/tests/unit/game/test_quest_service.py`
+- **test_a_failed_commit_publishes_nothing_and_leaves_the_quest_unchanged()** (7 connections) — `server/tests/unit/game/test_quest_service.py`
+- *... and 93 more nodes in this community*
 
 ## Relationships
 
-- [test_movement_service.py](test_movement_service.py.md) (18 shared connections)
-- [command_parser.py](command_parser.py.md) (13 shared connections)
-- [look_container.py](look_container.py.md) (8 shared connections)
-- [test_passive_corruption_flux_rate_overrides.py](test_passive_corruption_flux_rate_overrides.py.md) (5 shared connections)
-- [go_command.py](go_command.py.md) (5 shared connections)
-- [MemoryMonitor](MemoryMonitor.md) (5 shared connections)
-- [DialogueService](DialogueService.md) (5 shared connections)
-- [useGameConnectionRefactored.ts](useGameConnectionRefactored.ts.md) (4 shared connections)
-- [mapUtils.ts](mapUtils.ts.md) (3 shared connections)
-- [lifespan_startup.py](lifespan_startup.py.md) (3 shared connections)
-- [CombatConfiguration](CombatConfiguration.md) (3 shared connections)
-- [Room](Room.md) (3 shared connections)
+- [quest_service.py](quest_service.py.md) (30 shared connections)
+- [PlayerQuestsPart](PlayerQuestsPart.md) (7 shared connections)
+- [PlayerAggregate](PlayerAggregate.md) (6 shared connections)
+- [LoggedHTTPException](LoggedHTTPException.md) (4 shared connections)
+- [test_lifespan_event_subscriptions.py](test_lifespan_event_subscriptions.py.md) (4 shared connections)
+- [test_quest_service_collect.py](test_quest_service_collect.py.md) (3 shared connections)
+- [.container](container.md) (3 shared connections)
+- [server/dependencies.py](server-dependencies.py.md) (3 shared connections)
+- [FakeDatabase](FakeDatabase.md) (3 shared connections)
+- [PlayerRegistry](PlayerRegistry.md) (2 shared connections)
+- [event_types.py](event_types.py.md) (2 shared connections)
+- [test_quest_flow.py](test_quest_flow.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/command_handler_unified.py`
-- `server/tests/unit/commands/test_command_aliases.py`
-- `server/tests/unit/commands/test_command_handler_unified.py`
+- `server/game/quest/quest_service.py`
+- `server/tests/unit/game/test_quest_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 205 (94%)
-- INFERRED: 14 (6%)
+- EXTRACTED: 375 (87%)
+- INFERRED: 55 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

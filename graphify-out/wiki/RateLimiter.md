@@ -1,61 +1,56 @@
 # RateLimiter
 
-> 85 nodes · cohesion 0.04
+> 73 nodes
 
 ## Key Concepts
 
-- **test_database_helpers.py** (46 connections) — `server/tests/unit/infrastructure/test_database_helpers.py`
-- **database_helpers.py** (30 connections) — `server/database_helpers.py`
-- **get_database_path()** (17 connections) — `server/database_helpers.py`
-- **asyncio** (14 connections)
-- **get_async_session()** (12 connections) — `server/database_helpers.py`
-- **get_session_maker()** (10 connections) — `server/database_helpers.py`
-- **get_engine()** (9 connections) — `server/database_helpers.py`
-- **close_db()** (8 connections) — `server/database_helpers.py`
-- **init_db()** (8 connections) — `server/database_helpers.py`
-- **get_database_url()** (7 connections) — `server/database_helpers.py`
-- **ensure_database_directory()** (6 connections) — `server/database_helpers.py`
-- **test_get_engine_raises_validation_error()** (6 connections) — `server/tests/unit/infrastructure/test_database_helpers.py`
-- **test_get_session_maker_raises_validation_error()** (6 connections) — `server/tests/unit/infrastructure/test_database_helpers.py`
-- **test_close_db_engine_initialization_failure()** (5 connections) — `server/tests/unit/infrastructure/test_database_helpers.py`
-- **test_close_db_raises_runtime_error_on_failure()** (5 connections) — `server/tests/unit/infrastructure/test_database_helpers.py`
-- **test_get_async_session_rollback_failure()** (5 connections) — `server/tests/unit/infrastructure/test_database_helpers.py`
-- **test_get_async_session_rollback_on_error()** (5 connections) — `server/tests/unit/infrastructure/test_database_helpers.py`
-- **test_get_async_session_rollback_success()** (5 connections) — `server/tests/unit/infrastructure/test_database_helpers.py`
-- **test_get_database_url()** (5 connections) — `server/tests/unit/infrastructure/test_database_helpers.py`
-- **test_get_database_url_returns_none()** (5 connections) — `server/tests/unit/infrastructure/test_database_helpers.py`
-- **test_get_engine()** (5 connections) — `server/tests/unit/infrastructure/test_database_helpers.py`
-- **test_get_session_maker()** (5 connections) — `server/tests/unit/infrastructure/test_database_helpers.py`
-- **_get_database_url_state()** (4 connections) — `server/database.py`
-- **test_close_db_success()** (4 connections) — `server/tests/unit/infrastructure/test_database_helpers.py`
-- **test_get_async_session_finally_block_executes()** (4 connections) — `server/tests/unit/infrastructure/test_database_helpers.py`
-- *... and 60 more nodes in this community*
+- **RateLimiter** (58 connections) — `server/realtime/rate_limiter.py`
+- **test_connection_rate_limiter.py** (33 connections) — `server/tests/unit/realtime/test_connection_rate_limiter.py`
+- **test_rate_limiter_check_message_rate_limit_exceeded()** (3 connections) — `server/tests/unit/realtime/test_connection_rate_limiter.py`
+- **test_rate_limiter_check_message_rate_limit_first()** (3 connections) — `server/tests/unit/realtime/test_connection_rate_limiter.py`
+- **test_rate_limiter_check_message_rate_limit_within_limit()** (3 connections) — `server/tests/unit/realtime/test_connection_rate_limiter.py`
+- **test_rate_limiter_check_rate_limit_exceeded()** (3 connections) — `server/tests/unit/realtime/test_connection_rate_limiter.py`
+- **test_rate_limiter_check_rate_limit_first_attempt()** (3 connections) — `server/tests/unit/realtime/test_connection_rate_limiter.py`
+- **test_rate_limiter_check_rate_limit_old_attempts_removed()** (3 connections) — `server/tests/unit/realtime/test_connection_rate_limiter.py`
+- **test_rate_limiter_check_rate_limit_within_limit()** (3 connections) — `server/tests/unit/realtime/test_connection_rate_limiter.py`
+- **test_rate_limiter_cleanup_large_structures()** (3 connections) — `server/tests/unit/realtime/test_connection_rate_limiter.py`
+- **test_rate_limiter_cleanup_large_structures_error()** (3 connections) — `server/tests/unit/realtime/test_connection_rate_limiter.py`
+- **test_rate_limiter_cleanup_old_attempts()** (3 connections) — `server/tests/unit/realtime/test_connection_rate_limiter.py`
+- **test_rate_limiter_cleanup_old_attempts_error()** (3 connections) — `server/tests/unit/realtime/test_connection_rate_limiter.py`
+- **test_rate_limiter_cleanup_old_attempts_removes_empty()** (3 connections) — `server/tests/unit/realtime/test_connection_rate_limiter.py`
+- **test_rate_limiter_cleanup_old_message_attempts()** (3 connections) — `server/tests/unit/realtime/test_connection_rate_limiter.py`
+- **test_rate_limiter_cleanup_old_message_attempts_error()** (3 connections) — `server/tests/unit/realtime/test_connection_rate_limiter.py`
+- **test_rate_limiter_cleanup_old_message_attempts_removes_empty()** (3 connections) — `server/tests/unit/realtime/test_connection_rate_limiter.py`
+- **test_rate_limiter_get_message_rate_limit_info()** (3 connections) — `server/tests/unit/realtime/test_connection_rate_limiter.py`
+- **test_rate_limiter_get_message_rate_limit_info_no_attempts()** (3 connections) — `server/tests/unit/realtime/test_connection_rate_limiter.py`
+- **test_rate_limiter_get_rate_limit_info()** (3 connections) — `server/tests/unit/realtime/test_connection_rate_limiter.py`
+- **test_rate_limiter_get_rate_limit_info_no_attempts()** (3 connections) — `server/tests/unit/realtime/test_connection_rate_limiter.py`
+- **test_rate_limiter_get_stats()** (3 connections) — `server/tests/unit/realtime/test_connection_rate_limiter.py`
+- **test_rate_limiter_get_stats_empty()** (3 connections) — `server/tests/unit/realtime/test_connection_rate_limiter.py`
+- **test_rate_limiter_get_stats_error()** (3 connections) — `server/tests/unit/realtime/test_connection_rate_limiter.py`
+- **test_rate_limiter_init_custom()** (3 connections) — `server/tests/unit/realtime/test_connection_rate_limiter.py`
+- *... and 48 more nodes in this community*
 
 ## Relationships
 
-- [InventoryPanel.tsx](InventoryPanel.tsx.md) (13 shared connections)
-- [resolve_lazy_attr](resolve_lazy_attr.md) (11 shared connections)
-- [NPCCombatIntegrationService](NPCCombatIntegrationService.md) (8 shared connections)
-- [combat_taunt.py](combat_taunt.py.md) (7 shared connections)
-- [🔴 CRITICAL ISSUES](🔴_CRITICAL_ISSUES.md) (5 shared connections)
-- [test_lucidity_recovery_commands.py](test_lucidity_recovery_commands.py.md) (4 shared connections)
-- [test_command_registry_consistency.py](test_command_registry_consistency.py.md) (3 shared connections)
-- [Room](Room.md) (2 shared connections)
-- [AttributeError](AttributeError.md) (2 shared connections)
-- [test_admin_setlucidity_command.py](test_admin_setlucidity_command.py.md) (1 shared connections)
-- [PopulationStats](PopulationStats.md) (1 shared connections)
-- [fixtures/auth.ts](fixtures-auth.ts.md) (1 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (7 shared connections)
+- [Any](Any.md) (3 shared connections)
+- [test_rate_limiter.py](test_rate_limiter.py.md) (3 shared connections)
+- [connection_delegates.py](connection_delegates.py.md) (2 shared connections)
+- [connection_session_management.py](connection_session_management.py.md) (2 shared connections)
+- [test_connection_disconnection_websockets.py](test_connection_disconnection_websockets.py.md) (2 shared connections)
+- [test_auth_rate_limit.py](test_auth_rate_limit.py.md) (1 shared connections)
+- [test_rate_limiter_utils.py](test_rate_limiter_utils.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/database.py`
-- `server/database_helpers.py`
-- `server/tests/unit/infrastructure/test_database_helpers.py`
+- `server/realtime/rate_limiter.py`
+- `server/tests/unit/realtime/test_connection_rate_limiter.py`
 
 ## Audit Trail
 
-- EXTRACTED: 181 (91%)
-- INFERRED: 18 (9%)
+- EXTRACTED: 119 (94%)
+- INFERRED: 8 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

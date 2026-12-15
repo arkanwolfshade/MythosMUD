@@ -1,10 +1,10 @@
 # get_project_root.py
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **unit/constants/__init__.py** (0 connections) — `server/tests/unit/constants/__init__.py`
+- **get_project_root.py** (0 connections) — `scripts/get_project_root.py`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `server/tests/unit/constants/__init__.py`
+- `scripts/get_project_root.py`
 
 ## Audit Trail
 

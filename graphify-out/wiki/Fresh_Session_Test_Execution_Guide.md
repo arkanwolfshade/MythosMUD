@@ -1,10 +1,10 @@
 # Fresh Session Test Execution Guide
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Pytest Best-Practices Remediation** (0 connections) — `.cursor/plans/pytest_best-practices_remediation_9fb67c68.plan.md`
+- **Fresh Session Test Execution Guide** (0 connections) — `docs/FRESH_SESSION_TESTS.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `.cursor/plans/pytest_best-practices_remediation_9fb67c68.plan.md`
+- `docs/FRESH_SESSION_TESTS.md`
 
 ## Audit Trail
 

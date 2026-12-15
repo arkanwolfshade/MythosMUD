@@ -1,52 +1,49 @@
 # UserManagerProtocol
 
-> 42 nodes · cohesion 0.08
+> 33 nodes
 
 ## Key Concepts
 
-- **CORSConfig** (30 connections) — `server/config/models/cors.py`
-- **test_cors_config.py** (13 connections) — `server/tests/unit/config/test_cors_config.py`
-- **._parse_csv()** (11 connections) — `server/config/models/cors.py`
-- **._validate_non_empty()** (6 connections) — `server/config/models/cors.py`
-- **field_validator** (6 connections)
-- **._clean_list_items()** (5 connections) — `server/config/models/cors.py`
-- **._parse_json_array()** (5 connections) — `server/config/models/cors.py`
-- **.parse_allow_headers()** (4 connections) — `server/config/models/cors.py`
-- **.parse_allow_methods()** (4 connections) — `server/config/models/cors.py`
-- **.parse_allow_origins()** (4 connections) — `server/config/models/cors.py`
-- **._parse_comma_separated()** (4 connections) — `server/config/models/cors.py`
-- **.parse_expose_headers()** (4 connections) — `server/config/models/cors.py`
-- **.validate_max_age()** (4 connections) — `server/config/models/cors.py`
-- **.parse_max_age()** (3 connections) — `server/config/models/cors.py`
-- **._validate_and_warn_wildcards()** (3 connections) — `server/config/models/cors.py`
-- **test_cors_defaults_include_local_dev_origins()** (2 connections) — `server/tests/unit/config/test_cors_config.py`
-- **test_cors_parse_allow_methods_uppercases()** (2 connections) — `server/tests/unit/config/test_cors_config.py`
-- **test_cors_parse_allow_origins_from_comma_separated_string()** (2 connections) — `server/tests/unit/config/test_cors_config.py`
-- **test_cors_parse_allow_origins_from_json_array()** (2 connections) — `server/tests/unit/config/test_cors_config.py`
-- **test_cors_parse_expose_headers_allows_empty()** (2 connections) — `server/tests/unit/config/test_cors_config.py`
-- **test_cors_parse_max_age_from_string()** (2 connections) — `server/tests/unit/config/test_cors_config.py`
-- **test_cors_parse_max_age_invalid_string_uses_default()** (2 connections) — `server/tests/unit/config/test_cors_config.py`
-- **test_cors_rejects_empty_allow_origins()** (2 connections) — `server/tests/unit/config/test_cors_config.py`
-- **test_cors_rejects_negative_max_age()** (2 connections) — `server/tests/unit/config/test_cors_config.py`
-- **test_cors_wildcard_origin_accepted()** (2 connections) — `server/tests/unit/config/test_cors_config.py`
-- *... and 17 more nodes in this community*
+- **UserManagerProtocol** (19 connections) — `server/game/chat_moderation.py`
+- **Any** (8 connections)
+- **PlayerServiceProtocol** (6 connections) — `server/game/chat_moderation.py`
+- **.get_user_management_stats()** (3 connections) — `server/game/chat_moderation.py`
+- **.get_player_by_id()** (3 connections) — `server/game/chat_moderation.py`
+- **.resolve_player_name()** (3 connections) — `server/game/chat_moderation.py`
+- **.can_send_message()** (2 connections) — `server/game/chat_moderation.py`
+- **.get_player_mutes()** (2 connections) — `server/game/chat_moderation.py`
+- **.get_system_stats()** (2 connections) — `server/game/chat_moderation.py`
+- **.is_admin()** (2 connections) — `server/game/chat_moderation.py`
+- **.is_channel_muted()** (2 connections) — `server/game/chat_moderation.py`
+- **.is_player_muted()** (2 connections) — `server/game/chat_moderation.py`
+- **.mute_channel()** (2 connections) — `server/game/chat_moderation.py`
+- **.mute_player()** (2 connections) — `server/game/chat_moderation.py`
+- **.unmute_channel()** (2 connections) — `server/game/chat_moderation.py`
+- **.unmute_player()** (2 connections) — `server/game/chat_moderation.py`
+- **Protocol** (2 connections)
+- **.add_admin()** (1 connections) — `server/game/chat_moderation.py`
+- **.mute_global()** (1 connections) — `server/game/chat_moderation.py`
+- **.remove_admin()** (1 connections) — `server/game/chat_moderation.py`
+- **.unmute_global()** (1 connections) — `server/game/chat_moderation.py`
+- **Protocol for player service.** (1 connections) — `server/game/chat_moderation.py`
+- **Resolve player name to player object.** (1 connections) — `server/game/chat_moderation.py`
+- **Protocol for user manager.** (1 connections) — `server/game/chat_moderation.py`
+- **Get user management system statistics.** (1 connections) — `server/game/chat_moderation.py`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [Room](Room.md) (4 shared connections)
-- [test_lucidity_recovery_commands.py](test_lucidity_recovery_commands.py.md) (3 shared connections)
-- [test_combat_flee_helpers.py](test_combat_flee_helpers.py.md) (1 shared connections)
-- [test_windows_safe_rotation.py](test_windows_safe_rotation.py.md) (1 shared connections)
+- [test_chat_moderation.py](test_chat_moderation.py.md) (8 shared connections)
+- [chat_service.py](chat_service.py.md) (2 shared connections)
 
 ## Source Files
 
-- `server/config/models/cors.py`
-- `server/tests/unit/config/test_cors_config.py`
+- `server/game/chat_moderation.py`
 
 ## Audit Trail
 
-- EXTRACTED: 72 (95%)
-- INFERRED: 4 (5%)
+- EXTRACTED: 45 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

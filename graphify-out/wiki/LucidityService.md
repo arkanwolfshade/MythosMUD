@@ -1,55 +1,63 @@
 # LucidityService
 
-> 96 nodes · cohesion 0.03
+> 160 nodes
 
 ## Key Concepts
 
-- **test_combat_monitoring_service.py** (52 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
-- **combat_monitoring_service.py** (21 connections) — `server/services/combat_monitoring_service.py`
-- **AlertType** (15 connections) — `server/services/combat_monitoring_service.py`
-- **AlertSeverity** (12 connections) — `server/services/combat_monitoring_service.py`
-- **CombatMetrics** (11 connections) — `server/services/combat_monitoring_service.py`
-- **._generate_alert()** (9 connections) — `server/services/combat_monitoring_service.py`
-- **Alert** (5 connections) — `server/services/combat_monitoring_service.py`
-- **get_combat_metrics()** (5 connections) — `server/services/combat_monitoring_service.py`
-- **get_combat_monitoring()** (5 connections) — `server/services/combat_monitoring_service.py`
-- **test_alert_to_dict()** (4 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
-- **test_clear_resolved_alerts()** (4 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
-- **test_generate_alert()** (4 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
-- **test_generate_alert_callback_error()** (4 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
-- **test_get_active_alerts()** (4 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
-- **test_get_all_alerts()** (4 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
-- **test_get_combat_metrics()** (4 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
-- **test_get_combat_monitoring()** (4 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
-- **test_resolve_alert()** (4 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
-- **Enum** (3 connections)
-- **test_check_error_threshold()** (3 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
-- **test_check_resource_thresholds_cpu()** (3 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
-- **test_check_resource_thresholds_memory()** (3 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
-- **test_combat_monitoring_service_init()** (3 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
-- **test_get_current_metrics()** (3 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
-- **end_combat_monitoring()** (2 connections) — `server/services/combat_monitoring_service.py`
-- *... and 71 more nodes in this community*
+- **LucidityService** (62 connections) — `server/services/lucidity_service.py`
+- **lucidity_service.py** (58 connections) — `server/services/lucidity_service.py`
+- **lucidity_helpers.py** (44 connections) — `server/services/lucidity_helpers.py`
+- **test_lucidity_service.py** (39 connections) — `server/tests/unit/services/test_lucidity_service.py`
+- **PlayerGoneError** (33 connections) — `server/services/lucidity_helpers.py`
+- **test_rescue_service.py** (31 connections) — `server/tests/unit/services/test_rescue_service.py`
+- **LucidityUpdateResult** (20 connections) — `server/services/lucidity_helpers.py`
+- **_harness()** (20 connections) — `server/tests/unit/services/test_lucidity_service.py`
+- **rescue_service.py** (19 connections) — `server/services/rescue_service.py`
+- **decode_liabilities()** (18 connections) — `server/services/lucidity_helpers.py`
+- **.apply_in()** (16 connections) — `server/services/lucidity_service.py`
+- **asyncio** (16 connections)
+- **RescueService** (14 connections) — `server/services/rescue_service.py`
+- **encode_liabilities()** (14 connections) — `server/services/lucidity_helpers.py`
+- **AppliedAdjustment** (10 connections) — `server/services/lucidity_service.py`
+- **_Observer** (9 connections) — `server/tests/unit/services/test_lucidity_service.py`
+- **.apply_lucidity_adjustment()** (8 connections) — `server/services/lucidity_service.py`
+- **._liabilities_for()** (8 connections) — `server/services/lucidity_service.py`
+- **.rescue()** (8 connections) — `server/services/rescue_service.py`
+- **_Sends** (7 connections) — `server/tests/unit/services/test_lucidity_service.py`
+- **rescue_lift()** (7 connections) — `server/services/rescue_service.py`
+- **fixture** (7 connections)
+- **normalize_metadata()** (6 connections) — `server/services/lucidity_helpers.py`
+- **.add_liability()** (6 connections) — `server/services/lucidity_service.py`
+- **UUID** (6 connections)
+- *... and 135 more nodes in this community*
 
 ## Relationships
 
-- [MythosMUD Test Suite Modernization Plan](MythosMUD_Test_Suite_Modernization_Plan.md) (19 shared connections)
-- [corpse_service](corpse_service.md) (4 shared connections)
-- [test_container_persistence_async_helpers.py](test_container_persistence_async_helpers.py.md) (2 shared connections)
-- [test_lucidity_event_dispatcher.py](test_lucidity_event_dispatcher.py.md) (2 shared connections)
-- [IdleMovementHandler](IdleMovementHandler.md) (2 shared connections)
-- [Room](Room.md) (2 shared connections)
-- [test_player_combat_service.py](test_player_combat_service.py.md) (1 shared connections)
+- [test_active_lucidity_service.py](test_active_lucidity_service.py.md) (17 shared connections)
+- [CatatoniaObserverProtocol](CatatoniaObserverProtocol.md) (15 shared connections)
+- [PlayerAggregate](PlayerAggregate.md) (14 shared connections)
+- [test_passive_lucidity_flux_service.py](test_passive_lucidity_flux_service.py.md) (13 shared connections)
+- [rescue_commands.py](rescue_commands.py.md) (12 shared connections)
+- [PlayerRespawnService](PlayerRespawnService.md) (12 shared connections)
+- [test_admin_setlucidity_command.py](test_admin_setlucidity_command.py.md) (9 shared connections)
+- [test_game_tick_lucidity_drain.py](test_game_tick_lucidity_drain.py.md) (9 shared connections)
+- [test_game_tick_status_effects.py](test_game_tick_status_effects.py.md) (8 shared connections)
+- [game_tick_status_effects.py](game_tick_status_effects.py.md) (7 shared connections)
+- [combat_flee_handler.py](combat_flee_handler.py.md) (6 shared connections)
+- [admin_setstat_command.py](admin_setstat_command.py.md) (5 shared connections)
 
 ## Source Files
 
-- `server/services/combat_monitoring_service.py`
-- `server/tests/unit/services/test_combat_monitoring_service.py`
+- `server/services/lucidity_helpers.py`
+- `server/services/lucidity_service.py`
+- `server/services/rescue_service.py`
+- `server/tests/unit/services/test_lucidity_service.py`
+- `server/tests/unit/services/test_rescue_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 138 (87%)
-- INFERRED: 21 (13%)
+- EXTRACTED: 464 (94%)
+- INFERRED: 30 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

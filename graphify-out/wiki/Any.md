@@ -1,51 +1,44 @@
 # Any
 
-> 32 nodes · cohesion 0.08
+> 17 nodes
 
 ## Key Concepts
 
-- **test_logout_commands_helpers.py** (15 connections) — `server/tests/unit/commands/test_logout_commands_helpers.py`
-- **_get_player_position_from_connection_manager()** (14 connections) — `server/commands/logout_commands.py`
-- **_sync_player_position()** (12 connections) — `server/commands/logout_commands.py`
-- **test_get_player_position_from_connection_manager()** (3 connections) — `server/tests/unit/commands/test_logout_commands_helpers.py`
-- **test_get_player_position_from_connection_manager_by_name()** (3 connections) — `server/tests/unit/commands/test_logout_commands_helpers.py`
-- **test_get_player_position_from_connection_manager_no_manager()** (3 connections) — `server/tests/unit/commands/test_logout_commands_helpers.py`
-- **test_get_player_position_from_connection_manager_not_found()** (3 connections) — `server/tests/unit/commands/test_logout_commands_helpers.py`
-- **test_sync_player_position()** (3 connections) — `server/tests/unit/commands/test_logout_commands_helpers.py`
-- **test_sync_player_position_no_change()** (3 connections) — `server/tests/unit/commands/test_logout_commands_helpers.py`
-- **test_sync_player_position_none()** (3 connections) — `server/tests/unit/commands/test_logout_commands_helpers.py`
-- **test_get_player_position_from_connection_manager_by_id()** (3 connections) — `server/tests/unit/commands/test_logout_commands.py`
-- **test_get_player_position_from_connection_manager_by_name()** (3 connections) — `server/tests/unit/commands/test_logout_commands.py`
-- **test_get_player_position_from_connection_manager_no_manager()** (3 connections) — `server/tests/unit/commands/test_logout_commands.py`
-- **test_get_player_position_from_connection_manager_not_found()** (3 connections) — `server/tests/unit/commands/test_logout_commands.py`
-- **test_sync_player_position_no_change()** (3 connections) — `server/tests/unit/commands/test_logout_commands.py`
-- **test_sync_player_position_none_value()** (3 connections) — `server/tests/unit/commands/test_logout_commands.py`
-- **test_sync_player_position_updates_stats()** (3 connections) — `server/tests/unit/commands/test_logout_commands.py`
-- **Get player's current position from connection manager. Args:…** (1 connections) — `server/commands/logout_commands.py`
-- **Synchronize player's position from connection manager to player stats. Args:…** (1 connections) — `server/commands/logout_commands.py`
-- **Unit tests for logout_commands helper functions. Tests helper functions in…** (1 connections) — `server/tests/unit/commands/test_logout_commands_helpers.py`
-- **Test _sync_player_position() does nothing when position is None.** (1 connections) — `server/tests/unit/commands/test_logout_commands_helpers.py`
-- **Test _get_player_position_from_connection_manager() returns position.** (1 connections) — `server/tests/unit/commands/test_logout_commands_helpers.py`
-- **Test _get_player_position_from_connection_manager() finds by display name.** (1 connections) — `server/tests/unit/commands/test_logout_commands_helpers.py`
-- **Test _get_player_position_from_connection_manager() returns None when player…** (1 connections) — `server/tests/unit/commands/test_logout_commands_helpers.py`
-- **Test _sync_player_position() updates player stats.** (1 connections) — `server/tests/unit/commands/test_logout_commands_helpers.py`
-- *... and 7 more nodes in this community*
+- **Any** (10 connections)
+- **_update_delivery_status()** (8 connections) — `server/realtime/connection_helpers.py`
+- **broadcast_global_event_impl()** (6 connections) — `server/realtime/connection_helpers.py`
+- **mark_player_seen_impl()** (5 connections) — `server/realtime/connection_helpers.py`
+- **test_broadcast_global_event_impl()** (4 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
+- **test_mark_player_seen_impl()** (3 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
+- **test_update_delivery_status_failed()** (3 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
+- **test_update_delivery_status_no_attempts()** (3 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
+- **test_update_delivery_status_success()** (3 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
+- **Update final delivery status based on connection results. Args:…** (1 connections) — `server/realtime/connection_helpers.py`
+- **Broadcast a global event to all connected players.** (1 connections) — `server/realtime/connection_helpers.py`
+- **Update last-seen timestamp for a player and all their connections.** (1 connections) — `server/realtime/connection_helpers.py`
+- **Test broadcast_global_event_impl() broadcasts global event.** (1 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
+- **Test mark_player_seen_impl() marks player as seen.** (1 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
+- **Test _update_delivery_status() when no connection attempts.** (1 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
+- **Test _update_delivery_status() updates status for success.** (1 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
+- **Test _update_delivery_status() updates status for failure.** (1 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
 
 ## Relationships
 
-- [ConnectionErrorHandler](ConnectionErrorHandler.md) (9 shared connections)
-- [test_players_procedures.py](test_players_procedures.py.md) (7 shared connections)
-- [P4 · Intent Sweep — Core Feature Issues](P4_·_Intent_Sweep_—_Core_Feature_Issues.md) (4 shared connections)
+- [test_connection_helpers_impl.py](test_connection_helpers_impl.py.md) (13 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (4 shared connections)
+- [AttributeError](AttributeError.md) (1 shared connections)
+- [broadcast_room_event_impl](broadcast_room_event_impl.md) (1 shared connections)
+- [_optimize_payload](_optimize_payload.md) (1 shared connections)
+- [convert_uuids_to_strings](convert_uuids_to_strings.md) (1 shared connections)
 
 ## Source Files
 
-- `server/commands/logout_commands.py`
-- `server/tests/unit/commands/test_logout_commands.py`
-- `server/tests/unit/commands/test_logout_commands_helpers.py`
+- `server/realtime/connection_helpers.py`
+- `server/tests/unit/realtime/test_connection_helpers_impl.py`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (100%)
+- EXTRACTED: 37 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

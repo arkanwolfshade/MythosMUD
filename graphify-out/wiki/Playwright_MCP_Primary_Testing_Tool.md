@@ -1,11 +1,12 @@
 # Playwright MCP Primary Testing Tool
 
-> 2 nodes · cohesion 1.00
+> 3 nodes
 
 ## Key Concepts
 
-- **server/game/npcs/__init__.py** (1 connections) — `server/game/npcs/__init__.py`
-- **NPC catalog contracts and helpers (ADR-027).** (1 connections) — `server/game/npcs/__init__.py`
+- **Playwright MCP Primary Testing Tool** (2 connections) — `e2e-tests/TESTING_APPROACH.md`
+- **Server Won't Start Troubleshooting** (1 connections) — `e2e-tests/TROUBLESHOOTING.md`
+- **Standard Playwright Unsuitable for Multiplayer** (1 connections) — `e2e-tests/TESTING_APPROACH.md`
 
 ## Relationships
 
@@ -13,12 +14,13 @@
 
 ## Source Files
 
-- `server/game/npcs/__init__.py`
+- `e2e-tests/TESTING_APPROACH.md`
+- `e2e-tests/TROUBLESHOOTING.md`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 1 (50%)
+- INFERRED: 1 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

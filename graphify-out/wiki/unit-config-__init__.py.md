@@ -1,23 +1,22 @@
 # unit/config/__init__.py
 
-> 2 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **test_command_factory_has_create_methods()** (2 connections) — `server/tests/unit/utils/test_command_factories.py`
-- **Test CommandFactory has create_* methods for commands.** (1 connections) — `server/tests/unit/utils/test_command_factories.py`
+- **unit/config/__init__.py** (0 connections) — `server/tests/unit/config/__init__.py`
 
 ## Relationships
 
-- [test_who_commands.py](test_who_commands.py.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `server/tests/unit/utils/test_command_factories.py`
+- `server/tests/unit/config/__init__.py`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 0 (0%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,10 +1,11 @@
 # Motion Design Reference
 
-> 1 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **MythosMUD Obsidian README** (0 connections) — `data/MythosMUD-Obsidian/README.md`
+- **Motion 100/300/500 Duration Rule** (1 connections) — `.cursor/skills/frontend-design/reference/motion-design.md`
+- **Motion Design Reference** (1 connections) — `.cursor/skills/frontend-design/reference/motion-design.md`
 
 ## Relationships
 
@@ -12,11 +13,11 @@
 
 ## Source Files
 
-- `data/MythosMUD-Obsidian/README.md`
+- `.cursor/skills/frontend-design/reference/motion-design.md`
 
 ## Audit Trail
 
-- EXTRACTED: 0 (0%)
+- EXTRACTED: 1 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

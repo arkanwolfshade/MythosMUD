@@ -1,10 +1,10 @@
 # check_professions_structure.py
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **verify_schema_match.ps1** (0 connections) — `scripts/verify_schema_match.ps1`
+- **check_professions_structure.py** (0 connections) — `scripts/check_professions_structure.py`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/verify_schema_match.ps1`
+- `scripts/check_professions_structure.py`
 
 ## Audit Trail
 

@@ -1,31 +1,32 @@
 # required
 
-> 14 nodes · cohesion 0.16
+> 15 nodes
 
 ## Key Concepts
 
-- **mcp.json** (5 connections) — `.cursor/mcp.json`
-- **jcodemunch** (4 connections) — `.cursor/mcp.json`
-- **codacy** (3 connections) — `.cursor/mcp.json`
-- **context7** (3 connections) — `.cursor/mcp.json`
-- **playwright** (3 connections) — `.cursor/mcp.json`
-- **npx** (3 connections) — `.cursor/mcp.json`
-- **graphify** (2 connections) — `.cursor/mcp.json`
-- **JCODEMUNCH_MAX_FOLDER_FILES** (1 connections) — `.cursor/mcp.json`
-- **graphify-mcp** (1 connections) — `.cursor/mcp.json`
-- **uvx** (1 connections) — `.cursor/mcp.json`
-- **@codacy/codacy-mcp** (1 connections) — `.cursor/mcp.json`
-- **jcodemunch-mcp** (1 connections) — `.cursor/mcp.json`
-- **@playwright/mcp** (1 connections) — `.cursor/mcp.json`
-- **@upstash/context7-mcp** (1 connections) — `.cursor/mcp.json`
+- **required** (15 connections) — `schemas/items/item_prototype.schema.json`
+- **base_value** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **effect_components** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **flags** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **item_type** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **long_description** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **metadata** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **prototype_id** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **short_description** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **stacking_rules** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **tags** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **usage_restrictions** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **wear_slots** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **weight** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **name** (1 connections) — `schemas/items/item_prototype.schema.json`
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [properties](properties.md) (1 shared connections)
 
 ## Source Files
 
-- `.cursor/mcp.json`
+- `schemas/items/item_prototype.schema.json`
 
 ## Audit Trail
 

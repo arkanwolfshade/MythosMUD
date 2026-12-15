@@ -1,10 +1,10 @@
 # load_seed_direct.py
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **unit/npc/__init__.py** (0 connections) — `server/tests/unit/npc/__init__.py`
+- **load_seed_direct.py** (0 connections) — `scripts/load_seed_direct.py`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `server/tests/unit/npc/__init__.py`
+- `scripts/load_seed_direct.py`
 
 ## Audit Trail
 

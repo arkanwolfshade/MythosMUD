@@ -1,36 +1,43 @@
 # compilerOptions
 
-> 12 nodes · cohesion 0.21
+> 21 nodes
 
 ## Key Concepts
 
-- **generate_room_id()** (9 connections) — `server/world_loader.py`
-- **TestGenerateRoomId** (6 connections) — `server/tests/unit/test_world_loader.py`
-- **.test_generate_room_id_basic()** (3 connections) — `server/tests/unit/test_world_loader.py`
-- **.test_generate_room_id_empty_components()** (3 connections) — `server/tests/unit/test_world_loader.py`
-- **.test_generate_room_id_special_characters()** (3 connections) — `server/tests/unit/test_world_loader.py`
-- **.test_generate_room_id_with_underscores()** (3 connections) — `server/tests/unit/test_world_loader.py`
-- **Test generate_room_id() function.** (1 connections) — `server/tests/unit/test_world_loader.py`
-- **Test generate_room_id() with basic components.** (1 connections) — `server/tests/unit/test_world_loader.py`
-- **Test generate_room_id() handles components with underscores.** (1 connections) — `server/tests/unit/test_world_loader.py`
-- **Test generate_room_id() with empty components.** (1 connections) — `server/tests/unit/test_world_loader.py`
-- **Test generate_room_id() preserves special characters in components.** (1 connections) — `server/tests/unit/test_world_loader.py`
-- **Generate hierarchical room ID from components. Args: plane: Plane identifier…** (1 connections) — `server/world_loader.py`
+- **compilerOptions** (19 connections) — `client/tsconfig.build.json`
+- **tsconfig.build.json** (3 connections) — `client/tsconfig.build.json`
+- **include** (2 connections) — `client/tsconfig.build.json`
+- **allowImportingTsExtensions** (1 connections) — `client/tsconfig.build.json`
+- **erasableSyntaxOnly** (1 connections) — `client/tsconfig.build.json`
+- **jsx** (1 connections) — `client/tsconfig.build.json`
+- **module** (1 connections) — `client/tsconfig.build.json`
+- **moduleDetection** (1 connections) — `client/tsconfig.build.json`
+- **moduleResolution** (1 connections) — `client/tsconfig.build.json`
+- **noEmit** (1 connections) — `client/tsconfig.build.json`
+- **noFallthroughCasesInSwitch** (1 connections) — `client/tsconfig.build.json`
+- **noUncheckedSideEffectImports** (1 connections) — `client/tsconfig.build.json`
+- **noUnusedLocals** (1 connections) — `client/tsconfig.build.json`
+- **noUnusedParameters** (1 connections) — `client/tsconfig.build.json`
+- **skipLibCheck** (1 connections) — `client/tsconfig.build.json`
+- **strict** (1 connections) — `client/tsconfig.build.json`
+- **target** (1 connections) — `client/tsconfig.build.json`
+- **tsBuildInfoFile** (1 connections) — `client/tsconfig.build.json`
+- **useDefineForClassFields** (1 connections) — `client/tsconfig.build.json`
+- **verbatimModuleSyntax** (1 connections) — `client/tsconfig.build.json`
+- **src** (1 connections) — `client/tsconfig.build.json`
 
 ## Relationships
 
-- [MythosTickScheduler](MythosTickScheduler.md) (3 shared connections)
-- [Async Remediation Final Report](Async_Remediation_Final_Report.md) (1 shared connections)
-- [FastAPI Code Review - Anti-Patterns and Best Practices](FastAPI_Code_Review_-_Anti-Patterns_and_Best_Practices.md) (1 shared connections)
+- [include](include.md) (1 shared connections)
+- [lib](lib.md) (1 shared connections)
 
 ## Source Files
 
-- `server/tests/unit/test_world_loader.py`
-- `server/world_loader.py`
+- `client/tsconfig.build.json`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
+- EXTRACTED: 22 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

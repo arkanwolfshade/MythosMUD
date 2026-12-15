@@ -1,25 +1,27 @@
 # Thinking about stack structure
 
-> 4 nodes · cohesion 0.50
+> 6 nodes
 
 ## Key Concepts
 
-- **Down Darker Trails (source summary)** (3 connections) — `data/MythosMUD-Obsidian/wiki/sources/Down Darker Trails.md`
-- **Down Darker Trails.md** (2 connections) — `data/MythosMUD-Obsidian/wiki/sources/Down Darker Trails.md`
-- **For MythosMUD design** (1 connections) — `data/MythosMUD-Obsidian/wiki/sources/Down Darker Trails.md`
-- **Links** (1 connections) — `data/MythosMUD-Obsidian/wiki/sources/Down Darker Trails.md`
+- **Thinking about stack structure** (6 connections) — `.agents/skills/gh-stack/SKILL.md`
+- **Branch naming** (1 connections) — `.agents/skills/gh-stack/SKILL.md`
+- **Dependency chain** (1 connections) — `.agents/skills/gh-stack/SKILL.md`
+- **One stack, one story** (1 connections) — `.agents/skills/gh-stack/SKILL.md`
+- **Staging changes deliberately** (1 connections) — `.agents/skills/gh-stack/SKILL.md`
+- **When to create a new branch** (1 connections) — `.agents/skills/gh-stack/SKILL.md`
 
 ## Relationships
 
-- [test_inventory_commands_helpers.py](test_inventory_commands_helpers.py.md) (1 shared connections)
+- [gh-stack](gh-stack.md) (1 shared connections)
 
 ## Source Files
 
-- `data/MythosMUD-Obsidian/wiki/sources/Down Darker Trails.md`
+- `.agents/skills/gh-stack/SKILL.md`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

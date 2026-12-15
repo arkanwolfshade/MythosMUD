@@ -1,24 +1,22 @@
 # Development Environment Setup
 
-> 2 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **test_profession_set_stat_requirements()** (3 connections) — `server/tests/unit/models/test_profession.py`
-- **Test set_stat_requirements stores dict as JSON string.** (1 connections) — `server/tests/unit/models/test_profession.py`
+- **TESTING.md** (0 connections) — `TESTING.md`
 
 ## Relationships
 
-- [properties](properties.md) (1 shared connections)
-- [required](required.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `server/tests/unit/models/test_profession.py`
+- `TESTING.md`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 0 (0%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

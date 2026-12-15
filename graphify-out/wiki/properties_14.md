@@ -1,43 +1,47 @@
 # properties
 
-> 22 nodes · cohesion 0.09
+> 27 nodes
 
 ## Key Concepts
 
-- **Complexity Refactoring Test Plan** (8 connections) — `docs/archive/COMPLEXITY_REFACTORING_TEST_PLAN.md`
-- **🎯 Test Categories** (8 connections) — `docs/archive/COMPLEXITY_REFACTORING_TEST_PLAN.md`
-- **🔍 Specific Edge Cases to Test** (7 connections) — `docs/archive/COMPLEXITY_REFACTORING_TEST_PLAN.md`
-- **1. Application Startup & CORS (create_app)** (1 connections) — `docs/archive/COMPLEXITY_REFACTORING_TEST_PLAN.md`
-- **2. WebSocket Connections** (1 connections) — `docs/archive/COMPLEXITY_REFACTORING_TEST_PLAN.md`
-- **3. Room Operations** (1 connections) — `docs/archive/COMPLEXITY_REFACTORING_TEST_PLAN.md`
-- **4. Container Operations** (1 connections) — `docs/archive/COMPLEXITY_REFACTORING_TEST_PLAN.md`
-- **5. Player Respawn** (1 connections) — `docs/archive/COMPLEXITY_REFACTORING_TEST_PLAN.md`
-- **6. Game Tick Processing** (1 connections) — `docs/archive/COMPLEXITY_REFACTORING_TEST_PLAN.md`
-- **7. Integration Tests** (1 connections) — `docs/archive/COMPLEXITY_REFACTORING_TEST_PLAN.md`
-- **Container Operations** (1 connections) — `docs/archive/COMPLEXITY_REFACTORING_TEST_PLAN.md`
-- **CORS Configuration** (1 connections) — `docs/archive/COMPLEXITY_REFACTORING_TEST_PLAN.md`
-- **create_app CORS Configuration** (1 connections) — `docs/archive/COMPLEXITY_REFACTORING_TEST_PLAN.md`
-- **Game Tick Processing** (1 connections) — `docs/archive/COMPLEXITY_REFACTORING_TEST_PLAN.md`
-- **📝 Notes** (1 connections) — `docs/archive/COMPLEXITY_REFACTORING_TEST_PLAN.md`
-- **📊 Performance Checks** (1 connections) — `docs/archive/COMPLEXITY_REFACTORING_TEST_PLAN.md`
-- **🚨 Red Flags to Watch For** (1 connections) — `docs/archive/COMPLEXITY_REFACTORING_TEST_PLAN.md`
-- **Respawn Operations** (1 connections) — `docs/archive/COMPLEXITY_REFACTORING_TEST_PLAN.md`
-- **Room Operations** (1 connections) — `docs/archive/COMPLEXITY_REFACTORING_TEST_PLAN.md`
-- **✅ Success Criteria** (1 connections) — `docs/archive/COMPLEXITY_REFACTORING_TEST_PLAN.md`
-- **WebSocket Connection Routes** (1 connections) — `docs/archive/COMPLEXITY_REFACTORING_TEST_PLAN.md`
-- **WebSocket Token Parsing** (1 connections) — `docs/archive/COMPLEXITY_REFACTORING_TEST_PLAN.md`
+- **properties** (11 connections) — `db/static/schemas/room.schema.json`
+- **null** (11 connections) — `db/static/schemas/room.schema.json`
+- **string** (11 connections) — `db/static/schemas/room.schema.json`
+- **exits** (4 connections) — `db/static/schemas/room.schema.json`
+- **type** (3 connections) — `db/static/schemas/room.schema.json`
+- **type** (3 connections) — `db/static/schemas/room.schema.json`
+- **type** (3 connections) — `db/static/schemas/room.schema.json`
+- **type** (3 connections) — `db/static/schemas/room.schema.json`
+- **type** (3 connections) — `db/static/schemas/room.schema.json`
+- **type** (3 connections) — `db/static/schemas/room.schema.json`
+- **type** (3 connections) — `db/static/schemas/room.schema.json`
+- **type** (3 connections) — `db/static/schemas/room.schema.json`
+- **type** (3 connections) — `db/static/schemas/room.schema.json`
+- **type** (3 connections) — `db/static/schemas/room.schema.json`
+- **type** (3 connections) — `db/static/schemas/room.schema.json`
+- **additionalProperties** (2 connections) — `db/static/schemas/room.schema.json`
+- **down** (2 connections) — `db/static/schemas/room.schema.json`
+- **east** (2 connections) — `db/static/schemas/room.schema.json`
+- **north** (2 connections) — `db/static/schemas/room.schema.json`
+- **northeast** (2 connections) — `db/static/schemas/room.schema.json`
+- **northwest** (2 connections) — `db/static/schemas/room.schema.json`
+- **south** (2 connections) — `db/static/schemas/room.schema.json`
+- **southeast** (2 connections) — `db/static/schemas/room.schema.json`
+- **southwest** (2 connections) — `db/static/schemas/room.schema.json`
+- **up** (2 connections) — `db/static/schemas/room.schema.json`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [properties](properties.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/COMPLEXITY_REFACTORING_TEST_PLAN.md`
+- `db/static/schemas/room.schema.json`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
+- EXTRACTED: 47 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,26 +1,27 @@
 # Test File Migration Mapping
 
-> 4 nodes · cohesion 0.50
+> 3 nodes
 
 ## Key Concepts
 
-- **Context Management** (4 connections) — `docs/archive/LOGGING_BEST_PRACTICES.md`
-- **Request Context** (1 connections) — `docs/archive/LOGGING_BEST_PRACTICES.md`
-- **System Context** (1 connections) — `docs/archive/LOGGING_BEST_PRACTICES.md`
-- **User Context** (1 connections) — `docs/archive/LOGGING_BEST_PRACTICES.md`
+- **Test File Migration Mapping** (2 connections) — `docs/archive/TEST_MIGRATION_MAPPING.md`
+- **Test Suite Hierarchical Migration** (1 connections) — `docs/archive/TEST_MIGRATION_COMPLETION_REPORT.md`
+- **Test Suite Refactoring Deliverables** (1 connections) — `docs/archive/TEST_REFACTORING_DELIVERABLES.md`
 
 ## Relationships
 
-- [system_commands.py](system_commands.py.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `docs/archive/LOGGING_BEST_PRACTICES.md`
+- `docs/archive/TEST_MIGRATION_COMPLETION_REPORT.md`
+- `docs/archive/TEST_MIGRATION_MAPPING.md`
+- `docs/archive/TEST_REFACTORING_DELIVERABLES.md`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 1 (50%)
+- INFERRED: 1 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

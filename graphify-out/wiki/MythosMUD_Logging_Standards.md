@@ -1,14 +1,16 @@
 # MythosMUD Logging Standards
 
-> 5 nodes · cohesion 0.40
+> 7 nodes
 
 ## Key Concepts
 
-- **Playwright MCP Scenarios** (3 connections) — `e2e-tests/MULTIPLAYER_TEST_RULES.md`
-- **Hybrid E2E Testing Approach** (2 connections) — `e2e-tests/MULTIPLAYER_TEST_RULES.md`
-- **Automated Playwright CLI Tests** (1 connections) — `e2e-tests/MULTIPLAYER_TEST_RULES.md`
-- **Mandatory Execution Order** (1 connections) — `e2e-tests/MULTIPLAYER_TEST_RULES.md`
-- **Room Occupants Fix** (1 connections) — `e2e-tests/OCCUPANT_FIX_VERIFICATION.md`
+- **MythosMUD Logging Standards** (6 connections) — `.claude/skills/mythosmud-logging-standards/SKILL.md`
+- **Import** (1 connections) — `.claude/skills/mythosmud-logging-standards/SKILL.md`
+- **Optional Helpers** (1 connections) — `.claude/skills/mythosmud-logging-standards/SKILL.md`
+- **Reference** (1 connections) — `.claude/skills/mythosmud-logging-standards/SKILL.md`
+- **Structured Logging** (1 connections) — `.claude/skills/mythosmud-logging-standards/SKILL.md`
+- **Summary** (1 connections) — `.claude/skills/mythosmud-logging-standards/SKILL.md`
+- **Logging Standards Skill** (1 connections) — `.claude/skills/mythosmud-logging-standards/SKILL.md`
 
 ## Relationships
 
@@ -16,12 +18,11 @@
 
 ## Source Files
 
-- `e2e-tests/MULTIPLAYER_TEST_RULES.md`
-- `e2e-tests/OCCUPANT_FIX_VERIFICATION.md`
+- `.claude/skills/mythosmud-logging-standards/SKILL.md`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

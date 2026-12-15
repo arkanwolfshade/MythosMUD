@@ -1,10 +1,10 @@
 # clean_logs.Tests.ps1
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **tailwindcss** (0 connections) — `tailwindcss`
+- **clean_logs.Tests.ps1** (0 connections) — `scripts/tests/clean_logs.Tests.ps1`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `tailwindcss`
+- `scripts/tests/clean_logs.Tests.ps1`
 
 ## Audit Trail
 

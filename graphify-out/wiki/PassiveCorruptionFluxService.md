@@ -1,58 +1,64 @@
 # PassiveCorruptionFluxService
 
-> 33 nodes · cohesion 0.14
+> 49 nodes
 
 ## Key Concepts
 
-- **e2e-bootstrap.ts** (25 connections) — `client/src/test/e2e-bootstrap.ts`
-- **collect-n-daisy-quest.spec.ts** (21 connections) — `client/tests/e2e/runtime/quest/collect-n-daisy-quest.spec.ts`
-- **loadE2eEnv()** (18 connections) — `client/src/test/e2e-bootstrap.ts`
-- **global-setup.ts** (16 connections) — `client/tests/e2e/runtime/global-setup.ts`
-- **failBootstrap()** (10 connections) — `client/src/test/e2e-bootstrap.ts`
-- **verifyServerBootstrap()** (7 connections) — `client/tests/e2e/runtime/global-setup.ts`
-- **globalSetup()** (6 connections) — `client/tests/e2e/runtime/global-setup.ts`
-- **formatLoginFailure()** (5 connections) — `client/src/test/e2e-bootstrap.ts`
-- **spawnOutputDetail()** (5 connections) — `client/src/test/e2e-bootstrap.ts`
-- **e2e-bootstrap.test.ts** (5 connections) — `client/src/test/e2e-bootstrap.test.ts`
-- **EASTERN_HALLWAY_LOOK_CUE** (5 connections) — `client/tests/e2e/runtime/fixtures/test-data.ts`
-- **runE2ePlayerRoomReset()** (5 connections) — `client/tests/e2e/runtime/global-setup.ts`
-- **runE2eSeed()** (5 connections) — `client/tests/e2e/runtime/global-setup.ts`
-- **verifyE2eUsersInDatabase()** (5 connections) — `client/tests/e2e/runtime/global-setup.ts`
-- **spawnMorgan()** (5 connections) — `client/tests/e2e/runtime/quest/collect-n-daisy-quest.spec.ts`
-- **redactDatabaseUrl()** (4 connections) — `client/src/test/e2e-bootstrap.ts`
-- **countProfessionsPayload()** (3 connections) — `client/src/test/e2e-bootstrap.ts`
-- **parseE2eEnvContent()** (3 connections) — `client/src/test/e2e-bootstrap.ts`
-- **verifyClientAccessible()** (3 connections) — `client/tests/e2e/runtime/global-setup.ts`
-- **appendBootstrapFailureLog()** (2 connections) — `client/src/test/e2e-bootstrap.ts`
-- **E2E_CLIENT_URL** (2 connections) — `client/src/test/e2e-bootstrap.ts`
-- **E2E_ENV_DEFAULTS** (2 connections) — `client/src/test/e2e-bootstrap.ts`
-- **E2E_SERVER_URL** (2 connections) — `client/src/test/e2e-bootstrap.ts`
-- **fetchResponseBodyText()** (2 connections) — `client/tests/e2e/runtime/global-setup.ts`
-- **assertMorganVisible()** (2 connections) — `client/tests/e2e/runtime/quest/collect-n-daisy-quest.spec.ts`
-- *... and 8 more nodes in this community*
+- **passive_corruption_flux/service.py** (30 connections) — `server/services/passive_corruption_flux/service.py`
+- **PassiveCorruptionFluxService** (27 connections) — `server/services/passive_corruption_flux/service.py`
+- **FluxRoom** (11 connections) — `server/services/passive_corruption_flux/service.py`
+- **.process_tick_for_player()** (11 connections) — `server/services/passive_corruption_flux/service.py`
+- **._resolve_context()** (10 connections) — `server/services/passive_corruption_flux/service.py`
+- **._resolve_player_and_context()** (10 connections) — `server/services/passive_corruption_flux/service.py`
+- **CorruptionFluxServiceConfig** (8 connections) — `server/services/passive_corruption_flux/config.py`
+- **lookup_profile()** (7 connections) — `server/services/passive_lucidity_flux/config.py`
+- **passive_corruption_flux/models.py** (7 connections) — `server/services/passive_corruption_flux/models.py`
+- **_as_str_attr()** (6 connections) — `server/services/passive_corruption_flux/service.py`
+- **.__init__()** (6 connections) — `server/services/passive_corruption_flux/service.py`
+- **._lookup_db_override()** (5 connections) — `server/services/passive_corruption_flux/service.py`
+- **._lookup_rate_for_room()** (5 connections) — `server/services/passive_corruption_flux/service.py`
+- **._lookup_target_for_room()** (5 connections) — `server/services/passive_corruption_flux/service.py`
+- **._tier_floor()** (5 connections) — `server/services/passive_corruption_flux/service.py`
+- **test_default_cadence_derived_from_tick_rate()** (5 connections) — `server/tests/unit/services/test_passive_corruption_flux_service.py`
+- **test_package_reexports_public_surface()** (5 connections) — `server/tests/unit/services/test_passive_corruption_flux_service.py`
+- **passive_corruption_flux/__init__.py** (5 connections) — `server/services/passive_corruption_flux/__init__.py`
+- **._bound_delta()** (4 connections) — `server/services/passive_corruption_flux/service.py`
+- **._signed_flux_toward_target()** (4 connections) — `server/services/passive_corruption_flux/service.py`
+- **datetime** (4 connections)
+- **PassiveCorruptionFluxContext** (3 connections) — `server/services/passive_corruption_flux/models.py`
+- **_as_float()** (3 connections) — `server/services/passive_corruption_flux/service.py`
+- **._apply_residual()** (3 connections) — `server/services/passive_corruption_flux/service.py`
+- **._get_room()** (3 connections) — `server/services/passive_corruption_flux/service.py`
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [look_command.py](look_command.py.md) (9 shared connections)
-- [CorpseLifecycleService](CorpseLifecycleService.md) (9 shared connections)
-- [Test Pruning Candidates - Detailed List](Test_Pruning_Candidates_-_Detailed_List.md) (8 shared connections)
-- [NPCMovementIntegration](NPCMovementIntegration.md) (6 shared connections)
-- [ChatModeration](ChatModeration.md) (3 shared connections)
+- [test_passive_corruption_flux_service.py](test_passive_corruption_flux_service.py.md) (11 shared connections)
+- [test_passive_corruption_flux_rate_overrides.py](test_passive_corruption_flux_rate_overrides.py.md) (8 shared connections)
+- [test_passive_lucidity_flux_service.py](test_passive_lucidity_flux_service.py.md) (6 shared connections)
+- [CorruptionTier](CorruptionTier.md) (4 shared connections)
+- [ApplicationContainer](ApplicationContainer.md) (3 shared connections)
+- [test_container_bundles.py](test_container_bundles.py.md) (2 shared connections)
+- [AsyncPersistenceLayer](AsyncPersistenceLayer.md) (2 shared connections)
+- [PlayerRegistry](PlayerRegistry.md) (2 shared connections)
+- [CorruptionService](CorruptionService.md) (2 shared connections)
+- [PlayerSnapshot](PlayerSnapshot.md) (2 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (2 shared connections)
+- [object](object.md) (1 shared connections)
 
 ## Source Files
 
-- `@playwright/test`
-- `client/src/test/e2e-bootstrap.test.ts`
-- `client/src/test/e2e-bootstrap.ts`
-- `client/tests/e2e/runtime/fixtures/test-data.ts`
-- `client/tests/e2e/runtime/global-setup.ts`
-- `client/tests/e2e/runtime/quest/collect-n-daisy-quest.spec.ts`
-- `client/tests/e2e/runtime/quest/collect-n-quest.spec.ts`
+- `server/services/passive_corruption_flux/__init__.py`
+- `server/services/passive_corruption_flux/config.py`
+- `server/services/passive_corruption_flux/models.py`
+- `server/services/passive_corruption_flux/service.py`
+- `server/services/passive_lucidity_flux/config.py`
+- `server/tests/unit/services/test_passive_corruption_flux_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 107 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 125 (91%)
+- INFERRED: 13 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

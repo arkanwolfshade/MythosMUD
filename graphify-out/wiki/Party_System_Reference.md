@@ -1,11 +1,12 @@
 # Party System Reference
 
-> 2 nodes · cohesion 1.00
+> 3 nodes
 
 ## Key Concepts
 
-- **run_extended_idle_memory_monitor.ps1** (1 connections) — `scripts/run_extended_idle_memory_monitor.ps1`
-- **Write-MonitorLog()** (1 connections) — `scripts/run_extended_idle_memory_monitor.ps1`
+- **Party System Reference** (2 connections) — `docs/archive/PARTY_SYSTEM_REFERENCE.md`
+- **Party Invite Command** (1 connections) — `docs/archive/PARTY_SYSTEM_REFERENCE.md`
+- **Ephemeral Grouping Party Planning** (1 connections) — `docs/archive/PLANNING_ephemeral_grouping.md`
 
 ## Relationships
 
@@ -13,12 +14,13 @@
 
 ## Source Files
 
-- `scripts/run_extended_idle_memory_monitor.ps1`
+- `docs/archive/PARTY_SYSTEM_REFERENCE.md`
+- `docs/archive/PLANNING_ephemeral_grouping.md`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 1 (50%)
+- INFERRED: 1 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

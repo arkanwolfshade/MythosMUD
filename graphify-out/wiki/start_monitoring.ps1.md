@@ -1,10 +1,10 @@
 # start_monitoring.ps1
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Critique Skill** (0 connections) — `.cursor/skills/critique/SKILL.md`
+- **start_monitoring.ps1** (0 connections) — `scripts/start_monitoring.ps1`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `.cursor/skills/critique/SKILL.md`
+- `scripts/start_monitoring.ps1`
 
 ## Audit Trail
 

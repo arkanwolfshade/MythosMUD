@@ -1,10 +1,11 @@
 # MythosMUD Database Placement Skill
 
-> 1 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **20260914_npc_catalog_core_era_dev.sql** (0 connections) — `data/npc_catalog/generated/20260914_npc_catalog_core_era_dev.sql`
+- **player_id is UUID** (1 connections) — `.cursor/skills/mythosmud-database-placement/SKILL.md`
+- **MythosMUD Database Placement Skill** (1 connections) — `.cursor/skills/mythosmud-database-placement/SKILL.md`
 
 ## Relationships
 
@@ -12,11 +13,11 @@
 
 ## Source Files
 
-- `data/npc_catalog/generated/20260914_npc_catalog_core_era_dev.sql`
+- `.cursor/skills/mythosmud-database-placement/SKILL.md`
 
 ## Audit Trail
 
-- EXTRACTED: 0 (0%)
+- EXTRACTED: 1 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,12 +1,14 @@
 # Magic and Spellcasting System
 
-> 3 nodes · cohesion 0.67
+> 5 nodes
 
 ## Key Concepts
 
-- **Manually managed codacy.yaml** (2 connections) — `.codacy/README.md`
-- **Grype and Trivy CVE scanning** (1 connections) — `.codacy/README.md`
-- **Run codacy_cli_analyze after every edit** (1 connections) — `.github/instructions/codacy.instructions.md`
+- **Magic and Spellcasting System** (3 connections) — `docs/archive/MAGIC_SYSTEM_FEATURE_PLAN.md`
+- **Effects System Reference** (2 connections) — `docs/archive/EFFECTS_SYSTEM_REFERENCE.md`
+- **EffectList Pattern** (1 connections) — `docs/archive/EFFECTS_SYSTEM_REFERENCE.md`
+- **Magic Points MP** (1 connections) — `docs/archive/MAGIC_SYSTEM_FEATURE_PLAN.md`
+- **Spell Registry** (1 connections) — `docs/archive/MAGIC_SYSTEM_FEATURE_PLAN.md`
 
 ## Relationships
 
@@ -14,13 +16,13 @@
 
 ## Source Files
 
-- `.codacy/README.md`
-- `.github/instructions/codacy.instructions.md`
+- `docs/archive/EFFECTS_SYSTEM_REFERENCE.md`
+- `docs/archive/MAGIC_SYSTEM_FEATURE_PLAN.md`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (50%)
-- INFERRED: 1 (50%)
+- EXTRACTED: 3 (75%)
+- INFERRED: 1 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

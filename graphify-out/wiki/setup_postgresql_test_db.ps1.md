@@ -1,10 +1,10 @@
 # setup_postgresql_test_db.ps1
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Arrange Skill** (0 connections) — `.cursor/skills/arrange/SKILL.md`
+- **setup_postgresql_test_db.ps1** (0 connections) — `scripts/setup_postgresql_test_db.ps1`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `.cursor/skills/arrange/SKILL.md`
+- `scripts/setup_postgresql_test_db.ps1`
 
 ## Audit Trail
 

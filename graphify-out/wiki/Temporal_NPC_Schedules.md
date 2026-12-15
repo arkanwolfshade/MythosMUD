@@ -1,24 +1,23 @@
 # Temporal NPC Schedules
 
-> 2 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **test_profession_get_requirement_display_text_capitalizes_stat_names()** (3 connections) — `server/tests/unit/models/test_profession.py`
-- **Test get_requirement_display_text capitalizes stat names.** (1 connections) — `server/tests/unit/models/test_profession.py`
+- **Temporal NPC Schedules** (1 connections) — `docs/archive/temporal-npc-schedule-integration-status.md`
+- **Schedule Service** (1 connections) — `docs/archive/temporal-npc-schedule-integration-status.md`
 
 ## Relationships
 
-- [properties](properties.md) (1 shared connections)
-- [required](required.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `server/tests/unit/models/test_profession.py`
+- `docs/archive/temporal-npc-schedule-integration-status.md`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 1 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

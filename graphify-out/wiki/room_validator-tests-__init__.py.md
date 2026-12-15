@@ -1,10 +1,11 @@
 # room_validator/tests/__init__.py
 
-> 1 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **20260914_npc_catalog_scaffold_e2e.sql** (0 connections) — `data/npc_catalog/generated/20260914_npc_catalog_scaffold_e2e.sql`
+- **room_validator/tests/__init__.py** (1 connections) — `tools/room_toolkit/room_validator/tests/__init__.py`
+- **Test suite for the MythosMUD room validator. This module contains comprehensive…** (1 connections) — `tools/room_toolkit/room_validator/tests/__init__.py`
 
 ## Relationships
 
@@ -12,11 +13,11 @@
 
 ## Source Files
 
-- `data/npc_catalog/generated/20260914_npc_catalog_scaffold_e2e.sql`
+- `tools/room_toolkit/room_validator/tests/__init__.py`
 
 ## Audit Trail
 
-- EXTRACTED: 0 (0%)
+- EXTRACTED: 1 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

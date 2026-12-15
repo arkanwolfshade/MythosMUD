@@ -1,24 +1,26 @@
 # 10 Concurrent Players Load Test
 
-> 3 nodes · cohesion 0.67
+> 3 nodes
 
 ## Key Concepts
 
-- **Security Considerations** (3 connections) — `docs/archive/LOGGING_BEST_PRACTICES.md`
-- **Data Sanitization** (1 connections) — `docs/archive/LOGGING_BEST_PRACTICES.md`
-- **Sensitive Data Protection** (1 connections) — `docs/archive/LOGGING_BEST_PRACTICES.md`
+- **10 Concurrent Players Load Test** (2 connections) — `e2e-tests/load-tests/LOAD_TEST_EXECUTION_GUIDE.md`
+- **who Command Unawaited Coroutine Bug** (1 connections) — `e2e-tests/load-tests/load_test_analysis.md`
+- **Load Test Suite** (1 connections) — `e2e-tests/load-tests/README.md`
 
 ## Relationships
 
-- [system_commands.py](system_commands.py.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `docs/archive/LOGGING_BEST_PRACTICES.md`
+- `e2e-tests/load-tests/LOAD_TEST_EXECUTION_GUIDE.md`
+- `e2e-tests/load-tests/README.md`
+- `e2e-tests/load-tests/load_test_analysis.md`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,10 +1,10 @@
 # vite-env.d.ts
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **1. Overview** (0 connections) — `docs/architecture/decisions/ADR-020-websocket-authentication-and-csrf.md`
+- **vite-env.d.ts** (0 connections) — `client/src/vite-env.d.ts`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/architecture/decisions/ADR-020-websocket-authentication-and-csrf.md`
+- `client/src/vite-env.d.ts`
 
 ## Audit Trail
 

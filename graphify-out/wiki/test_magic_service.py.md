@@ -1,53 +1,52 @@
 # test_magic_service.py
 
-> 81 nodes · cohesion 0.04
+> 38 nodes
 
 ## Key Concepts
 
-- **DeadLetterQueue** (40 connections) — `server/realtime/dead_letter_queue.py`
-- **test_dead_letter_queue.py** (29 connections) — `server/tests/unit/realtime/test_dead_letter_queue.py`
-- **DeadLetterMessage** (28 connections) — `server/realtime/dead_letter_queue.py`
-- **Any** (7 connections)
-- **.from_dict()** (6 connections) — `server/realtime/dead_letter_queue.py`
-- **Path** (5 connections)
-- **.enqueue()** (4 connections) — `server/realtime/dead_letter_queue.py`
-- **.enqueue_async()** (4 connections) — `server/realtime/dead_letter_queue.py`
-- **.__init__()** (4 connections) — `server/realtime/dead_letter_queue.py`
-- **.replay_message()** (4 connections) — `server/realtime/dead_letter_queue.py`
-- **test_cleanup_old_messages()** (4 connections) — `server/tests/unit/realtime/test_dead_letter_queue.py`
-- **test_cleanup_old_messages_no_old_messages()** (4 connections) — `server/tests/unit/realtime/test_dead_letter_queue.py`
-- **test_dead_letter_message_from_dict()** (4 connections) — `server/tests/unit/realtime/test_dead_letter_queue.py`
-- **test_dead_letter_message_from_dict_datetime_timestamp()** (4 connections) — `server/tests/unit/realtime/test_dead_letter_queue.py`
-- **test_dead_letter_message_from_dict_string_timestamp()** (4 connections) — `server/tests/unit/realtime/test_dead_letter_queue.py`
-- **test_delete_message()** (4 connections) — `server/tests/unit/realtime/test_dead_letter_queue.py`
-- **test_dequeue_removes_file()** (4 connections) — `server/tests/unit/realtime/test_dead_letter_queue.py`
-- **test_dequeue_returns_oldest_message()** (4 connections) — `server/tests/unit/realtime/test_dead_letter_queue.py`
-- **test_enqueue_creates_file()** (4 connections) — `server/tests/unit/realtime/test_dead_letter_queue.py`
-- **test_enqueue_writes_correct_data()** (4 connections) — `server/tests/unit/realtime/test_dead_letter_queue.py`
-- **test_get_statistics_with_messages()** (4 connections) — `server/tests/unit/realtime/test_dead_letter_queue.py`
-- **test_list_messages_handles_read_error()** (4 connections) — `server/tests/unit/realtime/test_dead_letter_queue.py`
-- **test_list_messages_respects_limit()** (4 connections) — `server/tests/unit/realtime/test_dead_letter_queue.py`
-- **test_list_messages_returns_all()** (4 connections) — `server/tests/unit/realtime/test_dead_letter_queue.py`
-- **test_replay_message()** (4 connections) — `server/tests/unit/realtime/test_dead_letter_queue.py`
-- *... and 56 more nodes in this community*
+- **CastingStateManager** (19 connections) — `server/game/magic/casting_state_manager.py`
+- **casting_state_manager.py** (11 connections) — `server/game/magic/casting_state_manager.py`
+- **test_casting_state_manager.py** (11 connections) — `server/tests/unit/game/magic/test_casting_state_manager.py`
+- **_spell()** (8 connections) — `server/tests/unit/game/magic/test_casting_state_manager.py`
+- **UUID** (8 connections)
+- **.start_casting()** (7 connections) — `server/game/magic/casting_state_manager.py`
+- **CastingState** (6 connections) — `server/game/magic/casting_state_manager.py`
+- **StartCastingTarget** (5 connections) — `server/game/magic/casting_state_manager.py`
+- **.complete_casting()** (4 connections) — `server/game/magic/casting_state_manager.py`
+- **.get_casting_state()** (4 connections) — `server/game/magic/casting_state_manager.py`
+- **.interrupt_casting()** (4 connections) — `server/game/magic/casting_state_manager.py`
+- **test_update_casting_progress_waits_for_initiative()** (4 connections) — `server/tests/unit/game/magic/test_casting_state_manager.py`
+- **.get_all_casting_players()** (3 connections) — `server/game/magic/casting_state_manager.py`
+- **.is_casting()** (3 connections) — `server/game/magic/casting_state_manager.py`
+- **.update_casting_progress()** (3 connections) — `server/game/magic/casting_state_manager.py`
+- **test_get_all_casting_players_and_clear()** (3 connections) — `server/tests/unit/game/magic/test_casting_state_manager.py`
+- **test_interrupt_casting()** (3 connections) — `server/tests/unit/game/magic/test_casting_state_manager.py`
+- **test_start_and_complete_casting()** (3 connections) — `server/tests/unit/game/magic/test_casting_state_manager.py`
+- **test_start_casting_twice_raises()** (3 connections) — `server/tests/unit/game/magic/test_casting_state_manager.py`
+- **test_update_casting_progress_completes()** (3 connections) — `server/tests/unit/game/magic/test_casting_state_manager.py`
+- **.clear_all()** (2 connections) — `server/game/magic/casting_state_manager.py`
+- **.__init__()** (2 connections) — `server/game/magic/casting_state_manager.py`
+- **Any** (1 connections)
+- **SimpleNamespace** (1 connections)
+- **Casting state manager for tracking active spell castings. This module manages…** (1 connections) — `server/game/magic/casting_state_manager.py`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [Room](Room.md) (10 shared connections)
-- [NPCSpawnRule](NPCSpawnRule.md) (2 shared connections)
-- [_handle_admin_hallucinate_command](_handle_admin_hallucinate_command.md) (1 shared connections)
-- [deque](deque.md) (1 shared connections)
-- [test_player_combat_service.py](test_player_combat_service.py.md) (1 shared connections)
+- [player_service.py](player_service.py.md) (3 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (2 shared connections)
+- [ValueError](ValueError.md) (1 shared connections)
+- [MagicService](MagicService.md) (1 shared connections)
 
 ## Source Files
 
-- `server/realtime/dead_letter_queue.py`
-- `server/tests/unit/realtime/test_dead_letter_queue.py`
+- `server/game/magic/casting_state_manager.py`
+- `server/tests/unit/game/magic/test_casting_state_manager.py`
 
 ## Audit Trail
 
-- EXTRACTED: 142 (96%)
-- INFERRED: 6 (4%)
+- EXTRACTED: 70 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

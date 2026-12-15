@@ -1,32 +1,34 @@
 # P4 · Intent Sweep — FRD/SPEC Documents
 
-> 11 nodes · cohesion 0.18
+> 13 nodes
 
 ## Key Concepts
 
-- **Codacy Rules** (10 connections) — `.claude/rules/codacy.md`
-- **codacy.md** (1 connections) — `.claude/rules/codacy.md`
-- **After every response** (1 connections) — `.claude/rules/codacy.md`
-- **CRITICAL: After ANY successful file edit** (1 connections) — `.claude/rules/codacy.md`
-- **CRITICAL: Dependencies and Security Checks** (1 connections) — `.claude/rules/codacy.md`
-- **General** (1 connections) — `.claude/rules/codacy.md`
-- **Trying to call a tool that needs a `rootPath` parameter** (1 connections) — `.claude/rules/codacy.md`
-- **Using any tool that accepts `provider`, `organization`, or `repository`** (1 connections) — `.claude/rules/codacy.md`
-- **When `codacy_cli_analyze` fails because the Codacy CLI is not installed** (1 connections) — `.claude/rules/codacy.md`
-- **When Codacy MCP tools are unavailable or unreachable** (1 connections) — `.claude/rules/codacy.md`
-- **Whenever a Codacy tool using `repository` or `organization` returns a 404** (1 connections) — `.claude/rules/codacy.md`
+- **P4 · Intent Sweep — FRD/SPEC Documents** (12 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/P4-Intent-FRD-Specs.md`
+- **P4-Intent-FRD-Specs.md** (2 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/P4-Intent-FRD-Specs.md`
+- **Correction to the core-issues sweep — verified directly** (1 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/P4-Intent-FRD-Specs.md`
+- **Corroborations from a second source** (1 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/P4-Intent-FRD-Specs.md`
+- **Deliberately superseded — and one of them is more interesting than a blanket ruling** (1 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/P4-Intent-FRD-Specs.md`
+- **HIGH · Phantom hostiles spawn but cannot be fought** (1 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/P4-Intent-FRD-Specs.md`
+- **HIGH · Reversed compass directions — never implemented, with a trap** (1 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/P4-Intent-FRD-Specs.md`
+- **MEDIUM · Admin teleport audit trail uses the wrong mechanism** (1 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/P4-Intent-FRD-Specs.md`
+- **MEDIUM · Room `environment` enum has drifted in production data** (1 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/P4-Intent-FRD-Specs.md`
+- **New undocumented items** (1 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/P4-Intent-FRD-Specs.md`
+- **Scope caveat** (1 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/P4-Intent-FRD-Specs.md`
+- **Specified but not built — remainder** (1 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/P4-Intent-FRD-Specs.md`
+- **Two one-line doc inconsistencies** (1 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/P4-Intent-FRD-Specs.md`
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [INDEX.md](INDEX.md.md) (1 shared connections)
 
 ## Source Files
 
-- `.claude/rules/codacy.md`
+- `data/MythosMUD-Obsidian/Design Audit 2026-08-18/P4-Intent-FRD-Specs.md`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 13 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

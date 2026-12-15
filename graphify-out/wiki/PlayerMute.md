@@ -1,52 +1,56 @@
 # PlayerMute
 
-> 58 nodes · cohesion 0.04
+> 38 nodes
 
 ## Key Concepts
 
-- **testing_examples.py** (30 connections) — `docs/examples/logging/testing_examples.py`
-- **process_batch()** (4 connections) — `docs/examples/logging/testing_examples.py`
-- **risky_operation()** (4 connections) — `docs/examples/logging/testing_examples.py`
-- **test_async_logging()** (4 connections) — `docs/examples/logging/testing_examples.py`
-- **test_exception_tracking()** (4 connections) — `docs/examples/logging/testing_examples.py`
-- **WebSocket** (4 connections) — `docs/examples/logging/testing_examples.py`
-- **async_operation()** (3 connections) — `docs/examples/logging/testing_examples.py`
-- **client** (3 connections) — `docs/examples/logging/testing_examples.py`
-- **LoggingMiddleware** (3 connections) — `docs/examples/logging/testing_examples.py`
-- **process_item()** (3 connections) — `docs/examples/logging/testing_examples.py`
-- **test_batch_logging()** (3 connections) — `docs/examples/logging/testing_examples.py`
-- **test_context_binding()** (3 connections) — `docs/examples/logging/testing_examples.py`
-- **test_logging_correlation_ids()** (3 connections) — `docs/examples/logging/testing_examples.py`
-- **test_logging_error_handling()** (3 connections) — `docs/examples/logging/testing_examples.py`
-- **test_logging_performance_metrics()** (3 connections) — `docs/examples/logging/testing_examples.py`
-- **test_middleware_logging()** (3 connections) — `docs/examples/logging/testing_examples.py`
-- **test_performance_logging()** (3 connections) — `docs/examples/logging/testing_examples.py`
-- **test_websocket_logging()** (3 connections) — `docs/examples/logging/testing_examples.py`
-- **.get()** (2 connections) — `docs/examples/logging/testing_examples.py`
-- **.post()** (2 connections) — `docs/examples/logging/testing_examples.py`
-- **database** (2 connections) — `docs/examples/logging/testing_examples.py`
-- **.execute()** (2 connections) — `docs/examples/logging/testing_examples.py`
-- **.process_request()** (2 connections) — `docs/examples/logging/testing_examples.py`
-- **asyncio** (2 connections)
-- **test_api_request_logging()** (2 connections) — `docs/examples/logging/testing_examples.py`
-- *... and 33 more nodes in this community*
+- **PlayerMute** (16 connections) — `server/persistence/repositories/player_mute_repository.py`
+- **PlayerMuteRepository** (15 connections) — `server/persistence/repositories/player_mute_repository.py`
+- **test_game_bundle_mute_load.py** (14 connections) — `server/tests/unit/container/test_game_bundle_mute_load.py`
+- **test_player_mute_repository.py** (14 connections) — `server/tests/unit/persistence/repositories/test_player_mute_repository.py`
+- **_Session** (11 connections) — `server/tests/unit/persistence/repositories/test_player_mute_repository.py`
+- **_Repo** (8 connections) — `server/tests/unit/container/test_game_bundle_mute_load.py`
+- **test_database_errors_raise_database_error()** (7 connections) — `server/tests/unit/persistence/repositories/test_player_mute_repository.py`
+- **test_delete_reports_whether_a_row_was_removed()** (7 connections) — `server/tests/unit/persistence/repositories/test_player_mute_repository.py`
+- **test_load_active_maps_rows()** (7 connections) — `server/tests/unit/persistence/repositories/test_player_mute_repository.py`
+- **test_upsert_binds_stringified_ids_and_commits()** (7 connections) — `server/tests/unit/persistence/repositories/test_player_mute_repository.py`
+- **_Result** (6 connections) — `server/tests/unit/persistence/repositories/test_player_mute_repository.py`
+- **.upsert()** (6 connections) — `server/persistence/repositories/player_mute_repository.py`
+- **test_load_player_mutes_fills_user_manager_index()** (6 connections) — `server/tests/unit/container/test_game_bundle_mute_load.py`
+- **_use_session()** (6 connections) — `server/tests/unit/persistence/repositories/test_player_mute_repository.py`
+- **test_load_player_mutes_database_error_starts_with_no_mutes()** (5 connections) — `server/tests/unit/container/test_game_bundle_mute_load.py`
+- **MonkeyPatch** (5 connections)
+- **asyncio** (4 connections)
+- **.load_active()** (3 connections) — `server/tests/unit/container/test_game_bundle_mute_load.py`
+- **test_load_player_mutes_without_user_manager_is_noop()** (3 connections) — `server/tests/unit/container/test_game_bundle_mute_load.py`
+- **.execute()** (3 connections) — `server/tests/unit/persistence/repositories/test_player_mute_repository.py`
+- **asyncio** (3 connections)
+- **.__init__()** (2 connections) — `server/tests/unit/container/test_game_bundle_mute_load.py`
+- **_broken_session_maker()** (2 connections) — `server/tests/unit/persistence/repositories/test_player_mute_repository.py`
+- **.__init__()** (2 connections) — `server/tests/unit/persistence/repositories/test_player_mute_repository.py`
+- **.all()** (1 connections) — `server/tests/unit/persistence/repositories/test_player_mute_repository.py`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [_prepare_command_for_processing](_prepare_command_for_processing.md) (4 shared connections)
-- [manual_dependency_analysis.py](manual_dependency_analysis.py.md) (2 shared connections)
-- [test_lucidity_recovery_commands.py](test_lucidity_recovery_commands.py.md) (2 shared connections)
-- [verify_enhanced_logging_compliance.py](verify_enhanced_logging_compliance.py.md) (2 shared connections)
-- [Room](Room.md) (1 shared connections)
+- [log_and_raise](log_and_raise.md) (11 shared connections)
+- [DatabaseError](DatabaseError.md) (8 shared connections)
+- [test_player_aliases_and_mutes_db.py](test_player_aliases_and_mutes_db.py.md) (4 shared connections)
+- [test_container_bundles.py](test_container_bundles.py.md) (4 shared connections)
+- [UserManager](UserManager.md) (3 shared connections)
+- [ApplicationContainer](ApplicationContainer.md) (1 shared connections)
+- [NpcDisposition](NpcDisposition.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/examples/logging/testing_examples.py`
+- `server/persistence/repositories/player_mute_repository.py`
+- `server/tests/unit/container/test_game_bundle_mute_load.py`
+- `server/tests/unit/persistence/repositories/test_player_mute_repository.py`
 
 ## Audit Trail
 
-- EXTRACTED: 71 (95%)
-- INFERRED: 4 (5%)
+- EXTRACTED: 88 (85%)
+- INFERRED: 16 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

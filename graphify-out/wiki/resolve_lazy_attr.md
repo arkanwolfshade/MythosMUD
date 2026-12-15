@@ -1,62 +1,61 @@
 # resolve_lazy_attr
 
-> 76 nodes · cohesion 0.05
+> 57 nodes
 
 ## Key Concepts
 
-- **.get_instance()** (88 connections) — `server/database.py`
-- **.reset_instance()** (87 connections) — `server/database.py`
-- **test_database_error_handling.py** (41 connections) — `server/tests/unit/infrastructure/test_database_error_handling.py`
-- **asyncio** (7 connections)
-- **test_close_handles_attribute_error_during_dispose()** (7 connections) — `server/tests/unit/infrastructure/test_database_error_handling.py`
-- **test_initialize_database_value_error()** (7 connections) — `server/tests/unit/infrastructure/test_database_error_handling.py`
-- **test_close_handles_closed_event_loop()** (6 connections) — `server/tests/unit/infrastructure/test_database_error_handling.py`
-- **test_close_handles_dispose_timeout()** (6 connections) — `server/tests/unit/infrastructure/test_database_error_handling.py`
-- **test_close_handles_generic_exception_during_dispose()** (6 connections) — `server/tests/unit/infrastructure/test_database_error_handling.py`
-- **test_close_handles_no_running_loop()** (6 connections) — `server/tests/unit/infrastructure/test_database_error_handling.py`
-- **test_close_handles_none_engine()** (6 connections) — `server/tests/unit/infrastructure/test_database_error_handling.py`
-- **test_close_handles_runtime_error_during_dispose()** (6 connections) — `server/tests/unit/infrastructure/test_database_error_handling.py`
-- **test_get_database_path_none_url_raises()** (6 connections) — `server/tests/unit/infrastructure/test_database_error_handling.py`
-- **test_get_database_path_unsupported_raises()** (6 connections) — `server/tests/unit/infrastructure/test_database_error_handling.py`
-- **test_initialize_database_config_runtime_error()** (6 connections) — `server/tests/unit/infrastructure/test_database_error_handling.py`
-- **test_initialize_database_config_validation_error()** (6 connections) — `server/tests/unit/infrastructure/test_database_error_handling.py`
-- **test_initialize_database_connection_error()** (6 connections) — `server/tests/unit/infrastructure/test_database_error_handling.py`
-- **test_initialize_database_generic_exception()** (6 connections) — `server/tests/unit/infrastructure/test_database_error_handling.py`
-- **test_initialize_database_none_url()** (6 connections) — `server/tests/unit/infrastructure/test_database_error_handling.py`
-- **test_initialize_database_os_error()** (6 connections) — `server/tests/unit/infrastructure/test_database_error_handling.py`
-- **test_initialize_database_type_error()** (6 connections) — `server/tests/unit/infrastructure/test_database_error_handling.py`
-- **test_initialize_database_unsupported_url()** (6 connections) — `server/tests/unit/infrastructure/test_database_error_handling.py`
-- **test_reset_database_resets_singleton()** (6 connections) — `server/tests/unit/infrastructure/test_database_error_handling.py`
-- **test_database_manager_init_raises_when_instance_exists()** (5 connections) — `server/tests/unit/infrastructure/test_database_error_handling.py`
-- **test_get_database_path_postgresql_returns_none()** (5 connections) — `server/tests/unit/infrastructure/test_database_error_handling.py`
-- *... and 51 more nodes in this community*
+- **send_game_event()** (23 connections) — `server/realtime/connection_manager_api.py`
+- **test_connection_manager_api.py** (14 connections) — `server/tests/unit/realtime/test_connection_manager_api.py`
+- **resolve_lazy_attr()** (12 connections) — `server/realtime/connection_manager_lazy.py`
+- **broadcast_game_event()** (9 connections) — `server/realtime/connection_manager_api.py`
+- **_require_manager()** (9 connections) — `server/realtime/connection_manager_api.py`
+- **connection_manager_lazy.py** (9 connections) — `server/realtime/connection_manager_lazy.py`
+- **asyncio** (8 connections)
+- **_ConnectionManagerAPI** (7 connections) — `server/realtime/connection_manager_api.py`
+- **remove_online_player()** (7 connections) — `server/realtime/connection_manager_api.py`
+- **send_player_status_update()** (7 connections) — `server/realtime/connection_manager_api.py`
+- **send_room_description()** (7 connections) — `server/realtime/connection_manager_api.py`
+- **send_room_event()** (7 connections) — `server/realtime/connection_manager_api.py`
+- **send_system_notification()** (7 connections) — `server/realtime/connection_manager_api.py`
+- **UUID** (7 connections)
+- **test_connection_manager_lazy.py** (6 connections) — `server/tests/unit/realtime/test_connection_manager_lazy.py`
+- **test_missing_manager_is_logged_not_raised()** (5 connections) — `server/tests/unit/realtime/test_connection_manager_api.py`
+- **ConnectionManagerUnavailable** (4 connections) — `server/realtime/connection_manager_api.py`
+- **test_resolve_lazy_attr_returns_api_function()** (4 connections) — `server/tests/unit/realtime/test_connection_manager_lazy.py`
+- **test_broadcast_game_event()** (3 connections) — `server/tests/unit/realtime/test_connection_manager_api.py`
+- **test_remove_online_player_is_a_noop_without_a_manager()** (3 connections) — `server/tests/unit/realtime/test_connection_manager_api.py`
+- **test_remove_online_player_pops_the_roster_entry()** (3 connections) — `server/tests/unit/realtime/test_connection_manager_api.py`
+- **test_require_manager_raises_when_missing()** (3 connections) — `server/tests/unit/realtime/test_connection_manager_api.py`
+- **test_send_game_event_with_uuid()** (3 connections) — `server/tests/unit/realtime/test_connection_manager_api.py`
+- **test_send_player_status_update()** (3 connections) — `server/tests/unit/realtime/test_connection_manager_api.py`
+- **test_send_room_description()** (3 connections) — `server/tests/unit/realtime/test_connection_manager_api.py`
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [InventoryPanel.tsx](InventoryPanel.tsx.md) (82 shared connections)
-- [ItemFactory](ItemFactory.md) (26 shared connections)
-- [RateLimiter](RateLimiter.md) (11 shared connections)
-- [🔴 CRITICAL ISSUES](🔴_CRITICAL_ISSUES.md) (10 shared connections)
-- [NPCCombatIntegrationService](NPCCombatIntegrationService.md) (9 shared connections)
-- [test_check_coverage_thresholds.py](test_check_coverage_thresholds.py.md) (7 shared connections)
-- [intersection_schema.json](intersection_schema.json.md) (7 shared connections)
-- [LoggingPatternLinter](LoggingPatternLinter.md) (4 shared connections)
-- [test_message_handlers.py](test_message_handlers.py.md) (1 shared connections)
-- [endpoints.py](endpoints.py.md) (1 shared connections)
-- [active_lucidity_service.py](active_lucidity_service.py.md) (1 shared connections)
-- [combat_taunt.py](combat_taunt.py.md) (1 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (15 shared connections)
+- [AttributeError](AttributeError.md) (4 shared connections)
+- [FollowService](FollowService.md) (3 shared connections)
+- [test_message_handlers.py](test_message_handlers.py.md) (3 shared connections)
+- [MythosTickScheduler](MythosTickScheduler.md) (2 shared connections)
+- [test_lucidity_event_dispatcher.py](test_lucidity_event_dispatcher.py.md) (2 shared connections)
+- [MagicServiceHealingMixin](MagicServiceHealingMixin.md) (1 shared connections)
+- [_str_id](_str_id.md) (1 shared connections)
+- [player_service.py](player_service.py.md) (1 shared connections)
+- [PartyService](PartyService.md) (1 shared connections)
+- [event_handler.py](event_handler.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/database.py`
-- `server/tests/unit/infrastructure/test_database_error_handling.py`
-- `server/tests/unit/infrastructure/test_database_extended.py`
-- `server/tests/unit/infrastructure/test_database_init.py`
+- `server/realtime/connection_manager_api.py`
+- `server/realtime/connection_manager_lazy.py`
+- `server/tests/unit/realtime/test_connection_manager_api.py`
+- `server/tests/unit/realtime/test_connection_manager_lazy.py`
 
 ## Audit Trail
 
-- EXTRACTED: 263 (85%)
-- INFERRED: 47 (15%)
+- EXTRACTED: 116 (94%)
+- INFERRED: 8 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

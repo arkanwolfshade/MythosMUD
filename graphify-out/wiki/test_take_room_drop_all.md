@@ -1,22 +1,24 @@
 # test_take_room_drop_all
 
-> 1 nodes · cohesion 1.00
+> 3 nodes
 
 ## Key Concepts
 
-- **Client Test Remediation Skill** (0 connections) — `.cursor/commands/client-test-remediation.md`
+- **test_take_room_drop_all()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager_drops.py`
+- **test_take_room_drop_full_quantity()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager_drops.py`
+- **Test take_room_drop() removes entire stack when quantity >= available.** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager_drops.py`
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [test_room_subscription_manager_drops.py](test_room_subscription_manager_drops.py.md) (2 shared connections)
 
 ## Source Files
 
-- `.cursor/commands/client-test-remediation.md`
+- `server/tests/unit/realtime/test_room_subscription_manager_drops.py`
 
 ## Audit Trail
 
-- EXTRACTED: 0 (0%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

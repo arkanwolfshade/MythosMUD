@@ -1,23 +1,23 @@
 # apply_824_room_data_to_dev.py
 
-> 2 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **test_is_player_muted_by_receiver()** (2 connections) — `server/tests/unit/realtime/test_message_filtering.py`
-- **Test is_player_muted_by_receiver() checks mute status.** (1 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- **main()** (1 connections) — `scripts/apply_824_room_data_to_dev.py`
+- **apply_824_room_data_to_dev.py** (1 connections) — `scripts/apply_824_room_data_to_dev.py`
 
 ## Relationships
 
-- [Chaosium CoC Catalog](Chaosium_CoC_Catalog.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `server/tests/unit/realtime/test_message_filtering.py`
+- `scripts/apply_824_room_data_to_dev.py`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 1 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

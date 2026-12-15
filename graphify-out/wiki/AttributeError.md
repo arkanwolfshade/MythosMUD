@@ -1,78 +1,70 @@
 # AttributeError
 
-> 264 nodes · cohesion 0.01
+> 217 nodes
 
 ## Key Concepts
 
-- **server/exceptions.py** (271 connections) — `server/exceptions.py`
-- **error_logging.py** (62 connections) — `server/utils/error_logging.py`
-- **MythosMUDError** (55 connections) — `server/exceptions.py`
-- **RateLimitError** (44 connections) — `server/exceptions.py`
-- **test_exceptions.py** (43 connections) — `server/tests/unit/test_exceptions.py`
-- **ErrorContext** (40 connections) — `server/exceptions.py`
-- **enhanced_error_logging.py** (38 connections) — `server/utils/enhanced_error_logging.py`
-- **test_exceptions_comprehensive.py** (35 connections) — `server/tests/unit/test_exceptions_comprehensive.py`
-- **create_error_context()** (30 connections) — `server/exceptions.py`
-- **test_enhanced_error_logging.py** (27 connections) — `server/tests/unit/utils/test_enhanced_error_logging.py`
-- **test_error_logging.py** (23 connections) — `server/tests/unit/utils/test_error_logging.py`
-- **LoggedException** (20 connections) — `server/exceptions.py`
-- **log_with_context()** (20 connections) — `server/structured_logging/logging_context.py`
-- **health_repository.py** (17 connections) — `server/persistence/repositories/health_repository.py`
-- **CombatMessagingService** (17 connections) — `server/services/combat_messaging_service.py`
-- **async_persistence_direct_queries.py** (15 connections) — `server/async_persistence_direct_queries.py`
-- **.__init__()** (15 connections) — `server/exceptions.py`
-- **skill_use_log_repository.py** (14 connections) — `server/persistence/repositories/skill_use_log_repository.py`
-- **spell_repository.py** (14 connections) — `server/persistence/repositories/spell_repository.py`
-- **create_enhanced_error_context()** (14 connections) — `server/utils/enhanced_error_logging.py`
-- **Any** (13 connections)
-- **ResourceNotFoundError** (13 connections) — `server/exceptions.py`
-- **player_state_service.py** (13 connections) — `server/game/player_state_service.py`
-- **NetworkError** (12 connections) — `server/exceptions.py`
-- **movement_room_occupancy.py** (12 connections) — `server/game/movement_room_occupancy.py`
-- *... and 239 more nodes in this community*
+- **build_event()** (87 connections) — `server/realtime/envelope.py`
+- **AttributeError** (47 connections)
+- **websocket_room_updates.py** (40 connections) — `server/realtime/websocket_room_updates.py`
+- **test_websocket_room_updates.py** (37 connections) — `server/tests/unit/realtime/test_websocket_room_updates.py`
+- **envelope.py** (36 connections) — `server/realtime/envelope.py`
+- **test_envelope.py** (33 connections) — `server/tests/unit/realtime/test_envelope.py`
+- **broadcast_room_update()** (26 connections) — `server/realtime/websocket_room_updates.py`
+- **room_update_event_builder.py** (25 connections) — `server/realtime/room_update_event_builder.py`
+- **build_room_update_event()** (22 connections) — `server/realtime/room_update_event_builder.py`
+- **room_viewer_fanout.py** (22 connections) — `server/realtime/room_viewer_fanout.py`
+- **asyncio** (21 connections)
+- **rest_countdown_task.py** (18 connections) — `server/commands/rest_countdown_task.py`
+- **phantom_visibility.py** (15 connections) — `server/services/phantom_visibility.py`
+- **get_npc_occupants()** (14 connections) — `server/realtime/websocket_room_updates.py`
+- **get_viewer_phantom_occupants()** (13 connections) — `server/services/phantom_visibility.py`
+- **send_personalized_room_events()** (12 connections) — `server/realtime/room_viewer_fanout.py`
+- **get_player_occupants()** (12 connections) — `server/realtime/websocket_room_updates.py`
+- **room_has_hallucinating_viewer()** (10 connections) — `server/services/phantom_visibility.py`
+- **RoomOccupancyPayload** (9 connections) — `server/realtime/room_update_event_builder.py`
+- **send_personalized_occupants_update()** (9 connections) — `server/realtime/room_viewer_fanout.py`
+- **test_phantom_visibility.py** (9 connections) — `server/tests/unit/services/test_phantom_visibility.py`
+- **UUIDEncoder** (8 connections) — `server/realtime/envelope.py`
+- **connection_manager_from_running_app()** (8 connections) — `server/realtime/running_app.py`
+- **_looks_like_player_uuid()** (8 connections) — `server/realtime/websocket_room_updates.py`
+- **test_websocket_room_updates_build_event.py** (8 connections) — `server/tests/unit/realtime/test_websocket_room_updates_build_event.py`
+- *... and 192 more nodes in this community*
 
 ## Relationships
 
-- [Room](Room.md) (42 shared connections)
-- [LoggingPatternLinter](LoggingPatternLinter.md) (35 shared connections)
-- [endpoints.py](endpoints.py.md) (31 shared connections)
-- [EventBus](EventBus.md) (26 shared connections)
-- [SecureBaseModel](SecureBaseModel.md) (25 shared connections)
-- [NPCCombatIntegrationService](NPCCombatIntegrationService.md) (23 shared connections)
-- [test_look_player.py](test_look_player.py.md) (20 shared connections)
-- [container_endpoints_basic.py](container_endpoints_basic.py.md) (19 shared connections)
-- [useMythosAppActions.ts](useMythosAppActions.ts.md) (15 shared connections)
-- [test_security_validator.py](test_security_validator.py.md) (15 shared connections)
-- [test_look_container.py](test_look_container.py.md) (11 shared connections)
-- [combat_taunt.py](combat_taunt.py.md) (9 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (31 shared connections)
+- [NpcDisposition](NpcDisposition.md) (27 shared connections)
+- [ErrorType](ErrorType.md) (9 shared connections)
+- [ConnectionManager](ConnectionManager.md) (9 shared connections)
+- [event_handler.py](event_handler.py.md) (8 shared connections)
+- [get_hallucinated_exits](get_hallucinated_exits.md) (6 shared connections)
+- [ContainerComponent](ContainerComponent.md) (5 shared connections)
+- [test_room_renderer.py](test_room_renderer.py.md) (5 shared connections)
+- [MessageCategory](MessageCategory.md) (5 shared connections)
+- [event_types.py](event_types.py.md) (5 shared connections)
+- [admin_teleport_utils.py](admin_teleport_utils.py.md) (4 shared connections)
+- [resolve_lazy_attr](resolve_lazy_attr.md) (4 shared connections)
 
 ## Source Files
 
-- `server/api/player_helpers.py`
-- `server/async_persistence_direct_queries.py`
-- `server/error_handlers/pydantic_error_handler.py`
-- `server/exceptions.py`
-- `server/game/movement_room_occupancy.py`
-- `server/game/player_state_service.py`
-- `server/monitoring/exception_metrics.py`
-- `server/persistence/repositories/emote_repository.py`
-- `server/persistence/repositories/health_repository.py`
-- `server/persistence/repositories/skill_use_log_repository.py`
-- `server/persistence/repositories/spell_repository.py`
-- `server/services/combat_messaging_service.py`
-- `server/structured_logging/logging_context.py`
-- `server/tests/unit/api/test_player_helpers.py`
-- `server/tests/unit/services/test_combat_messaging_service.py`
-- `server/tests/unit/test_exceptions.py`
-- `server/tests/unit/test_exceptions_comprehensive.py`
-- `server/tests/unit/utils/test_enhanced_error_logging.py`
-- `server/tests/unit/utils/test_error_logging.py`
-- `server/utils/command_factories_communication.py`
+- `server/commands/rest_countdown_task.py`
+- `server/realtime/envelope.py`
+- `server/realtime/room_update_event_builder.py`
+- `server/realtime/room_viewer_fanout.py`
+- `server/realtime/running_app.py`
+- `server/realtime/websocket_handler_commands.py`
+- `server/realtime/websocket_room_updates.py`
+- `server/services/phantom_visibility.py`
+- `server/tests/unit/realtime/test_envelope.py`
+- `server/tests/unit/realtime/test_websocket_room_updates.py`
+- `server/tests/unit/realtime/test_websocket_room_updates_build_event.py`
+- `server/tests/unit/services/test_phantom_visibility.py`
 
 ## Audit Trail
 
-- EXTRACTED: 997 (96%)
-- INFERRED: 40 (4%)
+- EXTRACTED: 541 (89%)
+- INFERRED: 69 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

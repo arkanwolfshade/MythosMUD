@@ -1,11 +1,12 @@
 # Chaosium graphify snapshot - Down Darker Trails
 
-> 2 nodes · cohesion 1.00
+> 3 nodes
 
 ## Key Concepts
 
-- **authoritative_schema.sql** (1 connections) — `.cursor/plans/generate-authoritative-database-schema-from-mythos-dev-8db3cde5.plan.md`
-- **Authoritative Database Schema from mythos_dev** (1 connections) — `.cursor/plans/generate-authoritative-database-schema-from-mythos-dev-8db3cde5.plan.md`
+- **Chaosium graphify snapshot - Down Darker Trails** (2 connections) — `data/MythosMUD-Obsidian/raw/chaosium/down-darker-trails/MANIFEST.md`
+- **down-darker-trails/MANIFEST.md** (1 connections) — `data/MythosMUD-Obsidian/raw/chaosium/down-darker-trails/MANIFEST.md`
+- **Honesty notes** (1 connections) — `data/MythosMUD-Obsidian/raw/chaosium/down-darker-trails/MANIFEST.md`
 
 ## Relationships
 
@@ -13,11 +14,11 @@
 
 ## Source Files
 
-- `.cursor/plans/generate-authoritative-database-schema-from-mythos-dev-8db3cde5.plan.md`
+- `data/MythosMUD-Obsidian/raw/chaosium/down-darker-trails/MANIFEST.md`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

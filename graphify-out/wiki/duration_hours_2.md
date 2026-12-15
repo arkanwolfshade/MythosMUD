@@ -1,24 +1,25 @@
 # duration_hours
 
-> 2 nodes · cohesion 1.00
+> 4 nodes
 
 ## Key Concepts
 
-- **container_test_client Fixture** (1 connections) — `docs/archive/fixture-optimization-plan.md`
-- **Class-Scoped Container Fixture** (1 connections) — `docs/archive/fixture-optimization-summary.md`
+- **duration_hours** (4 connections) — `schemas/calendar/holiday.schema.json`
+- **maximum** (1 connections) — `schemas/calendar/holiday.schema.json`
+- **minimum** (1 connections) — `schemas/calendar/holiday.schema.json`
+- **type** (1 connections) — `schemas/calendar/holiday.schema.json`
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [properties](properties.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/fixture-optimization-plan.md`
-- `docs/archive/fixture-optimization-summary.md`
+- `schemas/calendar/holiday.schema.json`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

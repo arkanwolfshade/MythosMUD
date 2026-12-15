@@ -1,57 +1,78 @@
 # ApplicationContainer
 
-> 170 nodes · cohesion 0.02
+> 572 nodes
 
 ## Key Concepts
 
-- **CorpseLifecycleService** (71 connections) — `server/services/corpse_lifecycle_service.py`
-- **test_corpse_lifecycle_service.py** (61 connections) — `server/tests/unit/services/test_corpse_lifecycle_service.py`
-- **test_corpse_lifecycle_decay.py** (28 connections) — `server/tests/unit/services/test_corpse_lifecycle_decay.py`
-- **asyncio** (18 connections)
-- **CorpseServiceError** (16 connections) — `server/services/corpse_lifecycle_service.py`
-- **asyncio** (16 connections)
-- **UUID** (13 connections)
-- **_get_enum_value()** (10 connections) — `server/services/corpse_lifecycle_service.py`
-- **.create_corpse_on_death()** (9 connections) — `server/services/corpse_lifecycle_service.py`
-- **_corpse_component()** (9 connections) — `server/tests/unit/services/test_corpse_lifecycle_service.py`
-- **_dying_player()** (9 connections) — `server/tests/unit/services/test_corpse_lifecycle_service.py`
-- **.cleanup_decayed_corpse()** (8 connections) — `server/services/corpse_lifecycle_service.py`
-- **._persist_corpse()** (8 connections) — `server/services/corpse_lifecycle_service.py`
-- **._require_corpse_container()** (8 connections) — `server/services/corpse_lifecycle_service.py`
-- **_stack()** (8 connections) — `server/tests/unit/services/test_corpse_lifecycle_service.py`
-- **test_create_corpse_on_death_logs_but_does_not_raise_when_clearing_the_player_fails()** (8 connections) — `server/tests/unit/services/test_corpse_lifecycle_service.py`
-- **test_create_corpse_on_death_nests_worn_container_contents_and_deletes_its_row()** (8 connections) — `server/tests/unit/services/test_corpse_lifecycle_service.py`
-- **test_create_corpse_on_death_spills_past_the_slot_limit_onto_extra_corpses()** (8 connections) — `server/tests/unit/services/test_corpse_lifecycle_service.py`
-- **._collect_death_items()** (7 connections) — `server/services/corpse_lifecycle_service.py`
-- **CorpseNotFoundError** (7 connections) — `server/services/corpse_lifecycle_service.py`
-- **_DyingPlayer** (7 connections) — `server/services/corpse_lifecycle_service.py`
-- **_filter_container_data()** (7 connections) — `server/services/corpse_lifecycle_service.py`
-- **_async_attr()** (7 connections) — `server/tests/unit/services/test_corpse_lifecycle_decay.py`
-- **_RecordingRoom** (7 connections) — `server/tests/unit/services/test_corpse_lifecycle_service.py`
-- **test_create_corpse_on_death_ignores_worn_rows_for_other_items_and_non_equipment()** (7 connections) — `server/tests/unit/services/test_corpse_lifecycle_service.py`
-- *... and 145 more nodes in this community*
+- **ApplicationContainer** (164 connections) — `server/container/main.py`
+- **async_persistence.py** (113 connections) — `server/async_persistence.py`
+- **HolidayService** (44 connections) — `server/services/holiday_service.py`
+- **bundles/game.py** (41 connections) — `server/container/bundles/game.py`
+- **HolidayCollection** (40 connections) — `server/schemas/calendar/calendar.py`
+- **container/main.py** (38 connections) — `server/container/main.py`
+- **bundles/combat.py** (35 connections) — `server/container/bundles/combat.py`
+- **api/game.py** (32 connections) — `server/api/game.py`
+- **HolidayEntry** (31 connections) — `server/schemas/calendar/calendar.py`
+- **ScheduleEntry** (29 connections) — `server/schemas/calendar/calendar.py`
+- **MemoryLeakMetricsCollector** (28 connections) — `server/monitoring/memory_leak_metrics.py`
+- **ScheduleService** (28 connections) — `server/services/schedule_service.py`
+- **test_application_container.py** (28 connections) — `server/tests/unit/test_application_container.py`
+- **TestHolidayService** (27 connections) — `server/tests/unit/services/test_holiday_service.py`
+- **schedule_service.py** (25 connections) — `server/services/schedule_service.py`
+- **holiday_service.py** (24 connections) — `server/services/holiday_service.py`
+- **RealtimeBundle** (21 connections) — `server/container/bundles/realtime.py`
+- **TestScheduleService** (21 connections) — `server/tests/unit/services/test_schedule_service.py`
+- **test_calendar_schemas.py** (21 connections) — `server/tests/unit/schemas/test_calendar_schemas.py`
+- **.get_instance()** (20 connections) — `server/container/main.py`
+- **instance_flush_service.py** (20 connections) — `server/services/instance_flush_service.py`
+- **test_game.py** (20 connections) — `server/tests/unit/api/test_game.py`
+- **core.py** (19 connections) — `server/container/bundles/core.py`
+- **bundles/__init__.py** (19 connections) — `server/container/bundles/__init__.py`
+- **project_paths.py** (19 connections) — `server/utils/project_paths.py`
+- *... and 547 more nodes in this community*
 
 ## Relationships
 
-- [connection_manager_methods.py](connection_manager_methods.py.md) (59 shared connections)
-- [CombatService](CombatService.md) (8 shared connections)
-- [test_npc_combat_integration_join.py](test_npc_combat_integration_join.py.md) (4 shared connections)
-- [endpoints.py](endpoints.py.md) (4 shared connections)
-- [test_analyze_idle_memory_samples.py](test_analyze_idle_memory_samples.py.md) (4 shared connections)
-- [test_lucidity_recovery_commands.py](test_lucidity_recovery_commands.py.md) (1 shared connections)
-- [AttributeError](AttributeError.md) (1 shared connections)
-- [inventory_item_matching.py](inventory_item_matching.py.md) (1 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (52 shared connections)
+- [test_container_bundles.py](test_container_bundles.py.md) (44 shared connections)
+- [MythosTickScheduler](MythosTickScheduler.md) (30 shared connections)
+- [lifespan_magic.py](lifespan_magic.py.md) (20 shared connections)
+- [AsyncPersistenceLayer](AsyncPersistenceLayer.md) (15 shared connections)
+- [lifespan_startup.py](lifespan_startup.py.md) (15 shared connections)
+- [PlayerRegistry](PlayerRegistry.md) (14 shared connections)
+- [models/user.py](models-user.py.md) (12 shared connections)
+- [player_snapshot.py](player_snapshot.py.md) (11 shared connections)
+- [ValueError](ValueError.md) (11 shared connections)
+- [NATSMessageHandler](NATSMessageHandler.md) (9 shared connections)
+- [event_types.py](event_types.py.md) (9 shared connections)
 
 ## Source Files
 
-- `server/services/corpse_lifecycle_service.py`
-- `server/tests/unit/services/test_corpse_lifecycle_decay.py`
-- `server/tests/unit/services/test_corpse_lifecycle_service.py`
+- `scripts/validate_calendar.py`
+- `server/api/game.py`
+- `server/async_persistence.py`
+- `server/container/__init__.py`
+- `server/container/bundles/__init__.py`
+- `server/container/bundles/chat.py`
+- `server/container/bundles/combat.py`
+- `server/container/bundles/core.py`
+- `server/container/bundles/game.py`
+- `server/container/bundles/monitoring.py`
+- `server/container/bundles/npc.py`
+- `server/container/bundles/realtime.py`
+- `server/container/main.py`
+- `server/container/utils.py`
+- `server/monitoring/memory_leak_metrics.py`
+- `server/npc/lifecycle_manager.py`
+- `server/schemas/calendar/__init__.py`
+- `server/schemas/calendar/calendar.py`
+- `server/schemas/game/__init__.py`
+- `server/schemas/game/game.py`
 
 ## Audit Trail
 
-- EXTRACTED: 360 (88%)
-- INFERRED: 50 (12%)
+- EXTRACTED: 1511 (96%)
+- INFERRED: 70 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

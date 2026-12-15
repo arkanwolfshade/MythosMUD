@@ -1,10 +1,10 @@
 # Whisper System Investigation Report
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **load_seed_data.ps1** (0 connections) — `scripts/load_seed_data.ps1`
+- **Whisper System Investigation Report** (0 connections) — `e2e-tests/WHISPER_SYSTEM_INVESTIGATION_REPORT.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/load_seed_data.ps1`
+- `e2e-tests/WHISPER_SYSTEM_INVESTIGATION_REPORT.md`
 
 ## Audit Trail
 

@@ -1,12 +1,14 @@
 # snapshot_source_pack_graphify.ps1
 
-> 3 nodes · cohesion 0.67
+> 5 nodes
 
 ## Key Concepts
 
-- **Chaosium graphify snapshot - Reign of Terror** (2 connections) — `data/MythosMUD-Obsidian/raw/chaosium/reign-of-terror/MANIFEST.md`
-- **reign-of-terror/MANIFEST.md** (1 connections) — `data/MythosMUD-Obsidian/raw/chaosium/reign-of-terror/MANIFEST.md`
-- **Honesty notes** (1 connections) — `data/MythosMUD-Obsidian/raw/chaosium/reign-of-terror/MANIFEST.md`
+- **snapshot_source_pack_graphify.ps1** (4 connections) — `scripts/snapshot_source_pack_graphify.ps1`
+- **Export-PackSnapshot()** (4 connections) — `scripts/snapshot_source_pack_graphify.ps1`
+- **Get-GraphCount()** (2 connections) — `scripts/snapshot_source_pack_graphify.ps1`
+- **Get-HonestyNote()** (2 connections) — `scripts/snapshot_source_pack_graphify.ps1`
+- **Get-SourcePackSlug()** (2 connections) — `scripts/snapshot_source_pack_graphify.ps1`
 
 ## Relationships
 
@@ -14,11 +16,11 @@
 
 ## Source Files
 
-- `data/MythosMUD-Obsidian/raw/chaosium/reign-of-terror/MANIFEST.md`
+- `scripts/snapshot_source_pack_graphify.ps1`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

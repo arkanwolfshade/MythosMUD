@@ -1,11 +1,12 @@
 # Chaosium graphify snapshot - Call of Cthulhu Starter Set
 
-> 2 nodes · cohesion 1.00
+> 3 nodes
 
 ## Key Concepts
 
-- **E2E Multiplayer Playbook Findings** (1 connections) — `investigations/sessions/2025-11-21_e2e-multiplayer-playbook-findings.md`
-- **Session Loss On Peer Tab Closure** (1 connections) — `investigations/sessions/2025-11-21_e2e-multiplayer-playbook-findings.md`
+- **Chaosium graphify snapshot - Call of Cthulhu Starter Set** (2 connections) — `data/MythosMUD-Obsidian/raw/chaosium/call-of-cthulhu-starter-set/MANIFEST.md`
+- **call-of-cthulhu-starter-set/MANIFEST.md** (1 connections) — `data/MythosMUD-Obsidian/raw/chaosium/call-of-cthulhu-starter-set/MANIFEST.md`
+- **Honesty notes** (1 connections) — `data/MythosMUD-Obsidian/raw/chaosium/call-of-cthulhu-starter-set/MANIFEST.md`
 
 ## Relationships
 
@@ -13,11 +14,11 @@
 
 ## Source Files
 
-- `investigations/sessions/2025-11-21_e2e-multiplayer-playbook-findings.md`
+- `data/MythosMUD-Obsidian/raw/chaosium/call-of-cthulhu-starter-set/MANIFEST.md`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,64 +1,58 @@
 # command_result_text
 
-> 69 nodes · cohesion 0.06
+> 73 nodes
 
 ## Key Concepts
 
-- **item_instance_persistence.py** (21 connections) — `server/persistence/item_instance_persistence.py`
-- **item_instance_persistence_async.py** (19 connections) — `server/persistence/item_instance_persistence_async.py`
-- **CreateItemInstanceInput** (18 connections) — `server/async_persistence_constants.py`
-- **ItemRepository** (17 connections) — `server/persistence/repositories/item_repository.py`
-- **test_item_instance_persistence.py** (16 connections) — `server/tests/unit/persistence/test_item_instance_persistence.py`
-- **item_repository.py** (15 connections) — `server/persistence/repositories/item_repository.py`
-- **EnsureItemInstanceInput** (14 connections) — `server/async_persistence_constants.py`
-- **create_item_instance_async()** (13 connections) — `server/persistence/item_instance_persistence_async.py`
-- **test_item_instance_persistence_async.py** (13 connections) — `server/tests/unit/persistence/test_item_instance_persistence_async.py`
-- **ensure_item_instance_async()** (12 connections) — `server/persistence/item_instance_persistence_async.py`
-- **create_item_instance()** (12 connections) — `server/persistence/item_instance_persistence.py`
-- **ensure_item_instance()** (12 connections) — `server/persistence/item_instance_persistence.py`
-- **async_persistence_constants.py** (7 connections) — `server/async_persistence_constants.py`
-- **item_instance_exists_async()** (7 connections) — `server/persistence/item_instance_persistence_async.py`
-- **get_item_instance()** (7 connections) — `server/persistence/item_instance_persistence.py`
-- **item_instance_exists()** (7 connections) — `server/persistence/item_instance_persistence.py`
-- **Any** (7 connections)
-- **test_item_repository.py** (7 connections) — `server/tests/unit/persistence/repositories/test_item_repository.py`
-- **_metadata_from_options()** (6 connections) — `server/persistence/item_instance_persistence_async.py`
-- **_execute_item_instance_upsert()** (6 connections) — `server/persistence/item_instance_persistence.py`
-- **.ensure_item_instance()** (6 connections) — `server/persistence/repositories/item_repository.py`
-- **_item_instance_upsert_params()** (5 connections) — `server/persistence/item_instance_persistence_async.py`
-- **_run_item_instance_upsert()** (5 connections) — `server/persistence/item_instance_persistence_async.py`
-- **_handle_item_instance_db_error()** (5 connections) — `server/persistence/item_instance_persistence.py`
-- **asyncio** (5 connections)
-- *... and 44 more nodes in this community*
+- **command_result_text()** (53 connections) — `server/tests/unit/commands/inventory_commands_test_support.py`
+- **PickupTestWiring** (26 connections) — `server/tests/unit/commands/inventory_commands_test_support.py`
+- **test_inventory_commands.py** (22 connections) — `server/tests/unit/commands/test_inventory_commands.py`
+- **test_inventory_commands_pickup.py** (20 connections) — `server/tests/unit/commands/test_inventory_commands_pickup.py`
+- **handle_pickup_command()** (16 connections) — `server/commands/inventory_pickup_command.py`
+- **asyncio** (15 connections)
+- **inventory_commands_test_support.py** (14 connections) — `server/tests/unit/commands/inventory_commands_test_support.py`
+- **_pickup()** (11 connections) — `server/tests/unit/commands/test_inventory_commands_pickup.py`
+- **test_handle_pickup_command()** (9 connections) — `server/tests/unit/commands/test_inventory_commands_pickup.py`
+- **test_handle_pickup_command_inventory_capacity_error()** (8 connections) — `server/tests/unit/commands/test_inventory_commands_pickup.py`
+- **test_handle_pickup_command_save_failure_restores_the_drop_and_rolls_back()** (8 connections) — `server/tests/unit/commands/test_inventory_commands_pickup.py`
+- **asyncio** (8 connections)
+- **MonkeyPatch** (8 connections)
+- **sample_floor_item_stack()** (7 connections) — `server/tests/unit/commands/inventory_commands_test_support.py`
+- **test_handle_pickup_command_emits_inventory_updated()** (7 connections) — `server/tests/unit/commands/test_inventory_commands_pickup.py`
+- **test_handle_drop_command_broadcasts_room_event_after_persist()** (7 connections) — `server/tests/unit/commands/test_inventory_commands.py`
+- **test_handle_drop_command_no_target()** (7 connections) — `server/tests/unit/commands/test_inventory_commands.py`
+- **test_handle_equip_command_no_target()** (7 connections) — `server/tests/unit/commands/test_inventory_commands.py`
+- **test_handle_unequip_command_no_target()** (7 connections) — `server/tests/unit/commands/test_inventory_commands.py`
+- **test_handle_pickup_command_invalid_index()** (6 connections) — `server/tests/unit/commands/test_inventory_commands_pickup.py`
+- **test_handle_pickup_command_no_room_manager()** (6 connections) — `server/tests/unit/commands/test_inventory_commands_pickup.py`
+- **test_handle_pickup_command_no_target()** (6 connections) — `server/tests/unit/commands/test_inventory_commands_pickup.py`
+- **test_handle_pickup_command_search_term_not_found()** (6 connections) — `server/tests/unit/commands/test_inventory_commands_pickup.py`
+- **test_handle_drop_command()** (6 connections) — `server/tests/unit/commands/test_inventory_commands.py`
+- **test_handle_drop_command_emits_inventory_updated()** (6 connections) — `server/tests/unit/commands/test_inventory_commands.py`
+- *... and 48 more nodes in this community*
 
 ## Relationships
 
-- [endpoints.py](endpoints.py.md) (15 shared connections)
-- [Room](Room.md) (11 shared connections)
-- [.profession_to_dict](profession_to_dict.md) (11 shared connections)
-- [LoggingPatternLinter](LoggingPatternLinter.md) (6 shared connections)
-- [NPCCombatIntegrationService](NPCCombatIntegrationService.md) (6 shared connections)
-- [AttributeError](AttributeError.md) (5 shared connections)
-- [test_party_service.py](test_party_service.py.md) (3 shared connections)
-- [test_event_publisher.py](test_event_publisher.py.md) (2 shared connections)
-- [test_channel_broadcasting_strategies.py](test_channel_broadcasting_strategies.py.md) (1 shared connections)
-- [combat_taunt.py](combat_taunt.py.md) (1 shared connections)
-- [test_inventory_item_matching.py](test_inventory_item_matching.py.md) (1 shared connections)
+- [inventory_equip_command.py](inventory_equip_command.py.md) (18 shared connections)
+- [inventory_command_helpers.py](inventory_command_helpers.py.md) (16 shared connections)
+- [install_player_registry](install_player_registry.md) (15 shared connections)
+- [PlayerSnapshot](PlayerSnapshot.md) (14 shared connections)
+- [bank_commands.py](bank_commands.py.md) (12 shared connections)
+- [inventory_drop_command.py](inventory_drop_command.py.md) (4 shared connections)
+- [InventoryService](InventoryService.md) (3 shared connections)
+- [PlayerAggregate](PlayerAggregate.md) (3 shared connections)
 
 ## Source Files
 
-- `server/async_persistence_constants.py`
-- `server/persistence/item_instance_persistence.py`
-- `server/persistence/item_instance_persistence_async.py`
-- `server/persistence/repositories/item_repository.py`
-- `server/tests/unit/persistence/repositories/test_item_repository.py`
-- `server/tests/unit/persistence/test_item_instance_persistence.py`
-- `server/tests/unit/persistence/test_item_instance_persistence_async.py`
+- `server/commands/inventory_pickup_command.py`
+- `server/tests/unit/commands/inventory_commands_test_support.py`
+- `server/tests/unit/commands/test_inventory_commands.py`
+- `server/tests/unit/commands/test_inventory_commands_pickup.py`
 
 ## Audit Trail
 
-- EXTRACTED: 193 (94%)
-- INFERRED: 12 (6%)
+- EXTRACTED: 209 (89%)
+- INFERRED: 25 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

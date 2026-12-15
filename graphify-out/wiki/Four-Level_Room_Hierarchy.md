@@ -1,12 +1,14 @@
 # Four-Level Room Hierarchy
 
-> 3 nodes · cohesion 0.67
+> 5 nodes
 
 ## Key Concepts
 
-- **Chaosium graphify snapshot - Alone against the Tide** (2 connections) — `data/MythosMUD-Obsidian/raw/chaosium/alone-against-the-tide/MANIFEST.md`
-- **alone-against-the-tide/MANIFEST.md** (1 connections) — `data/MythosMUD-Obsidian/raw/chaosium/alone-against-the-tide/MANIFEST.md`
-- **Honesty notes** (1 connections) — `data/MythosMUD-Obsidian/raw/chaosium/alone-against-the-tide/MANIFEST.md`
+- **Four-Level Room Hierarchy** (2 connections) — `docs/archive/ROOM_HIERARCHY_FRD.md`
+- **Hierarchical World Loader** (2 connections) — `docs/archive/ROOM_PLANNING.md`
+- **Room Hierarchy Implementation** (2 connections) — `docs/archive/ROOM_PLANNING.md`
+- **Environment Classification** (1 connections) — `docs/archive/ROOM_HIERARCHY_FRD.md`
+- **Environment Inheritance** (1 connections) — `docs/archive/ROOM_PLANNING.md`
 
 ## Relationships
 
@@ -14,12 +16,13 @@
 
 ## Source Files
 
-- `data/MythosMUD-Obsidian/raw/chaosium/alone-against-the-tide/MANIFEST.md`
+- `docs/archive/ROOM_HIERARCHY_FRD.md`
+- `docs/archive/ROOM_PLANNING.md`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 3 (75%)
+- INFERRED: 1 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

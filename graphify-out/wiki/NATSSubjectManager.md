@@ -1,63 +1,77 @@
 # NATSSubjectManager
 
-> 106 nodes · cohesion 0.03
+> 433 nodes
 
 ## Key Concepts
 
-- **MemoryMonitor** (39 connections) — `server/realtime/memory_monitor.py`
-- **memory_monitor.py** (37 connections) — `server/realtime/memory_monitor.py`
-- **test_memory_monitor.py** (35 connections) — `server/tests/unit/realtime/test_memory_monitor.py`
-- **collect_idle_memory_sample()** (15 connections) — `server/realtime/memory_monitor.py`
-- **idle_sampler_path()** (7 connections) — `server/realtime/memory_monitor.py`
-- **_max_connection_age_seconds()** (7 connections) — `server/realtime/memory_monitor.py`
-- **._run_idle_sampler()** (7 connections) — `server/realtime/memory_monitor.py`
-- **.start_idle_sampler()** (7 connections) — `server/realtime/memory_monitor.py`
-- **_container_instance()** (6 connections) — `server/realtime/memory_monitor.py`
-- **idle_sampler_interval_seconds()** (6 connections) — `server/realtime/memory_monitor.py`
-- **_task_qualname()** (6 connections) — `server/realtime/memory_monitor.py`
-- **peek_performance_monitor()** (5 connections) — `server/monitoring/performance_monitor.py`
-- **_append_sample_jsonl()** (5 connections) — `server/realtime/memory_monitor.py`
-- **ConnectionStatsSnapshot** (5 connections) — `server/realtime/memory_monitor.py`
-- **idle_sampler_enabled()** (5 connections) — `server/realtime/memory_monitor.py`
-- **IdleMemorySample** (5 connections) — `server/realtime/memory_monitor.py`
-- **.get_memory_alerts()** (5 connections) — `server/realtime/memory_monitor.py`
-- **peek_log_aggregator()** (5 connections) — `server/structured_logging/log_aggregator.py`
-- **test_idle_sampler_interval_and_path()** (5 connections) — `server/tests/unit/realtime/test_memory_monitor.py`
-- **test_idle_sampler_writes_jsonl_and_stops()** (5 connections) — `server/tests/unit/realtime/test_memory_monitor.py`
-- **AllocSiteSample** (4 connections) — `server/realtime/memory_monitor.py`
-- **_as_int()** (4 connections) — `server/realtime/memory_monitor.py`
-- **_event_bus_queue_depth()** (4 connections) — `server/realtime/memory_monitor.py`
-- **_log_hour_key_count()** (4 connections) — `server/realtime/memory_monitor.py`
-- **.get_memory_usage()** (4 connections) — `server/realtime/memory_monitor.py`
-- *... and 81 more nodes in this community*
+- **NATSSubjectManager** (57 connections) — `server/services/nats_subject_manager/manager.py`
+- **test_manager.py** (48 connections) — `server/tests/unit/services/nats_subject_manager/test_manager.py`
+- **nats_service.py** (32 connections) — `server/services/nats_service.py`
+- **subject_controller.py** (31 connections) — `server/api/admin/subject_controller.py`
+- **NATSServicePoolMixin** (28 connections) — `server/services/nats_service_pool.py`
+- **test_metrics.py** (27 connections) — `server/tests/unit/services/nats_subject_manager/test_metrics.py`
+- **test_subject_controller.py** (24 connections) — `server/tests/unit/api/admin/test_subject_controller.py`
+- **SubjectValidator** (23 connections) — `server/services/nats_subject_manager/validation.py`
+- **SubjectValidationError** (22 connections) — `server/services/nats_subject_manager/exceptions.py`
+- **server/services/nats_subject_manager/__init__.py** (20 connections) — `server/services/nats_subject_manager/__init__.py`
+- **manager.py** (20 connections) — `server/services/nats_subject_manager/manager.py`
+- **test_pattern_matcher.py** (20 connections) — `server/tests/unit/services/nats_subject_manager/test_pattern_matcher.py`
+- **nats_service_pool.py** (19 connections) — `server/services/nats_service_pool.py`
+- **PatternNotFoundError** (17 connections) — `server/services/nats_subject_manager/exceptions.py`
+- **MissingParameterError** (16 connections) — `server/services/nats_subject_manager/exceptions.py`
+- **SubjectManagerMetrics** (16 connections) — `server/services/nats_subject_manager/metrics.py`
+- **test_nats_subject_exceptions.py** (16 connections) — `server/tests/unit/services/nats_subject_manager/test_nats_subject_exceptions.py`
+- **InvalidPatternError** (15 connections) — `server/services/nats_subject_manager/exceptions.py`
+- **test_subscription_patterns.py** (14 connections) — `server/tests/unit/services/nats_subject_manager/test_subscription_patterns.py`
+- **PatternMatcher** (13 connections) — `server/services/nats_subject_manager/pattern_matcher.py`
+- **nats_subject_manager/exceptions.py** (13 connections) — `server/services/nats_subject_manager/exceptions.py`
+- **get_subscription_pattern()** (12 connections) — `server/services/nats_subject_manager/subscription_patterns.py`
+- **register_pattern()** (11 connections) — `server/api/admin/subject_controller.py`
+- **validate_subject()** (11 connections) — `server/api/admin/subject_controller.py`
+- **nats_service_connect.py** (11 connections) — `server/services/nats_service_connect.py`
+- *... and 408 more nodes in this community*
 
 ## Relationships
 
-- [test_container_persistence_async_helpers.py](test_container_persistence_async_helpers.py.md) (8 shared connections)
-- [test_message_handlers.py](test_message_handlers.py.md) (4 shared connections)
-- [PlayerEnteredRoom](PlayerEnteredRoom.md) (3 shared connections)
-- [_prepare_command_for_processing](_prepare_command_for_processing.md) (2 shared connections)
-- [ItemFactory](ItemFactory.md) (2 shared connections)
-- [Room](Room.md) (2 shared connections)
-- [NPCThreadManager](NPCThreadManager.md) (2 shared connections)
-- [connection_initialization.py](connection_initialization.py.md) (2 shared connections)
-- [test_combat_validator.py](test_combat_validator.py.md) (2 shared connections)
-- [test_alias_commands.py](test_alias_commands.py.md) (2 shared connections)
-- [get_username_from_user](get_username_from_user.md) (1 shared connections)
-- [CombatInstance](CombatInstance.md) (1 shared connections)
+- [NATSService](NATSService.md) (26 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (19 shared connections)
+- [test_nats_message_handler.py](test_nats_message_handler.py.md) (12 shared connections)
+- [LoggedHTTPException](LoggedHTTPException.md) (9 shared connections)
+- [DatabaseError](DatabaseError.md) (8 shared connections)
+- [test_message_handlers.py](test_message_handlers.py.md) (5 shared connections)
+- [test_validation.py](test_validation.py.md) (4 shared connections)
+- [test_combat_event_publisher.py](test_combat_event_publisher.py.md) (4 shared connections)
+- [NpcDisposition](NpcDisposition.md) (3 shared connections)
+- [custom_length_validator](custom_length_validator.md) (3 shared connections)
+- [chat_service.py](chat_service.py.md) (2 shared connections)
+- [ApplicationContainer](ApplicationContainer.md) (2 shared connections)
 
 ## Source Files
 
-- `server/container/main.py`
-- `server/monitoring/performance_monitor.py`
-- `server/realtime/memory_monitor.py`
-- `server/structured_logging/log_aggregator.py`
-- `server/tests/unit/realtime/test_memory_monitor.py`
+- `server/api/admin/subject_controller.py`
+- `server/services/nats_metrics.py`
+- `server/services/nats_service.py`
+- `server/services/nats_service_connect.py`
+- `server/services/nats_service_pool.py`
+- `server/services/nats_subject_manager/__init__.py`
+- `server/services/nats_subject_manager/exceptions.py`
+- `server/services/nats_subject_manager/manager.py`
+- `server/services/nats_subject_manager/metrics.py`
+- `server/services/nats_subject_manager/pattern_matcher.py`
+- `server/services/nats_subject_manager/patterns.py`
+- `server/services/nats_subject_manager/subscription_patterns.py`
+- `server/services/nats_subject_manager/validation.py`
+- `server/tests/unit/api/admin/test_subject_controller.py`
+- `server/tests/unit/services/nats_subject_manager/test_manager.py`
+- `server/tests/unit/services/nats_subject_manager/test_metrics.py`
+- `server/tests/unit/services/nats_subject_manager/test_nats_subject_exceptions.py`
+- `server/tests/unit/services/nats_subject_manager/test_pattern_matcher.py`
+- `server/tests/unit/services/nats_subject_manager/test_subscription_patterns.py`
 
 ## Audit Trail
 
-- EXTRACTED: 207 (98%)
-- INFERRED: 5 (2%)
+- EXTRACTED: 749 (96%)
+- INFERRED: 31 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

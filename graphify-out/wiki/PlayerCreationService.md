@@ -1,42 +1,43 @@
 # PlayerCreationService
 
-> 19 nodes · cohesion 0.11
+> 16 nodes
 
 ## Key Concepts
 
-- **asyncio** (9 connections)
-- **test_handle_who_command_error_handling()** (5 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **test_filter_online_players_all_online()** (4 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **test_filter_online_players_invalid_last_active()** (4 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **test_filter_online_players_no_last_active()** (4 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **test_filter_online_players_some_offline()** (4 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **test_handle_who_command_no_persistence()** (4 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **test_handle_who_command_no_players()** (4 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **test_handle_who_command_success()** (4 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **test_handle_who_command_with_filter()** (4 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **Test filter_online_players with all players online.** (1 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **Test filter_online_players with some players offline.** (1 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **Test filter_online_players with players without last_active.** (1 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **Test handle_who_command when persistence is not available.** (1 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **Test handle_who_command when no players are found.** (1 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **Test handle_who_command successful execution.** (1 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **Test handle_who_command with filter term.** (1 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **Test handle_who_command handles exceptions gracefully.** (1 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **Test filter_online_players() handles invalid last_active.** (1 connections) — `server/tests/unit/commands/test_who_commands.py`
+- **PlayerCreationService** (13 connections) — `server/game/player_creation_service.py`
+- **._build_new_player()** (8 connections) — `server/game/player_creation_service.py`
+- **.create_player_with_stats()** (8 connections) — `server/game/player_creation_service.py`
+- **.create_player()** (6 connections) — `server/game/player_creation_service.py`
+- **._check_character_limit()** (5 connections) — `server/game/player_creation_service.py`
+- **UUID** (5 connections)
+- **._check_name_available()** (4 connections) — `server/game/player_creation_service.py`
+- **.__init__()** (3 connections) — `server/game/player_creation_service.py`
+- **Any** (1 connections)
+- **Reject character creation once a user has 3 active characters.** (1 connections) — `server/game/player_creation_service.py`
+- **Reject character creation if the (case-insensitive) name is already taken.** (1 connections) — `server/game/player_creation_service.py`
+- **Build the new player (stats, tutorial placement) ready to save.** (1 connections) — `server/game/player_creation_service.py`
+- **Create a new player character with specific stats. Args: name: The player's…** (1 connections) — `server/game/player_creation_service.py`
+- **Service for player creation operations.** (1 connections) — `server/game/player_creation_service.py`
+- **Initialize with persistence layer and schema converter.** (1 connections) — `server/game/player_creation_service.py`
+- **Create a new player character. Args: name: The player's name profession_id: The…** (1 connections) — `server/game/player_creation_service.py`
 
 ## Relationships
 
-- [get_cached_player](get_cached_player.md) (9 shared connections)
-- [Phase 2: Qualitative Analysis Results](Phase_2-_Qualitative_Analysis_Results.md) (9 shared connections)
-- [test_lucidity_recovery_commands.py](test_lucidity_recovery_commands.py.md) (1 shared connections)
+- [LoggedHTTPException](LoggedHTTPException.md) (4 shared connections)
+- [PlayerMpService](PlayerMpService.md) (4 shared connections)
+- [UtilityCommandFactory](UtilityCommandFactory.md) (3 shared connections)
+- [test_player_creation_tutorial.py](test_player_creation_tutorial.py.md) (2 shared connections)
+- [PlayerSnapshot](PlayerSnapshot.md) (2 shared connections)
+- [Stats](Stats.md) (2 shared connections)
+- [player_service.py](player_service.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/tests/unit/commands/test_who_commands.py`
+- `server/game/player_creation_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (97%)
+- EXTRACTED: 38 (97%)
 - INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 

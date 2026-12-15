@@ -1,60 +1,62 @@
 # test_player_presence_tracker.py
 
-> 89 nodes · cohesion 0.04
+> 162 nodes
 
 ## Key Concepts
 
-- **NPCThreadManager** (62 connections) — `server/npc/threading.py`
-- **test_npc_thread_manager_internals.py** (32 connections) — `server/tests/unit/npc/test_npc_thread_manager_internals.py`
-- **asyncio** (17 connections)
-- **._execute_wander_movement()** (7 connections) — `server/npc/threading.py`
-- **._parse_behavior_config()** (7 connections) — `server/npc/threading.py`
-- **._npc_thread_worker()** (6 connections) — `server/npc/threading.py`
-- **._execute_npc_behavior()** (5 connections) — `server/npc/threading.py`
-- **._process_wander_action()** (5 connections) — `server/npc/threading.py`
-- **.restart_npc_thread()** (5 connections) — `server/npc/threading.py`
-- **.start_npc_thread()** (5 connections) — `server/npc/threading.py`
-- **._process_npc_message()** (4 connections) — `server/npc/threading.py`
-- **._resolve_wander_npc()** (4 connections) — `server/npc/threading.py`
-- **.stop_npc_thread()** (4 connections) — `server/npc/threading.py`
-- **._stop_npc_thread_internal()** (4 connections) — `server/npc/threading.py`
-- **test_bridge_send_message_to_npc_swallows_exception()** (4 connections) — `server/tests/unit/npc/test_npc_thread_manager_internals.py`
-- **test_execute_npc_behavior_no_instance_service()** (4 connections) — `server/tests/unit/npc/test_npc_thread_manager_internals.py`
-- **test_execute_npc_behavior_npc_not_active()** (4 connections) — `server/tests/unit/npc/test_npc_thread_manager_internals.py`
-- **test_execute_npc_behavior_success()** (4 connections) — `server/tests/unit/npc/test_npc_thread_manager_internals.py`
-- **test_execute_npc_behavior_swallows_inner_execute_error()** (4 connections) — `server/tests/unit/npc/test_npc_thread_manager_internals.py`
-- **test_execute_npc_behavior_swallows_outer_unexpected_exception()** (4 connections) — `server/tests/unit/npc/test_npc_thread_manager_internals.py`
-- **test_parse_behavior_config_dict_attr()** (4 connections) — `server/tests/unit/npc/test_npc_thread_manager_internals.py`
-- **test_parse_behavior_config_invalid_json_string()** (4 connections) — `server/tests/unit/npc/test_npc_thread_manager_internals.py`
-- **test_parse_behavior_config_json_non_dict()** (4 connections) — `server/tests/unit/npc/test_npc_thread_manager_internals.py`
-- **test_parse_behavior_config_valid_json_string()** (4 connections) — `server/tests/unit/npc/test_npc_thread_manager_internals.py`
-- **test_process_wander_action_handles_unexpected_exception()** (4 connections) — `server/tests/unit/npc/test_npc_thread_manager_internals.py`
-- *... and 64 more nodes in this community*
+- **test_player_presence_tracker.py** (79 connections) — `server/tests/unit/realtime/test_player_presence_tracker.py`
+- **player_presence_tracker.py** (63 connections) — `server/realtime/player_presence_tracker.py`
+- **track_player_disconnected_impl()** (32 connections) — `server/realtime/player_presence_tracker.py`
+- **asyncio** (27 connections)
+- **track_player_connected_impl()** (22 connections) — `server/realtime/player_presence_tracker.py`
+- **_resolve_room_id_for_tutorial_reconnect()** (18 connections) — `server/realtime/player_presence_tracker.py`
+- **test_tutorial_reentry_gives_stranded_player_a_fresh_instance()** (14 connections) — `server/tests/unit/realtime/test_player_presence_tracker.py`
+- **test_lost_instance_is_replaced_populated_and_its_leftovers_are_cleared()** (13 connections) — `server/tests/unit/realtime/test_player_presence_tracker.py`
+- **_start_fresh_instance()** (11 connections) — `server/realtime/player_presence_tracker.py`
+- **_build_player_info()** (10 connections) — `server/realtime/player_presence_tracker.py`
+- **_manager_with()** (10 connections) — `server/tests/unit/realtime/test_player_presence_tracker.py`
+- **test_new_character_gets_a_populated_instance_and_keeps_their_belongings()** (10 connections) — `server/tests/unit/realtime/test_player_presence_tracker.py`
+- **Any** (10 connections)
+- **UUID** (10 connections)
+- **_acquire_disconnect_lock()** (9 connections) — `server/realtime/player_presence_tracker.py`
+- **broadcast_connection_message_impl()** (9 connections) — `server/realtime/player_presence_tracker.py`
+- **_resolve_room_id()** (9 connections) — `server/realtime/player_presence_tracker.py`
+- **_should_skip_disconnect()** (9 connections) — `server/realtime/player_presence_tracker.py`
+- **_warm_corruption_tier_cache()** (9 connections) — `server/realtime/player_presence_tracker.py`
+- **test_live_instance_keeps_the_players_room_when_it_is_inside_it()** (9 connections) — `server/tests/unit/realtime/test_player_presence_tracker.py`
+- **test_tutorial_reentry_ignores_players_outside_templates()** (9 connections) — `server/tests/unit/realtime/test_player_presence_tracker.py`
+- **_two_room_tutorial()** (9 connections) — `server/tests/unit/realtime/test_player_presence_tracker.py`
+- **QuestResetter** (8 connections) — `server/game/instance_state.py`
+- **_tutorial_instance_services()** (8 connections) — `server/realtime/player_presence_tracker.py`
+- **InstanceManager** (8 connections)
+- *... and 137 more nodes in this community*
 
 ## Relationships
 
-- [StatisticsAggregator](StatisticsAggregator.md) (11 shared connections)
-- [ErrorType](ErrorType.md) (5 shared connections)
-- [CombatInstance](CombatInstance.md) (3 shared connections)
-- [NPCLifecycleManager](NPCLifecycleManager.md) (2 shared connections)
-- [Room](Room.md) (2 shared connections)
-- [admin_setstat_command.py](admin_setstat_command.py.md) (2 shared connections)
-- [command_parser.py](command_parser.py.md) (2 shared connections)
-- [BaseEvent](BaseEvent.md) (1 shared connections)
-- [Domain Model Anemic Anti-Pattern Audit](Domain_Model_Anemic_Anti-Pattern_Audit.md) (1 shared connections)
-- [dependencies](dependencies.md) (1 shared connections)
-- [websocket_integration.py](websocket_integration.py.md) (1 shared connections)
-- [test_player_event_handlers_room.py](test_player_event_handlers_room.py.md) (1 shared connections)
+- [PlayerSnapshot](PlayerSnapshot.md) (14 shared connections)
+- [test_player_disconnect_handlers.py](test_player_disconnect_handlers.py.md) (14 shared connections)
+- [FakeDatabase](FakeDatabase.md) (10 shared connections)
+- [CorruptionTier](CorruptionTier.md) (9 shared connections)
+- [test_container_transfers.py](test_container_transfers.py.md) (8 shared connections)
+- [DatabaseError](DatabaseError.md) (7 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (6 shared connections)
+- [extract_player_name](extract_player_name.md) (6 shared connections)
+- [PlayerRegistry](PlayerRegistry.md) (6 shared connections)
+- [test_rest_and_grace_period.py](test_rest_and_grace_period.py.md) (5 shared connections)
+- [PlayerAggregate](PlayerAggregate.md) (5 shared connections)
+- [test_rest_command.py](test_rest_command.py.md) (4 shared connections)
 
 ## Source Files
 
-- `server/npc/threading.py`
-- `server/tests/unit/npc/test_npc_thread_manager_internals.py`
+- `server/game/instance_state.py`
+- `server/realtime/player_presence_tracker.py`
+- `server/tests/unit/realtime/test_player_presence_tracker.py`
+- `server/tests/unit/realtime/test_player_presence_tracker_grace_period.py`
 
 ## Audit Trail
 
-- EXTRACTED: 144 (81%)
-- INFERRED: 33 (19%)
+- EXTRACTED: 423 (96%)
+- INFERRED: 19 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

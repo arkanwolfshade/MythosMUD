@@ -1,42 +1,45 @@
 # RoomRepository
 
-> 16 nodes · cohesion 0.12
+> 20 nodes
 
 ## Key Concepts
 
-- **format_player_location()** (13 connections) — `server/commands/who_commands.py`
-- **test_format_player_location_invalid()** (3 connections) — `server/tests/unit/commands/test_who_commands_helpers.py`
-- **test_format_player_location_valid()** (3 connections) — `server/tests/unit/commands/test_who_commands_helpers.py`
-- **test_format_player_location_invalid()** (3 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **test_format_player_location_non_string()** (3 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **test_format_player_location_none()** (3 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **test_format_player_location_short_format()** (3 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **test_format_player_location_valid()** (3 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **Format player location as Zone: Sub-zone: Room from room ID. Args: room_id:…** (1 connections) — `server/commands/who_commands.py`
-- **Test format_player_location() formats valid room ID.** (1 connections) — `server/tests/unit/commands/test_who_commands_helpers.py`
-- **Test format_player_location() handles invalid room ID.** (1 connections) — `server/tests/unit/commands/test_who_commands_helpers.py`
-- **Test format_player_location() with short room ID format.** (1 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **Test format_player_location() with non-string input.** (1 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **Test formatting valid player location.** (1 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **Test formatting invalid player location.** (1 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **Test formatting None location.** (1 connections) — `server/tests/unit/commands/test_who_commands.py`
+- **RoomRepository** (12 connections) — `server/persistence/repositories/room_repository.py`
+- **room_repository.py** (8 connections) — `server/persistence/repositories/room_repository.py`
+- **test_room_repository.py** (7 connections) — `server/tests/unit/persistence/test_room_repository.py`
+- **.__init__()** (3 connections) — `server/persistence/repositories/room_repository.py`
+- **.get_room_by_id()** (2 connections) — `server/persistence/repositories/room_repository.py`
+- **.list_rooms()** (2 connections) — `server/persistence/repositories/room_repository.py`
+- **.save_room()** (2 connections) — `server/persistence/repositories/room_repository.py`
+- **.save_rooms()** (2 connections) — `server/persistence/repositories/room_repository.py`
+- **test_get_room_by_id_from_cache()** (2 connections) — `server/tests/unit/persistence/test_room_repository.py`
+- **test_list_rooms_returns_cache_values()** (2 connections) — `server/tests/unit/persistence/test_room_repository.py`
+- **test_save_room_updates_cache()** (2 connections) — `server/tests/unit/persistence/test_room_repository.py`
+- **test_save_rooms_updates_cache()** (2 connections) — `server/tests/unit/persistence/test_room_repository.py`
+- **Room repository for async persistence operations. This module provides async…** (1 connections) — `server/persistence/repositories/room_repository.py`
+- **Repository for room persistence operations. Handles room caching and retrieval.…** (1 connections) — `server/persistence/repositories/room_repository.py`
+- **Initialize the room repository. Args: room_cache: Shared room cache dictionary** (1 connections) — `server/persistence/repositories/room_repository.py`
+- **Get a room by ID from cache. Args: room_id: Room identifier Returns: Room |…** (1 connections) — `server/persistence/repositories/room_repository.py`
+- **List all cached rooms. Returns: list[Room]: List of all rooms Note: This is…** (1 connections) — `server/persistence/repositories/room_repository.py`
+- **Save a room to the cache. Args: room: Room object to save Note: Rooms are…** (1 connections) — `server/persistence/repositories/room_repository.py`
+- **Save multiple rooms to the cache. Args: rooms: List of room objects to save…** (1 connections) — `server/persistence/repositories/room_repository.py`
+- **Unit tests for RoomRepository.** (1 connections) — `server/tests/unit/persistence/test_room_repository.py`
 
 ## Relationships
 
-- [Phase 2: Qualitative Analysis Results](Phase_2-_Qualitative_Analysis_Results.md) (6 shared connections)
-- [NpcDisposition](NpcDisposition.md) (4 shared connections)
-- [test_player_event_handlers_utils.py](test_player_event_handlers_utils.py.md) (1 shared connections)
-- [get_cached_player](get_cached_player.md) (1 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (3 shared connections)
+- [log_and_raise](log_and_raise.md) (1 shared connections)
+- [Room](Room.md) (1 shared connections)
+- [event_types.py](event_types.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/commands/who_commands.py`
-- `server/tests/unit/commands/test_who_commands.py`
-- `server/tests/unit/commands/test_who_commands_helpers.py`
+- `server/persistence/repositories/room_repository.py`
+- `server/tests/unit/persistence/test_room_repository.py`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (100%)
+- EXTRACTED: 30 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

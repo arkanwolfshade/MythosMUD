@@ -1,10 +1,10 @@
 # ADR-019-player-effects-system.md
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Cursor Hooks** (0 connections) — `docs/CURSOR_HOOKS.md`
+- **ADR-019-player-effects-system.md** (0 connections) — `docs/architecture/decisions/ADR-019-player-effects-system.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/CURSOR_HOOKS.md`
+- `docs/architecture/decisions/ADR-019-player-effects-system.md`
 
 ## Audit Trail
 

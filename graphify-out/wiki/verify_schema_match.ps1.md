@@ -1,10 +1,10 @@
 # verify_schema_match.ps1
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **core/fixer.py** (0 connections) — `tools/room_toolkit/room_validator/README.md`
+- **verify_schema_match.ps1** (0 connections) — `scripts/verify_schema_match.ps1`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `tools/room_toolkit/room_validator/README.md`
+- `scripts/verify_schema_match.ps1`
 
 ## Audit Trail
 

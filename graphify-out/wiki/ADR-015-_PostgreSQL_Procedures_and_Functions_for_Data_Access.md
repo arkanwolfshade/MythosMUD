@@ -1,10 +1,10 @@
 # ADR-015: PostgreSQL Procedures and Functions for Data Access
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Container Injection Audit** (0 connections) — `docs/CONTAINER_INJECTION_AUDIT.md`
+- **ADR-015: PostgreSQL Procedures and Functions for Data Access** (0 connections) — `docs/architecture/decisions/ADR-015-postgresql-procedures-migration.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/CONTAINER_INJECTION_AUDIT.md`
+- `docs/architecture/decisions/ADR-015-postgresql-procedures-migration.md`
 
 ## Audit Trail
 

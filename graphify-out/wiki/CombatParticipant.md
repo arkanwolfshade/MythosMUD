@@ -1,65 +1,65 @@
 # CombatParticipant
 
-> 106 nodes · cohesion 0.04
+> 267 nodes
 
 ## Key Concepts
 
-- **LootAllRequest** (59 connections) — `server/api/container_models.py`
-- **loot_all_items()** (34 connections) — `server/api/container_endpoints_loot.py`
-- **container_endpoints_loot.py** (32 connections) — `server/api/container_endpoints_loot.py`
-- **test_container_helpers_loot.py** (22 connections) — `server/tests/unit/api/test_container_helpers_loot.py`
-- **transfer_all_items_from_container()** (21 connections) — `server/api/container_helpers.py`
-- **get_container_and_player_for_loot_all()** (17 connections) — `server/api/container_helpers.py`
-- **TestLootAllItems** (16 connections) — `server/tests/unit/api/test_container_endpoints_loot.py`
-- **TestTransferAllItemsFromContainer** (16 connections) — `server/tests/unit/api/test_container_helpers_loot.py`
-- **asyncio** (14 connections)
-- **apply_rate_limiting_for_loot_all()** (10 connections) — `server/api/container_helpers.py`
-- **validate_user_for_loot_all()** (10 connections) — `server/api/container_helpers.py`
-- **TestGetContainerAndPlayerForLootAll** (10 connections) — `server/tests/unit/api/test_container_helpers_loot.py`
-- **asyncio** (9 connections)
+- **CombatParticipant** (195 connections) — `server/models/combat.py`
+- **CombatInstance** (168 connections) — `server/models/combat.py`
+- **test_combat.py** (63 connections) — `server/tests/unit/models/test_combat.py`
+- **CombatAttackHandler** (46 connections) — `server/services/combat_attack_handler.py`
+- **test_combat_attack_handler.py** (39 connections) — `server/tests/unit/services/test_combat_attack_handler.py`
+- **combat_service_attack.py** (32 connections) — `server/services/combat_service_attack.py`
+- **CombatResult** (16 connections) — `server/models/combat.py`
+- **finalize_attack_result()** (9 connections) — `server/services/combat_service_attack.py`
+- **CombatInstance** (9 connections)
+- **.apply_player_hit()** (8 connections) — `server/services/combat_attack_handler.py`
+- **.validate_and_get_combat_participants()** (8 connections) — `server/services/combat_attack_handler.py`
+- **_bind_get_combat_by_participant()** (8 connections) — `server/tests/unit/services/test_combat_attack_handler.py`
+- **UUID** (8 connections)
+- **CombatParticipant** (8 connections)
+- **._apply_damage()** (7 connections) — `server/services/combat_attack_handler.py`
+- **validate_melee_location()** (7 connections) — `server/services/combat_service_attack.py`
+- **validate_melee_or_end_combat()** (7 connections) — `server/services/combat_service_attack.py`
+- **test_apply_attack_damage()** (7 connections) — `server/tests/unit/services/test_combat_attack_handler.py`
+- **test_validate_and_get_combat_participants_attacker_not_found()** (7 connections) — `server/tests/unit/services/test_combat_attack_handler.py`
+- **test_validate_and_get_combat_participants_success()** (7 connections) — `server/tests/unit/services/test_combat_attack_handler.py`
+- **test_validate_and_get_combat_participants_target_dead()** (7 connections) — `server/tests/unit/services/test_combat_attack_handler.py`
+- **test_validate_and_get_combat_participants_target_not_found()** (7 connections) — `server/tests/unit/services/test_combat_attack_handler.py`
 - **asyncio** (7 connections)
-- **.test_loot_all_items_capacity_error()** (7 connections) — `server/tests/unit/api/test_container_endpoints_loot.py`
-- **.test_loot_all_items_container_not_found()** (7 connections) — `server/tests/unit/api/test_container_endpoints_loot.py`
-- **.test_loot_all_items_locked_error()** (7 connections) — `server/tests/unit/api/test_container_endpoints_loot.py`
-- **.test_transfer_all_items_from_container_capacity_error()** (7 connections) — `server/tests/unit/api/test_container_helpers_loot.py`
-- **_build_loot_all_response()** (6 connections) — `server/api/container_endpoints_loot.py`
-- **register_loot_endpoints()** (6 connections) — `server/api/container_endpoints_loot.py`
-- **Any** (6 connections)
-- **.test_loot_all_items_emit_event_failure()** (6 connections) — `server/tests/unit/api/test_container_endpoints_loot_register.py`
-- **.test_loot_all_items_generic_exception()** (6 connections) — `server/tests/unit/api/test_container_endpoints_loot.py`
-- **.test_loot_all_items_player_not_found()** (6 connections) — `server/tests/unit/api/test_container_endpoints_loot.py`
-- **.test_loot_all_items_rate_limit_error()** (6 connections) — `server/tests/unit/api/test_container_endpoints_loot.py`
-- *... and 81 more nodes in this community*
+- **_get_default_damage()** (6 connections) — `server/models/combat.py`
+- **.apply_attack_damage()** (6 connections) — `server/services/combat_attack_handler.py`
+- *... and 242 more nodes in this community*
 
 ## Relationships
 
-- [connection_manager_methods.py](connection_manager_methods.py.md) (29 shared connections)
-- [test_look_player.py](test_look_player.py.md) (27 shared connections)
-- [test_security_validator.py](test_security_validator.py.md) (15 shared connections)
-- [test_logging_handlers.py](test_logging_handlers.py.md) (14 shared connections)
-- [logging_file_setup.py](logging_file_setup.py.md) (13 shared connections)
-- [generate_arkham_grid.py](generate_arkham_grid.py.md) (8 shared connections)
-- [test_command_factories.py](test_command_factories.py.md) (8 shared connections)
-- [useGameConnectionRefactored.ts](useGameConnectionRefactored.ts.md) (6 shared connections)
-- [LoggedHTTPException](LoggedHTTPException.md) (4 shared connections)
-- [AttributeError](AttributeError.md) (4 shared connections)
-- [container_endpoints_basic.py](container_endpoints_basic.py.md) (4 shared connections)
-- [Room](Room.md) (3 shared connections)
+- [SuccessLevel](SuccessLevel.md) (39 shared connections)
+- [models/combat.py](models-combat.py.md) (34 shared connections)
+- [aggro_threat.py](aggro_threat.py.md) (34 shared connections)
+- [combat_turn_participant_actions.py](combat_turn_participant_actions.py.md) (34 shared connections)
+- [combat_service_npc.py](combat_service_npc.py.md) (33 shared connections)
+- [CombatEventHandler](CombatEventHandler.md) (17 shared connections)
+- [test_n_player_combat.py](test_n_player_combat.py.md) (16 shared connections)
+- [CombatService](CombatService.md) (14 shared connections)
+- [test_utility_threat.py](test_utility_threat.py.md) (13 shared connections)
+- [player_snapshot.py](player_snapshot.py.md) (12 shared connections)
+- [test_combat_flee_helpers.py](test_combat_flee_helpers.py.md) (8 shared connections)
+- [test_combat_service.py](test_combat_service.py.md) (7 shared connections)
 
 ## Source Files
 
-- `server/api/container_endpoints_loot.py`
-- `server/api/container_helpers.py`
-- `server/api/container_models.py`
-- `server/tests/unit/api/test_container_endpoints_loot.py`
-- `server/tests/unit/api/test_container_endpoints_loot_register.py`
-- `server/tests/unit/api/test_container_helpers.py`
-- `server/tests/unit/api/test_container_helpers_loot.py`
+- `server/models/combat.py`
+- `server/services/combat_attack_handler.py`
+- `server/services/combat_cleanup_handler.py`
+- `server/services/combat_service_attack.py`
+- `server/tests/unit/models/test_combat.py`
+- `server/tests/unit/services/test_combat_attack_handler.py`
+- `server/tests/unit/services/test_damage_grace_period.py`
 
 ## Audit Trail
 
-- EXTRACTED: 320 (92%)
-- INFERRED: 27 (8%)
+- EXTRACTED: 748 (95%)
+- INFERRED: 36 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

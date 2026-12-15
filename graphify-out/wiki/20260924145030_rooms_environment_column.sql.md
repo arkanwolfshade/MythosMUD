@@ -1,10 +1,10 @@
 # 20260924145030_rooms_environment_column.sql
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **player_lucidity Index Name Fix** (0 connections) — `docs/archive/MIGRATION_019_READY_FOR_DEPLOYMENT.md`
+- **20260924145030_rooms_environment_column.sql** (0 connections) — `db/migrations/20260924145030_rooms_environment_column.sql`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/archive/MIGRATION_019_READY_FOR_DEPLOYMENT.md`
+- `db/migrations/20260924145030_rooms_environment_column.sql`
 
 ## Audit Trail
 

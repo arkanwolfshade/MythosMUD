@@ -1,10 +1,10 @@
 # MythosMUD Wiki Log
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **8. Changelog** (1 connections) — `docs/architecture/decisions/ADR-024-server-authoritative-perceived-reality.md`
+- **MythosMUD Wiki Log** (0 connections) — `data/MythosMUD-Obsidian/log.md`
 
 ## Relationships
 
@@ -12,11 +12,11 @@
 
 ## Source Files
 
-- `docs/architecture/decisions/ADR-024-server-authoritative-perceived-reality.md`
+- `data/MythosMUD-Obsidian/log.md`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
+- EXTRACTED: 0 (0%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,10 +1,10 @@
 # Grype SCA exclude paths
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **setup_test_environment.ps1** (0 connections) — `scripts/setup_test_environment.ps1`
+- **Grype SCA exclude paths** (0 connections) — `.grype.yaml`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/setup_test_environment.ps1`
+- `.grype.yaml`
 
 ## Audit Trail
 

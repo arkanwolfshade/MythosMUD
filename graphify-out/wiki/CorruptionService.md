@@ -1,49 +1,60 @@
 # CorruptionService
 
-> 28 nodes · cohesion 0.13
+> 53 nodes
 
 ## Key Concepts
 
-- **ErrorMonitor** (13 connections) — `scripts/error_monitoring.py`
-- **.calculate_error_rate()** (9 connections) — `scripts/error_monitoring.py`
-- **._parse_recent_errors()** (7 connections) — `scripts/error_monitoring.py`
-- **Any** (7 connections)
-- **.check_alerts()** (6 connections) — `scripts/error_monitoring.py`
-- **.detect_error_trends()** (5 connections) — `scripts/error_monitoring.py`
-- **._find_recent_error_logs()** (5 connections) — `scripts/error_monitoring.py`
-- **.monitor_continuously()** (5 connections) — `scripts/error_monitoring.py`
-- **error_monitoring.py** (4 connections) — `scripts/error_monitoring.py`
-- **._categorize_error()** (4 connections) — `scripts/error_monitoring.py`
-- **._determine_severity()** (4 connections) — `scripts/error_monitoring.py`
-- **.__init__()** (4 connections) — `scripts/error_monitoring.py`
-- **._parse_log_line()** (4 connections) — `scripts/error_monitoring.py`
-- **main()** (4 connections) — `scripts/error_monitoring.py`
-- **Path** (4 connections)
-- **datetime** (3 connections)
-- **Detect error trends over time. Returns trend analysis results.** (1 connections) — `scripts/error_monitoring.py`
-- **Check for alert conditions. Returns list of active alerts.** (1 connections) — `scripts/error_monitoring.py`
-- **Monitor errors continuously for a specified duration. Args: log_dir: Directory…** (1 connections) — `scripts/error_monitoring.py`
-- **Real-time error monitoring system for MythosMUD. This monitor can track error…** (1 connections) — `scripts/error_monitoring.py`
-- **Find error log files that have been modified since the given time.** (1 connections) — `scripts/error_monitoring.py`
-- **Parse recent errors from a log file.** (1 connections) — `scripts/error_monitoring.py`
-- **Parse a single log line and extract error information.** (1 connections) — `scripts/error_monitoring.py`
-- **Categorize an error based on its content.** (1 connections) — `scripts/error_monitoring.py`
-- **Initialize the error monitor. Args: log_dir: Directory containing log files…** (1 connections) — `scripts/error_monitoring.py`
-- *... and 3 more nodes in this community*
+- **CorruptionService** (41 connections) — `server/services/corruption_service.py`
+- **test_corruption_service.py** (31 connections) — `server/tests/unit/services/test_corruption_service.py`
+- **_harness()** (17 connections) — `server/tests/unit/services/test_corruption_service.py`
+- **CorruptionActionOnCooldownError** (11 connections) — `server/services/corruption_service.py`
+- **.perform_recovery_action()** (9 connections) — `server/services/corruption_service.py`
+- **.apply_in()** (8 connections) — `server/services/corruption_service.py`
+- **UUID** (8 connections)
+- **CorruptionActionError** (7 connections) — `server/services/corruption_service.py`
+- **.announce()** (7 connections) — `server/services/corruption_service.py`
+- **.apply_corruption_adjustment()** (7 connections) — `server/services/corruption_service.py`
+- **._notify_tier_crossing()** (6 connections) — `server/services/corruption_service.py`
+- **_player_not_found()** (6 connections) — `server/services/corruption_service.py`
+- **test_bypass_permanence_floor_allows_zero_and_still_logs()** (5 connections) — `server/tests/unit/services/test_corruption_service.py`
+- **test_the_first_taint_is_a_tier_crossing_narrated_once()** (5 connections) — `server/tests/unit/services/test_corruption_service.py`
+- **.get_cooldown_expiry()** (4 connections) — `server/services/corruption_service.py`
+- **._send_corruption_update_event()** (4 connections) — `server/services/corruption_service.py`
+- **_stats_writes()** (4 connections) — `server/tests/unit/services/test_corruption_service.py`
+- **test_a_failed_commit_rolls_the_value_back_and_announces_nothing()** (4 connections) — `server/tests/unit/services/test_corruption_service.py`
+- **test_a_tier_crossing_writes_the_cache_and_notifies_the_player()** (4 connections) — `server/tests/unit/services/test_corruption_service.py`
+- **test_an_adjustment_commits_the_value_and_its_ledger_row_in_one_unit()** (4 connections) — `server/tests/unit/services/test_corruption_service.py`
+- **test_an_adjustment_is_clamped_and_floored_once_touched()** (4 connections) — `server/tests/unit/services/test_corruption_service.py`
+- **test_an_adjustment_pushes_a_player_update_event()** (4 connections) — `server/tests/unit/services/test_corruption_service.py`
+- **test_an_unknown_player_is_a_validation_error()** (4 connections) — `server/tests/unit/services/test_corruption_service.py`
+- **test_an_unknown_recovery_action_is_refused()** (4 connections) — `server/tests/unit/services/test_corruption_service.py`
+- **test_cleanse_during_its_cooldown_changes_nothing()** (4 connections) — `server/tests/unit/services/test_corruption_service.py`
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [test_container_persistence_async_helpers.py](test_container_persistence_async_helpers.py.md) (1 shared connections)
-- [test_quest_service.py](test_quest_service.py.md) (1 shared connections)
+- [CorruptionTier](CorruptionTier.md) (9 shared connections)
+- [player_service.py](player_service.py.md) (7 shared connections)
+- [test_cleanse_command.py](test_cleanse_command.py.md) (5 shared connections)
+- [test_corruption_round_trip.py](test_corruption_round_trip.py.md) (5 shared connections)
+- [test_passive_corruption_flux_service.py](test_passive_corruption_flux_service.py.md) (5 shared connections)
+- [lucidity_registry](lucidity_registry.md) (4 shared connections)
+- [LucidityHarness](LucidityHarness.md) (3 shared connections)
+- [admin_setstat_command.py](admin_setstat_command.py.md) (2 shared connections)
+- [test_container_bundles.py](test_container_bundles.py.md) (2 shared connections)
+- [PassiveCorruptionFluxService](PassiveCorruptionFluxService.md) (2 shared connections)
+- [player_snapshot.py](player_snapshot.py.md) (2 shared connections)
+- [AsyncPersistenceLayer](AsyncPersistenceLayer.md) (2 shared connections)
 
 ## Source Files
 
-- `scripts/error_monitoring.py`
+- `server/services/corruption_service.py`
+- `server/tests/unit/services/test_corruption_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 50 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 139 (89%)
+- INFERRED: 17 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

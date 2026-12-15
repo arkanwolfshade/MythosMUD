@@ -1,10 +1,10 @@
 # MythosMUD Worktree Workflow
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **start_monitoring.ps1** (0 connections) — `scripts/start_monitoring.ps1`
+- **MythosMUD Worktree Workflow** (0 connections) — `.cursor/skills/mythosmud-worktree-workflow/SKILL.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/start_monitoring.ps1`
+- `.cursor/skills/mythosmud-worktree-workflow/SKILL.md`
 
 ## Audit Trail
 

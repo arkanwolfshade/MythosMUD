@@ -1,57 +1,75 @@
 # command_error
 
-> 40 nodes · cohesion 0.13
+> 147 nodes
 
 ## Key Concepts
 
-- **TaskRegistry** (49 connections) — `server/app/task_registry.py`
-- **test_task_registry.py** (24 connections) — `server/tests/unit/app/test_task_registry.py`
-- **asyncio** (14 connections)
-- **TaskRegistry** (14 connections)
-- **task_registry.py** (13 connections) — `server/app/task_registry.py`
-- **get_registry()** (9 connections) — `server/app/task_registry.py`
-- **_sleep_briefly()** (9 connections) — `server/tests/unit/app/test_task_registry.py`
-- **unregister_task()** (7 connections) — `server/app/task_registry.py`
-- **test_module_level_helpers()** (7 connections) — `server/tests/unit/app/test_task_registry.py`
-- **register_task()** (6 connections) — `server/app/task_registry.py`
-- **test_register_closes_coro_when_create_task_fails()** (6 connections) — `server/tests/unit/app/test_task_registry.py`
-- **.get_task_lifecycle_metrics()** (5 connections) — `server/app/task_registry.py`
-- **test_cancel_task_by_name()** (5 connections) — `server/tests/unit/app/test_task_registry.py`
-- **test_get_registry_info_and_metrics()** (5 connections) — `server/tests/unit/app/test_task_registry.py`
-- **test_list_active_tasks_and_stats_by_type()** (5 connections) — `server/tests/unit/app/test_task_registry.py`
-- **test_register_and_unregister_task()** (5 connections) — `server/tests/unit/app/test_task_registry.py`
-- **test_register_duplicate_name_gets_suffix()** (5 connections) — `server/tests/unit/app/test_task_registry.py`
-- **test_register_during_shutdown_raises()** (5 connections) — `server/tests/unit/app/test_task_registry.py`
-- **test_shutdown_all_clears_active_tasks()** (5 connections) — `server/tests/unit/app/test_task_registry.py`
-- **test_task_metadata_repr()** (5 connections) — `server/tests/unit/app/test_task_registry.py`
-- **._cleanup_registry_collections()** (4 connections) — `server/app/task_registry.py`
-- **registry()** (4 connections) — `server/tests/unit/app/test_task_registry.py`
-- **test_cancel_missing_task_returns_false()** (4 connections) — `server/tests/unit/app/test_task_registry.py`
-- **test_shutdown_all_idempotent_warning()** (4 connections) — `server/tests/unit/app/test_task_registry.py`
-- **test_unregister_missing_task_returns_false()** (4 connections) — `server/tests/unit/app/test_task_registry.py`
-- *... and 15 more nodes in this community*
+- **command_error()** (115 connections) — `server/commands/command_results.py`
+- **AliasStorage** (110 connections) — `server/alias_storage.py`
+- **get_npc_instance_service()** (65 connections) — `server/services/npc_instance_service.py`
+- **command_results.py** (60 connections) — `server/commands/command_results.py`
+- **npc_admin/__init__.py** (25 connections) — `server/commands/npc_admin/__init__.py`
+- **instance.py** (25 connections) — `server/commands/npc_admin/instance.py`
+- **npc_admin_commands.py** (22 connections) — `server/commands/npc_admin_commands.py`
+- **definition.py** (19 connections) — `server/commands/npc_admin/definition.py`
+- **system_commands.py** (18 connections) — `server/commands/system_commands.py`
+- **handle_help_command()** (16 connections) — `server/commands/system_commands.py`
+- **test_occupants.py** (16 connections) — `server/commands/npc_admin/test_occupants.py`
+- **behavior.py** (13 connections) — `server/commands/npc_admin/behavior.py`
+- **npc_admin/monitoring.py** (13 connections) — `server/commands/npc_admin/monitoring.py`
+- **NPCDefinitionType** (12 connections) — `server/models/npc.py`
+- **handle_system_command()** (11 connections) — `server/commands/system_commands.py`
+- **handle_npc_test_occupants_command()** (10 connections) — `server/commands/npc_admin/test_occupants.py`
+- **handle_npc_spawn_command()** (9 connections) — `server/commands/npc_admin/instance.py`
+- **._fetch()** (8 connections) — `server/alias_storage.py`
+- **handle_npc_behavior_command()** (8 connections) — `server/commands/npc_admin/behavior.py`
+- **handle_npc_react_command()** (8 connections) — `server/commands/npc_admin/behavior.py`
+- **handle_npc_stop_command()** (8 connections) — `server/commands/npc_admin/behavior.py`
+- **handle_npc_create_command()** (8 connections) — `server/commands/npc_admin/definition.py`
+- **handle_npc_edit_command()** (8 connections) — `server/commands/npc_admin/definition.py`
+- **handle_npc_despawn_command()** (8 connections) — `server/commands/npc_admin/instance.py`
+- **handle_npc_move_command()** (8 connections) — `server/commands/npc_admin/instance.py`
+- *... and 122 more nodes in this community*
 
 ## Relationships
 
-- [Feature Requirements Document: Random Stats Generator](Feature_Requirements_Document-_Random_Stats_Generator.md) (16 shared connections)
-- [Semgrep Configuration](Semgrep_Configuration.md) (7 shared connections)
-- [Room](Room.md) (5 shared connections)
-- [NPCThreadManager](NPCThreadManager.md) (3 shared connections)
-- [TrackedTaskManager](TrackedTaskManager.md) (3 shared connections)
-- [EventHandler](EventHandler.md) (3 shared connections)
-- [test_message_handlers.py](test_message_handlers.py.md) (3 shared connections)
-- [Player](Player.md) (2 shared connections)
-- [test_player_event_handlers_room.py](test_player_event_handlers_room.py.md) (1 shared connections)
+- [test_alias_commands.py](test_alias_commands.py.md) (28 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (19 shared connections)
+- [test_alias_storage.py](test_alias_storage.py.md) (18 shared connections)
+- [test_admin_teleport_commands.py](test_admin_teleport_commands.py.md) (16 shared connections)
+- [.state](state.md) (13 shared connections)
+- [admin_teleport_commands.py](admin_teleport_commands.py.md) (12 shared connections)
+- [event_types.py](event_types.py.md) (11 shared connections)
+- [AliasGraph](AliasGraph.md) (10 shared connections)
+- [test_admin_summon_command.py](test_admin_summon_command.py.md) (10 shared connections)
+- [models/user.py](models-user.py.md) (10 shared connections)
+- [admin_global_mute_commands.py](admin_global_mute_commands.py.md) (9 shared connections)
+- [test_goto_helpers.py](test_goto_helpers.py.md) (8 shared connections)
 
 ## Source Files
 
-- `server/app/task_registry.py`
-- `server/tests/unit/app/test_task_registry.py`
+- `server/alias_storage.py`
+- `server/commands/command_results.py`
+- `server/commands/command_service.py`
+- `server/commands/help_commands.py`
+- `server/commands/npc_admin/__init__.py`
+- `server/commands/npc_admin/behavior.py`
+- `server/commands/npc_admin/definition.py`
+- `server/commands/npc_admin/instance.py`
+- `server/commands/npc_admin/monitoring.py`
+- `server/commands/npc_admin/test_occupants.py`
+- `server/commands/npc_admin_commands.py`
+- `server/commands/system_commands.py`
+- `server/models/npc.py`
+- `server/services/npc_instance_service.py`
+- `server/tests/unit/commands/test_command_results.py`
+- `server/tests/unit/commands/test_system_commands.py`
+- `server/tests/unit/services/test_npc_instance_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 126 (87%)
-- INFERRED: 19 (13%)
+- EXTRACTED: 604 (94%)
+- INFERRED: 40 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

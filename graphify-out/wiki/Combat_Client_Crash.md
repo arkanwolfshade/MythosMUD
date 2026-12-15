@@ -1,26 +1,31 @@
 # Combat Client Crash
 
-> 4 nodes · cohesion 0.50
+> 6 nodes
 
 ## Key Concepts
 
-- **Testing Strategy** (4 connections) — `docs/archive/CIRCUIT_BREAKER_IMPLEMENTATION_PLANNING.md`
-- **Integration Tests** (1 connections) — `docs/archive/CIRCUIT_BREAKER_IMPLEMENTATION_PLANNING.md`
-- **Load Tests** (1 connections) — `docs/archive/CIRCUIT_BREAKER_IMPLEMENTATION_PLANNING.md`
-- **Unit Tests** (1 connections) — `docs/archive/CIRCUIT_BREAKER_IMPLEMENTATION_PLANNING.md`
+- **Combat Client Crash** (3 connections) — `investigations/sessions/2025-11-19_session-002_combat-client-crash.md`
+- **NATS Event Message Field Mismatch** (2 connections) — `investigations/sessions/2025-11-19_session-001_nats-message-validation-failure.md`
+- **Combat Disconnect At NPC Death** (2 connections) — `investigations/sessions/2025-11-20_combat-disconnect-bug-investigation.md`
+- **event_data vs data Field Name Mismatch** (1 connections) — `investigations/sessions/2025-11-19_session-001_nats-message-validation-failure.md`
+- **CombatMessaging Connection Manager Init Failure** (1 connections) — `investigations/sessions/2025-11-19_session-002_combat-client-crash.md`
+- **Passive Lucidity Flux Performance Degradation** (1 connections) — `investigations/sessions/2025-11-30_session-001_passive-sanity-flux-performance.md`
 
 ## Relationships
 
-- [lint_imports.py](lint_imports.py.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `docs/archive/CIRCUIT_BREAKER_IMPLEMENTATION_PLANNING.md`
+- `investigations/sessions/2025-11-19_session-001_nats-message-validation-failure.md`
+- `investigations/sessions/2025-11-19_session-002_combat-client-crash.md`
+- `investigations/sessions/2025-11-20_combat-disconnect-bug-investigation.md`
+- `investigations/sessions/2025-11-30_session-001_passive-sanity-flux-performance.md`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 3 (60%)
+- INFERRED: 2 (40%)
 - AMBIGUOUS: 0 (0%)
 
 ---

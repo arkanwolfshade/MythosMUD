@@ -1,60 +1,70 @@
 # MythosTickScheduler
 
-> 78 nodes · cohesion 0.05
+> 180 nodes
 
 ## Key Concepts
 
-- **SchemaValidator** (29 connections) — `schemas/validator.py`
-- **validate_room_data()** (17 connections) — `server/world_loader.py`
-- **emote_service.py** (16 connections) — `server/game/emote_service.py`
-- **test_schemas_validator.py** (16 connections) — `server/tests/unit/test_schemas_validator.py`
-- **world_loader.py** (13 connections) — `server/world_loader.py`
-- **create_validator()** (12 connections) — `schemas/validator.py`
-- **TestValidateRoomData** (11 connections) — `server/tests/unit/test_world_loader.py`
-- **SchemaValidator** (10 connections)
-- **test_world_loader.py** (8 connections) — `server/tests/unit/test_world_loader.py`
-- **patch** (8 connections)
-- **schemas/validator.py** (7 connections) — `schemas/validator.py`
-- **Any** (6 connections)
-- **.validate_room()** (6 connections) — `schemas/validator.py`
-- **.validate_data()** (5 connections) — `schemas/validator.py`
-- **validator()** (5 connections) — `server/tests/unit/test_schemas_validator.py`
-- **.__init__()** (4 connections) — `schemas/validator.py`
-- **._load_schema()** (4 connections) — `schemas/validator.py`
-- **.validate_emote_file()** (4 connections) — `schemas/validator.py`
-- **.validate_room_database()** (4 connections) — `schemas/validator.py`
-- **.validate_room_file()** (4 connections) — `schemas/validator.py`
-- **_get_emote_validator()** (4 connections) — `server/game/emote_service.py`
-- **Path** (4 connections)
-- **test_invalid_schema_file_raises()** (4 connections) — `server/tests/unit/test_schemas_validator.py`
-- **test_is_room_id_valid()** (4 connections) — `server/tests/unit/test_schemas_validator.py`
-- **test_missing_schema_file_raises()** (4 connections) — `server/tests/unit/test_schemas_validator.py`
-- *... and 53 more nodes in this community*
+- **MythosTickScheduler** (32 connections) — `server/time/tick_scheduler.py`
+- **MythosChronicle** (30 connections) — `server/time/time_service.py`
+- **time_service.py** (27 connections) — `server/time/time_service.py`
+- **time_event_consumer.py** (25 connections) — `server/time/time_event_consumer.py`
+- **game_tick_corpses.py** (24 connections) — `server/app/game_tick_corpses.py`
+- **MythosTimeEventConsumer** (22 connections) — `server/time/time_event_consumer.py`
+- **test_time_bundle.py** (21 connections) — `server/tests/unit/container/test_time_bundle.py`
+- **get_mythos_chronicle()** (18 connections) — `server/time/time_service.py`
+- **test_tick_scheduler.py** (18 connections) — `server/tests/unit/time/test_tick_scheduler.py`
+- **tick_scheduler.py** (16 connections) — `server/time/tick_scheduler.py`
+- **MythosHourTickEvent** (15 connections) — `server/events/event_types.py`
+- **datetime** (15 connections)
+- **TimeBundle** (14 connections) — `server/container/bundles/time.py`
+- **_ensure_utc()** (13 connections) — `server/time/time_service.py`
+- **._init_temporal_services()** (10 connections) — `server/container/bundles/time.py`
+- **.get_calendar_components()** (10 connections) — `server/time/time_service.py`
+- **time_commands.py** (10 connections) — `server/commands/time_commands.py`
+- **CorpseConnectionManagerLike** (9 connections) — `server/services/corpse_lifecycle_service.py`
+- **ChronicleState** (9 connections) — `server/time/time_service.py`
+- **.get_current_mythos_datetime()** (9 connections) — `server/time/time_service.py`
+- **asyncio** (9 connections)
+- **.get_daypart()** (8 connections) — `server/time/time_service.py`
+- **test_time_event_consumer.py** (8 connections) — `server/tests/unit/time/test_time_event_consumer.py`
+- **time/__init__.py** (8 connections) — `server/time/__init__.py`
+- **.__init__()** (7 connections) — `server/time/tick_scheduler.py`
+- *... and 155 more nodes in this community*
 
 ## Relationships
 
-- [AttributeError](AttributeError.md) (6 shared connections)
-- [NPCCombatIntegrationService](NPCCombatIntegrationService.md) (5 shared connections)
-- [test_game_tick_processing_async.py](test_game_tick_processing_async.py.md) (5 shared connections)
-- [Room](Room.md) (4 shared connections)
-- [ScheduleEntry](ScheduleEntry.md) (3 shared connections)
-- [compilerOptions](compilerOptions.md) (3 shared connections)
-- [test_lucidity_recovery_commands.py](test_lucidity_recovery_commands.py.md) (2 shared connections)
-- [SecureBaseModel](SecureBaseModel.md) (2 shared connections)
-- [endpoints.py](endpoints.py.md) (1 shared connections)
+- [ApplicationContainer](ApplicationContainer.md) (30 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (24 shared connections)
+- [event_types.py](event_types.py.md) (6 shared connections)
+- [EventBus](EventBus.md) (6 shared connections)
+- [game_tick_status_effects.py](game_tick_status_effects.py.md) (4 shared connections)
+- [ContainerComponent](ContainerComponent.md) (4 shared connections)
+- [corpse_lifecycle_service.py](corpse_lifecycle_service.py.md) (3 shared connections)
+- [NATSMessageHandler](NATSMessageHandler.md) (3 shared connections)
+- [TaskRegistry](TaskRegistry.md) (3 shared connections)
+- [RoomService](RoomService.md) (3 shared connections)
+- [NPCLifecycleManager](NPCLifecycleManager.md) (3 shared connections)
+- [DatabaseError](DatabaseError.md) (3 shared connections)
 
 ## Source Files
 
-- `schemas/validator.py`
-- `server/game/emote_service.py`
-- `server/tests/unit/test_schemas_validator.py`
-- `server/tests/unit/test_world_loader.py`
-- `server/world_loader.py`
+- `server/app/game_tick_corpses.py`
+- `server/commands/time_commands.py`
+- `server/container/bundles/time.py`
+- `server/events/event_types.py`
+- `server/services/corpse_lifecycle_service.py`
+- `server/tests/unit/container/test_time_bundle.py`
+- `server/tests/unit/time/test_tick_scheduler.py`
+- `server/tests/unit/time/test_time_event_consumer.py`
+- `server/time/__init__.py`
+- `server/time/tick_scheduler.py`
+- `server/time/time_event_consumer.py`
+- `server/time/time_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 157 (92%)
-- INFERRED: 14 (8%)
+- EXTRACTED: 400 (92%)
+- INFERRED: 37 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

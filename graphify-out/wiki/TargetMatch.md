@@ -1,68 +1,62 @@
 # TargetMatch
 
-> 151 nodes · cohesion 0.03
+> 114 nodes
 
 ## Key Concepts
 
-- **command_result_text()** (52 connections) — `server/tests/unit/commands/inventory_commands_test_support.py`
-- **inventory_equip_command.py** (50 connections) — `server/commands/inventory_equip_command.py`
-- **server/services/__init__.py** (43 connections) — `server/services/__init__.py`
-- **test_inventory_equip_command.py** (36 connections) — `server/tests/unit/commands/test_inventory_equip_command.py`
-- **equipment_service.py** (23 connections) — `server/services/equipment_service.py`
-- **test_equipment_service.py** (22 connections) — `server/tests/unit/services/test_equipment_service.py`
-- **get_shared_services()** (21 connections) — `server/commands/inventory_service_helpers.py`
-- **SlotValidationError** (21 connections) — `server/services/equipment_service.py`
-- **test_inventory_commands.py** (21 connections) — `server/tests/unit/commands/test_inventory_commands.py`
-- **EquipmentService** (18 connections) — `server/services/equipment_service.py`
-- **handle_equip_command()** (16 connections) — `server/commands/inventory_equip_command.py`
-- **inventory_service_helpers.py** (16 connections) — `server/commands/inventory_service_helpers.py`
-- **asyncio** (15 connections)
-- **_equip_build_work()** (14 connections) — `server/commands/inventory_equip_command.py`
-- **_sample_work()** (13 connections) — `server/tests/unit/commands/test_inventory_equip_command.py`
-- **_equip_run_mutation()** (12 connections) — `server/commands/inventory_equip_command.py`
-- **EquipmentCapacityError** (11 connections) — `server/services/equipment_service.py`
-- **handle_wearable_container_on_equip()** (10 connections) — `server/commands/equipment_helpers.py`
-- **normalize_inventory_slots()** (10 connections) — `server/commands/equipment_helpers.py`
-- **_equip_success_payload()** (10 connections) — `server/commands/inventory_equip_command.py`
-- **.equip_from_inventory()** (10 connections) — `server/services/equipment_service.py`
-- **asyncio** (10 connections)
-- **_equip_target_slot_or_error()** (9 connections) — `server/commands/inventory_equip_command.py`
-- **_ensure_shared_services_initialized()** (9 connections) — `server/commands/inventory_service_helpers.py`
-- **_equip_persist_or_rollback()** (8 connections) — `server/commands/inventory_equip_command.py`
-- *... and 126 more nodes in this community*
+- **TargetMatch** (79 connections) — `server/schemas/shared/target_resolution.py`
+- **spell_effects_heal.py** (41 connections) — `server/game/magic/spell_effects_heal.py`
+- **test_spell_effects_heal.py** (28 connections) — `server/tests/unit/game/magic/test_spell_effects_heal.py`
+- **run_heal_effect()** (24 connections) — `server/game/magic/spell_effects_heal.py`
+- **spell_effect_types.py** (18 connections) — `server/game/magic/spell_effect_types.py`
+- **NpcSpellDamageTarget** (17 connections) — `server/game/magic/spell_effect_types.py`
+- **SpellEffectsEngineHealPort** (12 connections) — `server/game/magic/spell_effect_types.py`
+- **asyncio** (12 connections)
+- **_run_steal_life()** (11 connections) — `server/game/magic/spell_effects_heal.py`
+- **_steal_life_apply_target_damage()** (11 connections) — `server/game/magic/spell_effects_heal.py`
+- **PlayerPersistenceSpellPort** (10 connections) — `server/game/magic/spell_effect_types.py`
+- **_run_standard_heal_after_validation()** (10 connections) — `server/game/magic/spell_effects_heal.py`
+- **_steal_life_resolve_target_dp()** (10 connections) — `server/game/magic/spell_effects_heal.py`
+- **Protocol** (10 connections)
+- **UUID** (10 connections)
+- **SpellEffectPlayer** (9 connections) — `server/game/magic/spell_effect_types.py`
+- **.player_service()** (9 connections) — `server/game/magic/spell_effect_types.py`
+- **_add_healing_threat_if_in_combat()** (9 connections) — `server/game/magic/spell_effects_heal.py`
+- **get_npc_instance_for_steal_life()** (9 connections) — `server/game/magic/spell_effects_heal.py`
+- **PlayerEffectSpellPort** (8 connections) — `server/game/magic/spell_effect_types.py`
+- **_steal_life_publish_npc_events()** (8 connections) — `server/game/magic/spell_effects_heal.py`
+- **UUID** (8 connections)
+- **_is_heal_other_self_target()** (7 connections) — `server/game/magic/spell_effects_heal.py`
+- **_lookup_npc_by_id_or_uuid()** (7 connections) — `server/game/magic/spell_effects_heal.py`
+- **_resolve_npc_id_for_event()** (7 connections) — `server/game/magic/spell_effects_heal.py`
+- *... and 89 more nodes in this community*
 
 ## Relationships
 
-- [test_websocket_helpers.py](test_websocket_helpers.py.md) (37 shared connections)
-- [test_command_alias.py](test_command_alias.py.md) (19 shared connections)
-- [ExplorationCommandFactory](ExplorationCommandFactory.md) (16 shared connections)
-- [test_nats_message_handler_subzone_events.py](test_nats_message_handler_subzone_events.py.md) (14 shared connections)
-- [validate_calendar.py](validate_calendar.py.md) (13 shared connections)
-- [command_parser.py](command_parser.py.md) (11 shared connections)
-- [deprecated_patterns.py](deprecated_patterns.py.md) (11 shared connections)
-- [WebSocketRequestContext](WebSocketRequestContext.md) (9 shared connections)
-- [Protocol](Protocol.md) (8 shared connections)
-- [fixtures/auth.ts](fixtures-auth.ts.md) (7 shared connections)
-- [Room](Room.md) (6 shared connections)
-- [SuccessLevel](SuccessLevel.md) (5 shared connections)
+- [SpellEffectType](SpellEffectType.md) (22 shared connections)
+- [test_spell_targeting.py](test_spell_targeting.py.md) (19 shared connections)
+- [CombatService](CombatService.md) (13 shared connections)
+- [combat_service_npc.py](combat_service_npc.py.md) (11 shared connections)
+- [run_flee_effect](run_flee_effect.md) (9 shared connections)
+- [player_service.py](player_service.py.md) (8 shared connections)
+- [SpellEffects](SpellEffects.md) (7 shared connections)
+- [test_utility_threat.py](test_utility_threat.py.md) (7 shared connections)
+- [test_combat_handler.py](test_combat_handler.py.md) (5 shared connections)
+- [spell_effects_status.py](spell_effects_status.py.md) (4 shared connections)
+- [is_player_in_login_grace_period](is_player_in_login_grace_period.md) (3 shared connections)
+- [spell_effects_internal.py](spell_effects_internal.py.md) (3 shared connections)
 
 ## Source Files
 
-- `server/commands/equipment_helpers.py`
-- `server/commands/inventory_equip_command.py`
-- `server/commands/inventory_service_helpers.py`
-- `server/services/__init__.py`
-- `server/services/equipment_service.py`
-- `server/tests/unit/commands/inventory_commands_test_support.py`
-- `server/tests/unit/commands/test_inventory_commands.py`
-- `server/tests/unit/commands/test_inventory_equip_command.py`
-- `server/tests/unit/commands/test_inventory_service_helpers.py`
-- `server/tests/unit/services/test_equipment_service.py`
+- `server/game/magic/spell_effect_types.py`
+- `server/game/magic/spell_effects_heal.py`
+- `server/schemas/shared/target_resolution.py`
+- `server/tests/unit/game/magic/test_spell_effects_heal.py`
 
 ## Audit Trail
 
-- EXTRACTED: 472 (92%)
-- INFERRED: 41 (8%)
+- EXTRACTED: 300 (82%)
+- INFERRED: 66 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

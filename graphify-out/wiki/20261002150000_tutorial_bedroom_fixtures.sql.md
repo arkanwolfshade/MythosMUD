@@ -1,10 +1,10 @@
 # 20261002150000_tutorial_bedroom_fixtures.sql
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Migration 019 Testing Guide** (0 connections) — `docs/archive/MIGRATION_019_TESTING_GUIDE.md`
+- **db/migrations/20261002150000_tutorial_bedroom_fixtures.sql** (0 connections) — `db/migrations/20261002150000_tutorial_bedroom_fixtures.sql`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/archive/MIGRATION_019_TESTING_GUIDE.md`
+- `db/migrations/20261002150000_tutorial_bedroom_fixtures.sql`
 
 ## Audit Trail
 

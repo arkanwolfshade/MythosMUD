@@ -1,35 +1,54 @@
 # test_superseded_connection_cleanup.py
 
-> 13 nodes · cohesion 0.15
+> 30 nodes
 
 ## Key Concepts
 
-- **db/ Package Design** (13 connections) — `docs/packages/PACKAGE_DB_DESIGN.md`
-- **10. Related docs** (1 connections) — `docs/packages/PACKAGE_DB_DESIGN.md`
-- **11. Changelog** (1 connections) — `docs/packages/PACKAGE_DB_DESIGN.md`
-- **1. Overview** (1 connections) — `docs/packages/PACKAGE_DB_DESIGN.md`
-- **2. Members** (1 connections) — `docs/packages/PACKAGE_DB_DESIGN.md`
-- **3. Composition — how a database gets built** (1 connections) — `docs/packages/PACKAGE_DB_DESIGN.md`
-- **4. Migration currency by environment** (1 connections) — `docs/packages/PACKAGE_DB_DESIGN.md`
-- **5. Data model** (1 connections) — `docs/packages/PACKAGE_DB_DESIGN.md`
-- **6. Invariants and where they live** (1 connections) — `docs/packages/PACKAGE_DB_DESIGN.md`
-- **7. Developer guide** (1 connections) — `docs/packages/PACKAGE_DB_DESIGN.md`
-- **8. Roster gate** (1 connections) — `docs/packages/PACKAGE_DB_DESIGN.md`
-- **9. Troubleshooting** (1 connections) — `docs/packages/PACKAGE_DB_DESIGN.md`
-- **AI READING INSTRUCTION** (1 connections) — `docs/packages/PACKAGE_DB_DESIGN.md`
+- **test_superseded_connection_cleanup.py** (12 connections) — `server/tests/unit/realtime/test_superseded_connection_cleanup.py`
+- **_cleanup()** (10 connections) — `server/tests/unit/realtime/test_superseded_connection_cleanup.py`
+- **_FakeManager** (9 connections) — `server/tests/unit/realtime/test_superseded_connection_cleanup.py`
+- **cleanup_websocket_connection()** (8 connections) — `server/realtime/websocket_handler_connection.py`
+- **send_welcome_event()** (6 connections) — `server/realtime/websocket_handler_connection.py`
+- **UUID** (6 connections)
+- **test_a_handler_with_no_live_socket_left_still_cleans_up()** (5 connections) — `server/tests/unit/realtime/test_superseded_connection_cleanup.py`
+- **AsyncPersistenceRoomLookup** (4 connections) — `server/realtime/websocket_handler_connection.py`
+- **PlayerDisconnectService** (4 connections) — `server/realtime/websocket_handler_connection.py`
+- **_is_superseded()** (4 connections) — `server/realtime/websocket_handler_connection.py`
+- **test_a_handler_whose_own_socket_is_still_registered_tears_the_player_down()** (4 connections) — `server/tests/unit/realtime/test_superseded_connection_cleanup.py`
+- **test_a_superseded_handler_leaves_the_live_session_alone()** (4 connections) — `server/tests/unit/realtime/test_superseded_connection_cleanup.py`
+- **test_callers_without_a_connection_id_keep_the_legacy_behaviour()** (4 connections) — `server/tests/unit/realtime/test_superseded_connection_cleanup.py`
+- **asyncio** (4 connections)
+- **UUID** (4 connections)
+- **.on_player_disconnect()** (2 connections) — `server/realtime/websocket_handler_connection.py`
+- **.has_websocket_connection()** (2 connections) — `server/tests/unit/realtime/test_superseded_connection_cleanup.py`
+- **.__init__()** (2 connections) — `server/tests/unit/realtime/test_superseded_connection_cleanup.py`
+- **Protocol** (2 connections)
+- **WebSocket** (2 connections)
+- **.get_room_by_id()** (1 connections) — `server/realtime/websocket_handler_connection.py`
+- **Send welcome event to the client. Returns: True if successful, False if…** (1 connections) — `server/realtime/websocket_handler_connection.py`
+- **Notify subsystems when a WebSocket session ends for a player.** (1 connections) — `server/realtime/websocket_handler_connection.py`
+- **Narrow persistence surface for loading ``Room`` by id in the WS handler.** (1 connections) — `server/realtime/websocket_handler_connection.py`
+- **True when this handler's socket is no longer registered but the player has a…** (1 connections) — `server/realtime/websocket_handler_connection.py`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [test_websocket_initial_state.py](test_websocket_initial_state.py.md) (9 shared connections)
+- [ErrorType](ErrorType.md) (2 shared connections)
+- [ConnectionManager](ConnectionManager.md) (2 shared connections)
+- [ApplicationContainer](ApplicationContainer.md) (1 shared connections)
+- [AttributeError](AttributeError.md) (1 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/packages/PACKAGE_DB_DESIGN.md`
+- `server/realtime/websocket_handler_connection.py`
+- `server/tests/unit/realtime/test_superseded_connection_cleanup.py`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 59 (95%)
+- INFERRED: 3 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

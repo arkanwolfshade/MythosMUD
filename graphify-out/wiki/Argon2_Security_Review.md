@@ -1,10 +1,10 @@
 # Argon2 Security Review
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Entity Contact Subsystem** (0 connections) — `docs/subsystems/SUBSYSTEM_ENTITY_CONTACT_DESIGN.md`
+- **Argon2 Security Review** (0 connections) — `docs/archive/ARGON2_SECURITY_REVIEW.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/subsystems/SUBSYSTEM_ENTITY_CONTACT_DESIGN.md`
+- `docs/archive/ARGON2_SECURITY_REVIEW.md`
 
 ## Audit Trail
 

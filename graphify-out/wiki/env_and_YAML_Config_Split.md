@@ -1,10 +1,10 @@
 # .env and YAML Config Split
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Whisper System Production-Ready** (0 connections) — `e2e-tests/WHISPER_TESTING_COMPLETE.md`
+- **.env and YAML Config Split** (0 connections) — `docs/archive/.ENV_REFACTORING_SUMMARY.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `e2e-tests/WHISPER_TESTING_COMPLETE.md`
+- `docs/archive/.ENV_REFACTORING_SUMMARY.md`
 
 ## Audit Trail
 

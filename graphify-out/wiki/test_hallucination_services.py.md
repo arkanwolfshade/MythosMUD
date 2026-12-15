@@ -1,50 +1,58 @@
 # test_hallucination_services.py
 
-> 93 nodes · cohesion 0.03
+> 60 nodes
 
 ## Key Concepts
 
-- **test_look_container.py** (57 connections) — `server/tests/unit/commands/test_look_container.py`
-- **JsonMap** (22 connections)
-- **asyncio** (13 connections)
-- **ContainerLookArgs** (10 connections) — `server/commands/look_container.py`
-- **_get_container_description()** (10 connections) — `server/commands/look_container.py`
-- **test_handle_container_look_success()** (7 connections) — `server/tests/unit/commands/test_look_container.py`
-- **test_handle_container_look_not_found()** (6 connections) — `server/tests/unit/commands/test_look_container.py`
-- **test_try_lookup_container_implicit_success()** (6 connections) — `server/tests/unit/commands/test_look_container.py`
-- **test_find_container_in_room_or_equipped_in_equipped()** (5 connections) — `server/tests/unit/commands/test_look_container.py`
-- **test_find_container_in_room_or_equipped_in_room()** (5 connections) — `server/tests/unit/commands/test_look_container.py`
-- **test_find_container_via_inner_container()** (5 connections) — `server/tests/unit/commands/test_look_container.py`
-- **_result_text()** (4 connections) — `server/tests/unit/commands/test_look_container.py`
-- **sample_container()** (4 connections) — `server/tests/unit/commands/test_look_container.py`
-- **sample_equipped_container()** (4 connections) — `server/tests/unit/commands/test_look_container.py`
-- **test_find_container_in_room_by_container_id()** (4 connections) — `server/tests/unit/commands/test_look_container.py`
-- **test_find_container_in_room_instance_number_out_of_range()** (4 connections) — `server/tests/unit/commands/test_look_container.py`
-- **test_find_container_in_room_or_equipped_no_get_containers()** (4 connections) — `server/tests/unit/commands/test_look_container.py`
-- **test_find_container_in_room_or_equipped_no_get_equipped_items()** (4 connections) — `server/tests/unit/commands/test_look_container.py`
-- **test_find_container_in_room_or_equipped_not_found()** (4 connections) — `server/tests/unit/commands/test_look_container.py`
-- **test_find_container_in_room_success()** (4 connections) — `server/tests/unit/commands/test_look_container.py`
-- **test_find_container_in_room_with_instance_number()** (4 connections) — `server/tests/unit/commands/test_look_container.py`
-- **test_find_container_via_inner_container_invalid_uuid()** (4 connections) — `server/tests/unit/commands/test_look_container.py`
-- **test_find_container_via_inner_container_no_get_container_method()** (4 connections) — `server/tests/unit/commands/test_look_container.py`
-- **test_find_container_via_inner_container_no_inner_container()** (4 connections) — `server/tests/unit/commands/test_look_container.py`
-- **test_find_container_wearable_by_prototype_id()** (4 connections) — `server/tests/unit/commands/test_look_container.py`
-- *... and 68 more nodes in this community*
+- **test_hallucination_services.py** (29 connections) — `server/tests/unit/services/test_hallucination_services.py`
+- **HallucinationFrequencyService** (22 connections) — `server/services/hallucination_frequency_service.py`
+- **hallucination_frequency_service.py** (11 connections) — `server/services/hallucination_frequency_service.py`
+- **asyncio** (10 connections)
+- **_mock_rng()** (9 connections) — `server/tests/unit/services/test_hallucination_services.py`
+- **.should_trigger_hallucination()** (7 connections) — `server/services/hallucination_frequency_service.py`
+- **.check_time_based_hallucination()** (6 connections) — `server/services/hallucination_frequency_service.py`
+- **._time_based_hallucination_due()** (6 connections) — `server/services/hallucination_frequency_service.py`
+- **test_hallucination_frequency_time_based_cooldown_active()** (6 connections) — `server/tests/unit/services/test_hallucination_services.py`
+- **test_hallucination_frequency_time_based_triggers_and_sets_cooldown()** (6 connections) — `server/tests/unit/services/test_hallucination_services.py`
+- **.check_room_entry_hallucination()** (5 connections) — `server/services/hallucination_frequency_service.py`
+- **test_check_time_based_delegates_to_should_trigger()** (5 connections) — `server/tests/unit/services/test_hallucination_services.py`
+- **test_hallucination_frequency_a_miss_starts_no_timer()** (5 connections) — `server/tests/unit/services/test_hallucination_services.py`
+- **test_hallucination_frequency_room_entry_roll()** (5 connections) — `server/tests/unit/services/test_hallucination_services.py`
+- **test_hallucination_frequency_without_a_registry_or_player_returns_false()** (5 connections) — `server/tests/unit/services/test_hallucination_services.py`
+- **UUID** (5 connections)
+- **test_check_room_entry_delegates_to_should_trigger()** (4 connections) — `server/tests/unit/services/test_hallucination_services.py`
+- **test_hallucination_frequency_time_based_requires_session()** (4 connections) — `server/tests/unit/services/test_hallucination_services.py`
+- **test_hallucination_frequency_unknown_tier()** (4 connections) — `server/tests/unit/services/test_hallucination_services.py`
+- **test_hallucination_frequency_wrong_trigger_type()** (4 connections) — `server/tests/unit/services/test_hallucination_services.py`
+- **test_fake_hallucination_select_type()** (3 connections) — `server/tests/unit/services/test_hallucination_services.py`
+- **test_phantom_generate_name()** (3 connections) — `server/tests/unit/services/test_hallucination_services.py`
+- **test_phantom_should_spawn_fractured()** (3 connections) — `server/tests/unit/services/test_hallucination_services.py`
+- **.__init__()** (2 connections) — `server/services/hallucination_frequency_service.py`
+- **test_fake_hallucination_generate_npc_tell()** (2 connections) — `server/tests/unit/services/test_hallucination_services.py`
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [look_helpers.py](look_helpers.py.md) (50 shared connections)
-- [_RecordingRoom](_RecordingRoom.md) (3 shared connections)
+- [lucidity_registry](lucidity_registry.md) (6 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (4 shared connections)
+- [PlayerRegistry](PlayerRegistry.md) (4 shared connections)
+- [PlayerRespawnService](PlayerRespawnService.md) (3 shared connections)
+- [hallucinations.py](hallucinations.py.md) (2 shared connections)
+- [models/lucidity.py](models-lucidity.py.md) (2 shared connections)
+- [PlayerAggregate](PlayerAggregate.md) (2 shared connections)
+- [MovementService](MovementService.md) (1 shared connections)
+- [HallucinationRng](HallucinationRng.md) (1 shared connections)
+- [LucidityService](LucidityService.md) (1 shared connections)
 
 ## Source Files
 
-- `server/commands/look_container.py`
-- `server/tests/unit/commands/test_look_container.py`
+- `server/services/hallucination_frequency_service.py`
+- `server/tests/unit/services/test_hallucination_services.py`
 
 ## Audit Trail
 
-- EXTRACTED: 193 (98%)
-- INFERRED: 3 (2%)
+- EXTRACTED: 109 (92%)
+- INFERRED: 10 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

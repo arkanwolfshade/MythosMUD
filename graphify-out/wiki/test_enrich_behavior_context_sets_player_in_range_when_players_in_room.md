@@ -1,22 +1,24 @@
 # test_enrich_behavior_context_sets_player_in_range_when_players_in_room
 
-> 1 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **ADR-021: Character Display Name Validation** (0 connections) — `docs/architecture/decisions/ADR-021-character-display-name-validation.md`
+- **test_enrich_behavior_context_sets_player_in_range_when_players_in_room()** (3 connections) — `server/tests/unit/npc/test_aggressive_mob_npc.py`
+- **_enrich_behavior_context sets player_in_range and enemy_nearby True when…** (1 connections) — `server/tests/unit/npc/test_aggressive_mob_npc.py`
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [AggressiveMobNPC](AggressiveMobNPC.md) (1 shared connections)
+- [test_aggressive_mob_npc.py](test_aggressive_mob_npc.py.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/architecture/decisions/ADR-021-character-display-name-validation.md`
+- `server/tests/unit/npc/test_aggressive_mob_npc.py`
 
 ## Audit Trail
 
-- EXTRACTED: 0 (0%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,10 +1,10 @@
 # Feature Request Issue Template
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **run_test_playwright.ps1** (0 connections) — `scripts/run_test_playwright.ps1`
+- **Feature Request Issue Template** (0 connections) — `.github/ISSUE_TEMPLATE/feature_request.yml`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/run_test_playwright.ps1`
+- `.github/ISSUE_TEMPLATE/feature_request.yml`
 
 ## Audit Trail
 

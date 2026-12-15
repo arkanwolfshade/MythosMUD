@@ -1,59 +1,62 @@
 # NPCCombatIntegration
 
-> 157 nodes · cohesion 0.01
+> 125 nodes
 
 ## Key Concepts
 
-- **CommandFactory** (97 connections) — `server/utils/command_factories.py`
-- **_build_command_factory()** (6 connections) — `server/utils/command_parser.py`
-- **_build_command_factory_part1()** (4 connections) — `server/utils/command_parser.py`
-- **_build_command_factory_part2()** (4 connections) — `server/utils/command_parser.py`
-- **.create_add_admin_command()** (3 connections) — `server/utils/command_factories.py`
-- **.create_admin_command()** (3 connections) — `server/utils/command_factories.py`
-- **.create_alias_command()** (3 connections) — `server/utils/command_factories.py`
-- **.create_aliases_command()** (3 connections) — `server/utils/command_factories.py`
-- **.create_assist_command()** (3 connections) — `server/utils/command_factories.py`
-- **.create_attack_command()** (3 connections) — `server/utils/command_factories.py`
-- **.create_bank_command()** (3 connections) — `server/utils/command_factories.py`
-- **.create_cast_command()** (3 connections) — `server/utils/command_factories.py`
-- **.create_catalog_command()** (3 connections) — `server/utils/command_factories.py`
-- **.create_channel_command()** (3 connections) — `server/utils/command_factories.py`
-- **.create_cleanse_command()** (3 connections) — `server/utils/command_factories.py`
-- **.create_deposit_command()** (3 connections) — `server/utils/command_factories.py`
-- **.create_drop_command()** (3 connections) — `server/utils/command_factories.py`
-- **.create_emote_command()** (3 connections) — `server/utils/command_factories.py`
-- **.create_equip_command()** (3 connections) — `server/utils/command_factories.py`
-- **.create_flee_command()** (3 connections) — `server/utils/command_factories.py`
-- **.create_follow_command()** (3 connections) — `server/utils/command_factories.py`
-- **.create_following_command()** (3 connections) — `server/utils/command_factories.py`
-- **.create_get_command()** (3 connections) — `server/utils/command_factories.py`
-- **.create_global_command()** (3 connections) — `server/utils/command_factories.py`
-- **.create_go_command()** (3 connections) — `server/utils/command_factories.py`
-- *... and 132 more nodes in this community*
+- **NPCCombatIntegration** (86 connections) — `server/npc/combat_integration.py`
+- **test_npc_combat_integration_class.py** (37 connections) — `server/tests/unit/npc/test_npc_combat_integration_class.py`
+- **combat_integration.py** (24 connections) — `server/npc/combat_integration.py`
+- **test_damage_grace_period.py** (23 connections) — `server/tests/unit/services/test_damage_grace_period.py`
+- **test_combat_integration_base.py** (15 connections) — `server/tests/unit/npc/test_combat_integration_base.py`
+- **._build_player_attacked_event()** (8 connections) — `server/npc/combat_integration.py`
+- **._calculate_max_dp()** (6 connections) — `server/npc/combat_integration.py`
+- **asyncio** (6 connections)
+- **._compute_dp_update_fields()** (5 connections) — `server/npc/combat_integration.py`
+- **._get_combat_event_publisher()** (5 connections) — `server/npc/combat_integration.py`
+- **._get_int_stat()** (5 connections) — `server/npc/combat_integration.py`
+- **._get_npc_display_name()** (5 connections) — `server/npc/combat_integration.py`
+- **._publish_npc_attack_to_nats()** (5 connections) — `server/npc/combat_integration.py`
+- **._publish_player_dp_updated_after_npc_damage()** (5 connections) — `server/npc/combat_integration.py`
+- **test_npc_damage_blocked_during_grace_period()** (5 connections) — `server/tests/unit/services/test_damage_grace_period.py`
+- **UUID** (5 connections)
+- **.get_combat_stats()** (4 connections) — `server/npc/combat_integration.py`
+- **._get_npc_lifecycle_manager()** (4 connections) — `server/npc/combat_integration.py`
+- **._get_npc_name_from_lifecycle()** (4 connections) — `server/npc/combat_integration.py`
+- **._get_player_and_stats_for_nats()** (4 connections) — `server/npc/combat_integration.py`
+- **._get_player_combat_stats()** (4 connections) — `server/npc/combat_integration.py`
+- **._get_player_for_dp_update()** (4 connections) — `server/npc/combat_integration.py`
+- **._publish_player_dp_updated_event()** (4 connections) — `server/npc/combat_integration.py`
+- **integration()** (4 connections) — `server/tests/unit/npc/test_npc_combat_integration_class.py`
+- **test_get_combat_stats_npc_only_normalized()** (4 connections) — `server/tests/unit/npc/test_npc_combat_integration_class.py`
+- *... and 100 more nodes in this community*
 
 ## Relationships
 
-- [ContainerComponent](ContainerComponent.md) (77 shared connections)
-- [CommandFactory](CommandFactory.md) (6 shared connections)
-- [SecureBaseModel](SecureBaseModel.md) (3 shared connections)
-- [RoomBasedChannelStrategy](RoomBasedChannelStrategy.md) (2 shared connections)
-- [HeaderBar.tsx](HeaderBar.tsx.md) (2 shared connections)
-- [test_who_commands.py](test_who_commands.py.md) (1 shared connections)
-- [test_handle_learn_command_no_player](test_handle_learn_command_no_player.md) (1 shared connections)
-- [PrototypeRegistry](PrototypeRegistry.md) (1 shared connections)
-- [command_service.py](command_service.py.md) (1 shared connections)
-- [NPCCombatIntegrationService](NPCCombatIntegrationService.md) (1 shared connections)
-- [test_message_filtering.py](test_message_filtering.py.md) (1 shared connections)
+- [event_types.py](event_types.py.md) (6 shared connections)
+- [NPCCombatIntegrationBase](NPCCombatIntegrationBase.md) (6 shared connections)
+- [NPCBase](NPCBase.md) (5 shared connections)
+- [SpellEffects](SpellEffects.md) (5 shared connections)
+- [NPCCombatIntegrationService](NPCCombatIntegrationService.md) (4 shared connections)
+- [NpcDisposition](NpcDisposition.md) (3 shared connections)
+- [test_npc_combat_integration_registry.py](test_npc_combat_integration_registry.py.md) (3 shared connections)
+- [is_player_in_login_grace_period](is_player_in_login_grace_period.md) (3 shared connections)
+- [CombatParticipant](CombatParticipant.md) (3 shared connections)
+- [PlayerRegistry](PlayerRegistry.md) (2 shared connections)
+- [test_container_bundles.py](test_container_bundles.py.md) (2 shared connections)
+- [DatabaseError](DatabaseError.md) (2 shared connections)
 
 ## Source Files
 
-- `server/utils/command_factories.py`
-- `server/utils/command_parser.py`
+- `server/npc/combat_integration.py`
+- `server/tests/unit/npc/test_combat_integration_base.py`
+- `server/tests/unit/npc/test_npc_combat_integration_class.py`
+- `server/tests/unit/services/test_damage_grace_period.py`
 
 ## Audit Trail
 
-- EXTRACTED: 249 (95%)
-- INFERRED: 12 (5%)
+- EXTRACTED: 216 (82%)
+- INFERRED: 48 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

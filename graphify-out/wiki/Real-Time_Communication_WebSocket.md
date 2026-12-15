@@ -1,25 +1,27 @@
 # Real-Time Communication (WebSocket)
 
-> 4 nodes · cohesion 0.50
+> 6 nodes
 
 ## Key Concepts
 
-- **Phase 2: Database Layer Integration** (4 connections) — `docs/archive/CIRCUIT_BREAKER_IMPLEMENTATION_PLANNING.md`
-- **2.1 Persistence Layer Protection** (1 connections) — `docs/archive/CIRCUIT_BREAKER_IMPLEMENTATION_PLANNING.md`
-- **2.2 Database Connection Protection** (1 connections) — `docs/archive/CIRCUIT_BREAKER_IMPLEMENTATION_PLANNING.md`
-- **2.3 Configuration** (1 connections) — `docs/archive/CIRCUIT_BREAKER_IMPLEMENTATION_PLANNING.md`
+- **Real-Time Communication (WebSocket)** (5 connections) — `docs/archive/realtime.md`
+- **realtime.md** (1 connections) — `docs/archive/realtime.md`
+- **Authentication and Token in URL** (1 connections) — `docs/archive/realtime.md`
+- **Connection Grace Periods** (1 connections) — `docs/archive/realtime.md`
+- **Deprecated Endpoints** (1 connections) — `docs/archive/realtime.md`
+- **Production: HTTPS and WSS** (1 connections) — `docs/archive/realtime.md`
 
 ## Relationships
 
-- [TEST_COVERAGE_DISCONNECT_GRACE_PERIOD_REST.md](TEST_COVERAGE_DISCONNECT_GRACE_PERIOD_REST.md.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `docs/archive/CIRCUIT_BREAKER_IMPLEMENTATION_PLANNING.md`
+- `docs/archive/realtime.md`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

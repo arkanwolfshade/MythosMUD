@@ -1,110 +1,71 @@
 # User
 
-> God node · 331 connections · `server/models/user.py`
+> 229 nodes
 
-**Community:** [useGameConnectionRefactored.ts](useGameConnectionRefactored.ts.md)
+## Key Concepts
 
-## Connections by Relation
+- **User** (232 connections) — `server/models/user.py`
+- **test_users.py** (53 connections) — `server/tests/unit/auth/test_users.py`
+- **users.py** (52 connections) — `server/auth/users.py`
+- **UserManager** (38 connections) — `server/auth/users.py`
+- **test_auth_dependencies.py** (24 connections) — `server/tests/unit/auth/test_auth_dependencies.py`
+- **skills.py** (18 connections) — `server/api/skills.py`
+- **auth/dependencies.py** (18 connections) — `server/auth/dependencies.py`
+- **asyncio** (14 connections)
+- **get_auth_backend()** (12 connections) — `server/auth/users.py`
+- **test_users_current_user_logging.py** (12 connections) — `server/tests/unit/auth/test_users_current_user_logging.py`
+- **require_invite_code()** (11 connections) — `server/auth/dependencies.py`
+- **get_current_user_with_logging()** (11 connections) — `server/auth/users.py`
+- **get_user_db()** (11 connections) — `server/auth/users.py`
+- **get_user_manager()** (11 connections) — `server/auth/users.py`
+- **asyncio** (11 connections)
+- **test_user.py** (11 connections) — `server/tests/unit/models/test_user.py`
+- **get_current_superuser()** (9 connections) — `server/auth/dependencies.py`
+- **get_username_auth_backend()** (9 connections) — `server/auth/users.py`
+- **UsernameAuthenticationBackend** (8 connections) — `server/auth/users.py`
+- **get_current_verified_user()** (8 connections) — `server/auth/dependencies.py`
+- **test_db_connectivity_create_and_read_user()** (7 connections) — `server/tests/integration/test_db_connectivity.py`
+- **server/auth/__init__.py** (7 connections) — `server/auth/__init__.py`
+- **UUID** (7 connections)
+- **asyncio** (7 connections)
+- **get_optional_current_user()** (6 connections) — `server/auth/dependencies.py`
+- *... and 204 more nodes in this community*
 
-### calls
-- _admin_user() `EXTRACTED`
-- _create_player() `EXTRACTED`
-- quest_seed_data() `EXTRACTED`
-- _create_player() `EXTRACTED`
-- _create_user_object() `EXTRACTED`
-- _user() `EXTRACTED`
-- test_user_get_display_name_all_empty() `EXTRACTED`
-- test_user_get_display_name_falls_back_to_id() `EXTRACTED`
-- test_user_get_display_name_with_display_name() `EXTRACTED`
-- test_user_get_display_name_with_empty_display_name() `EXTRACTED`
-- test_user_get_display_name_without_display_name() `EXTRACTED`
-- test_user_is_authenticated_when_active() `EXTRACTED`
-- test_user_is_authenticated_when_inactive() `EXTRACTED`
-- test_user_repr() `EXTRACTED`
-- .create_user() `INFERRED`
-- .verify_token() `INFERRED`
-- .verify_token() `INFERRED`
+## Relationships
 
-### contains
-- models/user.py `EXTRACTED`
+- [models/user.py](models-user.py.md) (32 shared connections)
+- [endpoints.py](endpoints.py.md) (28 shared connections)
+- [RoomService](RoomService.md) (26 shared connections)
+- [LoggedHTTPException](LoggedHTTPException.md) (17 shared connections)
+- [rooms.py](rooms.py.md) (16 shared connections)
+- [test_metrics_endpoints.py](test_metrics_endpoints.py.md) (15 shared connections)
+- [test_npc_definitions_api.py](test_npc_definitions_api.py.md) (10 shared connections)
+- [Invite](Invite.md) (10 shared connections)
+- [players/__init__.py](players-__init__.py.md) (8 shared connections)
+- [dialogue_definitions_api.py](dialogue_definitions_api.py.md) (7 shared connections)
+- [handle_transfer_items_exceptions](handle_transfer_items_exceptions.md) (7 shared connections)
+- [test_skills.py](test_skills.py.md) (7 shared connections)
 
-### imports
-- models/player.py `EXTRACTED`
-- [test_message_category_invariants.py](test_message_category_invariants.py.md) `EXTRACTED`
-- async_persistence.py `EXTRACTED`
-- server/models/__init__.py `EXTRACTED`
-- players.py `EXTRACTED`
-- api/character_creation.py `EXTRACTED`
-- maps.py `EXTRACTED`
-- rooms.py `EXTRACTED`
-- [endpoints.py](endpoints.py.md) `EXTRACTED`
-- [container_endpoints_basic.py](container_endpoints_basic.py.md) `EXTRACTED`
-- command_handler_unified.py `EXTRACTED`
-- [test_admin_auth_service.py](test_admin_auth_service.py.md) `EXTRACTED`
-- test_maps.py `EXTRACTED`
-- test_users.py `EXTRACTED`
-- users.py `EXTRACTED`
-- api/container_helpers.py `EXTRACTED`
-- test_container_helpers.py `EXTRACTED`
-- test_async_persistence_core.py `EXTRACTED`
-- rooms_helpers.py `EXTRACTED`
-- [test_metrics_endpoints.py](test_metrics_endpoints.py.md) `EXTRACTED`
+## Source Files
 
-### inherits
-- Base `EXTRACTED`
-- SQLAlchemyBaseUserTableUUID `EXTRACTED`
+- `server/api/skills.py`
+- `server/auth/__init__.py`
+- `server/auth/dependencies.py`
+- `server/auth/users.py`
+- `server/models/user.py`
+- `server/realtime/channel_broadcasting_strategies.py`
+- `server/tests/integration/test_db_connectivity.py`
+- `server/tests/integration/test_integration_cleanup.py`
+- `server/tests/unit/auth/test_auth_dependencies.py`
+- `server/tests/unit/auth/test_users.py`
+- `server/tests/unit/auth/test_users_current_user_logging.py`
+- `server/tests/unit/models/test_user.py`
 
-### method
-- .is_authenticated() `EXTRACTED`
-- .get_display_name() `EXTRACTED`
-- .__repr__() `EXTRACTED`
+## Audit Trail
 
-### rationale_for
-- User model for FastAPI Users v14+ with SQLAlchemy 2.0 typing. Extends… `EXTRACTED`
-
-### references
-- validate_admin_permission() `EXTRACTED`
-- handle_transfer_items_exceptions() `EXTRACTED`
-- transfer_items() `EXTRACTED`
-- open_container() `EXTRACTED`
-- roll_character_stats() `EXTRACTED`
-- handle_open_container_exceptions() `EXTRACTED`
-- create_character_with_stats() `EXTRACTED`
-- close_container() `EXTRACTED`
-- get_item_catalog() `EXTRACTED`
-- handle_close_container_exceptions() `EXTRACTED`
-- handle_loot_all_exceptions() `EXTRACTED`
-- handle_container_service_error() `EXTRACTED`
-- get_player_id_from_user() `EXTRACTED`
-- update_room_exit() `EXTRACTED`
-- broadcast_message() `EXTRACTED`
-- _prepare_ascii_map_context() `EXTRACTED`
-- get_player_quests() `EXTRACTED`
-- create_error_context() `EXTRACTED`
-- get_container_and_player_for_loot_all() `EXTRACTED`
-- delete_room_exit() `EXTRACTED`
-
-### uses
-- [Player](Player.md) `INFERRED`
-- Base `INFERRED`
-- [Invite](Invite.md) `INFERRED`
-- _admin_user() `INFERRED`
-- test_lucidity_adjustment_round_trip() `INFERRED`
-- _drive_admin_broadcasts() `INFERRED`
-- test_clear_player_inventory_empties_gear_and_leaves_stats_untouched() `INFERRED`
-- test_cleanup_deletes_rows_from_mutable_tables() `INFERRED`
-- test_add_player_effect_generates_id() `INFERRED`
-- test_login_user_authenticate_raises_exception() `INFERRED`
-- test_register_user_duplicate_username() `INFERRED`
-- test_admin_broadcast_event_is_system_info() `INFERRED`
-- test_db_connectivity_create_and_read_user() `INFERRED`
-- test_apply_exploration_filter_if_needed_calls_for_normal_user() `INFERRED`
-- test_apply_exploration_filter_if_needed_skips_for_superuser() `INFERRED`
-- test_login_user_authenticate_returns_none() `INFERRED`
-- test_login_user_generic_exception() `INFERRED`
-- test_login_user_id_mismatch() `INFERRED`
-- test_login_user_invalid_credentials() `INFERRED`
-- test_login_user_no_email() `INFERRED`
+- EXTRACTED: 578 (85%)
+- INFERRED: 105 (15%)
+- AMBIGUOUS: 0 (0%)
 
 ---
 

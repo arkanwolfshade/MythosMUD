@@ -1,10 +1,10 @@
 # CI Environment Alignment
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **MythosMUD Code Quality for AI** (0 connections) — `.cursor/skills/mythosmud-code-quality-ai/SKILL.md`
+- **CI Environment Alignment** (0 connections) — `docs/CI_ENVIRONMENT_ALIGNMENT.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `.cursor/skills/mythosmud-code-quality-ai/SKILL.md`
+- `docs/CI_ENVIRONMENT_ALIGNMENT.md`
 
 ## Audit Trail
 

@@ -1,52 +1,65 @@
 # lifespan.py
 
-> 57 nodes · cohesion 0.06
+> 83 nodes
 
 ## Key Concepts
 
-- **MemoryThresholdMonitor** (25 connections) — `server/app/memory_cleanup_service.py`
-- **test_memory_cleanup_service.py** (21 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
-- **memory_cleanup_service.py** (13 connections) — `server/app/memory_cleanup_service.py`
-- **asyncio** (9 connections)
-- **create_memory_cleanup_monitor()** (8 connections) — `server/app/memory_cleanup_service.py`
-- **get_managed_task_cleanup_implementation_for_task_four_spec_compliance()** (6 connections) — `server/app/memory_cleanup_service.py`
-- **.get_memory_status_report()** (6 connections) — `server/app/memory_cleanup_service.py`
-- **test_task_four_spec_factory()** (5 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
-- **MemoryStatusReport** (4 connections) — `server/app/memory_cleanup_service.py`
-- **._get_current_memory_usage()** (4 connections) — `server/app/memory_cleanup_service.py`
-- **.managed_task_cleanup()** (4 connections) — `server/app/memory_cleanup_service.py`
-- **monitor()** (4 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
-- **test_create_memory_cleanup_monitor()** (4 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
-- **test_get_active_task_count_with_loop()** (4 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
-- **test_get_memory_status_report()** (4 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
-- **test_managed_task_cleanup_execution_failure()** (4 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
-- **test_managed_task_cleanup_skips_on_cooldown()** (4 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
-- **test_managed_task_cleanup_skips_when_below_threshold()** (4 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
-- **test_managed_task_cleanup_success()** (4 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
-- **test_managed_task_cleanup_timeout()** (4 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
-- **._get_active_task_count()** (3 connections) — `server/app/memory_cleanup_service.py`
-- **_rss_bytes_from_memory_info()** (3 connections) — `server/app/memory_cleanup_service.py`
-- **test_flush_memory_indexes_cache_error()** (3 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
-- **test_get_active_task_count_no_loop()** (3 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
-- **test_get_current_memory_usage_failure()** (3 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
-- *... and 32 more nodes in this community*
+- **lifespan.py** (51 connections) — `server/app/lifespan.py`
+- **test_lifespan_helpers.py** (28 connections) — `server/tests/unit/app/test_lifespan_helpers.py`
+- **_startup_application()** (18 connections) — `server/app/lifespan.py`
+- **lifespan()** (14 connections) — `server/app/lifespan.py`
+- **RestartInvalidatingJWTStrategy** (13 connections) — `server/auth/jwt_strategy.py`
+- **_shutdown_with_error_handling()** (12 connections) — `server/app/lifespan.py`
+- **_initialize_enhanced_systems()** (10 connections) — `server/app/lifespan.py`
+- **set_auth_epoch()** (10 connections) — `server/auth/token_epoch.py`
+- **asyncio** (10 connections)
+- **test_jwt_strategy.py** (9 connections) — `server/tests/unit/auth/test_jwt_strategy.py`
+- **_cleanup_container_on_error()** (8 connections) — `server/app/lifespan.py`
+- **update_logging_with_player_service()** (8 connections) — `server/structured_logging/enhanced_logging_config.py`
+- **token_epoch.py** (8 connections) — `server/auth/token_epoch.py`
+- **_calculate_metrics_delta()** (7 connections) — `server/app/lifespan.py`
+- **_cleanup_dead_letter_queue_periodically()** (7 connections) — `server/app/lifespan.py`
+- **_persist_mythos_state_on_error()** (7 connections) — `server/app/lifespan.py`
+- **.read_token()** (7 connections) — `server/auth/jwt_strategy.py`
+- **jwt_strategy.py** (7 connections) — `server/auth/jwt_strategy.py`
+- **_persist_metrics_to_file()** (6 connections) — `server/app/lifespan.py`
+- **get_auth_epoch()** (6 connections) — `server/auth/token_epoch.py`
+- **test_read_token_accepts_matching_epoch()** (6 connections) — `server/tests/unit/auth/test_jwt_strategy.py`
+- **auth/conftest.py** (6 connections) — `server/tests/unit/auth/conftest.py`
+- **test_read_token_rejects_missing_epoch()** (5 connections) — `server/tests/unit/auth/test_jwt_strategy.py`
+- **test_read_token_rejects_wrong_epoch()** (5 connections) — `server/tests/unit/auth/test_jwt_strategy.py`
+- **_log_memory_metrics_periodically()** (4 connections) — `server/app/lifespan.py`
+- *... and 58 more nodes in this community*
 
 ## Relationships
 
-- [TrackedTaskManager](TrackedTaskManager.md) (3 shared connections)
-- [test_admin_shutdown_command.py](test_admin_shutdown_command.py.md) (3 shared connections)
-- [test_container_persistence_async_helpers.py](test_container_persistence_async_helpers.py.md) (2 shared connections)
-- [Room](Room.md) (2 shared connections)
+- [User](User.md) (7 shared connections)
+- [ApplicationContainer](ApplicationContainer.md) (7 shared connections)
+- [TestMonitoringEndpoints](TestMonitoringEndpoints.md) (7 shared connections)
+- [lifespan_startup.py](lifespan_startup.py.md) (7 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (7 shared connections)
+- [ItemFactory](ItemFactory.md) (4 shared connections)
+- [PerformanceMonitor](PerformanceMonitor.md) (3 shared connections)
+- [ExceptionTracker](ExceptionTracker.md) (3 shared connections)
+- [LogAggregator](LogAggregator.md) (3 shared connections)
+- [MythosTickScheduler](MythosTickScheduler.md) (3 shared connections)
+- [test_lifespan_shutdown.py](test_lifespan_shutdown.py.md) (3 shared connections)
+- [game_tick_status_effects.py](game_tick_status_effects.py.md) (3 shared connections)
 
 ## Source Files
 
-- `server/app/memory_cleanup_service.py`
-- `server/tests/unit/app/test_memory_cleanup_service.py`
+- `server/app/lifespan.py`
+- `server/auth/jwt_strategy.py`
+- `server/auth/token_epoch.py`
+- `server/structured_logging/enhanced_logging_config.py`
+- `server/tests/unit/app/test_lifespan_helpers.py`
+- `server/tests/unit/auth/conftest.py`
+- `server/tests/unit/auth/test_jwt_strategy.py`
 
 ## Audit Trail
 
-- EXTRACTED: 89 (88%)
-- INFERRED: 12 (12%)
+- EXTRACTED: 219 (97%)
+- INFERRED: 7 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,11 +1,11 @@
 # Room Environment Reference
 
-> 2 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **unit/monitoring/__init__.py** (1 connections) — `server/tests/unit/monitoring/__init__.py`
-- **Monitoring unit tests.** (1 connections) — `server/tests/unit/monitoring/__init__.py`
+- **Room environment inheritance** (1 connections) — `docs/ROOM_ENVIRONMENT_REFERENCE.md`
+- **Room Environment Reference** (1 connections) — `docs/ROOM_ENVIRONMENT_REFERENCE.md`
 
 ## Relationships
 
@@ -13,7 +13,7 @@
 
 ## Source Files
 
-- `server/tests/unit/monitoring/__init__.py`
+- `docs/ROOM_ENVIRONMENT_REFERENCE.md`
 
 ## Audit Trail
 

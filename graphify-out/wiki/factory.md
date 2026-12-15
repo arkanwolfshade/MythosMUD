@@ -1,24 +1,26 @@
 # factory
 
-> 2 nodes · cohesion 1.00
+> 3 nodes
 
 ## Key Concepts
 
-- **CWE-209 Information Exposure** (1 connections) — `docs/archive/SECURITY_FIXES.md`
-- **Stack Trace Sanitization** (1 connections) — `docs/archive/SECURITY_FIXES.md`
+- **factory()** (4 connections) — `server/tests/unit/utils/test_command_factories.py`
+- **fixture** (1 connections)
+- **Create a CommandFactory instance.** (1 connections) — `server/tests/unit/utils/test_command_factories.py`
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [test_command_factories.py](test_command_factories.py.md) (1 shared connections)
+- [CommandFactory](CommandFactory.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/SECURITY_FIXES.md`
+- `server/tests/unit/utils/test_command_factories.py`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 3 (75%)
+- INFERRED: 1 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

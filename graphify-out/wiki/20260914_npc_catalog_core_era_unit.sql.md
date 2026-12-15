@@ -1,10 +1,10 @@
 # 20260914_npc_catalog_core_era_unit.sql
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Dependency Upgrade Report** (0 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/dependency_upgrade_report.md`
+- **20260914_npc_catalog_core_era_unit.sql** (0 connections) — `data/npc_catalog/generated/20260914_npc_catalog_core_era_unit.sql`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/archive/DEPENDENCY_UPGRADE_SPEC/dependency_upgrade_report.md`
+- `data/npc_catalog/generated/20260914_npc_catalog_core_era_unit.sql`
 
 ## Audit Trail
 

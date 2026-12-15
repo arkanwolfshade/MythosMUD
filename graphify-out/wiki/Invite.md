@@ -1,48 +1,61 @@
 # Invite
 
-> 33 nodes · cohesion 0.10
+> 93 nodes
 
 ## Key Concepts
 
-- **lint_optional_auth_no_guard.py** (16 connections) — `scripts/lint_optional_auth_no_guard.py`
-- **_find_unguarded()** (8 connections) — `scripts/lint_optional_auth_no_guard.py`
-- **_is_guarded()** (8 connections) — `scripts/lint_optional_auth_no_guard.py`
-- **_auth_posture()** (6 connections) — `scripts/lint_optional_auth_no_guard.py`
-- **_sibling_module_funcs()** (6 connections) — `scripts/lint_optional_auth_no_guard.py`
-- **_body_has_direct_guard()** (5 connections) — `scripts/lint_optional_auth_no_guard.py`
-- **scan()** (5 connections) — `scripts/lint_optional_auth_no_guard.py`
-- **_dep_names_in_default()** (4 connections) — `scripts/lint_optional_auth_no_guard.py`
-- **_guard_call_name()** (4 connections) — `scripts/lint_optional_auth_no_guard.py`
-- **_is_current_user_name()** (4 connections) — `scripts/lint_optional_auth_no_guard.py`
-- **_route_decorators()** (4 connections) — `scripts/lint_optional_auth_no_guard.py`
-- **_called_helper_names()** (3 connections) — `scripts/lint_optional_auth_no_guard.py`
-- **_collect_files()** (3 connections) — `scripts/lint_optional_auth_no_guard.py`
-- **main()** (3 connections) — `scripts/lint_optional_auth_no_guard.py`
-- **AST** (3 connections)
-- **AsyncFunctionDef** (3 connections)
-- **FunctionDef** (3 connections)
-- **Path** (3 connections)
-- **expr** (2 connections)
-- **AllowlistEntry** (2 connections) — `scripts/lint_optional_auth_no_guard.py`
-- **Module** (2 connections)
-- **stmt** (2 connections)
-- **Call** (1 connections)
-- **Guard against unguarded optional-authentication route handlers. See issue #734.…** (1 connections) — `scripts/lint_optional_auth_no_guard.py`
-- **Return 'required', 'optional', or 'anonymous' from the handler's Depends()…** (1 connections) — `scripts/lint_optional_auth_no_guard.py`
-- *... and 8 more nodes in this community*
+- **Invite** (48 connections) — `server/models/invite.py`
+- **InviteManager** (29 connections) — `server/auth/invites.py`
+- **test_invite_manager.py** (23 connections) — `server/tests/unit/auth/test_invite_manager.py`
+- **invites.py** (21 connections) — `server/auth/invites.py`
+- **test_invite.py** (17 connections) — `server/tests/unit/models/test_invite.py`
+- **asyncio** (14 connections)
+- **models/invite.py** (11 connections) — `server/models/invite.py`
+- **get_invite_manager()** (7 connections) — `server/auth/invites.py`
+- **.create_invite()** (6 connections) — `server/models/invite.py`
+- **._generate_invite_code()** (6 connections) — `server/models/invite.py`
+- **capture_invite()** (5 connections) — `server/auth/invites.py`
+- **.use_invite()** (5 connections) — `server/auth/invites.py`
+- **.validate_invite()** (5 connections) — `server/auth/invites.py`
+- **test_use_invite()** (5 connections) — `server/tests/unit/auth/test_invite_manager.py`
+- **test_use_invite_capture_rejected()** (5 connections) — `server/tests/unit/auth/test_invite_manager.py`
+- **test_use_invite_reserve_rejected()** (5 connections) — `server/tests/unit/auth/test_invite_manager.py`
+- **test_validate_invite_expired()** (5 connections) — `server/tests/unit/auth/test_invite_manager.py`
+- **.create_invite()** (4 connections) — `server/auth/invites.py`
+- **.get_user_invites()** (4 connections) — `server/auth/invites.py`
+- **reserve_invite()** (4 connections) — `server/auth/invites.py`
+- **test_cleanup_expired_invites()** (4 connections) — `server/tests/unit/auth/test_invite_manager.py`
+- **test_create_invite_explicit_expiry()** (4 connections) — `server/tests/unit/auth/test_invite_manager.py`
+- **test_create_invite_with_default_expiry()** (4 connections) — `server/tests/unit/auth/test_invite_manager.py`
+- **test_get_invite_manager_dependency()** (4 connections) — `server/tests/unit/auth/test_invite_manager.py`
+- **test_get_unused_invites()** (4 connections) — `server/tests/unit/auth/test_invite_manager.py`
+- *... and 68 more nodes in this community*
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [LoggedHTTPException](LoggedHTTPException.md) (11 shared connections)
+- [User](User.md) (10 shared connections)
+- [server/models/__init__.py](server-models-__init__.py.md) (5 shared connections)
+- [log_and_raise](log_and_raise.md) (4 shared connections)
+- [models/user.py](models-user.py.md) (3 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (2 shared connections)
+- [DatabaseError](DatabaseError.md) (2 shared connections)
+- [idle_movement.py](idle_movement.py.md) (1 shared connections)
+- [_Request](_Request.md) (1 shared connections)
+- [test_database_extended.py](test_database_extended.py.md) (1 shared connections)
+- [endpoints.py](endpoints.py.md) (1 shared connections)
 
 ## Source Files
 
-- `scripts/lint_optional_auth_no_guard.py`
+- `server/auth/invites.py`
+- `server/models/invite.py`
+- `server/tests/unit/auth/test_invite_manager.py`
+- `server/tests/unit/models/test_invite.py`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 176 (83%)
+- INFERRED: 36 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

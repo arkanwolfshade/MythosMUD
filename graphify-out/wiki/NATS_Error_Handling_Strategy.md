@@ -1,10 +1,10 @@
 # NATS Error Handling Strategy
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **apply_flavor_text_fix.py** (0 connections) — `scripts/apply_flavor_text_fix.py`
+- **NATS Error Handling Strategy** (0 connections) — `docs/NATS_ERROR_HANDLING_STRATEGY.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/apply_flavor_text_fix.py`
+- `docs/NATS_ERROR_HANDLING_STRATEGY.md`
 
 ## Audit Trail
 

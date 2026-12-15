@@ -1,28 +1,30 @@
 # Positive Findings ✅
 
-> 7 nodes · cohesion 0.29
+> 9 nodes
 
 ## Key Concepts
 
-- **Design ↔ Implementation Drift Audit** (6 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/INDEX.md`
-- **Headline finding · the design record was largely built from the code** (2 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/INDEX.md`
-- **Correction · the "back-dated ADRs" evidence was wrong** (1 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/INDEX.md`
-- **Notes** (1 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/INDEX.md`
-- **P8 progress** (1 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/INDEX.md`
-- **Rulings — all 8 complete** (1 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/INDEX.md`
-- **Scope boundary** (1 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/INDEX.md`
+- **Positive Findings ✅** (9 connections) — `docs/archive/NATS_ANTI_PATTERNS_REVIEW_2026-01-13.md`
+- **1. **Excellent Error Boundary Implementation**** (1 connections) — `docs/archive/NATS_ANTI_PATTERNS_REVIEW_2026-01-13.md`
+- **2. **Good Connection State Management**** (1 connections) — `docs/archive/NATS_ANTI_PATTERNS_REVIEW_2026-01-13.md`
+- **3. **Proper Async/Await Usage**** (1 connections) — `docs/archive/NATS_ANTI_PATTERNS_REVIEW_2026-01-13.md`
+- **4. **Subject Manager Pattern**** (1 connections) — `docs/archive/NATS_ANTI_PATTERNS_REVIEW_2026-01-13.md`
+- **5. **TLS Configuration Implemented**** (1 connections) — `docs/archive/NATS_ANTI_PATTERNS_REVIEW_2026-01-13.md`
+- **6. **Connection Pooling Implemented**** (1 connections) — `docs/archive/NATS_ANTI_PATTERNS_REVIEW_2026-01-13.md`
+- **7. **Message Acknowledgment Support**** (1 connections) — `docs/archive/NATS_ANTI_PATTERNS_REVIEW_2026-01-13.md`
+- **8. **Async Mute Data Loading**** (1 connections) — `docs/archive/NATS_ANTI_PATTERNS_REVIEW_2026-01-13.md`
 
 ## Relationships
 
-- [SpellMaterialsService](SpellMaterialsService.md) (1 shared connections)
+- [NATS Anti-Patterns and Best Practices Review](NATS_Anti-Patterns_and_Best_Practices_Review.md) (1 shared connections)
 
 ## Source Files
 
-- `data/MythosMUD-Obsidian/Design Audit 2026-08-18/INDEX.md`
+- `docs/archive/NATS_ANTI_PATTERNS_REVIEW_2026-01-13.md`
 
 ## Audit Trail
 
-- EXTRACTED: 7 (100%)
+- EXTRACTED: 9 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

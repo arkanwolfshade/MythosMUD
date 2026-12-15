@@ -1,32 +1,50 @@
 # test_skill_service.py
 
-> 10 nodes · cohesion 0.20
+> 66 nodes
 
 ## Key Concepts
 
-- **📋 Test Coverage Breakdown** (10 connections) — `docs/archive/COVERAGE_IMPROVEMENT_SUMMARY.md`
-- **API Endpoints (Tests Created, Pending Fresh Session)** (1 connections) — `docs/archive/COVERAGE_IMPROVEMENT_SUMMARY.md`
-- **Auth (Tests Created, Pending Fresh Session)** (1 connections) — `docs/archive/COVERAGE_IMPROVEMENT_SUMMARY.md`
-- **Caching (100% Complete)** (1 connections) — `docs/archive/COVERAGE_IMPROVEMENT_SUMMARY.md`
-- **Commands (Tests Created, Pending Fresh Session)** (1 connections) — `docs/archive/COVERAGE_IMPROVEMENT_SUMMARY.md`
-- **Infrastructure (100% Complete)** (1 connections) — `docs/archive/COVERAGE_IMPROVEMENT_SUMMARY.md`
-- **NPC System (Tests Created, Pending Fresh Session)** (1 connections) — `docs/archive/COVERAGE_IMPROVEMENT_SUMMARY.md`
-- **Real-Time (100% Complete)** (1 connections) — `docs/archive/COVERAGE_IMPROVEMENT_SUMMARY.md`
-- **Utilities (100% Complete)** (1 connections) — `docs/archive/COVERAGE_IMPROVEMENT_SUMMARY.md`
-- **World Management (100% Complete)** (1 connections) — `docs/archive/COVERAGE_IMPROVEMENT_SUMMARY.md`
+- **test_skill_service.py** (36 connections) — `server/tests/unit/game/test_skill_service.py`
+- **asyncio** (23 connections)
+- **_occupation_slots_9()** (11 connections) — `server/tests/unit/game/test_skill_service.py`
+- **_personal_interest_4()** (8 connections) — `server/tests/unit/game/test_skill_service.py`
+- **fixture** (6 connections)
+- **test_set_player_skills_cthulhu_mythos_in_occupation_rejected()** (5 connections) — `server/tests/unit/game/test_skill_service.py`
+- **test_set_player_skills_duplicate_occupation_skill_ids_raises()** (5 connections) — `server/tests/unit/game/test_skill_service.py`
+- **test_set_player_skills_own_language_not_allocated_equals_edu()** (5 connections) — `server/tests/unit/game/test_skill_service.py`
+- **test_set_player_skills_valid_creates_rows()** (5 connections) — `server/tests/unit/game/test_skill_service.py`
+- **test_set_player_skills_wrong_occupation_values_raises()** (5 connections) — `server/tests/unit/game/test_skill_service.py`
+- **catalog_with_own_language_and_mythos()** (4 connections) — `server/tests/unit/game/test_skill_service.py`
+- **skill_service()** (4 connections) — `server/tests/unit/game/test_skill_service.py`
+- **test_set_player_skills_cthulhu_mythos_in_personal_rejected()** (4 connections) — `server/tests/unit/game/test_skill_service.py`
+- **test_set_player_skills_duplicate_personal_skill_ids_raises()** (4 connections) — `server/tests/unit/game/test_skill_service.py`
+- **test_set_player_skills_overlap_occupation_and_personal_raises()** (4 connections) — `server/tests/unit/game/test_skill_service.py`
+- **test_set_player_skills_personal_interest_not_four_raises()** (4 connections) — `server/tests/unit/game/test_skill_service.py`
+- **test_set_player_skills_wrong_occupation_count_raises()** (4 connections) — `server/tests/unit/game/test_skill_service.py`
+- **mock_persistence()** (3 connections) — `server/tests/unit/game/test_skill_service.py`
+- **mock_player_skill_repo()** (3 connections) — `server/tests/unit/game/test_skill_service.py`
+- **mock_skill_repo()** (3 connections) — `server/tests/unit/game/test_skill_service.py`
+- **mock_skill_use_log_repo()** (3 connections) — `server/tests/unit/game/test_skill_service.py`
+- **test_get_player_skills_non_owner_returns_none()** (3 connections) — `server/tests/unit/game/test_skill_service.py`
+- **test_get_player_skills_owner_returns_list()** (3 connections) — `server/tests/unit/game/test_skill_service.py`
+- **test_get_skills_catalog_returns_list()** (3 connections) — `server/tests/unit/game/test_skill_service.py`
+- **test_get_skills_used_this_level_returns_repo_result()** (3 connections) — `server/tests/unit/game/test_skill_service.py`
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
-- [author_sanitarium_coords.py](author_sanitarium_coords.py.md) (1 shared connections)
+- [server/models/__init__.py](server-models-__init__.py.md) (3 shared connections)
+- [.set_player_skills](set_player_skills.md) (2 shared connections)
+- [log_and_raise](log_and_raise.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/COVERAGE_IMPROVEMENT_SUMMARY.md`
+- `server/tests/unit/game/test_skill_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 111 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

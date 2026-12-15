@@ -1,31 +1,32 @@
 # properties
 
-> 12 nodes · cohesion 0.17
+> 15 nodes
 
 ## Key Concepts
 
-- **items** (5 connections) — `db/static/schemas/holidays.schema.json`
-- **bonus_tags** (4 connections) — `db/static/schemas/holidays.schema.json`
-- **holidays** (4 connections) — `db/static/schemas/holidays.schema.json`
-- **items** (3 connections) — `db/static/schemas/holidays.schema.json`
-- **type** (2 connections) — `db/static/schemas/holidays.schema.json`
-- **properties** (2 connections) — `db/static/schemas/holidays.schema.json`
-- **type** (1 connections) — `db/static/schemas/holidays.schema.json`
-- **uniqueItems** (1 connections) — `db/static/schemas/holidays.schema.json`
-- **minItems** (1 connections) — `db/static/schemas/holidays.schema.json`
-- **type** (1 connections) — `db/static/schemas/holidays.schema.json`
-- **additionalProperties** (1 connections) — `db/static/schemas/holidays.schema.json`
-- **minLength** (1 connections) — `db/static/schemas/holidays.schema.json`
+- **properties** (6 connections) — `schemas/items/item_prototype.schema.json`
+- **metadata** (5 connections) — `schemas/items/item_prototype.schema.json`
+- **armor** (2 connections) — `schemas/items/item_prototype.schema.json`
+- **catalog** (2 connections) — `schemas/items/item_prototype.schema.json`
+- **equipment** (2 connections) — `schemas/items/item_prototype.schema.json`
+- **tome** (2 connections) — `schemas/items/item_prototype.schema.json`
+- **weapon** (2 connections) — `schemas/items/item_prototype.schema.json`
+- **$ref** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **$ref** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **$ref** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **additionalProperties** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **description** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **type** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **$ref** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **$ref** (1 connections) — `schemas/items/item_prototype.schema.json`
 
 ## Relationships
 
-- [identify_critical_code.py](identify_critical_code.py.md) (2 shared connections)
-- [enum](enum.md) (1 shared connections)
-- [Schemas Package Design](Schemas_Package_Design.md) (1 shared connections)
+- [properties](properties.md) (1 shared connections)
 
 ## Source Files
 
-- `db/static/schemas/holidays.schema.json`
+- `schemas/items/item_prototype.schema.json`
 
 ## Audit Trail
 

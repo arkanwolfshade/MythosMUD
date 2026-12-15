@@ -1,11 +1,13 @@
 # _resolved_npm
 
-> 2 nodes · cohesion 1.00
+> 4 nodes
 
 ## Key Concepts
 
-- **Mapped Diagnostic Context** (1 connections) — `docs/archive/LOGGING_BEST_PRACTICES.md`
-- **bind_request_context** (1 connections) — `docs/archive/LOGGING_QUICK_REFERENCE.md`
+- **_resolved_npm()** (3 connections) — `scripts/precommit_run_npm.py`
+- **main()** (2 connections) — `scripts/precommit_run_npm.py`
+- **precommit_run_npm.py** (2 connections) — `scripts/precommit_run_npm.py`
+- **Return absolute path to npm (prefer npm.cmd on Windows), or None if not found.** (1 connections) — `scripts/precommit_run_npm.py`
 
 ## Relationships
 
@@ -13,12 +15,11 @@
 
 ## Source Files
 
-- `docs/archive/LOGGING_BEST_PRACTICES.md`
-- `docs/archive/LOGGING_QUICK_REFERENCE.md`
+- `scripts/precommit_run_npm.py`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

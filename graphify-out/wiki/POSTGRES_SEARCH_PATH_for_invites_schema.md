@@ -1,10 +1,11 @@
 # POSTGRES_SEARCH_PATH for invites schema
 
-> 1 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **20260914_npc_catalog_core_era_unit.sql** (0 connections) — `data/npc_catalog/generated/20260914_npc_catalog_core_era_unit.sql`
+- **POSTGRES_SEARCH_PATH for invites schema** (1 connections) — `tools/invite_tools/README.md`
+- **run_invite_tools.ps1** (1 connections) — `tools/invite_tools/README.md`
 
 ## Relationships
 
@@ -12,11 +13,11 @@
 
 ## Source Files
 
-- `data/npc_catalog/generated/20260914_npc_catalog_core_era_unit.sql`
+- `tools/invite_tools/README.md`
 
 ## Audit Trail
 
-- EXTRACTED: 0 (0%)
+- EXTRACTED: 1 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

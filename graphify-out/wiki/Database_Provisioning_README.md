@@ -1,10 +1,10 @@
 # Database Provisioning README
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Dual Connection Troubleshooting Guide** (0 connections) — `docs/archive/DUAL_CONNECTION_TROUBLESHOOTING_GUIDE.md`
+- **Database Provisioning README** (0 connections) — `db/databases/README.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/archive/DUAL_CONNECTION_TROUBLESHOOTING_GUIDE.md`
+- `db/databases/README.md`
 
 ## Audit Trail
 

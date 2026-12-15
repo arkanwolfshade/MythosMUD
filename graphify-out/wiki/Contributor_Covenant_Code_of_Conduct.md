@@ -1,10 +1,10 @@
 # Contributor Covenant Code of Conduct
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **1. Overview** (1 connections) — `docs/architecture/decisions/ADR-024-server-authoritative-perceived-reality.md`
+- **Contributor Covenant Code of Conduct** (0 connections) — `CODE_OF_CONDUCT.md`
 
 ## Relationships
 
@@ -12,11 +12,11 @@
 
 ## Source Files
 
-- `docs/architecture/decisions/ADR-024-server-authoritative-perceived-reality.md`
+- `CODE_OF_CONDUCT.md`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
+- EXTRACTED: 0 (0%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

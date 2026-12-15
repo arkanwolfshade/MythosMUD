@@ -1,10 +1,10 @@
 # ADR-009: Instanced Rooms
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Client Typography and Layout Enhancement Specification** (0 connections) — `docs/CLIENT_TYPOGRAPHY_LAYOUT_SPEC.md`
+- **ADR-009: Instanced Rooms** (0 connections) — `docs/architecture/decisions/ADR-009-instanced-rooms.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/CLIENT_TYPOGRAPHY_LAYOUT_SPEC.md`
+- `docs/architecture/decisions/ADR-009-instanced-rooms.md`
 
 ## Audit Trail
 

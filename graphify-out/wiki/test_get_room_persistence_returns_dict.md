@@ -1,23 +1,24 @@
 # test_get_room_persistence_returns_dict
 
-> 2 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **test_set_limit()** (2 connections) — `server/tests/unit/services/test_rate_limiter.py`
-- **Test set_limit updates channel limit.** (1 connections) — `server/tests/unit/services/test_rate_limiter.py`
+- **test_get_room_persistence_returns_dict()** (3 connections) — `server/tests/unit/game/test_room_service.py`
+- **Test get_room() handles dict from persistence.** (1 connections) — `server/tests/unit/game/test_room_service.py`
 
 ## Relationships
 
-- [debugLogger](debugLogger.md) (1 shared connections)
+- [asyncio](asyncio.md) (1 shared connections)
+- [test_room_service.py](test_room_service.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/tests/unit/services/test_rate_limiter.py`
+- `server/tests/unit/game/test_room_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

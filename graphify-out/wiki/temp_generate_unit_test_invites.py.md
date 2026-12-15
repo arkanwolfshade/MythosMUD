@@ -1,10 +1,10 @@
 # temp_generate_unit_test_invites.py
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **MythosMUD COPPA Checklist Skill** (0 connections) — `.cursor/skills/mythosmud-coppa-checklist/SKILL.md`
+- **temp_generate_unit_test_invites.py** (0 connections) — `scripts/temp_generate_unit_test_invites.py`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `.cursor/skills/mythosmud-coppa-checklist/SKILL.md`
+- `scripts/temp_generate_unit_test_invites.py`
 
 ## Audit Trail
 

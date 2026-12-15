@@ -1,10 +1,10 @@
 # ADR-013: Pydantic BaseSettings for Configuration Management
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **databases.sql** (0 connections) — `db/databases/databases.sql`
+- **ADR-013: Pydantic BaseSettings for Configuration Management** (0 connections) — `docs/architecture/decisions/ADR-013-pydantic-configuration.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `db/databases/databases.sql`
+- `docs/architecture/decisions/ADR-013-pydantic-configuration.md`
 
 ## Audit Trail
 

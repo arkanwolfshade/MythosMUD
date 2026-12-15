@@ -1,26 +1,20 @@
 # Item catalog pipeline (private `data/` submodule)
 
-> 17 nodes · cohesion 0.18
+> 11 nodes
 
 ## Key Concepts
 
-- **fix_file()** (10 connections) — `scripts/fix_markdownlint.py`
-- **fix_markdownlint.py** (8 connections) — `scripts/fix_markdownlint.py`
-- **fix_blanks_around_fences()** (3 connections) — `scripts/fix_markdownlint.py`
-- **fix_blanks_around_headings()** (3 connections) — `scripts/fix_markdownlint.py`
-- **fix_blanks_around_lists()** (3 connections) — `scripts/fix_markdownlint.py`
-- **fix_fence_language()** (3 connections) — `scripts/fix_markdownlint.py`
-- **fix_line_length()** (3 connections) — `scripts/fix_markdownlint.py`
-- **fix_trailing_punctuation_in_headings()** (3 connections) — `scripts/fix_markdownlint.py`
-- **main()** (3 connections) — `scripts/fix_markdownlint.py`
-- **Path** (2 connections)
-- **Add language tags to fenced code blocks without them.** (1 connections) — `scripts/fix_markdownlint.py`
-- **Break long lines at word boundaries.** (1 connections) — `scripts/fix_markdownlint.py`
-- **Add blank lines before and after headings.** (1 connections) — `scripts/fix_markdownlint.py`
-- **Remove trailing punctuation from headings.** (1 connections) — `scripts/fix_markdownlint.py`
-- **Fix markdownlint issues in a file.** (1 connections) — `scripts/fix_markdownlint.py`
-- **Add blank lines before and after lists.** (1 connections) — `scripts/fix_markdownlint.py`
-- **Add blank lines before and after fenced code blocks.** (1 connections) — `scripts/fix_markdownlint.py`
+- **Item catalog pipeline (private `data/` submodule)** (6 connections) — `data/item_catalog/README.md`
+- **Item Catalog Pipeline** (4 connections) — `data/item_catalog/README.md`
+- **data requirements.txt** (2 connections) — `data/requirements.txt`
+- **Current batches** (1 connections) — `data/item_catalog/README.md`
+- **Generate (from MythosMUD repo root)** (1 connections) — `data/item_catalog/README.md`
+- **Human review gate (required before DML commit)** (1 connections) — `data/item_catalog/README.md`
+- **Layout** (1 connections) — `data/item_catalog/README.md`
+- **Out of scope here** (1 connections) — `data/item_catalog/README.md`
+- **Dependabot config (data)** (1 connections) — `data/.github/dependabot.yml`
+- **Rename Maps** (1 connections) — `data/item_catalog/rename_maps/README.md`
+- **Human review gate before DML commit** (1 connections) — `data/item_catalog/README.md`
 
 ## Relationships
 
@@ -28,12 +22,15 @@
 
 ## Source Files
 
-- `scripts/fix_markdownlint.py`
+- `data/.github/dependabot.yml`
+- `data/item_catalog/README.md`
+- `data/item_catalog/rename_maps/README.md`
+- `data/requirements.txt`
 
 ## Audit Trail
 
-- EXTRACTED: 24 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 7 (70%)
+- INFERRED: 3 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

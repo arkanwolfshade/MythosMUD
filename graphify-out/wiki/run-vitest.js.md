@@ -1,15 +1,17 @@
 # run-vitest.js
 
-> 6 nodes · cohesion 0.33
+> 8 nodes
 
 ## Key Concepts
 
-- **Current State Analysis** (3 connections) — `docs/archive/ADVANCED_CHAT_CHANNELS_SPEC/CHAT_PANEL_SEPARATION_SPEC.md`
-- **CHAT_PANEL_SEPARATION_SPEC.md** (1 connections) — `docs/archive/ADVANCED_CHAT_CHANNELS_SPEC/CHAT_PANEL_SEPARATION_SPEC.md`
-- **Conclusion** (1 connections) — `docs/archive/ADVANCED_CHAT_CHANNELS_SPEC/CHAT_PANEL_SEPARATION_SPEC.md`
-- **Current Integration Points** (1 connections) — `docs/archive/ADVANCED_CHAT_CHANNELS_SPEC/CHAT_PANEL_SEPARATION_SPEC.md`
-- **Existing Structure** (1 connections) — `docs/archive/ADVANCED_CHAT_CHANNELS_SPEC/CHAT_PANEL_SEPARATION_SPEC.md`
-- **Overview** (1 connections) — `docs/archive/ADVANCED_CHAT_CHANNELS_SPEC/CHAT_PANEL_SEPARATION_SPEC.md`
+- **run-vitest.js** (7 connections) — `client/scripts/run-vitest.js`
+- **args** (1 connections) — `client/scripts/run-vitest.js`
+- **clientRoot** (1 connections) — `client/scripts/run-vitest.js`
+- **__dirname** (1 connections) — `client/scripts/run-vitest.js`
+- **env** (1 connections) — `client/scripts/run-vitest.js`
+- **__filename** (1 connections) — `client/scripts/run-vitest.js`
+- **vitest** (1 connections) — `client/scripts/run-vitest.js`
+- **vitestBin** (1 connections) — `client/scripts/run-vitest.js`
 
 ## Relationships
 
@@ -17,11 +19,11 @@
 
 ## Source Files
 
-- `docs/archive/ADVANCED_CHAT_CHANNELS_SPEC/CHAT_PANEL_SEPARATION_SPEC.md`
+- `client/scripts/run-vitest.js`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

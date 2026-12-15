@@ -1,10 +1,10 @@
 # ADR-008: React 18+ with TypeScript for Client
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **20260914_npc_catalog_scaffold_unit.sql** (0 connections) — `data/npc_catalog/generated/20260914_npc_catalog_scaffold_unit.sql`
+- **ADR-008: React 18+ with TypeScript for Client** (0 connections) — `docs/architecture/decisions/ADR-008-react-typescript-client.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `data/npc_catalog/generated/20260914_npc_catalog_scaffold_unit.sql`
+- `docs/architecture/decisions/ADR-008-react-typescript-client.md`
 
 ## Audit Trail
 

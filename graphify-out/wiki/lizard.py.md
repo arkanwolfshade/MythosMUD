@@ -1,10 +1,10 @@
 # lizard.py
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **unit/game/npcs/__init__.py** (0 connections) — `server/tests/unit/game/npcs/__init__.py`
+- **lizard.py** (0 connections) — `scripts/lizard.py`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `server/tests/unit/game/npcs/__init__.py`
+- `scripts/lizard.py`
 
 ## Audit Trail
 

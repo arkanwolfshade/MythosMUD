@@ -1,11 +1,12 @@
 # Fixture Optimization Complete
 
-> 2 nodes · cohesion 1.00
+> 3 nodes
 
 ## Key Concepts
 
-- **ensure_uv_ci.sh** (1 connections) — `scripts/ensure_uv_ci.sh`
-- **ensure_uv_ci.sh script** (1 connections) — `scripts/ensure_uv_ci.sh`
+- **Fixture Optimization Complete** (2 connections) — `docs/archive/FIXTURE_OPTIMIZATION_COMPLETE.md`
+- **E2E Testing Setup Status** (1 connections) — `docs/archive/E2E_TESTING_SETUP_STATUS.md`
+- **Test Suite Post-Merge Refactoring** (1 connections) — `docs/archive/MERGE_REFACTORING_SUMMARY.md`
 
 ## Relationships
 
@@ -13,12 +14,14 @@
 
 ## Source Files
 
-- `scripts/ensure_uv_ci.sh`
+- `docs/archive/E2E_TESTING_SETUP_STATUS.md`
+- `docs/archive/FIXTURE_OPTIMIZATION_COMPLETE.md`
+- `docs/archive/MERGE_REFACTORING_SUMMARY.md`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 0 (0%)
+- INFERRED: 2 (100%)
 - AMBIGUOUS: 0 (0%)
 
 ---

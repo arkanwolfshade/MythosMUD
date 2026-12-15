@@ -1,37 +1,40 @@
 # test_player_spell_repository.py
 
-> 15 nodes · cohesion 0.13
+> 17 nodes
 
 ## Key Concepts
 
-- **properties** (6 connections) — `schemas/items/item_prototype.schema.json`
-- **metadata** (5 connections) — `schemas/items/item_prototype.schema.json`
-- **armor** (2 connections) — `schemas/items/item_prototype.schema.json`
-- **catalog** (2 connections) — `schemas/items/item_prototype.schema.json`
-- **equipment** (2 connections) — `schemas/items/item_prototype.schema.json`
-- **tome** (2 connections) — `schemas/items/item_prototype.schema.json`
-- **weapon** (2 connections) — `schemas/items/item_prototype.schema.json`
-- **$ref** (1 connections) — `schemas/items/item_prototype.schema.json`
-- **$ref** (1 connections) — `schemas/items/item_prototype.schema.json`
-- **$ref** (1 connections) — `schemas/items/item_prototype.schema.json`
-- **additionalProperties** (1 connections) — `schemas/items/item_prototype.schema.json`
-- **description** (1 connections) — `schemas/items/item_prototype.schema.json`
-- **type** (1 connections) — `schemas/items/item_prototype.schema.json`
-- **$ref** (1 connections) — `schemas/items/item_prototype.schema.json`
-- **$ref** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **persistence/test_player_spell_repository.py** (19 connections) — `server/tests/unit/persistence/test_player_spell_repository.py`
+- **_mock_session_with_rows()** (9 connections) — `server/tests/unit/persistence/test_player_spell_repository.py`
+- **asyncio** (9 connections)
+- **_spell_row()** (6 connections) — `server/tests/unit/persistence/test_player_spell_repository.py`
+- **test_get_player_spell_found()** (4 connections) — `server/tests/unit/persistence/test_player_spell_repository.py`
+- **test_get_player_spells()** (4 connections) — `server/tests/unit/persistence/test_player_spell_repository.py`
+- **test_learn_spell()** (4 connections) — `server/tests/unit/persistence/test_player_spell_repository.py`
+- **test_learn_spell_no_row_raises()** (4 connections) — `server/tests/unit/persistence/test_player_spell_repository.py`
+- **test_record_spell_cast()** (4 connections) — `server/tests/unit/persistence/test_player_spell_repository.py`
+- **test_update_mastery()** (4 connections) — `server/tests/unit/persistence/test_player_spell_repository.py`
+- **repo()** (3 connections) — `server/tests/unit/persistence/test_player_spell_repository.py`
+- **test_get_player_spell_missing()** (3 connections) — `server/tests/unit/persistence/test_player_spell_repository.py`
+- **test_get_player_spells_db_error()** (3 connections) — `server/tests/unit/persistence/test_player_spell_repository.py`
+- **test_update_mastery_not_found()** (3 connections) — `server/tests/unit/persistence/test_player_spell_repository.py`
+- **test_row_to_player_spell_maps_fields()** (2 connections) — `server/tests/unit/persistence/test_player_spell_repository.py`
+- **fixture** (1 connections)
+- **Unit tests for PlayerSpellRepository.** (1 connections) — `server/tests/unit/persistence/test_player_spell_repository.py`
 
 ## Relationships
 
-- [properties](properties.md) (1 shared connections)
+- [log_and_raise](log_and_raise.md) (5 shared connections)
+- [DatabaseError](DatabaseError.md) (4 shared connections)
 
 ## Source Files
 
-- `schemas/items/item_prototype.schema.json`
+- `server/tests/unit/persistence/test_player_spell_repository.py`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 43 (93%)
+- INFERRED: 3 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

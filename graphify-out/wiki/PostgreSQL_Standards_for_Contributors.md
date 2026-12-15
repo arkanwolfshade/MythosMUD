@@ -1,10 +1,10 @@
 # PostgreSQL Standards for Contributors
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **check_professions_schema.py** (0 connections) — `scripts/check_professions_schema.py`
+- **PostgreSQL Standards for Contributors** (0 connections) — `docs/POSTGRESQL_CONTRIBUTOR_GUIDE.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/check_professions_schema.py`
+- `docs/POSTGRESQL_CONTRIBUTOR_GUIDE.md`
 
 ## Audit Trail
 

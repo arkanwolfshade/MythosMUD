@@ -1,10 +1,10 @@
 # clean_logs.ps1
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **server/game/__init__.py** (0 connections) — `server/game/__init__.py`
+- **clean_logs.ps1** (0 connections) — `scripts/clean_logs.ps1`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `server/game/__init__.py`
+- `scripts/clean_logs.ps1`
 
 ## Audit Trail
 

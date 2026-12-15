@@ -1,61 +1,78 @@
 # BaseCommand
 
-> 130 nodes · cohesion 0.04
+> 328 nodes
 
 ## Key Concepts
 
-- **test_communication_commands_flows.py** (49 connections) — `server/tests/unit/commands/test_communication_commands_flows.py`
-- **communication_commands_flows.py** (39 connections) — `server/commands/communication_commands_flows.py`
-- **communication_commands.py** (35 connections) — `server/commands/communication_commands.py`
-- **SimpleNamespace** (24 connections)
-- **asyncio** (22 connections)
-- **test_communication_commands_support.py** (21 connections) — `server/tests/unit/commands/test_communication_commands_support.py`
-- **ChatCommandsProtocol** (19 connections) — `server/commands/communication_commands_support.py`
-- **communication_commands_support.py** (16 connections) — `server/commands/communication_commands_support.py`
-- **_chat_send_with_room_bundle()** (15 connections) — `server/commands/communication_commands_flows.py`
-- **flow_global_command()** (15 connections) — `server/commands/communication_commands_flows.py`
-- **PlayerResolutionProtocol** (15 connections) — `server/commands/communication_commands_support.py`
-- **get_services_from_container()** (13 connections) — `server/commands/communication_commands_support.py`
-- **primary_id()** (13 connections) — `server/commands/communication_commands_support.py`
-- **flow_say_command()** (12 connections) — `server/commands/communication_commands_flows.py`
-- **_message_from_command()** (12 connections) — `server/commands/communication_commands_flows.py`
-- **_system_send_if_admin()** (12 connections) — `server/commands/communication_commands_flows.py`
-- **app_from_request()** (12 connections) — `server/commands/communication_commands_support.py`
-- **get_pose_persistence()** (12 connections) — `server/commands/communication_commands_support.py`
-- **flow_local_command()** (11 connections) — `server/commands/communication_commands_flows.py`
-- **flow_reply_command()** (11 connections) — `server/commands/communication_commands_flows.py`
-- **flow_system_command()** (11 connections) — `server/commands/communication_commands_flows.py`
-- **chat_result_map()** (11 connections) — `server/commands/communication_commands_support.py`
-- **message_id_from_result()** (11 connections) — `server/commands/communication_commands_support.py`
-- **_deliver_reply_to_last_whisper()** (10 connections) — `server/commands/communication_commands_flows.py`
-- **_deliver_whisper_message()** (10 connections) — `server/commands/communication_commands_flows.py`
-- *... and 105 more nodes in this community*
+- **BaseCommand** (176 connections) — `server/models/command_base.py`
+- **CommandType** (113 connections) — `server/models/command_base.py`
+- **command.py** (112 connections) — `server/models/command.py`
+- **test_command_communication.py** (50 connections) — `server/tests/unit/models/test_command_communication.py`
+- **command_base.py** (28 connections) — `server/models/command_base.py`
+- **test_command_player_state.py** (23 connections) — `server/tests/unit/models/test_command_player_state.py`
+- **test_command_base.py** (22 connections) — `server/tests/unit/models/test_command_base.py`
+- **command_communication.py** (20 connections) — `server/models/command_communication.py`
+- **command_utility.py** (20 connections) — `server/models/command_utility.py`
+- **test_command_utility.py** (20 connections) — `server/tests/unit/models/test_command_utility.py`
+- **command_combat.py** (16 connections) — `server/models/command_combat.py`
+- **command_moderation.py** (16 connections) — `server/models/command_moderation.py`
+- **command_player_state.py** (16 connections) — `server/models/command_player_state.py`
+- **AttackCommand** (15 connections) — `server/models/command_combat.py`
+- **WhisperCommand** (15 connections) — `server/models/command_communication.py`
+- **MuteGlobalCommand** (15 connections) — `server/models/command_moderation.py`
+- **LieCommand** (15 connections) — `server/models/command_player_state.py`
+- **KickCommand** (14 connections) — `server/models/command_combat.py`
+- **StrikeCommand** (14 connections) — `server/models/command_combat.py`
+- **GoCommand** (14 connections) — `server/models/command_exploration.py`
+- **PoseCommand** (13 connections) — `server/models/command_communication.py`
+- **LearnCommand** (13 connections) — `server/models/command_magic.py`
+- **SpellCommand** (13 connections) — `server/models/command_magic.py`
+- **HelpCommand** (13 connections) — `server/models/command_utility.py`
+- **WhoCommand** (13 connections) — `server/models/command_utility.py`
+- *... and 303 more nodes in this community*
 
 ## Relationships
 
-- [PlayerStateCommandFactory](PlayerStateCommandFactory.md) (21 shared connections)
-- [look_container.py](look_container.py.md) (20 shared connections)
-- [command_parser.py](command_parser.py.md) (17 shared connections)
-- [Persistence Layer Refactoring - COMPLETE ✅](Persistence_Layer_Refactoring_-_COMPLETE_✅.md) (7 shared connections)
-- [Room](Room.md) (4 shared connections)
-- [test_container_helpers_inventory_ops.py](test_container_helpers_inventory_ops.py.md) (2 shared connections)
-- [CommandFactory](CommandFactory.md) (1 shared connections)
-- [test_lint_optional_auth_no_guard.py](test_lint_optional_auth_no_guard.py.md) (1 shared connections)
-- [NPCCombatLucidity](NPCCombatLucidity.md) (1 shared connections)
-- [inventory_item_matching.py](inventory_item_matching.py.md) (1 shared connections)
+- [CommandFactory](CommandFactory.md) (77 shared connections)
+- [test_command_moderation.py](test_command_moderation.py.md) (33 shared connections)
+- [test_command_inventory.py](test_command_inventory.py.md) (31 shared connections)
+- [test_command_combat.py](test_command_combat.py.md) (27 shared connections)
+- [test_security_validator.py](test_security_validator.py.md) (26 shared connections)
+- [test_command_admin.py](test_command_admin.py.md) (24 shared connections)
+- [test_command_magic.py](test_command_magic.py.md) (23 shared connections)
+- [PlayerStateCommandFactory](PlayerStateCommandFactory.md) (15 shared connections)
+- [test_command_alias.py](test_command_alias.py.md) (13 shared connections)
+- [command_parser.py](command_parser.py.md) (13 shared connections)
+- [rooms.py](rooms.py.md) (13 shared connections)
+- [test_command_exploration.py](test_command_exploration.py.md) (12 shared connections)
 
 ## Source Files
 
-- `server/commands/communication_commands.py`
-- `server/commands/communication_commands_flows.py`
-- `server/commands/communication_commands_support.py`
-- `server/tests/unit/commands/test_communication_commands_flows.py`
-- `server/tests/unit/commands/test_communication_commands_support.py`
+- `server/models/command.py`
+- `server/models/command_alias.py`
+- `server/models/command_base.py`
+- `server/models/command_channel.py`
+- `server/models/command_combat.py`
+- `server/models/command_communication.py`
+- `server/models/command_exploration.py`
+- `server/models/command_follow.py`
+- `server/models/command_inventory.py`
+- `server/models/command_magic.py`
+- `server/models/command_moderation.py`
+- `server/models/command_party.py`
+- `server/models/command_player_state.py`
+- `server/models/command_utility.py`
+- `server/tests/unit/commands/test_command_registry_consistency.py`
+- `server/tests/unit/models/test_command_base.py`
+- `server/tests/unit/models/test_command_communication.py`
+- `server/tests/unit/models/test_command_player_state.py`
+- `server/tests/unit/models/test_command_utility.py`
+- `server/tests/unit/test_command_parser_smoke.py`
 
 ## Audit Trail
 
-- EXTRACTED: 379 (91%)
-- INFERRED: 38 (9%)
+- EXTRACTED: 916 (90%)
+- INFERRED: 97 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

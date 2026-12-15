@@ -1,64 +1,58 @@
 # get_username_from_user
 
-> 186 nodes · cohesion 0.02
+> 62 nodes
 
 ## Key Concepts
 
-- **EventBus** (225 connections) — `server/events/event_bus.py`
-- **BaseEvent** (99 connections) — `server/events/event_types.py`
-- **test_event_bus.py** (59 connections) — `server/tests/unit/events/test_event_bus.py`
-- **asyncio** (28 connections)
-- **test_event_bus_lifecycle.py** (24 connections) — `server/tests/unit/events/test_event_bus_lifecycle.py`
-- **MockEventClass** (19 connections) — `server/tests/unit/events/test_event_bus.py`
-- **asyncio** (11 connections)
-- **_ExperienceEventBus** (6 connections) — `server/persistence/repositories/experience_repository.py`
-- **test_handle_event_async_async_subscriber_error()** (6 connections) — `server/tests/unit/events/test_event_bus.py`
-- **test_handle_event_async_sync_subscriber_error()** (6 connections) — `server/tests/unit/events/test_event_bus.py`
-- **test_handle_task_result_async_no_error()** (6 connections) — `server/tests/unit/events/test_event_bus.py`
-- **test_handle_task_result_async_with_error()** (6 connections) — `server/tests/unit/events/test_event_bus.py`
-- **test_inject_queue_full_and_invalid()** (6 connections) — `server/tests/unit/events/test_event_bus.py`
-- **test_queue_depth_grows_when_consumer_blocked()** (6 connections) — `server/tests/unit/events/test_event_bus.py`
-- **.unsubscribe()** (5 connections) — `server/events/event_bus.py`
-- **test_shutdown_finally_cancels_leftover_processing_task()** (5 connections) — `server/tests/unit/events/test_event_bus_lifecycle.py`
-- **test_shutdown_swallows_unexpected_exception()** (5 connections) — `server/tests/unit/events/test_event_bus_lifecycle.py`
-- **test_async_subscriber_error_isolation()** (5 connections) — `server/tests/unit/events/test_event_bus.py`
-- **test_event_bus_inject_dispatches_to_subscribers()** (5 connections) — `server/tests/unit/events/test_event_bus.py`
-- **test_event_bus_publish()** (5 connections) — `server/tests/unit/events/test_event_bus.py`
-- **test_event_bus_publish_multiple_subscribers()** (5 connections) — `server/tests/unit/events/test_event_bus.py`
-- **test_event_bus_publish_no_subscribers()** (5 connections) — `server/tests/unit/events/test_event_bus.py`
-- **test_handle_event_async_no_subscribers()** (5 connections) — `server/tests/unit/events/test_event_bus.py`
-- **test_multiple_services_subscribe_same_events_integration()** (5 connections) — `server/tests/unit/events/test_event_bus.py`
-- **test_service_shutdown_removes_subscribers()** (5 connections) — `server/tests/unit/events/test_event_bus.py`
-- *... and 161 more nodes in this community*
+- **get_username_from_user()** (22 connections) — `server/utils/command_helpers.py`
+- **test_command_helpers.py** (21 connections) — `server/tests/unit/utils/test_command_helpers.py`
+- **validate_command_safety()** (16 connections) — `server/utils/command_helpers.py`
+- **command_helpers.py** (16 connections) — `server/utils/command_helpers.py`
+- **test_command_helpers_functions.py** (13 connections) — `server/tests/unit/utils/test_command_helpers_functions.py`
+- **test_get_username_from_user_empty_dict()** (4 connections) — `server/tests/unit/utils/test_command_helpers.py`
+- **test_get_username_from_user_invalid()** (4 connections) — `server/tests/unit/utils/test_command_helpers.py`
+- **test_get_username_from_user_none()** (4 connections) — `server/tests/unit/utils/test_command_helpers.py`
+- **test_get_username_from_user_dict()** (3 connections) — `server/tests/unit/utils/test_command_helpers_functions.py`
+- **test_get_username_from_user_with_name()** (3 connections) — `server/tests/unit/utils/test_command_helpers_functions.py`
+- **test_get_username_from_user_with_username()** (3 connections) — `server/tests/unit/utils/test_command_helpers_functions.py`
+- **test_validate_command_safety_format_string()** (3 connections) — `server/tests/unit/utils/test_command_helpers_functions.py`
+- **test_validate_command_safety_python_injection()** (3 connections) — `server/tests/unit/utils/test_command_helpers_functions.py`
+- **test_validate_command_safety_safe()** (3 connections) — `server/tests/unit/utils/test_command_helpers_functions.py`
+- **test_validate_command_safety_shell_metacharacters()** (3 connections) — `server/tests/unit/utils/test_command_helpers_functions.py`
+- **test_validate_command_safety_sql_injection()** (3 connections) — `server/tests/unit/utils/test_command_helpers_functions.py`
+- **test_validate_command_safety_xss()** (3 connections) — `server/tests/unit/utils/test_command_helpers_functions.py`
+- **test_get_username_from_user_dict_name()** (3 connections) — `server/tests/unit/utils/test_command_helpers.py`
+- **test_get_username_from_user_dict_username()** (3 connections) — `server/tests/unit/utils/test_command_helpers.py`
+- **test_get_username_from_user_name_attribute()** (3 connections) — `server/tests/unit/utils/test_command_helpers.py`
+- **test_get_username_from_user_player_object()** (3 connections) — `server/tests/unit/utils/test_command_helpers.py`
+- **test_get_username_from_user_priority_player_over_username()** (3 connections) — `server/tests/unit/utils/test_command_helpers.py`
+- **test_get_username_from_user_username_attribute()** (3 connections) — `server/tests/unit/utils/test_command_helpers.py`
+- **test_validate_command_safety_format_string_injection()** (3 connections) — `server/tests/unit/utils/test_command_helpers.py`
+- **test_validate_command_safety_python_injection()** (3 connections) — `server/tests/unit/utils/test_command_helpers.py`
+- *... and 37 more nodes in this community*
 
 ## Relationships
 
-- [BaseEvent](BaseEvent.md) (36 shared connections)
-- [RoomLoader](RoomLoader.md) (27 shared connections)
-- [combat_assist.py](combat_assist.py.md) (20 shared connections)
-- [CombatInstance](CombatInstance.md) (19 shared connections)
-- [NATSMessageSubscriptionMixin](NATSMessageSubscriptionMixin.md) (14 shared connections)
-- [test_npc_combat_integration_join.py](test_npc_combat_integration_join.py.md) (11 shared connections)
-- [Room](Room.md) (7 shared connections)
-- [test_experience_procedures.py](test_experience_procedures.py.md) (6 shared connections)
-- [test_lucidity_recovery_commands.py](test_lucidity_recovery_commands.py.md) (6 shared connections)
-- [PlayerEventHandlerUtils](PlayerEventHandlerUtils.md) (5 shared connections)
-- [SpellLearningService](SpellLearningService.md) (5 shared connections)
-- [PlayerRespawnEventHandler](PlayerRespawnEventHandler.md) (4 shared connections)
+- [ValidationError](ValidationError.md) (5 shared connections)
+- [DatabaseError](DatabaseError.md) (3 shared connections)
+- [UtilityCommandFactory](UtilityCommandFactory.md) (2 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (2 shared connections)
+- [test_channel_commands.py](test_channel_commands.py.md) (1 shared connections)
+- [party_commands.py](party_commands.py.md) (1 shared connections)
+- [handle_read_command](handle_read_command.md) (1 shared connections)
+- [handle_teach_command](handle_teach_command.md) (1 shared connections)
+- [command_parser.py](command_parser.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/events/event_bus.py`
-- `server/events/event_types.py`
-- `server/persistence/repositories/experience_repository.py`
-- `server/realtime/connection_manager.py`
-- `server/tests/unit/events/test_event_bus.py`
-- `server/tests/unit/events/test_event_bus_lifecycle.py`
+- `server/tests/unit/utils/test_command_helpers.py`
+- `server/tests/unit/utils/test_command_helpers_functions.py`
+- `server/utils/command_helpers.py`
 
 ## Audit Trail
 
-- EXTRACTED: 433 (77%)
-- INFERRED: 130 (23%)
+- EXTRACTED: 104 (94%)
+- INFERRED: 7 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

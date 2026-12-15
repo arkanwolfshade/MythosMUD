@@ -1,10 +1,10 @@
 # gh-stack Skill
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **nats_status.ps1** (0 connections) — `scripts/nats_status.ps1`
+- **gh-stack Skill** (0 connections) — `.cursor/skills/gh-stack/SKILL.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/nats_status.ps1`
+- `.cursor/skills/gh-stack/SKILL.md`
 
 ## Audit Trail
 

@@ -1,10 +1,10 @@
 # MythosMudProcessScope.Tests.ps1
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **GitHub Issues task tracking** (0 connections) — `TASKS.md`
+- **MythosMudProcessScope.Tests.ps1** (0 connections) — `scripts/tests/MythosMudProcessScope.Tests.ps1`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `TASKS.md`
+- `scripts/tests/MythosMudProcessScope.Tests.ps1`
 
 ## Audit Trail
 

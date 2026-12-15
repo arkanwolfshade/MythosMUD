@@ -1,10 +1,10 @@
 # populate_npc_sample_data.ps1
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **unit/services/__init__.py** (0 connections) — `server/tests/unit/services/__init__.py`
+- **populate_npc_sample_data.ps1** (0 connections) — `scripts/populate_npc_sample_data.ps1`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `server/tests/unit/services/__init__.py`
+- `scripts/populate_npc_sample_data.ps1`
 
 ## Audit Trail
 

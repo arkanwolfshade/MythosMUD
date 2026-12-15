@@ -1,24 +1,25 @@
 # Detailed Feature Comparison
 
-> 3 nodes · cohesion 0.67
+> 4 nodes
 
 ## Key Concepts
 
-- **.__init__()** (3 connections) — `server/middleware/correlation_middleware.py`
-- **ASGIApp** (1 connections)
-- **Initialize the correlation middleware. Args: app: ASGI application instance…** (1 connections) — `server/middleware/correlation_middleware.py`
+- **Detailed Feature Comparison** (4 connections) — `docs/archive/anyio_vs_asyncio_comparison.md`
+- **Entry Points** (1 connections) — `docs/archive/anyio_vs_asyncio_comparison.md`
+- **Primitives** (1 connections) — `docs/archive/anyio_vs_asyncio_comparison.md`
+- **Task Management** (1 connections) — `docs/archive/anyio_vs_asyncio_comparison.md`
 
 ## Relationships
 
-- [test_player_repository_room.py](test_player_repository_room.py.md) (1 shared connections)
+- [AnyIO vs Asyncio: High-Level Comparison and Decision Guide](AnyIO_vs_Asyncio-_High-Level_Comparison_and_Decision_Guide.md) (1 shared connections)
 
 ## Source Files
 
-- `server/middleware/correlation_middleware.py`
+- `docs/archive/anyio_vs_asyncio_comparison.md`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

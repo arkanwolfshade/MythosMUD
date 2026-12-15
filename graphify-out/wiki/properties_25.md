@@ -1,38 +1,38 @@
 # properties
 
-> 15 nodes · cohesion 0.13
+> 17 nodes
 
 ## Key Concepts
 
-- **overrides** (7 connections) — `package.json`
-- **package.json** (3 connections) — `package.json`
-- **devDependencies** (3 connections) — `package.json`
-- **eslint** (2 connections) — `client/package.json`
-- **dependencies** (2 connections) — `package.json`
-- **eslint** (2 connections) — `package.json`
-- **dbmate** (2 connections) — `package.json`
-- **dbmate** (1 connections) — `package.json`
-- **eslint** (1 connections) — `package.json`
-- **flatted** (1 connections) — `package.json`
-- **js-yaml** (1 connections) — `package.json`
-- **katex** (1 connections) — `package.json`
-- **linkify-it** (1 connections) — `package.json`
-- **markdown-it** (1 connections) — `package.json`
-- **smol-toml** (1 connections) — `package.json`
+- **properties** (7 connections) — `schemas/room_schema.json`
+- **exits** (5 connections) — `schemas/room_schema.json`
+- **down** (2 connections) — `schemas/room_schema.json`
+- **east** (2 connections) — `schemas/room_schema.json`
+- **north** (2 connections) — `schemas/room_schema.json`
+- **south** (2 connections) — `schemas/room_schema.json`
+- **up** (2 connections) — `schemas/room_schema.json`
+- **west** (2 connections) — `schemas/room_schema.json`
+- **oneOf** (1 connections) — `schemas/room_schema.json`
+- **oneOf** (1 connections) — `schemas/room_schema.json`
+- **additionalProperties** (1 connections) — `schemas/room_schema.json`
+- **description** (1 connections) — `schemas/room_schema.json`
+- **type** (1 connections) — `schemas/room_schema.json`
+- **oneOf** (1 connections) — `schemas/room_schema.json`
+- **oneOf** (1 connections) — `schemas/room_schema.json`
+- **oneOf** (1 connections) — `schemas/room_schema.json`
+- **oneOf** (1 connections) — `schemas/room_schema.json`
 
 ## Relationships
 
-- [NPCStartupService](NPCStartupService.md) (1 shared connections)
-- [Complexity Checking Alignment: Ruff C901 vs Pylint](Complexity_Checking_Alignment-_Ruff_C901_vs_Pylint.md) (1 shared connections)
+- [properties](properties.md) (1 shared connections)
 
 ## Source Files
 
-- `client/package.json`
-- `package.json`
+- `schemas/room_schema.json`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 17 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

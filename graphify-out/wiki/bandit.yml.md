@@ -1,10 +1,10 @@
 # bandit.yml
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **dbmate migrations (#811)** (0 connections) — `db/migrations/README.md`
+- **bandit.yml** (0 connections) — `bandit.yml`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `db/migrations/README.md`
+- `bandit.yml`
 
 ## Audit Trail
 

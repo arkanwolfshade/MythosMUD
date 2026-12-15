@@ -1,55 +1,63 @@
 # TestMonitoringEndpoints
 
-> 37 nodes · cohesion 0.13
+> 72 nodes
 
 ## Key Concepts
 
-- **test_inventory_use_command.py** (24 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
-- **handle_use_command()** (14 connections) — `server/commands/inventory_use_command.py`
-- **EffectProbe** (13 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
-- **FakePlayer** (12 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
-- **_use()** (10 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
-- **_resolve_usable_or_error()** (9 connections) — `server/commands/inventory_use_command.py`
-- **ItemEffectResult** (9 connections) — `server/game/items/item_effects.py`
-- **SimpleNamespace** (9 connections)
-- **test_a_refused_effect_keeps_the_item()** (8 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
-- **test_unresolvable_selectors_report_what_is_missing()** (8 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
-- **asyncio** (7 connections)
-- **test_a_failed_save_restores_the_inventory_but_the_effect_stands()** (7 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
-- **test_unusable_items_are_not_spent()** (7 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
-- **test_use_by_index_removes_the_last_item_from_the_stack()** (7 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
-- **test_use_decrements_a_stack_and_reports_to_player_and_room()** (7 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
-- **effect()** (6 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
-- **_stack()** (6 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
-- **request_obj()** (5 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
-- **test_player_resolution_errors_are_passed_through()** (4 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
-- **.__call__()** (3 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
-- **_prototype()** (3 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
-- **CommandResponse** (2 connections)
-- **Player** (2 connections)
-- **.__init__()** (2 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
-- **fixture** (2 connections)
-- *... and 12 more nodes in this community*
+- **system_monitoring.py** (24 connections) — `server/api/system_monitoring.py`
+- **get_monitoring_dashboard()** (19 connections) — `server/monitoring/monitoring_dashboard.py`
+- **TestMonitoringEndpoints** (16 connections) — `server/tests/unit/test_main.py`
+- **get_system_metrics()** (15 connections) — `server/api/system_monitoring.py`
+- **asyncio** (14 connections)
+- **test_main.py** (13 connections) — `server/tests/unit/test_main.py`
+- **get_system_monitoring_summary()** (11 connections) — `server/api/system_monitoring.py`
+- **resolve_system_alert()** (11 connections) — `server/api/system_monitoring.py`
+- **get_system_health()** (10 connections) — `server/api/system_monitoring.py`
+- **get_system_monitoring_alerts()** (10 connections) — `server/api/system_monitoring.py`
+- **test_system_monitoring_endpoints.py** (10 connections) — `server/tests/unit/api/test_system_monitoring_endpoints.py`
+- **_resolve_memory_leak_collector_from_request()** (9 connections) — `server/api/system_monitoring.py`
+- **SystemMetricsResponse** (5 connections) — `server/api/monitoring_models.py`
+- **TestLifespan** (5 connections) — `server/tests/unit/test_main.py`
+- **_request_with_container()** (5 connections) — `server/tests/unit/api/test_system_monitoring_endpoints.py`
+- **test_get_system_metrics_handles_missing_collector_gracefully()** (5 connections) — `server/tests/unit/api/test_system_monitoring_endpoints.py`
+- **test_get_system_metrics_includes_memory_leak_metrics()** (5 connections) — `server/tests/unit/api/test_system_monitoring_endpoints.py`
+- **.test_lifespan_initialization_failure()** (4 connections) — `server/tests/unit/test_main.py`
+- **.test_lifespan_shutdown()** (4 connections) — `server/tests/unit/test_main.py`
+- **.test_lifespan_success()** (4 connections) — `server/tests/unit/test_main.py`
+- **.test_get_alerts_failure()** (4 connections) — `server/tests/unit/test_main.py`
+- **.test_get_alerts_success()** (4 connections) — `server/tests/unit/test_main.py`
+- **.test_get_metrics_failure()** (4 connections) — `server/tests/unit/test_main.py`
+- **.test_get_metrics_success()** (4 connections) — `server/tests/unit/test_main.py`
+- **.test_get_monitoring_summary_failure()** (4 connections) — `server/tests/unit/test_main.py`
+- *... and 47 more nodes in this community*
 
 ## Relationships
 
-- [items/catalog_dml.py](items-catalog_dml.py.md) (11 shared connections)
-- [test_websocket_helpers.py](test_websocket_helpers.py.md) (7 shared connections)
-- [test_room_sync_service.py](test_room_sync_service.py.md) (3 shared connections)
-- [command_parser.py](command_parser.py.md) (2 shared connections)
-- [test_command_alias.py](test_command_alias.py.md) (1 shared connections)
-- [run_flee_effect](run_flee_effect.md) (1 shared connections)
+- [_Request](_Request.md) (19 shared connections)
+- [LoggedHTTPException](LoggedHTTPException.md) (8 shared connections)
+- [lifespan.py](lifespan.py.md) (7 shared connections)
+- [MonitoringDashboard](MonitoringDashboard.md) (3 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (3 shared connections)
+- [get_cache_manager](get_cache_manager.md) (2 shared connections)
+- [test_admin_summon_command.py](test_admin_summon_command.py.md) (2 shared connections)
+- [DatabaseError](DatabaseError.md) (2 shared connections)
+- [.load_from_path](load_from_path.md) (1 shared connections)
+- [InventoryMutationGuard](InventoryMutationGuard.md) (1 shared connections)
+- [resolve_weapon_attack_from_equipped](resolve_weapon_attack_from_equipped.md) (1 shared connections)
+- [ExceptionTracker](ExceptionTracker.md) (1 shared connections)
 
 ## Source Files
 
-- `server/commands/inventory_use_command.py`
-- `server/game/items/item_effects.py`
-- `server/tests/unit/commands/test_inventory_use_command.py`
+- `server/api/monitoring_models.py`
+- `server/api/system_monitoring.py`
+- `server/monitoring/monitoring_dashboard.py`
+- `server/tests/unit/api/test_system_monitoring_endpoints.py`
+- `server/tests/unit/test_main.py`
 
 ## Audit Trail
 
-- EXTRACTED: 107 (96%)
-- INFERRED: 5 (4%)
+- EXTRACTED: 174 (99%)
+- INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

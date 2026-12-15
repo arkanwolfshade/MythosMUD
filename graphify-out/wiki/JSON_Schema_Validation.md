@@ -1,10 +1,11 @@
 # JSON Schema Validation
 
-> 1 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **20260914_npc_catalog_scaffold_dev.sql** (0 connections) — `data/npc_catalog/generated/20260914_npc_catalog_scaffold_dev.sql`
+- **JSON Schema Validation** (1 connections) — `tools/room_toolkit/room_validator/README.md`
+- **schemas/room_schema.json** (1 connections) — `tools/room_toolkit/room_validator/README.md`
 
 ## Relationships
 
@@ -12,11 +13,11 @@
 
 ## Source Files
 
-- `data/npc_catalog/generated/20260914_npc_catalog_scaffold_dev.sql`
+- `tools/room_toolkit/room_validator/README.md`
 
 ## Audit Trail
 
-- EXTRACTED: 0 (0%)
+- EXTRACTED: 1 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

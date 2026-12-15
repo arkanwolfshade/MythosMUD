@@ -1,58 +1,64 @@
 # test_item_catalog.py
 
-> 36 nodes · cohesion 0.09
+> 79 nodes
 
 ## Key Concepts
 
-- **test_npc_spawn_rules_api.py** (21 connections) — `server/tests/unit/api/test_npc_spawn_rules_api.py`
-- **create_npc_spawn_rule()** (15 connections) — `server/api/admin/npc_spawn_rules_api.py`
-- **get_npc_spawn_rules()** (15 connections) — `server/api/admin/npc_spawn_rules_api.py`
-- **delete_npc_spawn_rule()** (12 connections) — `server/api/admin/npc_spawn_rules_api.py`
-- **NPCSpawnRuleCreate** (7 connections) — `server/api/admin/npc_schemas.py`
-- **NPCSpawnRuleResponse** (7 connections) — `server/api/admin/npc_schemas.py`
-- **asyncio** (7 connections)
-- **NPCSpawnConditionsModel** (6 connections) — `server/api/admin/npc_schemas.py`
-- **.from_orm()** (6 connections) — `server/api/admin/npc_schemas.py`
-- **test_create_npc_spawn_rule_rolls_back()** (4 connections) — `server/tests/unit/api/test_npc_spawn_rules_api.py`
-- **test_delete_npc_spawn_rule_not_found()** (4 connections) — `server/tests/unit/api/test_npc_spawn_rules_api.py`
-- **test_get_npc_spawn_rules_generic_error()** (4 connections) — `server/tests/unit/api/test_npc_spawn_rules_api.py`
-- **AsyncSession** (3 connections)
-- **test_create_npc_spawn_rule_success()** (3 connections) — `server/tests/unit/api/test_npc_spawn_rules_api.py`
-- **test_delete_npc_spawn_rule_success()** (3 connections) — `server/tests/unit/api/test_npc_spawn_rules_api.py`
-- **test_get_npc_spawn_rules_http_exception_propagates()** (3 connections) — `server/tests/unit/api/test_npc_spawn_rules_api.py`
-- **test_get_npc_spawn_rules_success()** (3 connections) — `server/tests/unit/api/test_npc_spawn_rules_api.py`
-- **test_npc_spawn_conditions_model_still_allows_extra_field()** (3 connections) — `server/tests/unit/api/test_npc_spawn_rules_api.py`
-- **test_npc_spawn_rule_create_rejects_unknown_field()** (3 connections) — `server/tests/unit/api/test_npc_spawn_rules_api.py`
-- **BaseModel** (2 connections)
-- **mock_session()** (2 connections) — `server/tests/unit/api/test_npc_spawn_rules_api.py`
-- **mock_user()** (2 connections) — `server/tests/unit/api/test_npc_spawn_rules_api.py`
-- **fixture** (2 connections)
-- **Create response from ORM object.** (1 connections) — `server/api/admin/npc_schemas.py`
-- **Model for creating NPC spawn rules.** (1 connections) — `server/api/admin/npc_schemas.py`
-- *... and 11 more nodes in this community*
+- **test_item_catalog.py** (38 connections) — `server/tests/unit/api/test_item_catalog.py`
+- **api/item_catalog.py** (23 connections) — `server/api/item_catalog.py`
+- **get_item_catalog()** (22 connections) — `server/api/item_catalog.py`
+- **item_catalog_repository.py** (20 connections) — `server/persistence/repositories/item_catalog_repository.py`
+- **item_catalog_service.py** (19 connections) — `server/game/item_catalog_service.py`
+- **ItemCatalogService** (18 connections) — `server/game/item_catalog_service.py`
+- **ItemCatalogResponse** (12 connections) — `server/schemas/item_catalog.py`
+- **ItemCatalogRepository** (11 connections) — `server/persistence/repositories/item_catalog_repository.py`
+- **ItemCatalogPage** (10 connections) — `server/persistence/repositories/item_catalog_repository.py`
+- **ItemCatalogPlayerItem** (10 connections) — `server/schemas/item_catalog.py`
+- **normalize_catalog_query()** (10 connections) — `server/game/item_catalog_service.py`
+- **asyncio** (10 connections)
+- **ItemCatalogAdminItem** (9 connections) — `server/schemas/item_catalog.py`
+- **schemas/item_catalog.py** (9 connections) — `server/schemas/item_catalog.py`
+- **ItemPrototypeRow** (8 connections) — `server/persistence/repositories/item_catalog_repository.py`
+- **_repo_list_page()** (8 connections) — `server/tests/unit/api/test_item_catalog.py`
+- **_SessionCM** (7 connections) — `server/tests/unit/api/test_item_catalog.py`
+- **project_admin_item()** (7 connections) — `server/game/item_catalog_service.py`
+- **project_player_item()** (7 connections) — `server/game/item_catalog_service.py`
+- **test_get_item_catalog_endpoint_player()** (7 connections) — `server/tests/unit/api/test_item_catalog.py`
+- **test_service_list_catalog_admin_projection()** (7 connections) — `server/tests/unit/api/test_item_catalog.py`
+- **test_service_list_catalog_player_projection()** (7 connections) — `server/tests/unit/api/test_item_catalog.py`
+- **.list_catalog()** (6 connections) — `server/game/item_catalog_service.py`
+- **.list_page()** (6 connections) — `server/persistence/repositories/item_catalog_repository.py`
+- **test_get_item_catalog_endpoint_admin()** (6 connections) — `server/tests/unit/api/test_item_catalog.py`
+- *... and 54 more nodes in this community*
 
 ## Relationships
 
-- [useMythosAppActions.ts](useMythosAppActions.ts.md) (12 shared connections)
-- [test_security_validator.py](test_security_validator.py.md) (7 shared connections)
-- [get_logger](get_logger.md) (4 shared connections)
-- [useGameConnectionRefactored.ts](useGameConnectionRefactored.ts.md) (3 shared connections)
-- [container_endpoints_basic.py](container_endpoints_basic.py.md) (3 shared connections)
-- [test_npc_startup_service.py](test_npc_startup_service.py.md) (2 shared connections)
-- [PlayerNameExtractor](PlayerNameExtractor.md) (2 shared connections)
-- [ErrorType](ErrorType.md) (1 shared connections)
-- [AttributeError](AttributeError.md) (1 shared connections)
+- [DatabaseError](DatabaseError.md) (8 shared connections)
+- [log_and_raise](log_and_raise.md) (6 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (5 shared connections)
+- [LoggedHTTPException](LoggedHTTPException.md) (4 shared connections)
+- [server/dependencies.py](server-dependencies.py.md) (4 shared connections)
+- [test_catalog_commands.py](test_catalog_commands.py.md) (4 shared connections)
+- [test_help_api.py](test_help_api.py.md) (3 shared connections)
+- [User](User.md) (3 shared connections)
+- [_ExecuteResult](_ExecuteResult.md) (3 shared connections)
+- [ErrorType](ErrorType.md) (2 shared connections)
+- [fastapi_integration.py](fastapi_integration.py.md) (1 shared connections)
+- [_Request](_Request.md) (1 shared connections)
 
 ## Source Files
 
-- `server/api/admin/npc_schemas.py`
-- `server/api/admin/npc_spawn_rules_api.py`
-- `server/tests/unit/api/test_npc_spawn_rules_api.py`
+- `server/api/item_catalog.py`
+- `server/dependencies.py`
+- `server/game/item_catalog_service.py`
+- `server/persistence/repositories/item_catalog_repository.py`
+- `server/schemas/item_catalog.py`
+- `server/tests/unit/api/test_item_catalog.py`
 
 ## Audit Trail
 
-- EXTRACTED: 85 (91%)
-- INFERRED: 8 (9%)
+- EXTRACTED: 202 (88%)
+- INFERRED: 27 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,32 +1,27 @@
 # quests.sql
 
-> 9 nodes · cohesion 0.22
+> 5 nodes
 
 ## Key Concepts
 
-- **player_event_handler_utils()** (4 connections) — `server/tests/unit/realtime/test_player_event_handlers_utils.py`
-- **fixture** (4 connections)
-- **mock_connection_manager()** (3 connections) — `server/tests/unit/realtime/test_player_event_handlers_utils.py`
-- **mock_logger()** (3 connections) — `server/tests/unit/realtime/test_player_event_handlers_utils.py`
-- **mock_name_extractor()** (3 connections) — `server/tests/unit/realtime/test_player_event_handlers_utils.py`
-- **Create a mock connection manager.** (1 connections) — `server/tests/unit/realtime/test_player_event_handlers_utils.py`
-- **Create a mock name extractor.** (1 connections) — `server/tests/unit/realtime/test_player_event_handlers_utils.py`
-- **Create a mock logger.** (1 connections) — `server/tests/unit/realtime/test_player_event_handlers_utils.py`
-- **Create a PlayerEventHandlerUtils instance.** (1 connections) — `server/tests/unit/realtime/test_player_event_handlers_utils.py`
+- **quests.sql** (4 connections) — `db/procedures/quests.sql`
+- **schema_name.get_quest_definition_by_id()** (1 connections) — `db/procedures/quests.sql`
+- **schema_name.get_quest_definition_by_name()** (1 connections) — `db/procedures/quests.sql`
+- **schema_name.list_quest_ids_offered_by()** (1 connections) — `db/procedures/quests.sql`
+- **schema_name.list_quest_instances_by_player()** (1 connections) — `db/procedures/quests.sql`
 
 ## Relationships
 
-- [TaskRegistry](TaskRegistry.md) (4 shared connections)
-- [ConnectionManager](ConnectionManager.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `server/tests/unit/realtime/test_player_event_handlers_utils.py`
+- `db/procedures/quests.sql`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

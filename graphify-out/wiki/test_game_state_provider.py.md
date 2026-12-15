@@ -1,51 +1,53 @@
 # test_game_state_provider.py
 
-> 82 nodes · cohesion 0.06
+> 70 nodes
 
 ## Key Concepts
 
-- **manual_dependency_analysis.py** (25 connections) — `scripts/manual_dependency_analysis.py`
-- **DependencyAnalyzer** (21 connections) — `scripts/dependency_analyzer.py`
-- **ManualDependencyAnalyzer** (20 connections) — `scripts/manual_dependency_analysis.py`
-- **DepInfo** (20 connections) — `scripts/utils/dependency_analysis_types.py`
-- **dependency_analyzer.py** (17 connections) — `scripts/dependency_analyzer.py`
-- **PriorityItem** (13 connections) — `scripts/utils/dependency_analysis_types.py`
-- **.analyze_dependencies()** (10 connections) — `scripts/manual_dependency_analysis.py`
-- **AnalysisSnapshot** (10 connections) — `scripts/utils/dependency_analysis_types.py`
-- **categorize_update()** (10 connections) — `scripts/utils/dependency_risk.py`
-- **.analyze_all_dependencies()** (9 connections) — `scripts/dependency_analyzer.py`
-- **.generate_report()** (9 connections) — `scripts/manual_dependency_analysis.py`
-- **dependency_analysis_types.py** (9 connections) — `scripts/utils/dependency_analysis_types.py`
-- **BreakingChange** (9 connections) — `scripts/utils/dependency_analysis_types.py`
-- **RiskAssessment** (8 connections) — `scripts/utils/dependency_analysis_types.py`
-- **._analyze_python_dependencies()** (7 connections) — `scripts/dependency_analyzer.py`
-- **.generate_report()** (7 connections) — `scripts/dependency_analyzer.py`
-- **UpdateStrategy** (7 connections) — `scripts/utils/dependency_analysis_types.py`
-- **assess_npm_risk()** (7 connections) — `scripts/utils/dependency_risk.py`
-- **assess_python_risk()** (7 connections) — `scripts/utils/dependency_risk.py`
-- **_dep_info_from_npm_row()** (6 connections) — `scripts/dependency_analyzer.py`
-- **._analyze_npm_dependencies()** (6 connections) — `scripts/dependency_analyzer.py`
-- **TypedDict** (6 connections)
-- **dependency_risk.py** (6 connections) — `scripts/utils/dependency_risk.py`
-- **._assess_risks()** (5 connections) — `scripts/dependency_analyzer.py`
-- **._determine_strategy()** (5 connections) — `scripts/dependency_analyzer.py`
-- *... and 57 more nodes in this community*
+- **test_game_state_provider.py** (51 connections) — `server/tests/unit/realtime/integration/test_game_state_provider.py`
+- **asyncio** (28 connections)
+- **test_get_player_data_for_client_app_state_fallback()** (4 connections) — `server/tests/unit/realtime/integration/test_game_state_provider.py`
+- **test_get_player_data_for_client_dict_fallback()** (4 connections) — `server/tests/unit/realtime/integration/test_game_state_provider.py`
+- **test_convert_room_uuids_to_names()** (3 connections) — `server/tests/unit/realtime/integration/test_game_state_provider.py`
+- **test_convert_room_uuids_to_names_empty_room_data()** (3 connections) — `server/tests/unit/realtime/integration/test_game_state_provider.py`
+- **test_convert_room_uuids_to_names_invalid_uuid()** (3 connections) — `server/tests/unit/realtime/integration/test_game_state_provider.py`
+- **test_convert_room_uuids_to_names_no_player_ids()** (3 connections) — `server/tests/unit/realtime/integration/test_game_state_provider.py`
+- **test_convert_room_uuids_to_names_player_not_found()** (3 connections) — `server/tests/unit/realtime/integration/test_game_state_provider.py`
+- **test_convert_room_uuids_with_npcs()** (3 connections) — `server/tests/unit/realtime/integration/test_game_state_provider.py`
+- **test_get_following_for_client()** (3 connections) — `server/tests/unit/realtime/integration/test_game_state_provider.py`
+- **test_get_player()** (3 connections) — `server/tests/unit/realtime/integration/test_game_state_provider.py`
+- **test_get_player_data_for_client_with_service()** (3 connections) — `server/tests/unit/realtime/integration/test_game_state_provider.py`
+- **test_get_player_not_found()** (3 connections) — `server/tests/unit/realtime/integration/test_game_state_provider.py`
+- **test_get_players_batch()** (3 connections) — `server/tests/unit/realtime/integration/test_game_state_provider.py`
+- **test_get_players_batch_empty()** (3 connections) — `server/tests/unit/realtime/integration/test_game_state_provider.py`
+- **test_get_players_batch_no_persistence()** (3 connections) — `server/tests/unit/realtime/integration/test_game_state_provider.py`
+- **test_get_players_batch_player_not_found()** (3 connections) — `server/tests/unit/realtime/integration/test_game_state_provider.py`
+- **test_get_quest_log_for_client()** (3 connections) — `server/tests/unit/realtime/integration/test_game_state_provider.py`
+- **test_get_room_data_with_conversion()** (3 connections) — `server/tests/unit/realtime/integration/test_game_state_provider.py`
+- **test_get_room_occupants()** (3 connections) — `server/tests/unit/realtime/integration/test_game_state_provider.py`
+- **test_get_room_occupants_empty_online_players()** (3 connections) — `server/tests/unit/realtime/integration/test_game_state_provider.py`
+- **test_get_room_occupants_with_online_players()** (3 connections) — `server/tests/unit/realtime/integration/test_game_state_provider.py`
+- **test_process_occupants_with_grace_periods()** (3 connections) — `server/tests/unit/realtime/integration/test_game_state_provider.py`
+- **test_send_initial_game_state()** (3 connections) — `server/tests/unit/realtime/integration/test_game_state_provider.py`
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
-- [format_occupant_display_name](format_occupant_display_name.md) (4 shared connections)
+- [_container_with_lucidity](_container_with_lucidity.md) (7 shared connections)
+- [GameStateProvider](GameStateProvider.md) (6 shared connections)
+- [fixture](fixture.md) (5 shared connections)
+- [NpcDisposition](NpcDisposition.md) (1 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (1 shared connections)
+- [test_get_fallback_player_data_with_get_stats](test_get_fallback_player_data_with_get_stats.md) (1 shared connections)
 
 ## Source Files
 
-- `scripts/dependency_analyzer.py`
-- `scripts/manual_dependency_analysis.py`
-- `scripts/utils/dependency_analysis_types.py`
-- `scripts/utils/dependency_risk.py`
+- `server/tests/unit/realtime/integration/test_game_state_provider.py`
 
 ## Audit Trail
 
-- EXTRACTED: 175 (90%)
-- INFERRED: 20 (10%)
+- EXTRACTED: 113 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

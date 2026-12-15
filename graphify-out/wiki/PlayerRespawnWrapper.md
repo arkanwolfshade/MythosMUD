@@ -1,60 +1,56 @@
 # PlayerRespawnWrapper
 
-> 44 nodes · cohesion 0.05
+> 35 nodes
 
 ## Key Concepts
 
-- **RealTimeEventHandler** (35 connections) — `server/realtime/event_handler.py`
-- **._send_room_occupants_update_internal()** (5 connections) — `server/realtime/event_handler.py`
-- **._create_player_entered_message()** (3 connections) — `server/realtime/event_handler.py`
-- **._create_player_left_message()** (3 connections) — `server/realtime/event_handler.py`
-- **._handle_npc_entered()** (3 connections) — `server/realtime/event_handler.py`
-- **._handle_npc_left()** (3 connections) — `server/realtime/event_handler.py`
-- **._handle_player_delirium_respawned()** (3 connections) — `server/realtime/event_handler.py`
-- **._handle_player_died()** (3 connections) — `server/realtime/event_handler.py`
-- **._handle_player_dp_decay()** (3 connections) — `server/realtime/event_handler.py`
-- **._handle_player_dp_updated()** (3 connections) — `server/realtime/event_handler.py`
-- **._handle_player_entered()** (3 connections) — `server/realtime/event_handler.py`
-- **._handle_player_left()** (3 connections) — `server/realtime/event_handler.py`
-- **._handle_player_respawned()** (3 connections) — `server/realtime/event_handler.py`
-- **._handle_player_xp_awarded()** (3 connections) — `server/realtime/event_handler.py`
-- **._send_occupants_snapshot_to_player()** (3 connections) — `server/realtime/event_handler.py`
-- **.send_room_occupants_update()** (3 connections) — `server/realtime/event_handler.py`
-- **._subscribe_to_events()** (3 connections) — `server/realtime/event_handler.py`
-- **test_event_handler_init()** (3 connections) — `server/tests/unit/realtime/test_event_handler.py`
-- **test_event_handler_init_no_event_bus()** (3 connections) — `server/tests/unit/realtime/test_event_handler.py`
-- **UUID** (2 connections)
-- **._get_next_sequence()** (2 connections) — `server/realtime/event_handler.py`
-- **._get_room_occupants()** (2 connections) — `server/realtime/event_handler.py`
-- **.shutdown()** (2 connections) — `server/realtime/event_handler.py`
-- **Get the next sequence number for events.** (1 connections) — `server/realtime/event_handler.py`
-- **Subscribe to relevant game events.** (1 connections) — `server/realtime/event_handler.py`
-- *... and 19 more nodes in this community*
+- **test_player_respawn_wrapper.py** (19 connections) — `server/tests/unit/game/test_player_respawn_wrapper.py`
+- **_wrapper_for()** (13 connections) — `server/tests/unit/game/test_player_respawn_wrapper.py`
+- **PlayerRespawnWrapper** (12 connections) — `server/game/player_respawn_wrapper.py`
+- **asyncio** (10 connections)
+- **_dead_player()** (8 connections) — `server/tests/unit/game/test_player_respawn_wrapper.py`
+- **_respawn_service()** (8 connections) — `server/tests/unit/game/test_player_respawn_wrapper.py`
+- **.respawn_player_by_user_id()** (7 connections) — `server/game/player_respawn_wrapper.py`
+- **._load_active_players()** (6 connections) — `server/game/player_respawn_wrapper.py`
+- **._load_player_for_delirium_respawn()** (6 connections) — `server/game/player_respawn_wrapper.py`
+- **.respawn_player_from_delirium_by_user_id()** (6 connections) — `server/game/player_respawn_wrapper.py`
+- **test_respawn_from_delirium_not_delirious()** (6 connections) — `server/tests/unit/game/test_player_respawn_wrapper.py`
+- **test_respawn_from_delirium_picks_the_delirious_character_among_several()** (6 connections) — `server/tests/unit/game/test_player_respawn_wrapper.py`
+- **_resolve_respawn_room_data()** (5 connections) — `server/game/player_respawn_wrapper.py`
+- **test_respawn_from_delirium_player_not_found()** (5 connections) — `server/tests/unit/game/test_player_respawn_wrapper.py`
+- **test_respawn_from_delirium_prefers_the_most_recently_active_delirious_character()** (5 connections) — `server/tests/unit/game/test_player_respawn_wrapper.py`
+- **test_respawn_from_delirium_success()** (5 connections) — `server/tests/unit/game/test_player_respawn_wrapper.py`
+- **test_respawn_player_by_user_id_reports_what_the_registry_holds()** (5 connections) — `server/tests/unit/game/test_player_respawn_wrapper.py`
+- **test_respawn_player_by_user_id_multiple_dead_picks_most_recent()** (4 connections) — `server/tests/unit/game/test_player_respawn_wrapper.py`
+- **test_respawn_player_by_user_id_no_players()** (4 connections) — `server/tests/unit/game/test_player_respawn_wrapper.py`
+- **test_respawn_player_by_user_id_not_dead()** (4 connections) — `server/tests/unit/game/test_player_respawn_wrapper.py`
+- **test_respawn_player_by_user_id_success()** (4 connections) — `server/tests/unit/game/test_player_respawn_wrapper.py`
+- **Any** (4 connections)
+- **.__init__()** (3 connections) — `server/game/player_respawn_wrapper.py`
+- **Respawn a dead player by user ID. This method handles the complete respawn…** (1 connections) — `server/game/player_respawn_wrapper.py`
+- **Pick the user's delirious character (lucidity <= -10); an account can have…** (1 connections) — `server/game/player_respawn_wrapper.py`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [._bind_event_type](_bind_event_type.md) (4 shared connections)
-- [look_container.py](look_container.py.md) (4 shared connections)
-- [BaseEvent](BaseEvent.md) (4 shared connections)
-- [test_message_handlers.py](test_message_handlers.py.md) (3 shared connections)
-- [ConnectionManager](ConnectionManager.md) (3 shared connections)
-- [Room](Room.md) (2 shared connections)
-- [HolidayEntry](HolidayEntry.md) (2 shared connections)
-- [security.ts](security.ts.md) (2 shared connections)
-- [Communities (355 total, 223 thin omitted)](Communities_355_total,_223_thin_omitted.md) (1 shared connections)
-- [ChatHistoryPanel.tsx](ChatHistoryPanel.tsx.md) (1 shared connections)
-- [ZoneConfiguration](ZoneConfiguration.md) (1 shared connections)
-- [CombatInstance](CombatInstance.md) (1 shared connections)
+- [player_snapshot.py](player_snapshot.py.md) (5 shared connections)
+- [ValidationError](ValidationError.md) (5 shared connections)
+- [UtilityCommandFactory](UtilityCommandFactory.md) (4 shared connections)
+- [LoggedHTTPException](LoggedHTTPException.md) (2 shared connections)
+- [PlayerSnapshot](PlayerSnapshot.md) (2 shared connections)
+- [player_service.py](player_service.py.md) (1 shared connections)
+- [PlayerRespawnService](PlayerRespawnService.md) (1 shared connections)
+- [DatabaseError](DatabaseError.md) (1 shared connections)
 
 ## Source Files
 
-- `server/realtime/event_handler.py`
-- `server/tests/unit/realtime/test_event_handler.py`
+- `server/game/player_respawn_wrapper.py`
+- `server/tests/unit/game/test_player_respawn_wrapper.py`
 
 ## Audit Trail
 
-- EXTRACTED: 69 (91%)
-- INFERRED: 7 (9%)
+- EXTRACTED: 88 (94%)
+- INFERRED: 6 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,11 +1,12 @@
 # Scenario 34 Two Players Same Room Visibility
 
-> 2 nodes · cohesion 1.00
+> 3 nodes
 
 ## Key Concepts
 
-- **server/constants/__init__.py** (1 connections) — `server/constants/__init__.py`
-- **Project-wide constants packages.** (1 connections) — `server/constants/__init__.py`
+- **Scenario 34 Two Players Same Room Visibility** (2 connections) — `e2e-tests/scenarios/scenario-34-two-players-same-room.md`
+- **Scenario 36 Movement Visibility** (1 connections) — `e2e-tests/scenarios/scenario-36-movement-visibility.md`
+- **Scenario 37 Chat Message Ordering** (1 connections) — `e2e-tests/scenarios/scenario-37-chat-message-ordering.md`
 
 ## Relationships
 
@@ -13,12 +14,14 @@
 
 ## Source Files
 
-- `server/constants/__init__.py`
+- `e2e-tests/scenarios/scenario-34-two-players-same-room.md`
+- `e2e-tests/scenarios/scenario-36-movement-visibility.md`
+- `e2e-tests/scenarios/scenario-37-chat-message-ordering.md`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 0 (0%)
+- INFERRED: 2 (100%)
 - AMBIGUOUS: 0 (0%)
 
 ---

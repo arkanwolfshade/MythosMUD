@@ -1,52 +1,46 @@
 # properties
 
-> 24 nodes · cohesion 0.17
+> 24 nodes
 
 ## Key Concepts
 
-- **directionHallucination.ts** (13 connections) — `client/src/utils/directionHallucination.ts`
-- **corruptionDecay.ts** (9 connections) — `client/src/utils/corruptionDecay.ts`
-- **AsciiNoise.tsx** (8 connections) — `client/src/components/map/AsciiNoise.tsx`
-- **decayMessageText()** (8 connections) — `client/src/utils/corruptionDecay.ts`
-- **getHallucinatedExits()** (7 connections) — `client/src/utils/directionHallucination.ts`
-- **mulberry32()** (7 connections) — `client/src/utils/directionHallucination.ts`
-- **AsciiNoise()** (6 connections) — `client/src/components/map/AsciiNoise.tsx`
-- **seedFrom()** (6 connections) — `client/src/utils/directionHallucination.ts`
-- **directionHallucination.test.ts** (6 connections) — `client/src/utils/__tests__/directionHallucination.test.ts`
-- **corruptionDecay.test.ts** (5 connections) — `client/src/utils/__tests__/corruptionDecay.test.ts`
-- **generateAsciiNoise()** (4 connections) — `client/src/utils/directionHallucination.ts`
-- **hashString()** (4 connections) — `client/src/utils/directionHallucination.ts`
-- **AsciiNoise.test.tsx** (3 connections) — `client/src/components/map/__tests__/AsciiNoise.test.tsx`
-- **ageBucket()** (3 connections) — `client/src/utils/corruptionDecay.ts`
-- **prefersReducedMotion()** (2 connections) — `client/src/components/map/AsciiNoise.tsx`
-- **ChatHistoryMessageBody()** (2 connections) — `client/src/components/ui-v2/panels/ChatHistoryPanel.tsx`
-- **isProtectedToken()** (2 connections) — `client/src/utils/corruptionDecay.ts`
-- **MYTHOS_GLYPHS** (2 connections) — `client/src/utils/corruptionDecay.ts`
-- **DIRECTION_POOL** (2 connections) — `client/src/utils/directionHallucination.ts`
-- **shuffle()** (2 connections) — `client/src/utils/directionHallucination.ts`
-- **AsciiNoiseProps** (1 connections) — `client/src/components/map/AsciiNoise.tsx`
-- **mockMatchMedia()** (1 connections) — `client/src/components/map/__tests__/AsciiNoise.test.tsx`
-- **HallucinatedDirection** (1 connections) — `client/src/utils/directionHallucination.ts`
-- **timestampMinutesAgo()** (1 connections) — `client/src/utils/__tests__/corruptionDecay.test.ts`
+- **properties** (10 connections) — `db/static/schemas/room.schema.json`
+- **attributes** (3 connections) — `db/static/schemas/room.schema.json`
+- **description** (3 connections) — `db/static/schemas/room.schema.json`
+- **id** (3 connections) — `db/static/schemas/room.schema.json`
+- **name** (3 connections) — `db/static/schemas/room.schema.json`
+- **plane** (3 connections) — `db/static/schemas/room.schema.json`
+- **sub_zone** (3 connections) — `db/static/schemas/room.schema.json`
+- **zone** (3 connections) — `db/static/schemas/room.schema.json`
+- **environment** (2 connections) — `db/static/schemas/room.schema.json`
+- **additionalProperties** (1 connections) — `db/static/schemas/room.schema.json`
+- **type** (1 connections) — `db/static/schemas/room.schema.json`
+- **minLength** (1 connections) — `db/static/schemas/room.schema.json`
+- **type** (1 connections) — `db/static/schemas/room.schema.json`
+- **type** (1 connections) — `db/static/schemas/room.schema.json`
+- **minLength** (1 connections) — `db/static/schemas/room.schema.json`
+- **type** (1 connections) — `db/static/schemas/room.schema.json`
+- **minLength** (1 connections) — `db/static/schemas/room.schema.json`
+- **type** (1 connections) — `db/static/schemas/room.schema.json`
+- **minLength** (1 connections) — `db/static/schemas/room.schema.json`
+- **type** (1 connections) — `db/static/schemas/room.schema.json`
+- **minLength** (1 connections) — `db/static/schemas/room.schema.json`
+- **type** (1 connections) — `db/static/schemas/room.schema.json`
+- **minLength** (1 connections) — `db/static/schemas/room.schema.json`
+- **type** (1 connections) — `db/static/schemas/room.schema.json`
 
 ## Relationships
 
-- [.set_player_skills](set_player_skills.md) (8 shared connections)
-- [test_n_player_combat.py](test_n_player_combat.py.md) (3 shared connections)
+- [required](required.md) (1 shared connections)
+- [properties](properties.md) (1 shared connections)
 
 ## Source Files
 
-- `client/src/components/map/AsciiNoise.tsx`
-- `client/src/components/map/__tests__/AsciiNoise.test.tsx`
-- `client/src/components/ui-v2/panels/ChatHistoryPanel.tsx`
-- `client/src/utils/__tests__/corruptionDecay.test.ts`
-- `client/src/utils/__tests__/directionHallucination.test.ts`
-- `client/src/utils/corruptionDecay.ts`
-- `client/src/utils/directionHallucination.ts`
+- `db/static/schemas/room.schema.json`
 
 ## Audit Trail
 
-- EXTRACTED: 58 (100%)
+- EXTRACTED: 25 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

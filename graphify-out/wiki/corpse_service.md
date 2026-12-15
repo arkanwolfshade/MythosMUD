@@ -1,31 +1,28 @@
 # corpse_service
 
-> 8 nodes · cohesion 0.25
+> 5 nodes
 
 ## Key Concepts
 
-- **monitoring_service()** (4 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
-- **fixture** (4 connections)
-- **mock_combat_config()** (3 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
-- **mock_feature_flags()** (3 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
-- **mock_config()** (2 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
-- **Create mock feature flags.** (1 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
-- **Create mock combat config.** (1 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
-- **Create CombatMonitoringService instance with mocked dependencies.** (1 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
+- **corpse_service()** (4 connections) — `server/tests/unit/services/test_corpse_lifecycle_service.py`
+- **mock_persistence()** (3 connections) — `server/tests/unit/services/test_corpse_lifecycle_service.py`
+- **fixture** (2 connections)
+- **Create a mock persistence layer: no worn containers, and row deletes succeed.** (1 connections) — `server/tests/unit/services/test_corpse_lifecycle_service.py`
+- **Create a CorpseLifecycleService instance.** (1 connections) — `server/tests/unit/services/test_corpse_lifecycle_service.py`
 
 ## Relationships
 
-- [LucidityService](LucidityService.md) (4 shared connections)
-- [MythosMUD Test Suite Modernization Plan](MythosMUD_Test_Suite_Modernization_Plan.md) (1 shared connections)
+- [test_corpse_lifecycle_service.py](test_corpse_lifecycle_service.py.md) (2 shared connections)
+- [test_corpse_lifecycle_decay.py](test_corpse_lifecycle_decay.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/tests/unit/services/test_combat_monitoring_service.py`
+- `server/tests/unit/services/test_corpse_lifecycle_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 6 (86%)
+- INFERRED: 1 (14%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,59 +1,65 @@
 # SpellEffectType
 
-> 65 nodes · cohesion 0.06
+> 112 nodes
 
 ## Key Concepts
 
-- **test_lifecycle_periodic.py** (42 connections) — `server/tests/unit/npc/test_lifecycle_periodic.py`
-- **NPCLifecycleState** (24 connections) — `server/npc/lifecycle_types.py`
-- **lifecycle_periodic.py** (21 connections) — `server/npc/lifecycle_periodic.py`
-- **check_optional_npc_spawns_impl()** (13 connections) — `server/npc/lifecycle_periodic.py`
-- **_attempt_optional_npc_spawn()** (11 connections) — `server/npc/lifecycle_periodic.py`
-- **run_periodic_maintenance_impl()** (11 connections) — `server/npc/lifecycle_periodic.py`
-- **NPCMaintenanceConfig** (10 connections) — `server/config/npc_config.py`
-- **cleanup_old_records_impl()** (10 connections) — `server/npc/lifecycle_periodic.py`
-- **_check_spawn_conditions_for_optional_npc()** (9 connections) — `server/npc/lifecycle_periodic.py`
-- **get_zone_key_for_definition()** (9 connections) — `server/npc/lifecycle_periodic.py`
-- **_should_skip_optional_npc()** (9 connections) — `server/npc/lifecycle_periodic.py`
-- **get_spawn_room_for_definition()** (8 connections) — `server/npc/lifecycle_periodic.py`
-- **Any** (8 connections)
-- **npc_config.py** (5 connections) — `server/config/npc_config.py`
-- **_make_record()** (4 connections) — `server/tests/unit/npc/test_lifecycle_periodic.py`
-- **test_cleanup_old_records_removes_stale_despawned()** (4 connections) — `server/tests/unit/npc/test_lifecycle_periodic.py`
-- **test_cleanup_old_records_removes_stale_error()** (4 connections) — `server/tests/unit/npc/test_lifecycle_periodic.py`
-- **.get_config_summary()** (3 connections) — `server/config/npc_config.py`
-- **.cleanup_old_records()** (3 connections) — `server/npc/lifecycle_manager.py`
-- **.periodic_maintenance()** (3 connections) — `server/npc/lifecycle_manager.py`
-- **test_attempt_optional_npc_spawn_success_routes_through_population_controller()** (3 connections) — `server/tests/unit/npc/test_lifecycle_periodic.py`
-- **test_should_not_skip_when_interval_elapsed()** (3 connections) — `server/tests/unit/npc/test_lifecycle_periodic.py`
-- **.get_respawn_delay()** (2 connections) — `server/config/npc_config.py`
-- **StrEnum** (2 connections)
-- **test_attempt_optional_npc_spawn_no_controller()** (2 connections) — `server/tests/unit/npc/test_lifecycle_periodic.py`
-- *... and 40 more nodes in this community*
+- **Spell** (55 connections) — `server/models/spell.py`
+- **spell.py** (30 connections) — `server/models/spell.py`
+- **test_spell.py** (30 connections) — `server/tests/unit/models/test_spell.py`
+- **SpellSchool** (29 connections) — `server/models/spell.py`
+- **SpellEffectType** (28 connections) — `server/models/spell.py`
+- **SpellRangeType** (26 connections) — `server/models/spell.py`
+- **SpellTargetType** (26 connections) — `server/models/spell.py`
+- **test_magic_healing_events.py** (20 connections) — `server/tests/unit/game/magic/test_magic_healing_events.py`
+- **test_spell_registry.py** (18 connections) — `server/tests/unit/game/magic/test_spell_registry.py`
+- **spell_registry.py** (17 connections) — `server/game/magic/spell_registry.py`
+- **SpellRegistry** (16 connections) — `server/game/magic/spell_registry.py`
+- **SpellMaterial** (13 connections) — `server/models/spell.py`
+- **SpellRepository** (11 connections) — `server/persistence/repositories/spell_repository.py`
+- **test_get_combat_target_auto_selects_opponent()** (10 connections) — `server/tests/unit/game/magic/test_spell_targeting.py`
+- **_spell()** (9 connections) — `server/tests/unit/game/magic/test_spell_registry.py`
+- **_spell()** (8 connections) — `server/tests/unit/game/magic/test_magic_healing_events.py`
+- **self_spell()** (8 connections) — `server/tests/unit/game/magic/test_spell_targeting.py`
+- **test_spell_with_materials()** (8 connections) — `server/tests/unit/models/test_spell.py`
+- **area_spell()** (7 connections) — `server/tests/unit/game/magic/test_spell_targeting.py`
+- **entity_spell()** (7 connections) — `server/tests/unit/game/magic/test_spell_targeting.py`
+- **test_spell_default_values()** (7 connections) — `server/tests/unit/models/test_spell.py`
+- **test_spell_is_mythos_false()** (7 connections) — `server/tests/unit/models/test_spell.py`
+- **test_spell_is_mythos_true()** (7 connections) — `server/tests/unit/models/test_spell.py`
+- **test_spell_lucidity_cost_validation_negative()** (7 connections) — `server/tests/unit/models/test_spell.py`
+- **test_spell_mp_cost_validation_negative()** (7 connections) — `server/tests/unit/models/test_spell.py`
+- *... and 87 more nodes in this community*
 
 ## Relationships
 
-- [ADR-023: Package Ownership (`game/` vs `services/` vs `npc/`) and Fan-Out Watch List](ADR-023-_Package_Ownership_`game-`_vs_`services-`_vs_`npc-`_and_Fan-Out_Watch_List.md) (10 shared connections)
-- [CombatInstance](CombatInstance.md) (9 shared connections)
-- [SpellLearningService](SpellLearningService.md) (6 shared connections)
-- [CombatService](CombatService.md) (3 shared connections)
-- [ErrorType](ErrorType.md) (3 shared connections)
-- [test_rescue_service.py](test_rescue_service.py.md) (3 shared connections)
-- [Room](Room.md) (2 shared connections)
-- [test_container_persistence_async_helpers.py](test_container_persistence_async_helpers.py.md) (2 shared connections)
+- [TargetMatch](TargetMatch.md) (22 shared connections)
+- [test_spell_targeting.py](test_spell_targeting.py.md) (13 shared connections)
+- [MagicServiceHealingMixin](MagicServiceHealingMixin.md) (13 shared connections)
+- [player_service.py](player_service.py.md) (10 shared connections)
+- [server/models/__init__.py](server-models-__init__.py.md) (7 shared connections)
+- [test_utility_threat.py](test_utility_threat.py.md) (4 shared connections)
+- [log_and_raise](log_and_raise.md) (4 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (3 shared connections)
+- [test_spell_repository.py](test_spell_repository.py.md) (2 shared connections)
+- [CombatParticipant](CombatParticipant.md) (2 shared connections)
+- [SpellTargetingService](SpellTargetingService.md) (2 shared connections)
+- [MagicCommandHandler](MagicCommandHandler.md) (2 shared connections)
 
 ## Source Files
 
-- `server/config/npc_config.py`
-- `server/npc/lifecycle_manager.py`
-- `server/npc/lifecycle_periodic.py`
-- `server/npc/lifecycle_types.py`
-- `server/tests/unit/npc/test_lifecycle_periodic.py`
+- `server/game/magic/spell_registry.py`
+- `server/models/spell.py`
+- `server/persistence/repositories/spell_repository.py`
+- `server/tests/unit/game/magic/test_magic_healing_events.py`
+- `server/tests/unit/game/magic/test_spell_registry.py`
+- `server/tests/unit/game/magic/test_spell_targeting.py`
+- `server/tests/unit/models/test_spell.py`
 
 ## Audit Trail
 
-- EXTRACTED: 148 (92%)
-- INFERRED: 13 (8%)
+- EXTRACTED: 242 (70%)
+- INFERRED: 105 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

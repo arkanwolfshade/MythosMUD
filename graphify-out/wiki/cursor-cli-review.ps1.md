@@ -1,10 +1,10 @@
 # cursor-cli-review.ps1
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Enhanced Logging System Guide** (0 connections) — `server/structured_logging/README.md`
+- **cursor-cli-review.ps1** (0 connections) — `scripts/cursor-cli-review.ps1`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `server/structured_logging/README.md`
+- `scripts/cursor-cli-review.ps1`
 
 ## Audit Trail
 

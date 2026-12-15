@@ -1,10 +1,10 @@
 # Whisper Location Independence
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **hadolint.ps1** (0 connections) — `scripts/hadolint.ps1`
+- **Whisper Location Independence** (0 connections) — `e2e-tests/SCENARIO_16_WHISPER_MOVEMENT_RESULTS.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/hadolint.ps1`
+- `e2e-tests/SCENARIO_16_WHISPER_MOVEMENT_RESULTS.md`
 
 ## Audit Trail
 

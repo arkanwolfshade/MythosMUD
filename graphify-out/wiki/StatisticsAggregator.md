@@ -1,54 +1,46 @@
 # StatisticsAggregator
 
-> 46 nodes · cohesion 0.06
+> 19 nodes
 
 ## Key Concepts
 
-- **test_npc_threading_messages.py** (23 connections) — `server/tests/unit/npc/test_npc_threading_messages.py`
-- **NPCMessageQueue** (17 connections) — `server/npc/threading_messages.py`
-- **NPCCommunicationBridge** (15 connections) — `server/npc/threading.py`
-- **asyncio** (11 connections)
-- **test_bridge_broadcast_failure()** (3 connections) — `server/tests/unit/npc/test_npc_threading_messages.py`
-- **test_bridge_receive_message_failure()** (3 connections) — `server/tests/unit/npc/test_npc_threading_messages.py`
-- **test_npc_communication_bridge_messages()** (3 connections) — `server/tests/unit/npc/test_npc_threading_messages.py`
-- **test_npc_thread_manager_restart_npc_thread()** (3 connections) — `server/tests/unit/npc/test_npc_threading_messages.py`
-- **test_npc_thread_manager_start_stop()** (3 connections) — `server/tests/unit/npc/test_npc_threading_messages.py`
-- **test_npc_thread_manager_start_stop_npc_thread()** (3 connections) — `server/tests/unit/npc/test_npc_threading_messages.py`
-- **test_npc_thread_manager_stop_cancels_running_task()** (3 connections) — `server/tests/unit/npc/test_npc_threading_messages.py`
-- **test_process_npc_message_dispatches_wander()** (3 connections) — `server/tests/unit/npc/test_npc_threading_messages.py`
-- **test_process_npc_message_handles_errors()** (3 connections) — `server/tests/unit/npc/test_npc_threading_messages.py`
-- **test_thread_stop_and_shutdown_drop_pending_keys()** (3 connections) — `server/tests/unit/npc/test_npc_threading_messages.py`
-- **.add_message()** (2 connections) — `server/npc/threading_messages.py`
-- **.clear_all_messages()** (2 connections) — `server/npc/threading_messages.py`
-- **.clear_messages()** (2 connections) — `server/npc/threading_messages.py`
-- **.get_messages()** (2 connections) — `server/npc/threading_messages.py`
-- **.get_queue_size()** (2 connections) — `server/npc/threading_messages.py`
-- **.get_total_queue_size()** (2 connections) — `server/npc/threading_messages.py`
-- **.__init__()** (2 connections) — `server/npc/threading_messages.py`
-- **.broadcast_to_all_npcs()** (2 connections) — `server/npc/threading.py`
-- **.get_messages_for_npc()** (2 connections) — `server/npc/threading.py`
-- **.get_pending_messages()** (2 connections) — `server/npc/threading.py`
-- **.receive_message_from_npc()** (2 connections) — `server/npc/threading.py`
-- *... and 21 more nodes in this community*
+- **StatisticsAggregator** (29 connections) — `server/realtime/monitoring/statistics_aggregator.py`
+- **.get_connection_health_stats()** (9 connections) — `server/realtime/monitoring/statistics_aggregator.py`
+- **._analyze_connection_ages()** (4 connections) — `server/realtime/monitoring/statistics_aggregator.py`
+- **._analyze_connection_health()** (4 connections) — `server/realtime/monitoring/statistics_aggregator.py`
+- **HealthStatsInputs** (3 connections) — `server/realtime/monitoring/statistics_aggregator.py`
+- **._analyze_connection_types()** (3 connections) — `server/realtime/monitoring/statistics_aggregator.py`
+- **._analyze_session_health()** (3 connections) — `server/realtime/monitoring/statistics_aggregator.py`
+- **._calculate_session_health_percentages()** (3 connections) — `server/realtime/monitoring/statistics_aggregator.py`
+- **.get_memory_alerts()** (2 connections) — `server/realtime/monitoring/statistics_aggregator.py`
+- **.__init__()** (2 connections) — `server/realtime/monitoring/statistics_aggregator.py`
+- **Analyze connection types. Args: connection_metadata: Connection metadata…** (2 connections) — `server/realtime/monitoring/statistics_aggregator.py`
+- **Analyze connection health distribution. Args: connection_metadata: Connection…** (1 connections) — `server/realtime/monitoring/statistics_aggregator.py`
+- **Analyze session health. Args: connection_metadata: Connection metadata Returns:…** (1 connections) — `server/realtime/monitoring/statistics_aggregator.py`
+- **Calculate session health percentages. Args: session_health: Session health…** (1 connections) — `server/realtime/monitoring/statistics_aggregator.py`
+- **Raw connection/session health counts for _build_health_stats_response.** (1 connections) — `server/realtime/monitoring/statistics_aggregator.py`
+- **Get comprehensive connection health statistics. Args: connection_metadata:…** (1 connections) — `server/realtime/monitoring/statistics_aggregator.py`
+- **Get memory-related alerts. Args: connection_timestamps: Connection timestamp…** (1 connections) — `server/realtime/monitoring/statistics_aggregator.py`
+- **Aggregates statistics from connection management components. This class…** (1 connections) — `server/realtime/monitoring/statistics_aggregator.py`
+- **Initialize the statistics aggregator. Args: memory_monitor: MemoryMonitor…** (1 connections) — `server/realtime/monitoring/statistics_aggregator.py`
 
 ## Relationships
 
-- [test_player_presence_tracker.py](test_player_presence_tracker.py.md) (11 shared connections)
-- [dependencies](dependencies.md) (4 shared connections)
-- [Room](Room.md) (3 shared connections)
-- [Domain Model Anemic Anti-Pattern Audit](Domain_Model_Anemic_Anti-Pattern_Audit.md) (2 shared connections)
-- [BaseEvent](BaseEvent.md) (1 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (6 shared connections)
+- [._build_connection_stats](_build_connection_stats.md) (6 shared connections)
+- [UUID](UUID.md) (4 shared connections)
+- [._compose_memory_stats](_compose_memory_stats.md) (3 shared connections)
+- [._build_health_stats_response](_build_health_stats_response.md) (3 shared connections)
+- [test_statistics_aggregator.py](test_statistics_aggregator.py.md) (2 shared connections)
 
 ## Source Files
 
-- `server/npc/threading.py`
-- `server/npc/threading_messages.py`
-- `server/tests/unit/npc/test_npc_threading_messages.py`
+- `server/realtime/monitoring/statistics_aggregator.py`
 
 ## Audit Trail
 
-- EXTRACTED: 66 (80%)
-- INFERRED: 17 (20%)
+- EXTRACTED: 46 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

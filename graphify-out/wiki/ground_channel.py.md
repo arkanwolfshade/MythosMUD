@@ -1,62 +1,58 @@
 # ground_channel.py
 
-> 80 nodes · cohesion 0.04
+> 63 nodes
 
 ## Key Concepts
 
-- **NPCCombatDataProvider** (44 connections) — `server/services/npc_combat_data_provider.py`
-- **test_npc_combat_data_provider.py** (21 connections) — `server/tests/unit/services/test_npc_combat_data_provider.py`
-- **_NPCCombatIntegrationDeps** (19 connections) — `server/services/npc_combat_integration_combat_mixin.py`
-- **.join_player_to_combat()** (10 connections) — `server/services/npc_combat_integration_combat_mixin.py`
-- **UUID** (10 connections)
-- **.get_npc_combat_data()** (9 connections) — `server/services/npc_combat_data_provider.py`
-- **.join_existing_combat_for_mixin()** (9 connections) — `server/services/npc_combat_integration_combat_mixin.py`
-- **._process_combat_attack()** (9 connections) — `server/services/npc_combat_integration_combat_mixin.py`
-- **.start_new_combat_for_mixin()** (8 connections) — `server/services/npc_combat_integration_combat_mixin.py`
-- **.get_combat_service()** (8 connections) — `server/services/npc_combat_integration_combat_mixin.py`
-- **asyncio** (8 connections)
-- **._apply_npc_attack_damage_for_npc_initiated_combat()** (7 connections) — `server/services/npc_combat_integration_combat_mixin.py`
-- **.get_player_combat_data()** (6 connections) — `server/services/npc_combat_data_provider.py`
-- **Any** (6 connections)
-- **._broadcast_room_after_npc_death()** (6 connections) — `server/services/npc_combat_integration_combat_mixin.py`
-- **.get_data_provider()** (6 connections) — `server/services/npc_combat_integration_combat_mixin.py`
-- **._resolve_npc_behavior_snapshot()** (5 connections) — `server/services/npc_combat_data_provider.py`
-- **.get_messaging_integration()** (5 connections) — `server/services/npc_combat_integration_combat_mixin.py`
-- **.get_npc_disposition()** (5 connections) — `server/services/npc_combat_integration_combat_mixin.py`
-- **.join_existing_combat_for_mixin()** (5 connections) — `server/services/npc_combat_integration_combat_mixin.py`
-- **.get_npc_definition()** (4 connections) — `server/services/npc_combat_data_provider.py`
-- **.get_npc_instance()** (4 connections) — `server/services/npc_combat_data_provider.py`
-- **._resolve_npc_combat_stats()** (4 connections) — `server/services/npc_combat_data_provider.py`
-- **.join_player_to_combat()** (4 connections) — `server/services/npc_combat_integration_combat_mixin.py`
-- **.start_new_combat_for_mixin()** (4 connections) — `server/services/npc_combat_integration_combat_mixin.py`
-- *... and 55 more nodes in this community*
+- **ground_channel.py** (23 connections) — `server/commands/ground_channel.py`
+- **test_ground_channel.py** (23 connections) — `server/tests/unit/commands/test_ground_channel.py`
+- **RescueEventRecorder** (20 connections) — `server/tests/unit/commands/ground_commands_test_support.py`
+- **FakeConnectionManager** (17 connections) — `server/tests/unit/commands/ground_commands_test_support.py`
+- **cancel_ground_channel()** (15 connections) — `server/commands/ground_channel.py`
+- **_start()** (14 connections) — `server/tests/unit/commands/test_ground_channel.py`
+- **start_ground_channel()** (13 connections) — `server/commands/ground_channel.py`
+- **_FinishSpy** (10 connections) — `server/tests/unit/commands/test_ground_channel.py`
+- **asyncio** (10 connections)
+- **GroundChannel** (9 connections) — `server/commands/ground_channel.py`
+- **is_player_grounding()** (9 connections) — `server/commands/ground_channel.py`
+- **test_cancel_from_either_side_interrupts_both_and_clears_registry()** (9 connections) — `server/tests/unit/commands/test_ground_channel.py`
+- **test_cancel_is_ignored_once_committing()** (9 connections) — `server/tests/unit/commands/test_ground_channel.py`
+- **test_manager_without_registries_is_a_noop()** (8 connections) — `server/tests/unit/commands/test_ground_channel.py`
+- **_find_channel()** (7 connections) — `server/commands/ground_channel.py`
+- **_registries()** (7 connections) — `server/commands/ground_channel.py`
+- **_channel_task()** (7 connections) — `server/tests/unit/commands/test_ground_channel.py`
+- **test_completion_runs_finish_and_clears_registry()** (7 connections) — `server/tests/unit/commands/test_ground_channel.py`
+- **test_finish_interrupted_outcome_notifies_both()** (7 connections) — `server/tests/unit/commands/test_ground_channel.py`
+- **test_start_registers_channel_and_notifies_both_with_eta()** (7 connections) — `server/tests/unit/commands/test_ground_channel.py`
+- **UUID** (7 connections)
+- **_run_channel()** (6 connections) — `server/commands/ground_channel.py`
+- **test_rescuer_cannot_channel_two_rituals()** (6 connections) — `server/tests/unit/commands/test_ground_channel.py`
+- **test_resting_rescuer_cannot_start()** (6 connections) — `server/tests/unit/commands/test_ground_channel.py`
+- **test_second_rescuer_for_same_target_is_rejected()** (6 connections) — `server/tests/unit/commands/test_ground_channel.py`
+- *... and 38 more nodes in this community*
 
 ## Relationships
 
-- [ValidationError](ValidationError.md) (15 shared connections)
-- [InventorySchemaValidationError](InventorySchemaValidationError.md) (11 shared connections)
-- [PlayerRespawnEventHandler](PlayerRespawnEventHandler.md) (10 shared connections)
-- [test_player_combat_service.py](test_player_combat_service.py.md) (4 shared connections)
-- [PostgreSQL & SQL Audit Report](PostgreSQL_&_SQL_Audit_Report.md) (2 shared connections)
-- [FollowService](FollowService.md) (2 shared connections)
-- [command_parser.py](command_parser.py.md) (2 shared connections)
-- [NPCLifecycleManager](NPCLifecycleManager.md) (2 shared connections)
-- [asyncio](asyncio.md) (1 shared connections)
-- [test_lucidity_recovery_commands.py](test_lucidity_recovery_commands.py.md) (1 shared connections)
-- [saveMapChanges.ts](saveMapChanges.ts.md) (1 shared connections)
-- [security.ts](security.ts.md) (1 shared connections)
+- [PlayerAggregate](PlayerAggregate.md) (6 shared connections)
+- [test_ground_command_registry.py](test_ground_command_registry.py.md) (5 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (5 shared connections)
+- [models/combat.py](models-combat.py.md) (2 shared connections)
+- [object](object.md) (2 shared connections)
+- [TaskRegistry](TaskRegistry.md) (1 shared connections)
+- [test_go_command.py](test_go_command.py.md) (1 shared connections)
+- [MagicCommandHandler](MagicCommandHandler.md) (1 shared connections)
+- [rescue_commands.py](rescue_commands.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/services/npc_combat_data_provider.py`
-- `server/services/npc_combat_integration_combat_mixin.py`
-- `server/services/npc_combat_integration_service.py`
-- `server/tests/unit/services/test_npc_combat_data_provider.py`
+- `server/commands/ground_channel.py`
+- `server/tests/unit/commands/ground_commands_test_support.py`
+- `server/tests/unit/commands/test_ground_channel.py`
 
 ## Audit Trail
 
-- EXTRACTED: 169 (91%)
-- INFERRED: 17 (9%)
+- EXTRACTED: 166 (92%)
+- INFERRED: 14 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

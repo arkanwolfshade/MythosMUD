@@ -1,10 +1,10 @@
 # MythosMUD — AI Agent On-Ramp
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **GitHub Actions Remediation** (0 connections) — `.cursor/plans/github-actions-remediation.plan.md`
+- **MythosMUD — AI Agent On-Ramp** (0 connections) — `docs/DEVELOPMENT_AI.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `.cursor/plans/github-actions-remediation.plan.md`
+- `docs/DEVELOPMENT_AI.md`
 
 ## Audit Trail
 

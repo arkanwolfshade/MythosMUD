@@ -1,49 +1,49 @@
 # test_message_broadcaster.py
 
-> 42 nodes · cohesion 0.07
+> 41 nodes
 
 ## Key Concepts
 
-- **TestHierarchicalSchema** (22 connections) — `tools/room_toolkit/room_validator/tests/test_hierarchical_schema.py`
-- **._validate_room()** (22 connections) — `tools/room_toolkit/room_validator/tests/test_hierarchical_schema.py`
-- **ValidationResult** (4 connections) — `tools/room_toolkit/room_validator/tests/test_hierarchical_schema.py`
-- **.setUp()** (3 connections) — `tools/room_toolkit/room_validator/tests/test_hierarchical_schema.py`
-- **.test_environment_inheritance_logic()** (3 connections) — `tools/room_toolkit/room_validator/tests/test_hierarchical_schema.py`
-- **.test_invalid_environment_value()** (3 connections) — `tools/room_toolkit/room_validator/tests/test_hierarchical_schema.py`
-- **.test_invalid_environment_values()** (3 connections) — `tools/room_toolkit/room_validator/tests/test_hierarchical_schema.py`
-- **.test_invalid_exits_fail_validation()** (3 connections) — `tools/room_toolkit/room_validator/tests/test_hierarchical_schema.py`
-- **.test_invalid_room_id_patterns()** (3 connections) — `tools/room_toolkit/room_validator/tests/test_hierarchical_schema.py`
-- **.test_invalid_room_missing_description_field()** (3 connections) — `tools/room_toolkit/room_validator/tests/test_hierarchical_schema.py`
-- **.test_invalid_room_missing_exits_field()** (3 connections) — `tools/room_toolkit/room_validator/tests/test_hierarchical_schema.py`
-- **.test_invalid_subzone_environment()** (3 connections) — `tools/room_toolkit/room_validator/tests/test_hierarchical_schema.py`
-- **.test_invalid_zone_type()** (3 connections) — `tools/room_toolkit/room_validator/tests/test_hierarchical_schema.py`
-- **.test_invalid_zone_type_values()** (3 connections) — `tools/room_toolkit/room_validator/tests/test_hierarchical_schema.py`
-- **.test_valid_environment_values()** (3 connections) — `tools/room_toolkit/room_validator/tests/test_hierarchical_schema.py`
-- **.test_valid_exits_pass_validation()** (3 connections) — `tools/room_toolkit/room_validator/tests/test_hierarchical_schema.py`
-- **.test_valid_hierarchical_room()** (3 connections) — `tools/room_toolkit/room_validator/tests/test_hierarchical_schema.py`
-- **.test_valid_room_id_patterns()** (3 connections) — `tools/room_toolkit/room_validator/tests/test_hierarchical_schema.py`
-- **.test_valid_subzone_config()** (3 connections) — `tools/room_toolkit/room_validator/tests/test_hierarchical_schema.py`
-- **.test_valid_zone_config()** (3 connections) — `tools/room_toolkit/room_validator/tests/test_hierarchical_schema.py`
-- **.test_valid_zone_type_values()** (3 connections) — `tools/room_toolkit/room_validator/tests/test_hierarchical_schema.py`
-- **.__init__()** (2 connections) — `tools/room_toolkit/room_validator/tests/test_hierarchical_schema.py`
-- **Any** (1 connections)
-- **Test that invalid environment values fail validation.** (1 connections) — `tools/room_toolkit/room_validator/tests/test_hierarchical_schema.py`
-- **Test that a valid zone configuration passes validation.** (1 connections) — `tools/room_toolkit/room_validator/tests/test_hierarchical_schema.py`
-- *... and 17 more nodes in this community*
+- **test_message_broadcaster.py** (22 connections) — `server/tests/unit/realtime/messaging/test_message_broadcaster.py`
+- **asyncio** (15 connections)
+- **message_broadcaster()** (4 connections) — `server/tests/unit/realtime/messaging/test_message_broadcaster.py`
+- **mock_room_manager()** (3 connections) — `server/tests/unit/realtime/messaging/test_message_broadcaster.py`
+- **mock_send_personal_message()** (3 connections) — `server/tests/unit/realtime/messaging/test_message_broadcaster.py`
+- **test_broadcast_global()** (3 connections) — `server/tests/unit/realtime/messaging/test_message_broadcaster.py`
+- **test_broadcast_global_batch_exception_falls_back()** (3 connections) — `server/tests/unit/realtime/messaging/test_message_broadcaster.py`
+- **test_broadcast_global_empty()** (3 connections) — `server/tests/unit/realtime/messaging/test_message_broadcaster.py`
+- **test_broadcast_global_event()** (3 connections) — `server/tests/unit/realtime/messaging/test_message_broadcaster.py`
+- **test_broadcast_global_event_error()** (3 connections) — `server/tests/unit/realtime/messaging/test_message_broadcaster.py`
+- **test_broadcast_global_exclude_player()** (3 connections) — `server/tests/unit/realtime/messaging/test_message_broadcaster.py`
+- **test_broadcast_room_event()** (3 connections) — `server/tests/unit/realtime/messaging/test_message_broadcaster.py`
+- **test_broadcast_room_event_error()** (3 connections) — `server/tests/unit/realtime/messaging/test_message_broadcaster.py`
+- **test_broadcast_to_room()** (3 connections) — `server/tests/unit/realtime/messaging/test_message_broadcaster.py`
+- **test_broadcast_to_room_batch_exception_falls_back()** (3 connections) — `server/tests/unit/realtime/messaging/test_message_broadcaster.py`
+- **test_broadcast_to_room_delivery_failure()** (3 connections) — `server/tests/unit/realtime/messaging/test_message_broadcaster.py`
+- **test_broadcast_to_room_empty()** (3 connections) — `server/tests/unit/realtime/messaging/test_message_broadcaster.py`
+- **test_broadcast_to_room_exclude_player()** (3 connections) — `server/tests/unit/realtime/messaging/test_message_broadcaster.py`
+- **test_broadcast_to_room_invalid_player_id()** (3 connections) — `server/tests/unit/realtime/messaging/test_message_broadcaster.py`
+- **test_broadcast_to_room_with_uuid_exclude()** (3 connections) — `server/tests/unit/realtime/messaging/test_message_broadcaster.py`
+- **fixture** (3 connections)
+- **test_message_broadcaster_init()** (2 connections) — `server/tests/unit/realtime/messaging/test_message_broadcaster.py`
+- **Test broadcast_to_room() falls back when batch gather fails.** (2 connections) — `server/tests/unit/realtime/messaging/test_message_broadcaster.py`
+- **Unit tests for message broadcaster. Tests the MessageBroadcaster class.** (1 connections) — `server/tests/unit/realtime/messaging/test_message_broadcaster.py`
+- **Test broadcast_global() excludes specified player.** (1 connections) — `server/tests/unit/realtime/messaging/test_message_broadcaster.py`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [ScheduleEntry](ScheduleEntry.md) (4 shared connections)
-- [test_lucidity_recovery_commands.py](test_lucidity_recovery_commands.py.md) (1 shared connections)
+- [MessageBroadcaster](MessageBroadcaster.md) (2 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/room_toolkit/room_validator/tests/test_hierarchical_schema.py`
+- `server/tests/unit/realtime/messaging/test_message_broadcaster.py`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 59 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

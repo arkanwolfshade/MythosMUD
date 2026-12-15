@@ -1,10 +1,10 @@
 # Pytest Best-Practices Remediation
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **temp_verify_e2e_invites.py** (0 connections) — `scripts/temp_verify_e2e_invites.py`
+- **Pytest Best-Practices Remediation** (0 connections) — `.cursor/plans/pytest_best-practices_remediation_9fb67c68.plan.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/temp_verify_e2e_invites.py`
+- `.cursor/plans/pytest_best-practices_remediation_9fb67c68.plan.md`
 
 ## Audit Trail
 

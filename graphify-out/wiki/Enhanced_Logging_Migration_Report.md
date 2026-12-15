@@ -1,25 +1,27 @@
 # Enhanced Logging Migration Report
 
-> 4 nodes · cohesion 0.50
+> 6 nodes
 
 ## Key Concepts
 
-- **📚 REFERENCES AND RESOURCES** (4 connections) — `docs/archive/ASYNC_AUDIT_2025-12-03.md`
-- **Best Practice Documents** (1 connections) — `docs/archive/ASYNC_AUDIT_2025-12-03.md`
-- **External Resources** (1 connections) — `docs/archive/ASYNC_AUDIT_2025-12-03.md`
-- **Investigation Reports** (1 connections) — `docs/archive/ASYNC_AUDIT_2025-12-03.md`
+- **Enhanced Logging Migration Report** (5 connections) — `docs/archive/migration_report.md`
+- **migration_report.md** (1 connections) — `docs/archive/migration_report.md`
+- **Enhanced Logging Features** (1 connections) — `docs/archive/migration_report.md`
+- **Next Steps** (1 connections) — `docs/archive/migration_report.md`
+- **Successfully Updated Files** (1 connections) — `docs/archive/migration_report.md`
+- **Summary** (1 connections) — `docs/archive/migration_report.md`
 
 ## Relationships
 
-- [Common Patterns](Common_Patterns.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `docs/archive/ASYNC_AUDIT_2025-12-03.md`
+- `docs/archive/migration_report.md`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

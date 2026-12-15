@@ -1,65 +1,77 @@
 # fixtures/auth.ts
 
-> 180 nodes · cohesion 0.01
+> 81 nodes
 
 ## Key Concepts
 
-- **Player** (281 connections) — `server/models/player.py`
-- **HealthRepository** (31 connections) — `server/persistence/repositories/health_repository.py`
-- **test_health_repository.py** (19 connections) — `server/tests/unit/persistence/repositories/test_health_repository.py`
-- **CorruptionCooldown** (13 connections) — `server/models/corruption.py`
-- **.get_stats()** (13 connections) — `server/models/player.py`
-- **player_repository_mappers.py** (11 connections) — `server/persistence/repositories/player_repository_mappers.py`
-- **CorruptionAdjustmentLog** (9 connections) — `server/models/corruption.py`
-- **asyncio** (9 connections)
-- **._damage_player_inner()** (7 connections) — `server/persistence/repositories/health_repository.py`
-- **.update_player_health()** (7 connections) — `server/persistence/repositories/health_repository.py`
-- **test_health_repository_cold_resistance.py** (7 connections) — `server/tests/unit/persistence/test_health_repository_cold_resistance.py`
-- **.set_stats()** (6 connections) — `server/models/player.py`
-- **.damage_player()** (6 connections) — `server/persistence/repositories/health_repository.py`
-- **._heal_player_inner()** (6 connections) — `server/persistence/repositories/health_repository.py`
-- **_stats_int()** (6 connections) — `server/persistence/repositories/health_repository.py`
-- **.apply_dp_change()** (5 connections) — `server/models/player.py`
-- **.apply_dp_decay()** (5 connections) — `server/models/player.py`
-- **.restore_to_full_health()** (5 connections) — `server/models/player.py`
-- **.heal_player()** (5 connections) — `server/persistence/repositories/health_repository.py`
-- **._log_damage_error()** (5 connections) — `server/persistence/repositories/health_repository.py`
-- **._update_player_health_inner()** (5 connections) — `server/persistence/repositories/health_repository.py`
-- **Player** (5 connections)
-- **test_cold_damage_resistance_reduces_damage()** (5 connections) — `server/tests/unit/persistence/test_health_repository_cold_resistance.py`
-- **test_damage_defaults_current_dp_to_20_when_missing()** (5 connections) — `server/tests/unit/persistence/test_health_repository_cold_resistance.py`
-- **_convert_legacy_stats_string()** (4 connections) — `server/models/player.py`
-- *... and 155 more nodes in this community*
+- **fixtures/auth.ts** (112 connections) — `client/tests/e2e/runtime/fixtures/auth.ts`
+- **loginPlayer()** (42 connections) — `client/tests/e2e/runtime/fixtures/auth.ts`
+- **test-data.ts** (35 connections) — `client/tests/e2e/runtime/fixtures/test-data.ts`
+- **ensurePlayableConnection()** (28 connections) — `client/tests/e2e/runtime/fixtures/auth.ts`
+- **multiplayer-ready.ts** (28 connections) — `client/tests/e2e/runtime/fixtures/multiplayer-ready.ts`
+- **multiplayer-contexts.ts** (26 connections) — `client/tests/e2e/runtime/fixtures/multiplayer-contexts.ts`
+- **TEST_TIMEOUTS** (18 connections) — `client/tests/e2e/runtime/fixtures/test-data.ts`
+- **recoverPlayableSession()** (17 connections) — `client/tests/e2e/runtime/fixtures/auth.ts`
+- **dialogue-trees.spec.ts** (17 connections) — `client/tests/e2e/runtime/dialogue/dialogue-trees.spec.ts`
+- **waitForPlayableSession()** (16 connections) — `client/tests/e2e/runtime/fixtures/auth.ts`
+- **reopenPlayerPageIfClosed()** (14 connections) — `client/tests/e2e/runtime/fixtures/multiplayer-contexts.ts`
+- **executeCommandWithoutRecovery()** (11 connections) — `client/tests/e2e/runtime/fixtures/auth.ts`
+- **reopenClosedPage()** (11 connections) — `client/tests/e2e/runtime/fixtures/auth.ts`
+- **isVisibleWithin()** (10 connections) — `client/tests/e2e/runtime/fixtures/auth.ts`
+- **logoutPlayer()** (10 connections) — `client/tests/e2e/runtime/fixtures/auth.ts`
+- **assertCommandChannelReady()** (9 connections) — `client/tests/e2e/runtime/fixtures/auth.ts`
+- **npc-speech.spec.ts** (9 connections) — `client/tests/e2e/runtime/communication/npc-speech.spec.ts`
+- **resolveActivePage()** (8 connections) — `client/tests/e2e/runtime/fixtures/auth.ts`
+- **room-editor.spec.ts** (8 connections) — `client/tests/e2e/runtime/admin/room-editor.spec.ts`
+- **command-registry-routing.spec.ts** (8 connections) — `client/tests/e2e/runtime/commands/command-registry-routing.spec.ts`
+- **recoverPlayableViaSpaNavigation()** (7 connections) — `client/tests/e2e/runtime/fixtures/auth.ts`
+- **createInstrumentedContext()** (7 connections) — `client/tests/e2e/runtime/fixtures/e2e-browser-helpers.ts`
+- **catalog-visibility.spec.ts** (7 connections) — `client/tests/e2e/runtime/character/catalog-visibility.spec.ts`
+- **skills-visibility.spec.ts** (7 connections) — `client/tests/e2e/runtime/character/skills-visibility.spec.ts`
+- **basic-connection.spec.ts** (7 connections) — `client/tests/e2e/runtime/connection/basic-connection.spec.ts`
+- *... and 56 more nodes in this community*
 
 ## Relationships
 
-- [container_endpoints_basic.py](container_endpoints_basic.py.md) (45 shared connections)
-- [test_websocket_helpers.py](test_websocket_helpers.py.md) (17 shared connections)
-- [test_nats_message_handler_subzone_events.py](test_nats_message_handler_subzone_events.py.md) (13 shared connections)
-- [FollowService](FollowService.md) (13 shared connections)
-- [endpoints.py](endpoints.py.md) (12 shared connections)
-- [test_nats_message_handler_chat.py](test_nats_message_handler_chat.py.md) (12 shared connections)
-- [ui-v2/types.ts](ui-v2-types.ts.md) (12 shared connections)
-- [test_party_service.py](test_party_service.py.md) (11 shared connections)
-- [is_player_in_login_grace_period](is_player_in_login_grace_period.md) (9 shared connections)
-- [test_chat_npc_system.py](test_chat_npc_system.py.md) (9 shared connections)
-- [retry.py](retry.py.md) (8 shared connections)
-- [TargetMatch](TargetMatch.md) (7 shared connections)
+- [waitForMessage](waitForMessage.md) (107 shared connections)
+- [player.ts](player.ts.md) (41 shared connections)
+- [revised-character-creation.spec.ts](revised-character-creation.spec.ts.md) (19 shared connections)
+- [e2e-bootstrap.ts](e2e-bootstrap.ts.md) (18 shared connections)
+- [multiplayer-colocated.ts](multiplayer-colocated.ts.md) (14 shared connections)
+- [tutorial.ts](tutorial.ts.md) (13 shared connections)
+- [authenticated.ts](authenticated.ts.md) (7 shared connections)
+- [command-sweep.spec.ts](command-sweep.spec.ts.md) (5 shared connections)
+- [whisper-movement.spec.ts](whisper-movement.spec.ts.md) (2 shared connections)
+- [multiplayer-browser-helpers.js](multiplayer-browser-helpers.js.md) (1 shared connections)
+- [useGameConnectionRefactored.ts](useGameConnectionRefactored.ts.md) (1 shared connections)
 
 ## Source Files
 
-- `server/models/corruption.py`
-- `server/models/player.py`
-- `server/persistence/repositories/health_repository.py`
-- `server/persistence/repositories/player_repository_mappers.py`
-- `server/tests/unit/models/test_player_model.py`
-- `server/tests/unit/persistence/repositories/test_health_repository.py`
-- `server/tests/unit/persistence/test_health_repository_cold_resistance.py`
+- `client/tests/e2e/runtime/admin/room-editor.spec.ts`
+- `client/tests/e2e/runtime/character/catalog-visibility.spec.ts`
+- `client/tests/e2e/runtime/character/character-deletion.spec.ts`
+- `client/tests/e2e/runtime/character/character-name-uniqueness.spec.ts`
+- `client/tests/e2e/runtime/character/character-selection.spec.ts`
+- `client/tests/e2e/runtime/character/multi-character-creation.spec.ts`
+- `client/tests/e2e/runtime/character/skills-visibility.spec.ts`
+- `client/tests/e2e/runtime/commands/command-registry-routing.spec.ts`
+- `client/tests/e2e/runtime/commands/look-command-game-info.spec.ts`
+- `client/tests/e2e/runtime/communication/npc-speech.spec.ts`
+- `client/tests/e2e/runtime/connection/basic-connection.spec.ts`
+- `client/tests/e2e/runtime/connection/login-bootstrap.spec.ts`
+- `client/tests/e2e/runtime/dialogue/dialogue-trees.spec.ts`
+- `client/tests/e2e/runtime/fixtures/auth.ts`
+- `client/tests/e2e/runtime/fixtures/e2e-browser-helpers.ts`
+- `client/tests/e2e/runtime/fixtures/multiplayer-browser-window.d.ts`
+- `client/tests/e2e/runtime/fixtures/multiplayer-contexts.ts`
+- `client/tests/e2e/runtime/fixtures/multiplayer-ready.ts`
+- `client/tests/e2e/runtime/fixtures/test-data.ts`
+- `client/tests/e2e/runtime/quest/quest-log-visible.spec.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 402 (74%)
-- INFERRED: 140 (26%)
+- EXTRACTED: 433 (99%)
+- INFERRED: 6 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

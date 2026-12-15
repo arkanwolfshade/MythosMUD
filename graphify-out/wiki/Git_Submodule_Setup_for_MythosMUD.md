@@ -1,10 +1,10 @@
 # Git Submodule Setup for MythosMUD
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **cursor-cli-agent.ps1** (0 connections) — `scripts/cursor-cli-agent.ps1`
+- **Git Submodule Setup for MythosMUD** (0 connections) — `docs/SUBMODULE_SETUP.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/cursor-cli-agent.ps1`
+- `docs/SUBMODULE_SETUP.md`
 
 ## Audit Trail
 

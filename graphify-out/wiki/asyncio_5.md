@@ -1,62 +1,41 @@
 # asyncio
 
-> 84 nodes · cohesion 0.04
+> 13 nodes
 
 ## Key Concepts
 
-- **PathValidator** (27 connections) — `tools/room_toolkit/room_validator/core/path_validator.py`
-- **room_validator/validator.py** (21 connections) — `tools/room_toolkit/room_validator/validator.py`
-- **RoomFixer** (20 connections) — `tools/room_toolkit/room_validator/core/fixer.py`
-- **main()** (19 connections) — `tools/room_toolkit/room_validator/validator.py`
-- **MinimapRenderer** (17 connections) — `tools/room_toolkit/room_validator/core/minimap_renderer.py`
-- **core/__init__.py** (11 connections) — `tools/room_toolkit/room_validator/core/__init__.py`
-- **test_validator_integration.py** (9 connections) — `tools/room_toolkit/room_validator/tests/test_validator_integration.py`
-- **_initialize_validator_components()** (9 connections) — `tools/room_toolkit/room_validator/validator.py`
-- **TestValidatorIntegration** (8 connections) — `tools/room_toolkit/room_validator/tests/test_validator_integration.py`
-- **Any** (7 connections)
-- **_validate_config_files()** (7 connections) — `tools/room_toolkit/room_validator/validator.py`
-- **_validate_room_connectivity()** (7 connections) — `tools/room_toolkit/room_validator/validator.py`
-- **.check_bidirectional_connections()** (6 connections) — `tools/room_toolkit/room_validator/core/path_validator.py`
-- **_apply_automatic_fixes()** (6 connections) — `tools/room_toolkit/room_validator/validator.py`
-- **_generate_minimap()** (6 connections) — `tools/room_toolkit/room_validator/validator.py`
-- **_load_and_filter_rooms()** (6 connections) — `tools/room_toolkit/room_validator/validator.py`
-- **_report_results()** (6 connections) — `tools/room_toolkit/room_validator/validator.py`
-- **.build_graph()** (5 connections) — `tools/room_toolkit/room_validator/core/path_validator.py`
-- **._get_exit_target()** (5 connections) — `tools/room_toolkit/room_validator/core/path_validator.py`
-- **reporter.py** (5 connections) — `tools/room_toolkit/room_validator/core/reporter.py`
-- **room_loader.py** (5 connections) — `tools/room_toolkit/room_validator/core/room_loader.py`
-- **_collect_parsing_errors()** (5 connections) — `tools/room_toolkit/room_validator/validator.py`
-- **fixer.py** (4 connections) — `tools/room_toolkit/room_validator/core/fixer.py`
-- **path_validator.py** (4 connections) — `tools/room_toolkit/room_validator/core/path_validator.py`
-- **minimap_renderer.py** (3 connections) — `tools/room_toolkit/room_validator/core/minimap_renderer.py`
-- *... and 59 more nodes in this community*
+- **asyncio** (12 connections)
+- **test_get_players_batch_empty_list()** (3 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_cache.py`
+- **test_get_user_by_username_case_insensitive_no_session()** (3 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_cache.py`
+- **test_load_room_cache_async_other_error_raises()** (3 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_cache.py`
+- **test_load_room_cache_async_rooms_none()** (3 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_cache.py`
+- **test_load_room_cache_async_success_with_rooms_logs_sample_ids()** (3 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_cache.py`
+- **test_load_room_cache_async_warning_logging()** (3 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_cache.py`
+- **Test get_user_by_username_case_insensitive when no session is yielded.** (1 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_cache.py`
+- **Test get_players_batch with empty list.** (1 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_cache.py`
+- **Test _load_room_cache_async handles case when rooms is None.** (1 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_cache.py`
+- **Test _load_room_cache_async logs warning when table not found.** (1 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_cache.py`
+- **Test _load_room_cache_async logs sample room IDs when rooms are loaded…** (1 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_cache.py`
+- **Test _load_room_cache_async raises other errors.** (1 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_cache.py`
 
 ## Relationships
 
-- [verify_linting_parity.py](verify_linting_parity.py.md) (13 shared connections)
-- [logger.ts](logger.ts.md) (13 shared connections)
-- [Onboard Skill](Onboard_Skill.md) (11 shared connections)
-- [catatonia_check.py](catatonia_check.py.md) (9 shared connections)
-- [ScheduleEntry](ScheduleEntry.md) (8 shared connections)
-- [Mypy Remediation](Mypy_Remediation.md) (4 shared connections)
-- [SQLAlchemy Code Review - feature/sqlite-to-postgresql Branch](SQLAlchemy_Code_Review_-_feature-sqlite-to-postgresql_Branch.md) (3 shared connections)
-- [Introduce Color Strategically](Introduce_Color_Strategically.md) (1 shared connections)
+- [test_async_persistence_room_cache.py](test_async_persistence_room_cache.py.md) (6 shared connections)
+- [test_get_players_batch_with_players](test_get_players_batch_with_players.md) (1 shared connections)
+- [test_get_professions_no_session](test_get_professions_no_session.md) (1 shared connections)
+- [test_load_room_cache_async_table_not_found](test_load_room_cache_async_table_not_found.md) (1 shared connections)
+- [test_query_rooms_with_exits_async_other_error_raises](test_query_rooms_with_exits_async_other_error_raises.md) (1 shared connections)
+- [test_query_rooms_with_exits_async_table_not_found](test_query_rooms_with_exits_async_table_not_found.md) (1 shared connections)
+- [test_warmup_room_cache](test_warmup_room_cache.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/room_toolkit/room_validator/core/__init__.py`
-- `tools/room_toolkit/room_validator/core/fixer.py`
-- `tools/room_toolkit/room_validator/core/minimap_renderer.py`
-- `tools/room_toolkit/room_validator/core/path_validator.py`
-- `tools/room_toolkit/room_validator/core/reporter.py`
-- `tools/room_toolkit/room_validator/core/room_loader.py`
-- `tools/room_toolkit/room_validator/tests/test_validator_integration.py`
-- `tools/room_toolkit/room_validator/validator.py`
+- `server/tests/unit/infrastructure/test_async_persistence_room_cache.py`
 
 ## Audit Trail
 
-- EXTRACTED: 169 (89%)
-- INFERRED: 21 (11%)
+- EXTRACTED: 24 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

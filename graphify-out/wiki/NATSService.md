@@ -1,67 +1,66 @@
 # NATSService
 
-> 160 nodes · cohesion 0.03
+> 300 nodes
 
 ## Key Concepts
 
-- **test_websocket_handler_core.py** (47 connections) — `server/tests/unit/realtime/test_websocket_handler_core.py`
-- **test_message_handlers.py** (35 connections) — `server/tests/unit/realtime/test_message_handlers.py`
-- **message_handler_factory.py** (32 connections) — `server/realtime/message_handler_factory.py`
-- **asyncio** (28 connections)
-- **message_handlers.py** (27 connections) — `server/realtime/message_handlers.py`
-- **websocket_messages.py** (26 connections) — `server/schemas/realtime/websocket_messages.py`
-- **schemas/realtime/__init__.py** (25 connections) — `server/schemas/realtime/__init__.py`
-- **test_websocket_message_schema_registry.py** (23 connections) — `server/tests/unit/realtime/test_websocket_message_schema_registry.py`
-- **CommandMessage** (17 connections) — `server/schemas/realtime/websocket_messages.py`
-- **ChatMessage** (16 connections) — `server/schemas/realtime/websocket_messages.py`
-- **CommandData** (16 connections) — `server/schemas/realtime/websocket_messages.py`
-- **handle_follow_response_message()** (15 connections) — `server/realtime/message_handlers.py`
+- **NATSService** (152 connections) — `server/services/nats_service.py`
+- **test_nats_service.py** (62 connections) — `server/tests/unit/services/test_nats_service.py`
+- **test_nats_service_helpers.py** (59 connections) — `server/tests/unit/services/test_nats_service_helpers.py`
+- **NATSMetrics** (35 connections) — `server/services/nats_metrics.py`
+- **NATSConfig** (34 connections) — `server/config/models/nats.py`
+- **asyncio** (26 connections)
+- **test_nats_service_health.py** (23 connections) — `server/tests/unit/services/test_nats_service_health.py`
+- **test_nats_service_pool.py** (23 connections) — `server/tests/unit/services/test_nats_service_pool.py`
+- **asyncio** (23 connections)
 - **asyncio** (15 connections)
-- **FollowResponseMessage** (14 connections) — `server/schemas/realtime/websocket_messages.py`
-- **PartyInviteResponseMessage** (14 connections) — `server/schemas/realtime/websocket_messages.py`
-- **handle_party_invite_response_message()** (13 connections) — `server/realtime/message_handlers.py`
-- **ClientErrorReportMessage** (13 connections) — `server/schemas/realtime/websocket_messages.py`
-- **GameCommandMessage** (13 connections) — `server/schemas/realtime/websocket_messages.py`
-- **PingMessage** (13 connections) — `server/schemas/realtime/websocket_messages.py`
-- **handle_command_message()** (12 connections) — `server/realtime/message_handlers.py`
-- **handle_websocket_message()** (11 connections) — `server/realtime/websocket_handler.py`
-- **handle_chat_message()** (10 connections) — `server/realtime/message_handlers.py`
-- **ChatData** (10 connections) — `server/schemas/realtime/websocket_messages.py`
-- **_discriminator_values()** (10 connections) — `server/tests/unit/realtime/test_websocket_message_schema_registry.py`
-- **handle_ping_message()** (9 connections) — `server/realtime/message_handlers.py`
-- *... and 135 more nodes in this community*
+- **NATSRequestError** (11 connections) — `server/services/nats_exceptions.py`
+- **asyncio** (11 connections)
+- **._create_tracked_task()** (7 connections) — `server/services/nats_service.py`
+- **_mock_create_tracked_task()** (7 connections) — `server/tests/unit/services/test_nats_service_helpers.py`
+- **.connect()** (6 connections) — `server/services/nats_service.py`
+- **.__init__()** (6 connections) — `server/services/nats_service.py`
+- **_assert_tracked_coro_closed()** (6 connections) — `server/tests/unit/services/test_nats_service_helpers.py`
+- **test_start_health_monitoring_creates_task()** (6 connections) — `server/tests/unit/services/test_nats_service_helpers.py`
+- **test_nats_service_init_with_config()** (6 connections) — `server/tests/unit/services/test_nats_service.py`
+- **.disconnect()** (5 connections) — `server/services/nats_service.py`
+- **._on_error()** (5 connections) — `server/services/nats_service.py`
+- **._start_health_monitoring()** (5 connections) — `server/services/nats_service.py`
+- **nats_service()** (5 connections) — `server/tests/unit/services/test_nats_service_health.py`
+- **nats_service()** (5 connections) — `server/tests/unit/services/test_nats_service.py`
+- **nats_service()** (5 connections) — `server/tests/unit/services/test_nats_service_pool.py`
+- *... and 275 more nodes in this community*
 
 ## Relationships
 
-- [PlayerDPUpdated](PlayerDPUpdated.md) (36 shared connections)
-- [test_npc_startup_service.py](test_npc_startup_service.py.md) (13 shared connections)
-- [test_room_subscription_manager_drops.py](test_room_subscription_manager_drops.py.md) (12 shared connections)
-- [EventBus](EventBus.md) (10 shared connections)
-- [Alias](Alias.md) (10 shared connections)
-- [useAsciiMapState.ts](useAsciiMapState.ts.md) (10 shared connections)
-- [Room](Room.md) (5 shared connections)
-- [.publish_with_pool](publish_with_pool.md) (4 shared connections)
-- [resolve_weapon_attack_from_equipped](resolve_weapon_attack_from_equipped.md) (4 shared connections)
-- [CombatMonitoringService](CombatMonitoringService.md) (4 shared connections)
-- [lifespan_startup.py](lifespan_startup.py.md) (4 shared connections)
-- [websocket_integration.py](websocket_integration.py.md) (3 shared connections)
+- [test_nats_message_handler.py](test_nats_message_handler.py.md) (34 shared connections)
+- [NATSSubjectManager](NATSSubjectManager.md) (26 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (7 shared connections)
+- [ValueError](ValueError.md) (3 shared connections)
+- [ApplicationContainer](ApplicationContainer.md) (3 shared connections)
+- [NATSConnectionStateMachine](NATSConnectionStateMachine.md) (3 shared connections)
+- [EventBus](EventBus.md) (2 shared connections)
+- [test_config_model_helpers.py](test_config_model_helpers.py.md) (1 shared connections)
+- [deque](deque.md) (1 shared connections)
+- [NpcDisposition](NpcDisposition.md) (1 shared connections)
+- [test_combat_event_publisher.py](test_combat_event_publisher.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/realtime/message_handler_factory.py`
-- `server/realtime/message_handlers.py`
-- `server/realtime/websocket_handler.py`
-- `server/schemas/realtime/__init__.py`
-- `server/schemas/realtime/websocket_messages.py`
-- `server/tests/unit/realtime/test_message_handlers.py`
-- `server/tests/unit/realtime/test_websocket_handler_core.py`
-- `server/tests/unit/realtime/test_websocket_handler_validation_errors.py`
-- `server/tests/unit/realtime/test_websocket_message_schema_registry.py`
+- `server/config/models/nats.py`
+- `server/services/nats_exceptions.py`
+- `server/services/nats_metrics.py`
+- `server/services/nats_service.py`
+- `server/services/nats_service_subscriptions.py`
+- `server/tests/unit/services/test_nats_service.py`
+- `server/tests/unit/services/test_nats_service_health.py`
+- `server/tests/unit/services/test_nats_service_helpers.py`
+- `server/tests/unit/services/test_nats_service_pool.py`
 
 ## Audit Trail
 
-- EXTRACTED: 409 (87%)
-- INFERRED: 62 (13%)
+- EXTRACTED: 516 (81%)
+- INFERRED: 123 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

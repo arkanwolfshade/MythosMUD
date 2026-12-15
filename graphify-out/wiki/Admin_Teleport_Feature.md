@@ -1,10 +1,10 @@
 # Admin Teleport Feature
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Dream Messaging Subsystem** (0 connections) — `docs/subsystems/SUBSYSTEM_DREAM_MESSAGING_DESIGN.md`
+- **Admin Teleport Feature** (0 connections) — `docs/archive/ADMIN_TELEPORT_FRD.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/subsystems/SUBSYSTEM_DREAM_MESSAGING_DESIGN.md`
+- `docs/archive/ADMIN_TELEPORT_FRD.md`
 
 ## Audit Trail
 

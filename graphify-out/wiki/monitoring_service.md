@@ -1,27 +1,31 @@
 # monitoring_service
 
-> 5 nodes · cohesion 0.40
+> 8 nodes
 
 ## Key Concepts
 
-- **account_sanctions.sql** (4 connections) — `db/procedures/account_sanctions.sql`
-- **schema_name.apply_ban_sanction()** (1 connections) — `db/procedures/account_sanctions.sql`
-- **schema_name.apply_kick_sanction()** (1 connections) — `db/procedures/account_sanctions.sql`
-- **schema_name.get_active_sanction()** (1 connections) — `db/procedures/account_sanctions.sql`
-- **schema_name.lift_ban_sanction()** (1 connections) — `db/procedures/account_sanctions.sql`
+- **monitoring_service()** (4 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
+- **fixture** (4 connections)
+- **mock_combat_config()** (3 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
+- **mock_feature_flags()** (3 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
+- **mock_config()** (2 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
+- **Create mock feature flags.** (1 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
+- **Create mock combat config.** (1 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
+- **Create CombatMonitoringService instance with mocked dependencies.** (1 connections) — `server/tests/unit/services/test_combat_monitoring_service.py`
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [test_combat_monitoring_service.py](test_combat_monitoring_service.py.md) (4 shared connections)
+- [CombatMonitoringService](CombatMonitoringService.md) (1 shared connections)
 
 ## Source Files
 
-- `db/procedures/account_sanctions.sql`
+- `server/tests/unit/services/test_combat_monitoring_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 11 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

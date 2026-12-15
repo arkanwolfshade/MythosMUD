@@ -1,12 +1,13 @@
 # Tiered Test Coverage Strategy
 
-> 3 nodes · cohesion 0.67
+> 4 nodes
 
 ## Key Concepts
 
-- **Structured Error Logging** (2 connections) — `docs/archive/STRUCTURED_ERROR_LOGGING_SPEC.md`
-- **log_and_raise Utilities** (1 connections) — `docs/archive/STRUCTURED_ERROR_LOGGING_TASKS.md`
-- **Test/Production Environment Separation** (1 connections) — `docs/archive/TEST_PROD_SEPARATION.md`
+- **Tiered Test Coverage Strategy** (3 connections) — `client/docs/TEST_COVERAGE_STRATEGY.md`
+- **Critical Code 90% Coverage** (1 connections) — `client/docs/TEST_COVERAGE_STRATEGY.md`
+- **Global 70% Coverage Threshold** (1 connections) — `client/docs/TEST_COVERAGE_STRATEGY.md`
+- **Vitest Unit Tests** (1 connections) — `client/README.md`
 
 ## Relationships
 
@@ -14,14 +15,13 @@
 
 ## Source Files
 
-- `docs/archive/STRUCTURED_ERROR_LOGGING_SPEC.md`
-- `docs/archive/STRUCTURED_ERROR_LOGGING_TASKS.md`
-- `docs/archive/TEST_PROD_SEPARATION.md`
+- `client/README.md`
+- `client/docs/TEST_COVERAGE_STRATEGY.md`
 
 ## Audit Trail
 
-- EXTRACTED: 0 (0%)
-- INFERRED: 2 (100%)
+- EXTRACTED: 2 (67%)
+- INFERRED: 1 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

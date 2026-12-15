@@ -1,59 +1,62 @@
 # test_room_write_procedures.py
 
-> 32 nodes · cohesion 0.11
+> 65 nodes
 
 ## Key Concepts
 
-- **PlayerInventory** (19 connections) — `server/models/player.py`
-- **PlayerSavePreparer** (16 connections) — `server/persistence/repositories/player_repository_save.py`
-- **player_repository_save.py** (11 connections) — `server/persistence/repositories/player_repository_save.py`
-- **.prepare()** (10 connections) — `server/persistence/repositories/player_repository_save.py`
-- **._prepare_inventory_payload()** (7 connections) — `server/persistence/repositories/player_repository_save.py`
-- **Any** (7 connections)
-- **Player** (7 connections)
-- **.__init__()** (5 connections) — `server/persistence/repositories/player_repository.py`
-- **_parse_equipped_raw()** (5 connections) — `server/persistence/repositories/player_repository_save.py`
-- **_parse_inventory_raw()** (5 connections) — `server/persistence/repositories/player_repository_save.py`
-- **._ensure_inventory_record()** (5 connections) — `server/persistence/repositories/player_repository_save.py`
-- **._normalize_timestamps()** (5 connections) — `server/persistence/repositories/player_repository_save.py`
-- **._upsert_numeric_defaults()** (5 connections) — `server/persistence/repositories/player_repository_save.py`
-- **._upsert_string_defaults()** (5 connections) — `server/persistence/repositories/player_repository_save.py`
-- **._normalize_is_admin()** (4 connections) — `server/persistence/repositories/player_repository_save.py`
-- **.execute()** (3 connections) — `server/persistence/repositories/player_repository_save.py`
-- **.__init__()** (2 connections) — `server/persistence/repositories/player_repository_save.py`
-- **datetime** (2 connections)
-- **Player inventory model for persistent storage of items. This matches the…** (1 connections) — `server/models/player.py`
-- **Initialize the player repository. Args: room_cache: Shared room cache for room…** (1 connections) — `server/persistence/repositories/player_repository.py`
-- **Player save/upsert helpers for PlayerRepository. Handles inventory validation,…** (1 connections) — `server/persistence/repositories/player_repository_save.py`
-- **Validate and serialize inventory payload. Returns (inventory_json,…** (1 connections) — `server/persistence/repositories/player_repository_save.py`
-- **Prepare player for upsert: normalize, validate inventory, build params.** (1 connections) — `server/persistence/repositories/player_repository_save.py`
-- **Execute upsert_player procedure with given params.** (1 connections) — `server/persistence/repositories/player_repository_save.py`
-- **Parse inventory from string or list. Raises InventorySchemaValidationError if…** (1 connections) — `server/persistence/repositories/player_repository_save.py`
-- *... and 7 more nodes in this community*
+- **session_factory()** (70 connections) — `server/tests/fixtures/integration/__init__.py`
+- **test_room_write_procedures.py** (14 connections) — `server/tests/integration/test_room_write_procedures.py`
+- **AsyncSession** (13 connections)
+- **async_sessionmaker** (12 connections)
+- **asyncio** (11 connections)
+- **integration** (11 connections)
+- **test_update_room_properties_clears_environment_to_null()** (8 connections) — `server/tests/integration/test_room_write_procedures.py`
+- **test_update_room_properties_leaves_environment_alone_when_not_set()** (8 connections) — `server/tests/integration/test_room_write_procedures.py`
+- **test_update_room_properties_unknown_room_returns_false()** (8 connections) — `server/tests/integration/test_room_write_procedures.py`
+- **test_update_room_properties_writes_and_reads_back()** (8 connections) — `server/tests/integration/test_room_write_procedures.py`
+- **_call_update_room_properties()** (7 connections) — `server/tests/integration/test_room_write_procedures.py`
+- **test_create_room_link_duplicate_direction_raises_integrity_error()** (7 connections) — `server/tests/integration/test_room_write_procedures.py`
+- **test_create_room_link_unknown_room_returns_false()** (7 connections) — `server/tests/integration/test_room_write_procedures.py`
+- **test_create_room_link_writes_a_single_row()** (7 connections) — `server/tests/integration/test_room_write_procedures.py`
+- **test_delete_room_link_missing_exit_returns_false()** (7 connections) — `server/tests/integration/test_room_write_procedures.py`
+- **test_delete_room_link_removes_the_row()** (7 connections) — `server/tests/integration/test_room_write_procedures.py`
+- **test_update_room_link_changes_target_and_attributes()** (7 connections) — `server/tests/integration/test_room_write_procedures.py`
+- **test_update_room_link_missing_exit_returns_false()** (7 connections) — `server/tests/integration/test_room_write_procedures.py`
+- **emote_row()** (6 connections) — `server/tests/integration/test_emotes_procedures.py`
+- **zone_and_subzone()** (6 connections) — `server/tests/integration/test_npcs_zone_config_procedures.py`
+- **room_pair()** (6 connections) — `server/tests/integration/test_room_write_procedures.py`
+- **holiday_row()** (5 connections) — `server/tests/integration/test_calendar_procedures.py`
+- **npc_schedule_row()** (5 connections) — `server/tests/integration/test_calendar_procedures.py`
+- **test_get_calendar_holidays_includes_the_new_row()** (5 connections) — `server/tests/integration/test_calendar_procedures.py`
+- **test_get_calendar_npc_schedules_includes_the_new_row()** (5 connections) — `server/tests/integration/test_calendar_procedures.py`
+- *... and 40 more nodes in this community*
 
 ## Relationships
 
-- [test_connection_event_helpers.py](test_connection_event_helpers.py.md) (8 shared connections)
-- [endpoints.py](endpoints.py.md) (5 shared connections)
-- [ADR-026: Item Catalog Metadata Contracts](ADR-026-_Item_Catalog_Metadata_Contracts.md) (5 shared connections)
-- [fixtures/auth.ts](fixtures-auth.ts.md) (3 shared connections)
-- [overrides](overrides.md) (2 shared connections)
-- [test_websocket_helpers.py](test_websocket_helpers.py.md) (2 shared connections)
-- [test_active_lucidity_service.py](test_active_lucidity_service.py.md) (1 shared connections)
-- [test_channel_commands.py](test_channel_commands.py.md) (1 shared connections)
-- [Room](Room.md) (1 shared connections)
-- [test_lucidity_recovery_commands.py](test_lucidity_recovery_commands.py.md) (1 shared connections)
+- [test_exploration_procedures.py](test_exploration_procedures.py.md) (11 shared connections)
+- [test_players_procedures.py](test_players_procedures.py.md) (9 shared connections)
+- [fixtures/integration/__init__.py](fixtures-integration-__init__.py.md) (8 shared connections)
+- [test_room_environment_cascade.py](test_room_environment_cascade.py.md) (5 shared connections)
+- [test_update_container_found_returns_the_id](test_update_container_found_returns_the_id.md) (4 shared connections)
+- [subzone_with_override](subzone_with_override.md) (4 shared connections)
+- [User](User.md) (2 shared connections)
+- [test_player_aliases_and_mutes_db.py](test_player_aliases_and_mutes_db.py.md) (1 shared connections)
+- [room_furniture_loader.py](room_furniture_loader.py.md) (1 shared connections)
+- [test_wearable_container_persistence.py](test_wearable_container_persistence.py.md) (1 shared connections)
+- [server/models/__init__.py](server-models-__init__.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/models/player.py`
-- `server/persistence/repositories/player_repository.py`
-- `server/persistence/repositories/player_repository_save.py`
+- `server/tests/fixtures/integration/__init__.py`
+- `server/tests/integration/test_calendar_procedures.py`
+- `server/tests/integration/test_emotes_procedures.py`
+- `server/tests/integration/test_npcs_zone_config_procedures.py`
+- `server/tests/integration/test_room_write_procedures.py`
 
 ## Audit Trail
 
-- EXTRACTED: 76 (92%)
-- INFERRED: 7 (8%)
+- EXTRACTED: 132 (68%)
+- INFERRED: 62 (32%)
 - AMBIGUOUS: 0 (0%)
 
 ---

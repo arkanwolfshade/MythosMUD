@@ -1,23 +1,24 @@
 # test_list_rooms_exclude_exits
 
-> 2 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **test_is_rate_limited()** (2 connections) — `server/tests/unit/validators/test_combat_validator.py`
-- **Test _is_rate_limited (currently always returns False).** (1 connections) — `server/tests/unit/validators/test_combat_validator.py`
+- **test_list_rooms_exclude_exits()** (3 connections) — `server/tests/unit/game/test_room_service.py`
+- **Test list_rooms() excludes exits when include_exits=False.** (1 connections) — `server/tests/unit/game/test_room_service.py`
 
 ## Relationships
 
-- [🔍 Specific File Reviews](🔍_Specific_File_Reviews.md) (1 shared connections)
+- [asyncio](asyncio.md) (1 shared connections)
+- [test_room_service.py](test_room_service.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/tests/unit/validators/test_combat_validator.py`
+- `server/tests/unit/game/test_room_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,10 +1,10 @@
 # tailwind.config.js
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **2. Context** (0 connections) — `docs/architecture/decisions/ADR-020-websocket-authentication-and-csrf.md`
+- **tailwind.config.js** (0 connections) — `client/tailwind.config.js`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/architecture/decisions/ADR-020-websocket-authentication-and-csrf.md`
+- `client/tailwind.config.js`
 
 ## Audit Trail
 

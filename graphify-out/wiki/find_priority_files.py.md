@@ -1,10 +1,10 @@
 # find_priority_files.py
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **unit/caching/__init__.py** (0 connections) — `server/tests/unit/caching/__init__.py`
+- **find_priority_files.py** (0 connections) — `scripts/find_priority_files.py`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `server/tests/unit/caching/__init__.py`
+- `scripts/find_priority_files.py`
 
 ## Audit Trail
 

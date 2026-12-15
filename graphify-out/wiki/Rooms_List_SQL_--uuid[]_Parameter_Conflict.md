@@ -1,11 +1,13 @@
 # Rooms List SQL ::uuid[] Parameter Conflict
 
-> 2 nodes · cohesion 1.00
+> 4 nodes
 
 ## Key Concepts
 
-- **React Node Upgrade Plan** (1 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/react_node_upgrade_plan.md`
-- **React Node Upgrade Summary** (1 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/REACT_NODE_UPGRADE_SUMMARY.md`
+- **Rooms List SQL ::uuid[] Parameter Conflict** (2 connections) — `investigations/sessions/2025-12-07_session-sql-syntax-error-rooms-list.md`
+- **Minimap Explored Rooms UUID vs stable_id** (2 connections) — `investigations/sessions/2026-01-04_session-minimap-explored-rooms-bug.md`
+- **asyncpg Colon Cast Parameter Parsing** (1 connections) — `investigations/sessions/2025-12-07_session-sql-syntax-error-rooms-list.md`
+- **Explored Room UUIDs Treated As stable_ids** (1 connections) — `investigations/sessions/2026-01-04_session-minimap-explored-rooms-bug.md`
 
 ## Relationships
 
@@ -13,13 +15,13 @@
 
 ## Source Files
 
-- `docs/archive/DEPENDENCY_UPGRADE_SPEC/REACT_NODE_UPGRADE_SUMMARY.md`
-- `docs/archive/DEPENDENCY_UPGRADE_SPEC/react_node_upgrade_plan.md`
+- `investigations/sessions/2025-12-07_session-sql-syntax-error-rooms-list.md`
+- `investigations/sessions/2026-01-04_session-minimap-explored-rooms-bug.md`
 
 ## Audit Trail
 
-- EXTRACTED: 0 (0%)
-- INFERRED: 1 (100%)
+- EXTRACTED: 2 (67%)
+- INFERRED: 1 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

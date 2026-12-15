@@ -1,10 +1,10 @@
 # Things and Notes to Expand On
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Argon2 Security Review** (0 connections) — `docs/archive/ARGON2_SECURITY_REVIEW.md`
+- **Things and Notes to Expand On** (0 connections) — `data/MythosMUD-Obsidian/wiki/sources/Things and notes to expand on.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/archive/ARGON2_SECURITY_REVIEW.md`
+- `data/MythosMUD-Obsidian/wiki/sources/Things and notes to expand on.md`
 
 ## Audit Trail
 

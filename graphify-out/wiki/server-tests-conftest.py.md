@@ -1,53 +1,50 @@
 # server/tests/conftest.py
 
-> 31 nodes · cohesion 0.14
+> 44 nodes
 
 ## Key Concepts
 
-- **PlayerPreferencesService** (19 connections) — `server/services/player_preferences_service.py`
-- **._is_valid_player_id()** (11 connections) — `server/services/player_preferences_service.py`
-- **UUID** (10 connections)
-- **player_preferences_service.py** (9 connections) — `server/services/player_preferences_service.py`
-- **Any** (8 connections)
-- **AsyncSession** (8 connections)
-- **.create_player_preferences()** (7 connections) — `server/services/player_preferences_service.py`
-- **.is_channel_muted()** (7 connections) — `server/services/player_preferences_service.py`
-- **.mute_channel()** (7 connections) — `server/services/player_preferences_service.py`
-- **.unmute_channel()** (7 connections) — `server/services/player_preferences_service.py`
-- **.update_default_channel()** (7 connections) — `server/services/player_preferences_service.py`
-- **.delete_player_preferences()** (6 connections) — `server/services/player_preferences_service.py`
-- **.get_muted_channels()** (6 connections) — `server/services/player_preferences_service.py`
-- **.get_player_preferences()** (6 connections) — `server/services/player_preferences_service.py`
-- **._is_valid_channel()** (6 connections) — `server/services/player_preferences_service.py`
-- **.__init__()** (2 connections) — `server/services/player_preferences_service.py`
-- **._is_valid_json_array()** (2 connections) — `server/services/player_preferences_service.py`
-- **Player Preferences Service for Advanced Chat Channels. This module provides…** (1 connections) — `server/services/player_preferences_service.py`
-- **Get preferences for a player. Args: session: Database session player_id: The…** (1 connections) — `server/services/player_preferences_service.py`
-- **Update a player's default channel. Args: session: Database session player_id:…** (1 connections) — `server/services/player_preferences_service.py`
-- **Mute a channel for a player. Args: session: Database session player_id: The…** (1 connections) — `server/services/player_preferences_service.py`
-- **Unmute a channel for a player. Args: session: Database session player_id: The…** (1 connections) — `server/services/player_preferences_service.py`
-- **Service for managing player channel preferences. This service handles: - Player…** (1 connections) — `server/services/player_preferences_service.py`
-- **Get list of muted channels for a player. Args: session: Database session…** (1 connections) — `server/services/player_preferences_service.py`
-- **Check if a specific channel is muted for a player. Args: session: Database…** (1 connections) — `server/services/player_preferences_service.py`
-- *... and 6 more nodes in this community*
+- **server/tests/conftest.py** (14 connections) — `server/tests/conftest.py`
+- **resilient_socketpair()** (9 connections) — `server/tests/socketpair.py`
+- **test_resilient_socketpair.py** (8 connections) — `server/tests/unit/fixtures/test_resilient_socketpair.py`
+- **pytest_asyncio_loop_factories()** (6 connections) — `server/tests/conftest.py`
+- **_apply_path_based_markers()** (5 connections) — `server/tests/conftest.py`
+- **_create_test_event_loop()** (4 connections) — `server/tests/conftest.py`
+- **pytest_collection_modifyitems()** (4 connections) — `server/tests/conftest.py`
+- **test_logger()** (4 connections) — `server/tests/conftest.py`
+- **fixture** (4 connections)
+- **socketpair.py** (4 connections) — `server/tests/socketpair.py`
+- **deterministic_random_seed()** (3 connections) — `server/tests/conftest.py`
+- **ensure_test_environment_variables()** (3 connections) — `server/tests/conftest.py`
+- **reset_config_singleton()** (3 connections) — `server/tests/conftest.py`
+- **_test_file_in_category()** (3 connections) — `server/tests/conftest.py`
+- **_lost_connection()** (3 connections) — `server/tests/unit/fixtures/test_resilient_socketpair.py`
+- **_short_accept_timeout()** (3 connections) — `server/tests/unit/fixtures/test_resilient_socketpair.py`
+- **Item** (3 connections)
+- **_get_db_name_from_url()** (2 connections) — `server/tests/conftest.py`
+- **test_a_connection_that_stays_lost_fails_only_the_caller()** (2 connections) — `server/tests/unit/fixtures/test_resilient_socketpair.py`
+- **test_a_lost_connection_is_retried()** (2 connections) — `server/tests/unit/fixtures/test_resilient_socketpair.py`
+- **test_the_pair_behaves_like_a_plain_socketpair()** (2 connections) — `server/tests/unit/fixtures/test_resilient_socketpair.py`
+- **AbstractEventLoop** (2 connections)
+- **Config** (1 connections)
+- **P** (1 connections)
+- **BoundLogger** (1 connections)
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [test_connection_event_helpers.py](test_connection_event_helpers.py.md) (3 shared connections)
-- [correct_patterns.py](correct_patterns.py.md) (3 shared connections)
-- [Room](Room.md) (2 shared connections)
-- [MessageQueue](MessageQueue.md) (2 shared connections)
-- [test_websocket_helpers.py](test_websocket_helpers.py.md) (1 shared connections)
-- [compilerOptions](compilerOptions.md) (1 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/services/player_preferences_service.py`
+- `server/tests/conftest.py`
+- `server/tests/socketpair.py`
+- `server/tests/unit/fixtures/test_resilient_socketpair.py`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 57 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

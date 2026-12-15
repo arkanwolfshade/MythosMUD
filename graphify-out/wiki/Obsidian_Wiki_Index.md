@@ -1,10 +1,10 @@
 # Obsidian Wiki Index
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **stop_monitoring.ps1** (0 connections) — `scripts/stop_monitoring.ps1`
+- **Obsidian Wiki Index** (0 connections) — `data/MythosMUD-Obsidian/index.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/stop_monitoring.ps1`
+- `data/MythosMUD-Obsidian/index.md`
 
 ## Audit Trail
 

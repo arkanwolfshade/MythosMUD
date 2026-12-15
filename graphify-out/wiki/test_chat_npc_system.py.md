@@ -1,56 +1,60 @@
 # test_chat_npc_system.py
 
-> 56 nodes · cohesion 0.05
+> 70 nodes
 
 ## Key Concepts
 
-- **test_async_persistence_core.py** (41 connections) — `server/tests/unit/infrastructure/test_async_persistence_core.py`
-- **asyncio** (24 connections)
-- **test_clear_player_inventory_delegates()** (4 connections) — `server/tests/unit/infrastructure/test_async_persistence_core.py`
-- **test_get_active_players_by_user_id_delegates()** (4 connections) — `server/tests/unit/infrastructure/test_async_persistence_core.py`
-- **test_get_player_by_id_delegates()** (4 connections) — `server/tests/unit/infrastructure/test_async_persistence_core.py`
-- **test_get_player_by_name_delegates()** (4 connections) — `server/tests/unit/infrastructure/test_async_persistence_core.py`
-- **test_get_players_by_user_id_delegates()** (4 connections) — `server/tests/unit/infrastructure/test_async_persistence_core.py`
-- **test_get_players_in_room_delegates()** (4 connections) — `server/tests/unit/infrastructure/test_async_persistence_core.py`
-- **test_get_profession_by_id_delegates()** (4 connections) — `server/tests/unit/infrastructure/test_async_persistence_core.py`
-- **test_get_professions_database_error()** (4 connections) — `server/tests/unit/infrastructure/test_async_persistence_core.py`
-- **test_get_professions_os_error()** (4 connections) — `server/tests/unit/infrastructure/test_async_persistence_core.py`
-- **test_get_professions_success()** (4 connections) — `server/tests/unit/infrastructure/test_async_persistence_core.py`
-- **test_get_user_by_username_case_insensitive_database_error()** (4 connections) — `server/tests/unit/infrastructure/test_async_persistence_core.py`
-- **test_get_user_by_username_case_insensitive_success()** (4 connections) — `server/tests/unit/infrastructure/test_async_persistence_core.py`
-- **test_list_players_delegates()** (4 connections) — `server/tests/unit/infrastructure/test_async_persistence_core.py`
-- **test_save_player_delegates()** (4 connections) — `server/tests/unit/infrastructure/test_async_persistence_core.py`
-- **test_save_players_delegates()** (4 connections) — `server/tests/unit/infrastructure/test_async_persistence_core.py`
-- **test_async_list_rooms_delegates()** (3 connections) — `server/tests/unit/infrastructure/test_async_persistence_core.py`
-- **test_close()** (3 connections) — `server/tests/unit/infrastructure/test_async_persistence_core.py`
-- **test_delete_player_delegates()** (3 connections) — `server/tests/unit/infrastructure/test_async_persistence_core.py`
-- **test_get_player_by_name_not_found()** (3 connections) — `server/tests/unit/infrastructure/test_async_persistence_core.py`
-- **test_get_profession_by_id_not_found()** (3 connections) — `server/tests/unit/infrastructure/test_async_persistence_core.py`
-- **test_get_professions_empty()** (3 connections) — `server/tests/unit/infrastructure/test_async_persistence_core.py`
-- **test_get_user_by_username_case_insensitive_not_found()** (3 connections) — `server/tests/unit/infrastructure/test_async_persistence_core.py`
-- **test_update_player_last_active_delegates()** (3 connections) — `server/tests/unit/infrastructure/test_async_persistence_core.py`
-- *... and 31 more nodes in this community*
+- **test_chat_npc_system.py** (49 connections) — `server/tests/unit/game/test_chat_npc_system.py`
+- **chat_npc_system.py** (39 connections) — `server/game/chat_npc_system.py`
+- **asyncio** (19 connections)
+- **_mock_chat_service()** (17 connections) — `server/tests/unit/game/test_chat_npc_system.py`
+- **send_npc_room_message()** (13 connections) — `server/game/chat_npc_system.py`
+- **send_npc_say_to_room()** (13 connections) — `server/game/chat_npc_system.py`
+- **UUID** (13 connections)
+- **send_fake_npc_whisper()** (12 connections) — `server/game/chat_npc_system.py`
+- **send_personal_system_message()** (12 connections) — `server/game/chat_npc_system.py`
+- **deliver_npc_room_speech()** (11 connections) — `server/game/chat_npc_system.py`
+- **deliver_personal_quest()** (11 connections) — `server/game/chat_npc_system.py`
+- **deliver_fake_npc_whisper()** (10 connections) — `server/game/chat_npc_system.py`
+- **set_chat_service_for_npc_system()** (10 connections) — `server/game/chat_npc_system.py`
+- **deliver_npc_room_message()** (9 connections) — `server/game/chat_npc_system.py`
+- **schedule_npc_room_message()** (9 connections) — `server/game/chat_npc_system.py`
+- **_ChatDeliveryService** (8 connections) — `server/game/chat_npc_system.py`
+- **npc_sender_id()** (8 connections) — `server/game/chat_npc_system.py`
+- **test_deliver_when_chat_service_unwired()** (7 connections) — `server/tests/unit/game/test_chat_npc_system.py`
+- **schedule_coro()** (6 connections) — `server/game/chat_npc_system.py`
+- **test_a_private_npc_line_is_logged_as_private_not_as_public_room_chat()** (6 connections) — `server/tests/unit/game/test_chat_npc_system.py`
+- **test_deliver_npc_room_speech_uses_registered_name()** (6 connections) — `server/tests/unit/game/test_chat_npc_system.py`
+- **test_send_fake_npc_whisper_targets_player_as_whisper()** (6 connections) — `server/tests/unit/game/test_chat_npc_system.py`
+- **test_send_npc_say_to_room_publishes_say_with_npc_name()** (6 connections) — `server/tests/unit/game/test_chat_npc_system.py`
+- **schedule_personal_quest()** (5 connections) — `server/game/chat_npc_system.py`
+- **test_a_private_npc_emote_carries_its_target_and_stays_out_of_room_history()** (5 connections) — `server/tests/unit/game/test_chat_npc_system.py`
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
-- [fixtures/auth.ts](fixtures-auth.ts.md) (9 shared connections)
-- [test_party_service.py](test_party_service.py.md) (5 shared connections)
-- [LoggingPatternLinter](LoggingPatternLinter.md) (4 shared connections)
-- [properties](properties.md) (4 shared connections)
-- [useGameConnectionRefactored.ts](useGameConnectionRefactored.ts.md) (2 shared connections)
-- [Room](Room.md) (1 shared connections)
-- [AttributeError](AttributeError.md) (1 shared connections)
-- [test_websocket_helpers.py](test_websocket_helpers.py.md) (1 shared connections)
-- [useMythosAppActions.ts](useMythosAppActions.ts.md) (1 shared connections)
+- [chat_service.py](chat_service.py.md) (11 shared connections)
+- [schedule_npc_room_speech](schedule_npc_room_speech.md) (9 shared connections)
+- [hallucinations.py](hallucinations.py.md) (7 shared connections)
+- [NpcDisposition](NpcDisposition.md) (6 shared connections)
+- [quest_chat_notify.py](quest_chat_notify.py.md) (5 shared connections)
+- [_reset_chat_npc_wiring](_reset_chat_npc_wiring.md) (4 shared connections)
+- [test_talk_command.py](test_talk_command.py.md) (3 shared connections)
+- [test_scripted_actions.py](test_scripted_actions.py.md) (3 shared connections)
+- [NATSMessageHandler](NATSMessageHandler.md) (3 shared connections)
+- [event_types.py](event_types.py.md) (3 shared connections)
+- [test_admin_setlucidity_command.py](test_admin_setlucidity_command.py.md) (2 shared connections)
+- [game_tick_lucidity_drain.py](game_tick_lucidity_drain.py.md) (2 shared connections)
 
 ## Source Files
 
-- `server/tests/unit/infrastructure/test_async_persistence_core.py`
+- `server/game/chat_npc_system.py`
+- `server/tests/unit/game/test_chat_npc_system.py`
 
 ## Audit Trail
 
-- EXTRACTED: 92 (86%)
-- INFERRED: 15 (14%)
+- EXTRACTED: 237 (100%)
+- INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

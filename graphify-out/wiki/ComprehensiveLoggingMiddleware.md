@@ -1,50 +1,53 @@
 # ComprehensiveLoggingMiddleware
 
-> 29 nodes · cohesion 0.08
+> 28 nodes
 
 ## Key Concepts
 
-- **test_inventory_mutation_guard.py** (17 connections) — `server/tests/unit/services/test_inventory_mutation_guard.py`
-- **guard()** (4 connections) — `server/tests/unit/services/test_inventory_mutation_guard.py`
-- **asyncio** (4 connections)
-- **test_acquire_async_different_players_same_token()** (3 connections) — `server/tests/unit/services/test_inventory_mutation_guard.py`
-- **test_acquire_async_with_duplicate_token()** (3 connections) — `server/tests/unit/services/test_inventory_mutation_guard.py`
-- **test_acquire_async_with_unique_token()** (3 connections) — `server/tests/unit/services/test_inventory_mutation_guard.py`
-- **test_acquire_async_without_token()** (3 connections) — `server/tests/unit/services/test_inventory_mutation_guard.py`
-- **test_inventory_mutation_guard_init_custom_params()** (3 connections) — `server/tests/unit/services/test_inventory_mutation_guard.py`
-- **test_mutation_decision_duplicate()** (3 connections) — `server/tests/unit/services/test_inventory_mutation_guard.py`
-- **test_mutation_decision_init()** (3 connections) — `server/tests/unit/services/test_inventory_mutation_guard.py`
-- **test_acquire_different_players_same_token()** (2 connections) — `server/tests/unit/services/test_inventory_mutation_guard.py`
-- **test_acquire_with_duplicate_token()** (2 connections) — `server/tests/unit/services/test_inventory_mutation_guard.py`
-- **test_acquire_with_unique_token()** (2 connections) — `server/tests/unit/services/test_inventory_mutation_guard.py`
-- **test_acquire_without_token()** (2 connections) — `server/tests/unit/services/test_inventory_mutation_guard.py`
-- **test_inventory_mutation_guard_init()** (2 connections) — `server/tests/unit/services/test_inventory_mutation_guard.py`
-- **fixture** (1 connections)
-- **Unit tests for inventory mutation guard - core functionality. Tests…** (1 connections) — `server/tests/unit/services/test_inventory_mutation_guard.py`
-- **Test acquire_async without token allows mutation.** (1 connections) — `server/tests/unit/services/test_inventory_mutation_guard.py`
-- **Test acquire_async with duplicate token suppresses mutation.** (1 connections) — `server/tests/unit/services/test_inventory_mutation_guard.py`
-- **Test acquire_async allows same token for different players.** (1 connections) — `server/tests/unit/services/test_inventory_mutation_guard.py`
-- **Create an InventoryMutationGuard instance.** (1 connections) — `server/tests/unit/services/test_inventory_mutation_guard.py`
-- **Test MutationDecision initialization.** (1 connections) — `server/tests/unit/services/test_inventory_mutation_guard.py`
-- **Test MutationDecision for duplicate.** (1 connections) — `server/tests/unit/services/test_inventory_mutation_guard.py`
-- **Test InventoryMutationGuard initialization.** (1 connections) — `server/tests/unit/services/test_inventory_mutation_guard.py`
-- **Test InventoryMutationGuard initialization with custom parameters.** (1 connections) — `server/tests/unit/services/test_inventory_mutation_guard.py`
-- *... and 4 more nodes in this community*
+- **ComprehensiveLoggingMiddleware** (15 connections) — `server/middleware/comprehensive_logging.py`
+- **test_comprehensive_logging.py** (9 connections) — `server/tests/unit/middleware/test_comprehensive_logging.py`
+- **.__call__()** (8 connections) — `server/middleware/comprehensive_logging.py`
+- **.dispatch()** (7 connections) — `server/middleware/comprehensive_logging.py`
+- **._log_request_error()** (5 connections) — `server/middleware/comprehensive_logging.py`
+- **._log_request_start()** (5 connections) — `server/middleware/comprehensive_logging.py`
+- **._log_request_success_with_status()** (5 connections) — `server/middleware/comprehensive_logging.py`
+- **asyncio** (5 connections)
+- **test_comprehensive_logging_dispatch_error()** (4 connections) — `server/tests/unit/middleware/test_comprehensive_logging.py`
+- **test_comprehensive_logging_passes_non_http()** (4 connections) — `server/tests/unit/middleware/test_comprehensive_logging.py`
+- **test_comprehensive_logging_reraises_exception()** (4 connections) — `server/tests/unit/middleware/test_comprehensive_logging.py`
+- **test_comprehensive_logging_successful_request()** (4 connections) — `server/tests/unit/middleware/test_comprehensive_logging.py`
+- **.__init__()** (3 connections) — `server/middleware/comprehensive_logging.py`
+- **test_comprehensive_logging_dispatch_success()** (3 connections) — `server/tests/unit/middleware/test_comprehensive_logging.py`
+- **test_log_request_start_long_auth_header()** (3 connections) — `server/tests/unit/middleware/test_comprehensive_logging.py`
+- **Any** (1 connections)
+- **ASGIApp** (1 connections)
+- **Exception** (1 connections)
+- **Receive** (1 connections)
+- **Scope** (1 connections)
+- **Send** (1 connections)
+- **Log request start information.** (1 connections) — `server/middleware/comprehensive_logging.py`
+- **Log successful request completion.** (1 connections) — `server/middleware/comprehensive_logging.py`
+- **Pure ASGI middleware that combines access, error, and request logging. This…** (1 connections) — `server/middleware/comprehensive_logging.py`
+- **Initialize comprehensive logging middleware. Args: app: ASGI application…** (1 connections) — `server/middleware/comprehensive_logging.py`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [test_metadata.py](test_metadata.py.md) (3 shared connections)
-- [logging_file_setup.py](logging_file_setup.py.md) (3 shared connections)
-- [Room](Room.md) (1 shared connections)
+- [_Request](_Request.md) (4 shared connections)
+- [middleware](middleware.md) (3 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (2 shared connections)
+- [ValueError](ValueError.md) (1 shared connections)
+- [AttributeError](AttributeError.md) (1 shared connections)
 
 ## Source Files
 
-- `server/tests/unit/services/test_inventory_mutation_guard.py`
+- `server/middleware/comprehensive_logging.py`
+- `server/tests/unit/middleware/test_comprehensive_logging.py`
 
 ## Audit Trail
 
-- EXTRACTED: 38 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 44 (81%)
+- INFERRED: 10 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,10 +1,10 @@
 # temp_verify_invites.py
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Worktree Plan Metadata** (0 connections) — `.cursor/templates/worktree-plan-template.md`
+- **temp_verify_invites.py** (0 connections) — `scripts/temp_verify_invites.py`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `.cursor/templates/worktree-plan-template.md`
+- `scripts/temp_verify_invites.py`
 
 ## Audit Trail
 

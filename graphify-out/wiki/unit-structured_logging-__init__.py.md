@@ -1,10 +1,11 @@
 # unit/structured_logging/__init__.py
 
-> 1 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **seed.sql** (0 connections) — `data/db/seed.sql`
+- **unit/structured_logging/__init__.py** (1 connections) — `server/tests/unit/structured_logging/__init__.py`
+- **Structured logging unit tests.** (1 connections) — `server/tests/unit/structured_logging/__init__.py`
 
 ## Relationships
 
@@ -12,11 +13,11 @@
 
 ## Source Files
 
-- `data/db/seed.sql`
+- `server/tests/unit/structured_logging/__init__.py`
 
 ## Audit Trail
 
-- EXTRACTED: 0 (0%)
+- EXTRACTED: 1 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

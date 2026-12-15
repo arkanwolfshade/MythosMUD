@@ -1,10 +1,10 @@
 # start_client.ps1
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Clarify Skill** (0 connections) — `.cursor/skills/clarify/SKILL.md`
+- **start_client.ps1** (0 connections) — `scripts/start_client.ps1`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `.cursor/skills/clarify/SKILL.md`
+- `scripts/start_client.ps1`
 
 ## Audit Trail
 

@@ -1,45 +1,56 @@
 # Async Persistence Migration Tracker
 
-> 22 nodes · cohesion 0.13
+> 25 nodes
 
 ## Key Concepts
 
-- **test_game_state_provider_hallucination.py** (12 connections) — `server/tests/unit/realtime/integration/test_game_state_provider_hallucination.py`
-- **test_send_initial_game_state_hallucinates_exits_for_deranged_viewer()** (6 connections) — `server/tests/unit/realtime/integration/test_game_state_provider_hallucination.py`
-- **test_send_initial_game_state_includes_viewer_phantom()** (6 connections) — `server/tests/unit/realtime/integration/test_game_state_provider_hallucination.py`
-- **fixture** (5 connections)
-- **game_state_provider()** (4 connections) — `server/tests/unit/realtime/integration/test_game_state_provider_hallucination.py`
-- **_no_lucidity_row_session()** (4 connections) — `server/tests/unit/realtime/integration/test_game_state_provider_hallucination.py`
-- **_wire_room()** (4 connections) — `server/tests/unit/realtime/integration/test_game_state_provider_hallucination.py`
-- **mock_get_app()** (3 connections) — `server/tests/unit/realtime/integration/test_game_state_provider_hallucination.py`
-- **mock_get_async_persistence()** (3 connections) — `server/tests/unit/realtime/integration/test_game_state_provider_hallucination.py`
-- **mock_room_manager()** (3 connections) — `server/tests/unit/realtime/integration/test_game_state_provider_hallucination.py`
-- **mock_send_personal_message()** (3 connections) — `server/tests/unit/realtime/integration/test_game_state_provider_hallucination.py`
-- **asyncio** (2 connections)
-- **Unit tests for hallucination-related additions to GameStateProvider (#625,…** (1 connections) — `server/tests/unit/realtime/integration/test_game_state_provider_hallucination.py`
-- **#626/#714: a deranged connecting player's initial game_state shows the seeded…** (1 connections) — `server/tests/unit/realtime/integration/test_game_state_provider_hallucination.py`
-- **Fake get_async_session() yielding a session whose PlayerLucidity lookup misses.…** (1 connections) — `server/tests/unit/realtime/integration/test_game_state_provider_hallucination.py`
-- **Create a mock room manager.** (1 connections) — `server/tests/unit/realtime/integration/test_game_state_provider_hallucination.py`
-- **Create a mock get_async_persistence callback.** (1 connections) — `server/tests/unit/realtime/integration/test_game_state_provider_hallucination.py`
-- **Create a mock send_personal_message callback.** (1 connections) — `server/tests/unit/realtime/integration/test_game_state_provider_hallucination.py`
-- **Create a mock get_app callback.** (1 connections) — `server/tests/unit/realtime/integration/test_game_state_provider_hallucination.py`
-- **Create a GameStateProvider instance.** (1 connections) — `server/tests/unit/realtime/integration/test_game_state_provider_hallucination.py`
-- **Wire the fixtures so send_initial_game_state resolves a minimal, real room dict.** (1 connections) — `server/tests/unit/realtime/integration/test_game_state_provider_hallucination.py`
-- **#625/#714: the game_state room payload includes this viewer's own active…** (1 connections) — `server/tests/unit/realtime/integration/test_game_state_provider_hallucination.py`
+- **Async Persistence Migration Tracker** (13 connections) — `docs/archive/ASYNC_PERSISTENCE_MIGRATION_TRACKER.md`
+- **Migration Strategy** (5 connections) — `docs/archive/ASYNC_PERSISTENCE_MIGRATION_TRACKER.md`
+- **AsyncPersistenceLayer** (5 connections) — `docs/archive/ASYNCIO_CODE_REVIEW.md`
+- **PersistenceLayer** (5 connections) — `docs/archive/ASYNCIO_CODE_REVIEW.md`
+- **CONTAINER_ITEM_REPOSITORY_ASYNC_MIGRATION_PLAN.md** (4 connections) — `docs/archive/CONTAINER_ITEM_REPOSITORY_ASYNC_MIGRATION_PLAN.md`
+- **Migration Pattern** (3 connections) — `docs/archive/ASYNC_PERSISTENCE_MIGRATION_TRACKER.md`
+- **ContainerRepository** (3 connections) — `docs/archive/CONTAINER_ITEM_REPOSITORY_ASYNC_MIGRATION_PLAN.md`
+- **Complementary Async and Sync Facades** (3 connections) — `docs/archive/FACADES_IMPLEMENTATION_SUMMARY.md`
+- **Current Status** (2 connections) — `docs/archive/ASYNC_PERSISTENCE_MIGRATION_TRACKER.md`
+- **FACADES_IMPLEMENTATION_SUMMARY.md** (2 connections) — `docs/archive/FACADES_IMPLEMENTATION_SUMMARY.md`
+- **ItemRepository** (2 connections) — `docs/archive/CONTAINER_ITEM_REPOSITORY_ASYNC_MIGRATION_PLAN.md`
+- **Relative vs Absolute Import Policy** (2 connections) — `docs/archive/CODE_REVIEW_IMPORT_ANALYSIS.md`
+- **SQLAlchemy Async Migration (Option A)** (2 connections) — `docs/archive/CONTAINER_ITEM_REPOSITORY_ASYNC_MIGRATION_PLAN.md`
+- **Decision Tree** (1 connections) — `docs/archive/ASYNC_PERSISTENCE_MIGRATION_TRACKER.md`
+- **Files Requiring Migration** (1 connections) — `docs/archive/ASYNC_PERSISTENCE_MIGRATION_TRACKER.md`
+- **Overview** (1 connections) — `docs/archive/ASYNC_PERSISTENCE_MIGRATION_TRACKER.md`
+- **Phase 1: High Priority (✅ COMPLETE)** (1 connections) — `docs/archive/ASYNC_PERSISTENCE_MIGRATION_TRACKER.md`
+- **Phase 2: Service Layer Migration (Next)** (1 connections) — `docs/archive/ASYNC_PERSISTENCE_MIGRATION_TRACKER.md`
+- **Phase 3: Supporting Services** (1 connections) — `docs/archive/ASYNC_PERSISTENCE_MIGRATION_TRACKER.md`
+- **Phase 4: Startup Services (Low Priority)** (1 connections) — `docs/archive/ASYNC_PERSISTENCE_MIGRATION_TRACKER.md`
+- **Progress Tracking** (1 connections) — `docs/archive/ASYNC_PERSISTENCE_MIGRATION_TRACKER.md`
+- **Success Criteria** (1 connections) — `docs/archive/ASYNC_PERSISTENCE_MIGRATION_TRACKER.md`
+- **Template for Migration** (1 connections) — `docs/archive/ASYNC_PERSISTENCE_MIGRATION_TRACKER.md`
+- **Testing Requirements** (1 connections) — `docs/archive/ASYNC_PERSISTENCE_MIGRATION_TRACKER.md`
+- **PlayerRepository** (1 connections) — `docs/archive/FACADES_IMPLEMENTATION_SUMMARY.md`
 
 ## Relationships
 
-- [test_container_helpers_inventory_find.py](test_container_helpers_inventory_find.py.md) (4 shared connections)
-- [ChatLogger](ChatLogger.md) (1 shared connections)
+- [Async Audit Executive Summary](Async_Audit_Executive_Summary.md) (6 shared connections)
+- [Async Remediation Complete](Async_Remediation_Complete.md) (1 shared connections)
+- [Async Remediation Final Report](Async_Remediation_Final_Report.md) (1 shared connections)
+- [ContainerRepository and ItemRepository: Review and Full Async Migration Plan](ContainerRepository_and_ItemRepository-_Review_and_Full_Async_Migration_Plan.md) (1 shared connections)
+- [Async Facades Implementation - COMPLETE ✅](Async_Facades_Implementation_-_COMPLETE_✅.md) (1 shared connections)
+- [Code Review: Import Analysis and Anti-Patterns](Code_Review-_Import_Analysis_and_Anti-Patterns.md) (1 shared connections)
 
 ## Source Files
 
-- `server/tests/unit/realtime/integration/test_game_state_provider_hallucination.py`
+- `docs/archive/ASYNCIO_CODE_REVIEW.md`
+- `docs/archive/ASYNC_PERSISTENCE_MIGRATION_TRACKER.md`
+- `docs/archive/CODE_REVIEW_IMPORT_ANALYSIS.md`
+- `docs/archive/CONTAINER_ITEM_REPOSITORY_ASYNC_MIGRATION_PLAN.md`
+- `docs/archive/FACADES_IMPLEMENTATION_SUMMARY.md`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (94%)
-- INFERRED: 2 (6%)
+- EXTRACTED: 37 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

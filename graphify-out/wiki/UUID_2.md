@@ -1,49 +1,33 @@
 # UUID
 
-> 29 nodes · cohesion 0.07
+> 9 nodes
 
 ## Key Concepts
 
-- **Test Suite Quality Audit - Executive Summary** (13 connections) — `docs/archive/TEST_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Recommended Decision** (7 connections) — `docs/archive/TEST_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Financial Impact (If You're Tracking Dev Time)** (5 connections) — `docs/archive/TEST_AUDIT_EXECUTIVE_SUMMARY.md`
-- ****25-30% (~1,250-1,500 tests) provide CRITICAL regression protection**** (3 connections) — `docs/archive/TEST_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Final Recommendation** (3 connections) — `docs/archive/TEST_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Answer to Original Question** (2 connections) — `docs/archive/TEST_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Deliverables Summary** (2 connections) — `docs/archive/TEST_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Key Findings** (2 connections) — `docs/archive/TEST_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Test Value Distribution** (2 connections) — `docs/archive/TEST_AUDIT_EXECUTIVE_SUMMARY.md`
-- **TL;DR - Answer to Your Question** (2 connections) — `docs/archive/TEST_AUDIT_EXECUTIVE_SUMMARY.md`
-- **"What percentage of tests provide critical coverage?"** (2 connections) — `docs/archive/TEST_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Breakdown** (1 connections) — `docs/archive/TEST_AUDIT_EXECUTIVE_SUMMARY.md`
-- **By Category** (1 connections) — `docs/archive/TEST_AUDIT_EXECUTIVE_SUMMARY.md`
-- **CI/CD Time Saved** (1 connections) — `docs/archive/TEST_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Commit to full 2-month optimization plan** (1 connections) — `docs/archive/TEST_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Comparison to Industry Benchmarks** (1 connections) — `docs/archive/TEST_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Created Documents** (1 connections) — `docs/archive/TEST_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Developer Time Saved** (1 connections) — `docs/archive/TEST_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Implement gap filling only (skip pruning)** (1 connections) — `docs/archive/TEST_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Implement only Phase 1 (Quick Wins)** (1 connections) — `docs/archive/TEST_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Maintenance Time Saved** (1 connections) — `docs/archive/TEST_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Option A: Full Optimization (Recommended)** (1 connections) — `docs/archive/TEST_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Option B: Quick Wins Only** (1 connections) — `docs/archive/TEST_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Option C: Strategic Focus** (1 connections) — `docs/archive/TEST_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Start with Option B (Quick Wins) Immediately** (1 connections) — `docs/archive/TEST_AUDIT_EXECUTIVE_SUMMARY.md`
-- *... and 4 more nodes in this community*
+- **._memory_connections_section()** (6 connections) — `server/realtime/monitoring/statistics_aggregator.py`
+- **UUID** (6 connections)
+- **._memory_sessions_section()** (5 connections) — `server/realtime/monitoring/statistics_aggregator.py`
+- **._safe_ratio()** (5 connections) — `server/realtime/monitoring/statistics_aggregator.py`
+- **._count_orphaned_connections()** (4 connections) — `server/realtime/monitoring/statistics_aggregator.py`
+- **Count active connections not tied to any online player.** (1 connections) — `server/realtime/monitoring/statistics_aggregator.py`
+- **Build the connections subsection of memory stats.** (1 connections) — `server/realtime/monitoring/statistics_aggregator.py`
+- **Build the sessions subsection of memory stats.** (1 connections) — `server/realtime/monitoring/statistics_aggregator.py`
+- **Return numerator/denominator, or 0 when denominator is empty.** (1 connections) — `server/realtime/monitoring/statistics_aggregator.py`
 
 ## Relationships
 
-- [extract_player_name](extract_player_name.md) (1 shared connections)
-- [handle_teach_command](handle_teach_command.md) (1 shared connections)
-- [test_persistence_container_persistence.py](test_persistence_container_persistence.py.md) (1 shared connections)
+- [StatisticsAggregator](StatisticsAggregator.md) (4 shared connections)
+- [._build_connection_stats](_build_connection_stats.md) (3 shared connections)
+- [._compose_memory_stats](_compose_memory_stats.md) (2 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/TEST_AUDIT_EXECUTIVE_SUMMARY.md`
+- `server/realtime/monitoring/statistics_aggregator.py`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (100%)
+- EXTRACTED: 20 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

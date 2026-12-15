@@ -1,24 +1,22 @@
-# Claude Code Review workflow
+# Claude Code Review Workflow
 
-> 2 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **test_evaluate_numeric_comparison_invalid()** (3 connections) — `server/tests/unit/npc/test_behavior_engine.py`
-- **Test _evaluate_numeric_comparison() returns None for invalid format.** (1 connections) — `server/tests/unit/npc/test_behavior_engine.py`
+- **Claude Code Review Workflow** (0 connections) — `.github/workflows/claude-code-review.yml`
 
 ## Relationships
 
-- [TestValidatorIntegration](TestValidatorIntegration.md) (1 shared connections)
-- [.cursor/hooks/record_edited_file.py](cursor-hooks-record_edited_file.py.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `server/tests/unit/npc/test_behavior_engine.py`
+- `.github/workflows/claude-code-review.yml`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 0 (0%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

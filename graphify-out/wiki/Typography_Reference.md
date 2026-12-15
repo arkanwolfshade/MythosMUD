@@ -1,10 +1,11 @@
 # Typography Reference
 
-> 1 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **Chaosium pack graphs (external)** (0 connections) — `data/MythosMUD-Obsidian/wiki/concepts/Graphify Code Graph.md`
+- **Vertical Rhythm Typography** (1 connections) — `.cursor/skills/frontend-design/reference/typography.md`
+- **Typography Reference** (1 connections) — `.cursor/skills/frontend-design/reference/typography.md`
 
 ## Relationships
 
@@ -12,11 +13,11 @@
 
 ## Source Files
 
-- `data/MythosMUD-Obsidian/wiki/concepts/Graphify Code Graph.md`
+- `.cursor/skills/frontend-design/reference/typography.md`
 
 ## Audit Trail
 
-- EXTRACTED: 0 (0%)
+- EXTRACTED: 1 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

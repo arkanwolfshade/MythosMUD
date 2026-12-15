@@ -1,68 +1,61 @@
 # test_passive_corruption_flux_service.py
 
-> 33 nodes · cohesion 0.07
+> 32 nodes
 
 ## Key Concepts
 
-- **Frontend Design Skill** (30 connections) — `.claude/skills/frontend-design/SKILL.md`
-- **Frontend Design Skill** (7 connections) — `.cursor/skills/frontend-design/SKILL.md`
-- **Color & Contrast** (6 connections) — `.claude/skills/frontend-design/reference/color-and-contrast.md`
-- **Contrast & Accessibility** (5 connections) — `.claude/skills/frontend-design/reference/color-and-contrast.md`
-- **interaction-design.md** (5 connections) — `.claude/skills/frontend-design/reference/interaction-design.md`
-- **Normalize Skill** (5 connections) — `.claude/skills/normalize/SKILL.md`
-- **Building Functional Palettes** (4 connections) — `.claude/skills/frontend-design/reference/color-and-contrast.md`
-- **color-and-contrast.md** (3 connections) — `.claude/skills/frontend-design/reference/color-and-contrast.md`
-- **Theming: Light & Dark Mode** (3 connections) — `.claude/skills/frontend-design/reference/color-and-contrast.md`
-- **motion-design.md** (3 connections) — `.claude/skills/frontend-design/reference/motion-design.md`
-- **responsive-design.md** (3 connections) — `.claude/skills/frontend-design/reference/responsive-design.md`
-- **ux-writing.md** (3 connections) — `.claude/skills/frontend-design/reference/ux-writing.md`
-- **Alpha Is A Design Smell** (1 connections) — `.claude/skills/frontend-design/reference/color-and-contrast.md`
-- **Color Spaces: Use OKLCH** (1 connections) — `.claude/skills/frontend-design/reference/color-and-contrast.md`
-- **Dangerous Color Combinations** (1 connections) — `.claude/skills/frontend-design/reference/color-and-contrast.md`
-- **Dark Mode Is Not Inverted Light Mode** (1 connections) — `.claude/skills/frontend-design/reference/color-and-contrast.md`
-- **Never Use Pure Gray or Pure Black** (1 connections) — `.claude/skills/frontend-design/reference/color-and-contrast.md`
-- **Palette Structure** (1 connections) — `.claude/skills/frontend-design/reference/color-and-contrast.md`
-- **Testing** (1 connections) — `.claude/skills/frontend-design/reference/color-and-contrast.md`
-- **The 60-30-10 Rule (Applied Correctly)** (1 connections) — `.claude/skills/frontend-design/reference/color-and-contrast.md`
-- **The Tinted Neutral Trap** (1 connections) — `.claude/skills/frontend-design/reference/color-and-contrast.md`
-- **Token Hierarchy** (1 connections) — `.claude/skills/frontend-design/reference/color-and-contrast.md`
-- **WCAG Requirements** (1 connections) — `.claude/skills/frontend-design/reference/color-and-contrast.md`
-- **Context Gathering Protocol** (1 connections) — `.claude/skills/frontend-design/SKILL.md`
-- **Design Direction** (1 connections) — `.claude/skills/frontend-design/SKILL.md`
-- *... and 8 more nodes in this community*
+- **test_passive_corruption_flux_service.py** (36 connections) — `server/tests/unit/services/test_passive_corruption_flux_service.py`
+- **CorruptionUpdateResult** (22 connections) — `server/models/corruption.py`
+- **_make_service()** (22 connections) — `server/tests/unit/services/test_passive_corruption_flux_service.py`
+- **_room()** (14 connections) — `server/tests/unit/services/test_passive_corruption_flux_service.py`
+- **test_innsmouth_pier_converges_upward_and_clamps_at_its_own_ceiling()** (9 connections) — `server/tests/unit/services/test_passive_corruption_flux_service.py`
+- **test_process_tick_for_player_applies_bounded_rising_delta()** (8 connections) — `server/tests/unit/services/test_passive_corruption_flux_service.py`
+- **test_lookup_db_override_wins_over_static_config()** (5 connections) — `server/tests/unit/services/test_passive_corruption_flux_service.py`
+- **test_process_tick_for_player_zero_delta_skips_write()** (5 connections) — `server/tests/unit/services/test_passive_corruption_flux_service.py`
+- **test_room_attribute_rate_wins_over_db_override()** (5 connections) — `server/tests/unit/services/test_passive_corruption_flux_service.py`
+- **test_room_attribute_target_wins_over_db_override()** (5 connections) — `server/tests/unit/services/test_passive_corruption_flux_service.py`
+- **asyncio** (5 connections)
+- **_player()** (4 connections) — `server/tests/unit/services/test_passive_corruption_flux_service.py`
+- **test_room_authoring_only_rate_still_inherits_db_target()** (4 connections) — `server/tests/unit/services/test_passive_corruption_flux_service.py`
+- **.adjust_corruption()** (3 connections) — `server/services/corruption_service.py`
+- **test_lookup_rate_and_target_environment_defaults()** (3 connections) — `server/tests/unit/services/test_passive_corruption_flux_service.py`
+- **test_lookup_rate_night_profile_differs_from_day()** (3 connections) — `server/tests/unit/services/test_passive_corruption_flux_service.py`
+- **test_lookup_target_room_attribute_takes_precedence()** (3 connections) — `server/tests/unit/services/test_passive_corruption_flux_service.py`
+- **test_process_tick_for_player_no_persistence_is_noop()** (3 connections) — `server/tests/unit/services/test_passive_corruption_flux_service.py`
+- **test_process_tick_for_player_skipped_off_cadence()** (3 connections) — `server/tests/unit/services/test_passive_corruption_flux_service.py`
+- **test_room_attribute_rate_wins_over_environment_default()** (3 connections) — `server/tests/unit/services/test_passive_corruption_flux_service.py`
+- **test_apply_residual_accumulates_then_emits_delta()** (2 connections) — `server/tests/unit/services/test_passive_corruption_flux_service.py`
+- **test_bound_delta_caps_rise_at_room_target()** (2 connections) — `server/tests/unit/services/test_passive_corruption_flux_service.py`
+- **test_bound_delta_floors_fall_at_current_tier_bottom()** (2 connections) — `server/tests/unit/services/test_passive_corruption_flux_service.py`
+- **test_should_process_tick()** (2 connections) — `server/tests/unit/services/test_passive_corruption_flux_service.py`
+- **FluxRoom** (1 connections)
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [properties](properties.md) (3 shared connections)
-- [fix_file](fix_file.md) (2 shared connections)
-- [skill](skill.md) (1 shared connections)
-- [P3 · realtime-connection + events-nats](P3_·_realtime-connection_+_events-nats.md) (1 shared connections)
-- [npc_schedules.schema.json](npc_schedules.schema.json.md) (1 shared connections)
-- [App Package Design](App_Package_Design.md) (1 shared connections)
-- [test_run_make_stages.py](test_run_make_stages.py.md) (1 shared connections)
-- [test_lucidity_command_disruption.py](test_lucidity_command_disruption.py.md) (1 shared connections)
-- [validate_codacy_coverage_gate.py](validate_codacy_coverage_gate.py.md) (1 shared connections)
-- [type](type.md) (1 shared connections)
-- [analyze_log_file](analyze_log_file.md) (1 shared connections)
-- [test_command_validator.py](test_command_validator.py.md) (1 shared connections)
+- [PassiveCorruptionFluxService](PassiveCorruptionFluxService.md) (11 shared connections)
+- [test_passive_corruption_flux_rate_overrides.py](test_passive_corruption_flux_rate_overrides.py.md) (8 shared connections)
+- [CorruptionTier](CorruptionTier.md) (6 shared connections)
+- [CorruptionService](CorruptionService.md) (5 shared connections)
+- [test_first_exposure.py](test_first_exposure.py.md) (3 shared connections)
+- [test_scripted_actions.py](test_scripted_actions.py.md) (3 shared connections)
+- [player_service.py](player_service.py.md) (2 shared connections)
+- [test_spell_effects.py](test_spell_effects.py.md) (2 shared connections)
+- [lucidity_registry](lucidity_registry.md) (2 shared connections)
+- [ApplicationContainer](ApplicationContainer.md) (1 shared connections)
+- [UUID](UUID.md) (1 shared connections)
+- [PlayerAggregate](PlayerAggregate.md) (1 shared connections)
 
 ## Source Files
 
-- `.claude/skills/frontend-design/SKILL.md`
-- `.claude/skills/frontend-design/reference/color-and-contrast.md`
-- `.claude/skills/frontend-design/reference/interaction-design.md`
-- `.claude/skills/frontend-design/reference/motion-design.md`
-- `.claude/skills/frontend-design/reference/responsive-design.md`
-- `.claude/skills/frontend-design/reference/ux-writing.md`
-- `.claude/skills/normalize/SKILL.md`
-- `.cursor/skills/frontend-design/SKILL.md`
-- `.playwright-mcp/combat-verification-screenshot.png`
-- `.playwright-mcp/death-respawn-ui-test.png`
+- `server/models/corruption.py`
+- `server/services/corruption_service.py`
+- `server/tests/unit/services/test_passive_corruption_flux_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 104 (92%)
+- INFERRED: 9 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

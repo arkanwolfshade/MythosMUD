@@ -1,23 +1,23 @@
 # check_openapi_drift.py
 
-> 2 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **test_message_filtering_helper_init()** (2 connections) — `server/tests/unit/realtime/test_message_filtering.py`
-- **Test MessageFilteringHelper initialization.** (1 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- **main()** (1 connections) — `scripts/check_openapi_drift.py`
+- **check_openapi_drift.py** (1 connections) — `scripts/check_openapi_drift.py`
 
 ## Relationships
 
-- [Chaosium CoC Catalog](Chaosium_CoC_Catalog.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `server/tests/unit/realtime/test_message_filtering.py`
+- `scripts/check_openapi_drift.py`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 1 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

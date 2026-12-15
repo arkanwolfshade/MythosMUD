@@ -1,65 +1,55 @@
 # test_connection_helpers_impl.py
 
-> 35 nodes · cohesion 0.07
+> 31 nodes
 
 ## Key Concepts
 
-- **Async Persistence Migration Tracker** (13 connections) — `docs/archive/ASYNC_PERSISTENCE_MIGRATION_TRACKER.md`
-- **Event Loop Blocking** (6 connections) — `docs/archive/ASYNCIO_CODE_REVIEW.md`
-- **Migration Strategy** (5 connections) — `docs/archive/ASYNC_PERSISTENCE_MIGRATION_TRACKER.md`
-- **Async Remediation Summary 2025-12-03** (5 connections) — `docs/archive/ASYNC_REMEDIATION_SUMMARY_2025-12-03.md`
-- **AsyncPersistenceLayer** (5 connections) — `docs/archive/ASYNCIO_CODE_REVIEW.md`
-- **PersistenceLayer** (5 connections) — `docs/archive/ASYNCIO_CODE_REVIEW.md`
-- **17-Second Game Tick Delay** (4 connections) — `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
-- **ASYNC_CODE_REVIEW_POST_MIGRATION.md** (4 connections) — `docs/archive/ASYNC_CODE_REVIEW_POST_MIGRATION.md`
-- **asyncio.to_thread** (4 connections) — `docs/archive/ASYNCIO_CODE_REVIEW.md`
-- **CONTAINER_ITEM_REPOSITORY_ASYNC_MIGRATION_PLAN.md** (4 connections) — `docs/archive/CONTAINER_ITEM_REPOSITORY_ASYNC_MIGRATION_PLAN.md`
-- **PassiveLucidityFluxService** (3 connections) — `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Migration Pattern** (3 connections) — `docs/archive/ASYNC_PERSISTENCE_MIGRATION_TRACKER.md`
-- **ContainerRepository** (3 connections) — `docs/archive/CONTAINER_ITEM_REPOSITORY_ASYNC_MIGRATION_PLAN.md`
-- **Complementary Async and Sync Facades** (3 connections) — `docs/archive/FACADES_IMPLEMENTATION_SUMMARY.md`
-- **Room Cache TTL (60s)** (2 connections) — `docs/archive/ASYNC_CODE_REVIEW_POST_MIGRATION.md`
-- **Current Status** (2 connections) — `docs/archive/ASYNC_PERSISTENCE_MIGRATION_TRACKER.md`
-- **asyncio.run in Library Code** (2 connections) — `docs/archive/ASYNCIO_CODE_REVIEW.md`
-- **Relative vs Absolute Import Policy** (2 connections) — `docs/archive/CODE_REVIEW_IMPORT_ANALYSIS.md`
-- **ItemRepository** (2 connections) — `docs/archive/CONTAINER_ITEM_REPOSITORY_ASYNC_MIGRATION_PLAN.md`
-- **SQLAlchemy Async Migration (Option A)** (2 connections) — `docs/archive/CONTAINER_ITEM_REPOSITORY_ASYNC_MIGRATION_PLAN.md`
-- **FACADES_IMPLEMENTATION_SUMMARY.md** (2 connections) — `docs/archive/FACADES_IMPLEMENTATION_SUMMARY.md`
-- **time.sleep in Async Retry** (2 connections) — `docs/archive/UVICORN_CODE_REVIEW.md`
-- **Three-Phase Async Remediation** (1 connections) — `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
-- **Decision Tree** (1 connections) — `docs/archive/ASYNC_PERSISTENCE_MIGRATION_TRACKER.md`
-- **Files Requiring Migration** (1 connections) — `docs/archive/ASYNC_PERSISTENCE_MIGRATION_TRACKER.md`
-- *... and 10 more nodes in this community*
+- **test_connection_helpers_impl.py** (37 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
+- **asyncio** (12 connections)
+- **_send_to_websockets()** (11 connections) — `server/realtime/connection_helpers.py`
+- **send_personal_message_old_impl()** (10 connections) — `server/realtime/connection_helpers.py`
+- **_queue_message_if_needed()** (6 connections) — `server/realtime/connection_helpers.py`
+- **test_send_to_websockets_websocket_error()** (5 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
+- **test_handle_new_login_impl()** (4 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
+- **test_handle_new_login_impl_cancels_orphan_rest_countdown()** (4 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
+- **test_send_personal_message_old_impl()** (4 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
+- **test_send_personal_message_old_impl_no_connections()** (4 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
+- **test_send_to_websockets()** (4 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
+- **test_send_to_websockets_inactive_connection()** (4 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
+- **test_send_to_websockets_no_connections()** (4 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
+- **test_send_to_websockets_none_websocket()** (4 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
+- **test_send_to_websockets_skips_disconnected_client_state()** (4 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
+- **test_queue_message_if_needed()** (3 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
+- **Queue message for later delivery if no active connections. Args: player_id: The…** (1 connections) — `server/realtime/connection_helpers.py`
+- **Send a personal message to a player via WebSocket (deprecated implementation).…** (1 connections) — `server/realtime/connection_helpers.py`
+- **Send event to all active websockets for a player. Args: player_id: The player's…** (1 connections) — `server/realtime/connection_helpers.py`
+- **Unit tests for connection helpers implementation functions. Tests the…** (1 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
+- **Test send_personal_message_old_impl() sends message.** (1 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
+- **Test handle_new_login_impl() handles new login.** (1 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
+- **New login must cancel /rest countdown so it cannot kill the new session.** (1 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
+- **Test _send_to_websockets() handles websocket errors.** (1 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
+- **Test _send_to_websockets() handles None websocket.** (1 connections) — `server/tests/unit/realtime/test_connection_helpers_impl.py`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [properties](properties.md) (6 shared connections)
-- [subzone_schema.json](subzone_schema.json.md) (2 shared connections)
-- [HealthService](HealthService.md) (1 shared connections)
-- [NATS Code Review - Branch: feature/sqlite-to-postgresql](NATS_Code_Review_-_Branch-_feature-sqlite-to-postgresql.md) (1 shared connections)
-- [test_combat_service.py](test_combat_service.py.md) (1 shared connections)
-- [lint_container_get_instance.py](lint_container_get_instance.py.md) (1 shared connections)
-- [submitAuth.ts](submitAuth.ts.md) (1 shared connections)
-- [zone_schema.json](zone_schema.json.md) (1 shared connections)
-- [LogAnalyzer](LogAnalyzer.md) (1 shared connections)
-- [container_helpers_inventory_display.py](container_helpers_inventory_display.py.md) (1 shared connections)
+- [Any](Any.md) (13 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (7 shared connections)
+- [_optimize_payload](_optimize_payload.md) (5 shared connections)
+- [convert_uuids_to_strings](convert_uuids_to_strings.md) (5 shared connections)
+- [broadcast_room_event_impl](broadcast_room_event_impl.md) (3 shared connections)
+- [AttributeError](AttributeError.md) (1 shared connections)
+- [mock_manager](mock_manager.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/ASYNCIO_CODE_REVIEW.md`
-- `docs/archive/ASYNC_AUDIT_EXECUTIVE_SUMMARY.md`
-- `docs/archive/ASYNC_CODE_REVIEW_POST_MIGRATION.md`
-- `docs/archive/ASYNC_PERSISTENCE_MIGRATION_TRACKER.md`
-- `docs/archive/ASYNC_REMEDIATION_SUMMARY_2025-12-03.md`
-- `docs/archive/CODE_REVIEW_IMPORT_ANALYSIS.md`
-- `docs/archive/CONTAINER_ITEM_REPOSITORY_ASYNC_MIGRATION_PLAN.md`
-- `docs/archive/FACADES_IMPLEMENTATION_SUMMARY.md`
-- `docs/archive/UVICORN_CODE_REVIEW.md`
+- `server/realtime/connection_helpers.py`
+- `server/tests/unit/realtime/test_connection_helpers_impl.py`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 84 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

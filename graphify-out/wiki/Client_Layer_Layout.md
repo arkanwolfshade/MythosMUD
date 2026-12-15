@@ -1,10 +1,10 @@
 # Client Layer Layout
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **4. Alternatives Considered** (0 connections) — `docs/architecture/decisions/ADR-019-player-effects-system.md`
+- **Client Layer Layout** (0 connections) — `client/README.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/architecture/decisions/ADR-019-player-effects-system.md`
+- `client/README.md`
 
 ## Audit Trail
 

@@ -1,11 +1,12 @@
 # Chaosium graphify snapshot - S. Petersen's Field Guide to Lovecraftian Horrors
 
-> 2 nodes · cohesion 1.00
+> 3 nodes
 
 ## Key Concepts
 
-- **Codacy 8100+ Remediation** (1 connections) — `.cursor/plans/mythosmud-codacy-8100-remediation_0edb4b92.plan.md`
-- **Python Best Practices Remediation** (1 connections) — `.cursor/plans/python_best_practices_remediation_a91aade4.plan.md`
+- **Chaosium graphify snapshot - S. Petersen's Field Guide to Lovecraftian Horrors** (2 connections) — `data/MythosMUD-Obsidian/raw/chaosium/s-petersen-s-field-guide-to-lovecraftian-horrors/MANIFEST.md`
+- **s-petersen-s-field-guide-to-lovecraftian-horrors/MANIFEST.md** (1 connections) — `data/MythosMUD-Obsidian/raw/chaosium/s-petersen-s-field-guide-to-lovecraftian-horrors/MANIFEST.md`
+- **Honesty notes** (1 connections) — `data/MythosMUD-Obsidian/raw/chaosium/s-petersen-s-field-guide-to-lovecraftian-horrors/MANIFEST.md`
 
 ## Relationships
 
@@ -13,13 +14,12 @@
 
 ## Source Files
 
-- `.cursor/plans/mythosmud-codacy-8100-remediation_0edb4b92.plan.md`
-- `.cursor/plans/python_best_practices_remediation_a91aade4.plan.md`
+- `data/MythosMUD-Obsidian/raw/chaosium/s-petersen-s-field-guide-to-lovecraftian-horrors/MANIFEST.md`
 
 ## Audit Trail
 
-- EXTRACTED: 0 (0%)
-- INFERRED: 1 (100%)
+- EXTRACTED: 2 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,10 +1,10 @@
 # setup_test_environment.ps1
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Audit Skill** (0 connections) — `.cursor/skills/audit/SKILL.md`
+- **setup_test_environment.ps1** (0 connections) — `scripts/setup_test_environment.ps1`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `.cursor/skills/audit/SKILL.md`
+- `scripts/setup_test_environment.ps1`
 
 ## Audit Trail
 

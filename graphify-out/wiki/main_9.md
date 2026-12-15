@@ -1,11 +1,13 @@
 # main
 
-> 2 nodes · cohesion 1.00
+> 4 nodes
 
 ## Key Concepts
 
-- **Pylint E0611 No Name in Module** (1 connections) — `docs/archive/LINTING_PYLINT_UNIQUE_FINDINGS.md`
-- **Pylint Convention Suppressions** (1 connections) — `docs/archive/LINTING_PYLINT_UNIQUE_FINDINGS.md`
+- **main()** (3 connections) — `scripts/e2e_reset_corruption_cooldowns.py`
+- **_reset_corruption_cooldowns()** (2 connections) — `scripts/e2e_reset_corruption_cooldowns.py`
+- **e2e_reset_corruption_cooldowns.py** (2 connections) — `scripts/e2e_reset_corruption_cooldowns.py`
+- **Entry point: run corruption cooldown reset via anyio.** (1 connections) — `scripts/e2e_reset_corruption_cooldowns.py`
 
 ## Relationships
 
@@ -13,12 +15,12 @@
 
 ## Source Files
 
-- `docs/archive/LINTING_PYLINT_UNIQUE_FINDINGS.md`
+- `scripts/e2e_reset_corruption_cooldowns.py`
 
 ## Audit Trail
 
-- EXTRACTED: 0 (0%)
-- INFERRED: 1 (100%)
+- EXTRACTED: 3 (75%)
+- INFERRED: 1 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

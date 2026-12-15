@@ -1,35 +1,39 @@
 # holiday.schema.json
 
-> 14 nodes · cohesion 0.22
+> 16 nodes
 
 ## Key Concepts
 
-- **check_no_production_assert.py** (6 connections) — `scripts/check_no_production_assert.py`
-- **_AssertFinder** (5 connections) — `scripts/check_no_production_assert.py`
-- **find_assert_line_numbers()** (5 connections) — `scripts/check_no_production_assert.py`
-- **is_production_server_py()** (5 connections) — `scripts/check_no_production_assert.py`
-- **main()** (4 connections) — `scripts/check_no_production_assert.py`
-- **_path_parts_indicate_production_server()** (3 connections) — `scripts/check_no_production_assert.py`
-- **Path** (3 connections)
-- **.visit_Assert()** (2 connections) — `scripts/check_no_production_assert.py`
-- **_excluded_server_module_filename()** (2 connections) — `scripts/check_no_production_assert.py`
-- **Assert** (1 connections)
-- **.__init__()** (1 connections) — `scripts/check_no_production_assert.py`
-- **True for MythosMUD backend modules under ``server/``, excluding tests and…** (1 connections) — `scripts/check_no_production_assert.py`
-- **Collect line numbers of assert statements.** (1 connections) — `scripts/check_no_production_assert.py`
-- **Return sorted unique line numbers of ``assert`` in file; empty if none or…** (1 connections) — `scripts/check_no_production_assert.py`
+- **holiday.schema.json** (8 connections) — `schemas/calendar/holiday.schema.json`
+- **holiday** (5 connections) — `schemas/calendar/holiday.schema.json`
+- **holidays** (4 connections) — `schemas/calendar/holiday.schema.json`
+- **$defs** (2 connections) — `schemas/calendar/holiday.schema.json`
+- **items** (2 connections) — `schemas/calendar/holiday.schema.json`
+- **properties** (2 connections) — `schemas/calendar/holiday.schema.json`
+- **additionalProperties** (1 connections) — `schemas/calendar/holiday.schema.json`
+- **additionalProperties** (1 connections) — `schemas/calendar/holiday.schema.json`
+- **type** (1 connections) — `schemas/calendar/holiday.schema.json`
+- **minItems** (1 connections) — `schemas/calendar/holiday.schema.json`
+- **type** (1 connections) — `schemas/calendar/holiday.schema.json`
+- **$id** (1 connections) — `schemas/calendar/holiday.schema.json`
+- **$ref** (1 connections) — `schemas/calendar/holiday.schema.json`
+- **$schema** (1 connections) — `schemas/calendar/holiday.schema.json`
+- **title** (1 connections) — `schemas/calendar/holiday.schema.json`
+- **type** (1 connections) — `schemas/calendar/holiday.schema.json`
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [holidays.schema.json](holidays.schema.json.md) (1 shared connections)
+- [required](required.md) (1 shared connections)
+- [properties](properties.md) (1 shared connections)
 
 ## Source Files
 
-- `scripts/check_no_production_assert.py`
+- `schemas/calendar/holiday.schema.json`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
+- EXTRACTED: 18 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

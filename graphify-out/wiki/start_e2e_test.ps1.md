@@ -1,10 +1,10 @@
 # start_e2e_test.ps1
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Colorize Skill** (0 connections) — `.cursor/skills/colorize/SKILL.md`
+- **start_e2e_test.ps1** (0 connections) — `scripts/start_e2e_test.ps1`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `.cursor/skills/colorize/SKILL.md`
+- `scripts/start_e2e_test.ps1`
 
 ## Audit Trail
 

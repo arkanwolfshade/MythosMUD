@@ -1,50 +1,46 @@
 # ProfessionCacheService
 
-> 38 nodes · cohesion 0.05
+> 17 nodes
 
 ## Key Concepts
 
-- **properties** (12 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
-- **room_hierarchy_schema.json** (8 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
-- **description** (4 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
-- **id** (4 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
-- **name** (4 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
-- **plane** (4 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
-- **sub_zone** (4 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
-- **zone** (4 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
-- **field1** (2 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
-- **field2** (2 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
-- **field3** (2 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
-- **additionalProperties** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
-- **anyOf** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
-- **description** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
-- **description** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
-- **minLength** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
-- **type** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
-- **description** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
-- **description** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
-- **description** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
-- **description** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
-- **pattern** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
-- **type** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
-- **description** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
-- **minLength** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
-- *... and 13 more nodes in this community*
+- **ProfessionCacheService** (17 connections) — `server/caching/cache_service.py`
+- **TestProfessionCacheService** (7 connections) — `server/tests/unit/caching/test_cache_service.py`
+- **fixture** (5 connections)
+- **_Profession** (4 connections) — `server/tests/unit/caching/test_cache_service.py`
+- **.get_all_professions()** (3 connections) — `server/caching/cache_service.py`
+- **.get_profession_by_id()** (3 connections) — `server/caching/cache_service.py`
+- **.persistence()** (3 connections) — `server/tests/unit/caching/test_cache_service.py`
+- **.persistence()** (3 connections) — `server/tests/unit/caching/test_cache_service.py`
+- **.test_get_profession_by_id_hit_and_miss()** (3 connections) — `server/tests/unit/caching/test_cache_service.py`
+- **.invalidate_professions()** (2 connections) — `server/caching/cache_service.py`
+- **.test_get_all_professions_hit_and_miss()** (2 connections) — `server/tests/unit/caching/test_cache_service.py`
+- **.test_get_profession_by_id_not_found()** (2 connections) — `server/tests/unit/caching/test_cache_service.py`
+- **.test_invalidate_professions()** (2 connections) — `server/tests/unit/caching/test_cache_service.py`
+- **Service for caching profession data.** (1 connections) — `server/caching/cache_service.py`
+- **Get all professions with caching. Returns: List of profession objects** (1 connections) — `server/caching/cache_service.py`
+- **Get a specific profession by ID with caching. Args: profession_id: The…** (1 connections) — `server/caching/cache_service.py`
+- **Invalidate all profession caches.** (1 connections) — `server/caching/cache_service.py`
 
 ## Relationships
 
-- [Phase 3, Task 3.2: NATS Subject Manager Usage Review](Phase_3,_Task_3.2-_NATS_Subject_Manager_Usage_Review.md) (1 shared connections)
-- [websocket_handler.py](websocket_handler.py.md) (1 shared connections)
-- [test_audit_suppressions.py](test_audit_suppressions.py.md) (1 shared connections)
+- [get_cache_manager](get_cache_manager.md) (6 shared connections)
+- [Any](Any.md) (4 shared connections)
+- [bench_cache_professions.py](bench_cache_professions.py.md) (2 shared connections)
+- [LRUCache](LRUCache.md) (1 shared connections)
+- [CacheService](CacheService.md) (1 shared connections)
+- [NPCCacheService](NPCCacheService.md) (1 shared connections)
+- [RoomCacheService](RoomCacheService.md) (1 shared connections)
 
 ## Source Files
 
-- `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
+- `server/caching/cache_service.py`
+- `server/tests/unit/caching/test_cache_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 36 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

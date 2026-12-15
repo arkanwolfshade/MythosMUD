@@ -1,54 +1,50 @@
 # properties
 
-> 38 nodes · cohesion 0.07
+> 34 nodes
 
 ## Key Concepts
 
-- **useRoomEditModal.ts** (17 connections) — `client/src/components/map/useRoomEditModal.ts`
-- **RoomEditModal.tsx** (16 connections) — `client/src/components/map/RoomEditModal.tsx`
-- **RoomEditModalForm.tsx** (16 connections) — `client/src/components/map/RoomEditModalForm.tsx`
-- **RoomEditModal()** (4 connections) — `client/src/components/map/RoomEditModal.tsx`
-- **RoomEditModal.test.tsx** (4 connections) — `client/src/components/map/__tests__/RoomEditModal.test.tsx`
-- **RoomEditModalProps** (4 connections) — `client/src/components/map/useRoomEditModal.ts`
-- **useRoomEditModal()** (4 connections) — `client/src/components/map/useRoomEditModal.ts`
-- **fieldBorderClass()** (3 connections) — `client/src/components/map/RoomEditModalForm.tsx`
-- **buildInitialFormData()** (3 connections) — `client/src/components/map/useRoomEditModal.ts`
-- **RoomEditDescriptionField()** (2 connections) — `client/src/components/map/RoomEditModalForm.tsx`
-- **RoomEditFormData** (2 connections) — `client/src/components/map/RoomEditModalForm.tsx`
-- **RoomEditModalForm()** (2 connections) — `client/src/components/map/RoomEditModalForm.tsx`
-- **RoomEditNameField()** (2 connections) — `client/src/components/map/RoomEditModalForm.tsx`
-- **RoomEditModalTabs.tsx** (2 connections) — `client/src/components/map/RoomEditModalTabs.tsx`
-- **RoomEditModalTabs()** (2 connections) — `client/src/components/map/RoomEditModalTabs.tsx`
-- **toFormValue()** (2 connections) — `client/src/components/map/useRoomEditModal.ts`
-- **ENVIRONMENT_OPTIONS** (1 connections) — `client/src/components/map/RoomEditModal.tsx`
-- **EnvironmentOption** (1 connections) — `client/src/components/map/RoomEditModal.tsx`
-- **RoomEditModalContent()** (1 connections) — `client/src/components/map/RoomEditModal.tsx`
-- **RoomEditModalFooter()** (1 connections) — `client/src/components/map/RoomEditModal.tsx`
-- **RoomEditModalHeader()** (1 connections) — `client/src/components/map/RoomEditModal.tsx`
-- **RoomEditModalShell()** (1 connections) — `client/src/components/map/RoomEditModal.tsx`
-- **EnvironmentOption** (1 connections) — `client/src/components/map/RoomEditModalForm.tsx`
-- **FieldError()** (1 connections) — `client/src/components/map/RoomEditModalForm.tsx`
-- **RoomEditDescriptionHint()** (1 connections) — `client/src/components/map/RoomEditModalForm.tsx`
-- *... and 13 more nodes in this community*
+- **properties** (12 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
+- **description** (4 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
+- **environment** (4 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
+- **id** (4 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
+- **name** (4 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
+- **plane** (4 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
+- **sub_zone** (4 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
+- **zone** (4 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
+- **field1** (2 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
+- **field2** (2 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
+- **field3** (2 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
+- **description** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
+- **minLength** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
+- **type** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
+- **description** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
+- **type** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
+- **description** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
+- **description** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
+- **description** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
+- **description** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
+- **pattern** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
+- **type** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
+- **description** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
+- **minLength** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
+- **type** (1 connections) — `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [e2e-bootstrap.ts](e2e-bootstrap.ts.md) (4 shared connections)
-- [.set_player_skills](set_player_skills.md) (3 shared connections)
-- [properties](properties.md) (2 shared connections)
+- [required](required.md) (1 shared connections)
+- [properties](properties.md) (1 shared connections)
+- [enum](enum.md) (1 shared connections)
 
 ## Source Files
 
-- `client/src/components/map/RoomEditModal.tsx`
-- `client/src/components/map/RoomEditModalForm.tsx`
-- `client/src/components/map/RoomEditModalTabs.tsx`
-- `client/src/components/map/__tests__/RoomEditModal.test.tsx`
-- `client/src/components/map/useRoomEditModal.ts`
+- `tools/room_toolkit/room_validator/schemas/room_hierarchy_schema.json`
 
 ## Audit Trail
 
-- EXTRACTED: 53 (91%)
-- INFERRED: 5 (9%)
+- EXTRACTED: 36 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

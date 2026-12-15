@@ -1,10 +1,10 @@
 # Bug Report issue template
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **quick_metrics_check.ps1** (0 connections) — `scripts/quick_metrics_check.ps1`
+- **Bug Report issue template** (0 connections) — `.github/ISSUE_TEMPLATE/bug_report.yml`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/quick_metrics_check.ps1`
+- `.github/ISSUE_TEMPLATE/bug_report.yml`
 
 ## Audit Trail
 

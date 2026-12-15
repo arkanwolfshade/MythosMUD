@@ -1,10 +1,10 @@
 # nats_client_port_probe.Tests.ps1
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **invites table** (0 connections) — `tools/invite_tools/README.md`
+- **nats_client_port_probe.Tests.ps1** (0 connections) — `scripts/tests/nats_client_port_probe.Tests.ps1`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `tools/invite_tools/README.md`
+- `scripts/tests/nats_client_port_probe.Tests.ps1`
 
 ## Audit Trail
 

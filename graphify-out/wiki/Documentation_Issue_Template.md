@@ -1,10 +1,10 @@
 # Documentation Issue Template
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **run_integration_tests_playwright.ps1** (0 connections) — `scripts/run_integration_tests_playwright.ps1`
+- **Documentation Issue Template** (0 connections) — `.github/ISSUE_TEMPLATE/documentation.yml`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/run_integration_tests_playwright.ps1`
+- `.github/ISSUE_TEMPLATE/documentation.yml`
 
 ## Audit Trail
 

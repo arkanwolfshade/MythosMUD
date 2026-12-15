@@ -1,10 +1,10 @@
 # fix_professions_flavor_text.py
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **unit/commands/__init__.py** (0 connections) — `server/tests/unit/commands/__init__.py`
+- **fix_professions_flavor_text.py** (0 connections) — `scripts/fix_professions_flavor_text.py`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `server/tests/unit/commands/__init__.py`
+- `scripts/fix_professions_flavor_text.py`
 
 ## Audit Trail
 

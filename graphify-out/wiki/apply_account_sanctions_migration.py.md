@@ -1,20 +1,20 @@
 # apply_account_sanctions_migration.py
 
-> 2 nodes · cohesion 1.00
+> 3 nodes
 
 ## Key Concepts
 
-- **test_get_adjacent_rooms_success()** (3 connections) — `server/tests/unit/game/test_room_service.py`
-- **Test get_adjacent_rooms() returns adjacent rooms.** (1 connections) — `server/tests/unit/game/test_room_service.py`
+- **apply_to()** (2 connections) — `scripts/apply_account_sanctions_migration.py`
+- **main()** (2 connections) — `scripts/apply_account_sanctions_migration.py`
+- **apply_account_sanctions_migration.py** (2 connections) — `scripts/apply_account_sanctions_migration.py`
 
 ## Relationships
 
-- [ApplicationContainer Structure Analysis and Domain-Specific Split Proposal](ApplicationContainer_Structure_Analysis_and_Domain-Specific_Split_Proposal.md) (1 shared connections)
-- [test_request_schema_security.py](test_request_schema_security.py.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `server/tests/unit/game/test_room_service.py`
+- `scripts/apply_account_sanctions_migration.py`
 
 ## Audit Trail
 

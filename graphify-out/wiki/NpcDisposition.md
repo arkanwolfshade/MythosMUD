@@ -1,51 +1,78 @@
 # NpcDisposition
 
-> 22 nodes · cohesion 0.10
+> 298 nodes
 
 ## Key Concepts
 
-- **format_player_entry()** (13 connections) — `server/commands/who_commands.py`
-- **test_who_commands_helpers.py** (12 connections) — `server/tests/unit/commands/test_who_commands_helpers.py`
-- **test_format_player_entry_error_handling()** (4 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **test_filter_players_by_name_empty_filter()** (3 connections) — `server/tests/unit/commands/test_who_commands_helpers.py`
-- **test_filter_players_by_name_found()** (3 connections) — `server/tests/unit/commands/test_who_commands_helpers.py`
-- **test_filter_players_by_name_not_found()** (3 connections) — `server/tests/unit/commands/test_who_commands_helpers.py`
-- **test_format_player_entry()** (3 connections) — `server/tests/unit/commands/test_who_commands_helpers.py`
-- **test_format_player_entry_admin()** (3 connections) — `server/tests/unit/commands/test_who_commands_helpers.py`
-- **test_format_player_entry_admin()** (3 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **test_format_player_entry_basic()** (3 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **test_format_player_entry_missing_attributes()** (3 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **Format a single player entry for the who command output. Args: player: Player…** (1 connections) — `server/commands/who_commands.py`
-- **Unit tests for who command helper functions. Tests the helper functions in…** (1 connections) — `server/tests/unit/commands/test_who_commands_helpers.py`
-- **Test filter_players_by_name() filters players by name.** (1 connections) — `server/tests/unit/commands/test_who_commands_helpers.py`
-- **Test filter_players_by_name() returns empty list when no matches.** (1 connections) — `server/tests/unit/commands/test_who_commands_helpers.py`
-- **Test filter_players_by_name() returns all players when filter is empty.** (1 connections) — `server/tests/unit/commands/test_who_commands_helpers.py`
-- **Test format_player_entry() formats player entry.** (1 connections) — `server/tests/unit/commands/test_who_commands_helpers.py`
-- **Test format_player_entry() includes admin indicator.** (1 connections) — `server/tests/unit/commands/test_who_commands_helpers.py`
-- **Test formatting basic player entry.** (1 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **Test formatting admin player entry.** (1 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **Test formatting player entry with missing attributes.** (1 connections) — `server/tests/unit/commands/test_who_commands.py`
-- **Test format_player_entry() handles errors gracefully.** (1 connections) — `server/tests/unit/commands/test_who_commands.py`
+- **NpcDisposition** (86 connections) — `server/constants/npc_disposition.py`
+- **npc_disposition.py** (47 connections) — `server/constants/npc_disposition.py`
+- **combat_attack.py** (40 connections) — `server/commands/combat_attack.py`
+- **nats_message_handler.py** (40 connections) — `server/realtime/nats_message_handler.py`
+- **test_chat_segments.py** (34 connections) — `server/tests/unit/realtime/test_chat_segments.py`
+- **event_handlers.py** (32 connections) — `server/realtime/event_handlers.py`
+- **message_segments.py** (30 connections) — `server/constants/message_segments.py`
+- **npc_name_segment()** (27 connections) — `server/constants/message_segments.py`
+- **npc_event_handlers.py** (27 connections) — `server/realtime/npc_event_handlers.py`
+- **user_manager.py** (25 connections) — `server/services/user_manager.py`
+- **message_formatters.py** (22 connections) — `server/realtime/message_formatters.py`
+- **CombatBroadcastMixin** (20 connections) — `server/services/combat_messaging/combat_broadcasts.py`
+- **message_with_segments()** (20 connections) — `server/constants/message_segments.py`
+- **message_builders.py** (20 connections) — `server/realtime/message_builders.py`
+- **nats_message_handler_base.py** (20 connections) — `server/realtime/nats_message_handler_base.py`
+- **combat_broadcasts.py** (20 connections) — `server/services/combat_messaging/combat_broadcasts.py`
+- **nats_message_handler_processing.py** (19 connections) — `server/realtime/nats_message_handler_processing.py`
+- **format_message_content()** (18 connections) — `server/realtime/message_formatters.py`
+- **get_npc_disposition_from_instance()** (17 connections) — `server/utils/npc_disposition_lookup.py`
+- **npc_disposition_lookup.py** (17 connections) — `server/utils/npc_disposition_lookup.py`
+- **MessageSegment** (16 connections) — `server/constants/message_segments.py`
+- **message_filtering.py** (16 connections) — `server/realtime/message_filtering.py`
+- **test_message_formatters.py** (16 connections) — `server/tests/unit/realtime/test_message_formatters.py`
+- **_execute_combat_action()** (15 connections) — `server/commands/combat_attack.py`
+- **test_npc_disposition_wire.py** (15 connections) — `server/tests/unit/realtime/test_npc_disposition_wire.py`
+- *... and 273 more nodes in this community*
 
 ## Relationships
 
-- [get_cached_player](get_cached_player.md) (6 shared connections)
-- [Phase 2: Qualitative Analysis Results](Phase_2-_Qualitative_Analysis_Results.md) (5 shared connections)
-- [RoomRepository](RoomRepository.md) (4 shared connections)
-- [HallucinationRng](HallucinationRng.md) (1 shared connections)
-- [test_player_event_handlers_utils.py](test_player_event_handlers_utils.py.md) (1 shared connections)
-- [security.ts](security.ts.md) (1 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (57 shared connections)
+- [AttributeError](AttributeError.md) (27 shared connections)
+- [event_handler.py](event_handler.py.md) (25 shared connections)
+- [test_nats_message_handler.py](test_nats_message_handler.py.md) (19 shared connections)
+- [SuccessLevel](SuccessLevel.md) (17 shared connections)
+- [test_npc_combat_integration_join.py](test_npc_combat_integration_join.py.md) (15 shared connections)
+- [get_hallucinated_exits](get_hallucinated_exits.md) (13 shared connections)
+- [OccupantFormatter](OccupantFormatter.md) (13 shared connections)
+- [MessageCategory](MessageCategory.md) (12 shared connections)
+- [EventHandler](EventHandler.md) (12 shared connections)
+- [.state](state.md) (11 shared connections)
+- [models/combat.py](models-combat.py.md) (11 shared connections)
 
 ## Source Files
 
-- `server/commands/who_commands.py`
-- `server/tests/unit/commands/test_who_commands.py`
-- `server/tests/unit/commands/test_who_commands_helpers.py`
+- `server/app/game_tick_counter.py`
+- `server/commands/combat_attack.py`
+- `server/constants/message_segments.py`
+- `server/constants/npc_disposition.py`
+- `server/realtime/dead_letter_queue.py`
+- `server/realtime/event_handlers.py`
+- `server/realtime/message_builders.py`
+- `server/realtime/message_filtering.py`
+- `server/realtime/message_formatters.py`
+- `server/realtime/nats_message_handler.py`
+- `server/realtime/nats_message_handler_base.py`
+- `server/realtime/nats_message_handler_broadcast.py`
+- `server/realtime/nats_message_handler_processing.py`
+- `server/realtime/nats_retry_handler.py`
+- `server/realtime/npc_event_handlers.py`
+- `server/services/combat_messaging/combat_broadcasts.py`
+- `server/services/user_manager.py`
+- `server/tests/unit/commands/test_combat_attack_segments.py`
+- `server/tests/unit/constants/test_message_segments.py`
+- `server/tests/unit/realtime/test_chat_segments.py`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 870 (91%)
+- INFERRED: 87 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

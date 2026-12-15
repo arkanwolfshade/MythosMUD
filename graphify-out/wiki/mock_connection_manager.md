@@ -1,26 +1,31 @@
 # mock_connection_manager
 
-> 4 nodes · cohesion 0.50
+> 8 nodes
 
 ## Key Concepts
 
-- **character_sheets (source summary)** (3 connections) — `data/MythosMUD-Obsidian/wiki/sources/character_sheets.md`
-- **character_sheets.md** (2 connections) — `data/MythosMUD-Obsidian/wiki/sources/character_sheets.md`
-- **For MythosMUD design** (1 connections) — `data/MythosMUD-Obsidian/wiki/sources/character_sheets.md`
-- **Links** (1 connections) — `data/MythosMUD-Obsidian/wiki/sources/character_sheets.md`
+- **mock_connection_manager()** (5 connections) — `server/tests/unit/realtime/test_websocket_initial_state.py`
+- **mock_websocket()** (3 connections) — `server/tests/unit/realtime/test_websocket_initial_state.py`
+- **_passthrough_room_data()** (3 connections) — `server/tests/unit/realtime/test_websocket_initial_state.py`
+- **fixture** (3 connections)
+- **mock_room()** (2 connections) — `server/tests/unit/realtime/test_websocket_initial_state.py`
+- **Return room data unchanged for convert_room_players_uuids_to_names mocks.** (1 connections) — `server/tests/unit/realtime/test_websocket_initial_state.py`
+- **Create a mock WebSocket.** (1 connections) — `server/tests/unit/realtime/test_websocket_initial_state.py`
+- **Create a mock connection manager.** (1 connections) — `server/tests/unit/realtime/test_websocket_initial_state.py`
 
 ## Relationships
 
-- [test_inventory_commands_helpers.py](test_inventory_commands_helpers.py.md) (1 shared connections)
+- [test_websocket_initial_state.py](test_websocket_initial_state.py.md) (4 shared connections)
+- [ConnectionManager](ConnectionManager.md) (1 shared connections)
 
 ## Source Files
 
-- `data/MythosMUD-Obsidian/wiki/sources/character_sheets.md`
+- `server/tests/unit/realtime/test_websocket_initial_state.py`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (83%)
+- INFERRED: 2 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

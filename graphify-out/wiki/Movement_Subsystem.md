@@ -1,10 +1,10 @@
 # Movement Subsystem
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **finalize_build_touch Rebuild Trigger** (0 connections) — `scripts/finalize_build_touch.txt`
+- **Movement Subsystem** (0 connections) — `docs/subsystems/SUBSYSTEM_MOVEMENT_DESIGN.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/finalize_build_touch.txt`
+- `docs/subsystems/SUBSYSTEM_MOVEMENT_DESIGN.md`
 
 ## Audit Trail
 

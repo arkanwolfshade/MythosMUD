@@ -1,41 +1,41 @@
 # channel_broadcasting_strategies.py
 
-> 17 nodes · cohesion 0.14
+> 13 nodes
 
 ## Key Concepts
 
-- **CacheManager** (12 connections) — `server/caching/lru_cache.py`
-- **.create_cache()** (5 connections) — `server/caching/lru_cache.py`
-- **.get_cache()** (4 connections) — `server/caching/lru_cache.py`
-- **Any** (4 connections)
-- **.get_all_stats()** (3 connections) — `server/caching/lru_cache.py`
-- **.__init__()** (3 connections) — `server/caching/lru_cache.py`
-- **._initialize_default_caches()** (3 connections) — `server/caching/lru_cache.py`
-- **.delete_cache()** (2 connections) — `server/caching/lru_cache.py`
-- **.clear_all_caches()** (1 connections) — `server/caching/lru_cache.py`
-- **.get_cache_names()** (1 connections) — `server/caching/lru_cache.py`
-- **Centralized cache manager for MythosMUD server. Manages multiple LRU caches for…** (1 connections) — `server/caching/lru_cache.py`
-- **Initialize the cache manager.** (1 connections) — `server/caching/lru_cache.py`
-- **Initialize default caches with appropriate configurations.** (1 connections) — `server/caching/lru_cache.py`
-- **Get a cache by name. Args: name: The name of the cache Returns: The cache…** (1 connections) — `server/caching/lru_cache.py`
-- **Create a new cache. Args: name: The name of the cache max_size: Maximum number…** (1 connections) — `server/caching/lru_cache.py`
-- **Delete a cache. Args: name: The name of the cache to delete Returns: True if…** (1 connections) — `server/caching/lru_cache.py`
-- **Get statistics for all caches. Returns: Dictionary mapping cache names to their…** (1 connections) — `server/caching/lru_cache.py`
+- **channel_broadcasting_strategies.py** (13 connections) — `server/realtime/channel_broadcasting_strategies.py`
+- **ChannelBroadcastingStrategy** (12 connections) — `server/realtime/channel_broadcasting_strategies.py`
+- **SystemAdminChannelStrategy** (9 connections) — `server/realtime/channel_broadcasting_strategies.py`
+- **UnknownChannelStrategy** (9 connections) — `server/realtime/channel_broadcasting_strategies.py`
+- **.__init__()** (2 connections) — `server/realtime/channel_broadcasting_strategies.py`
+- **.__init__()** (2 connections) — `server/realtime/channel_broadcasting_strategies.py`
+- **ABC** (2 connections)
+- **Channel Broadcasting Strategies for NATS Message Handler. This module…** (1 connections) — `server/realtime/channel_broadcasting_strategies.py`
+- **Strategy for system/admin channel broadcasting.** (1 connections) — `server/realtime/channel_broadcasting_strategies.py`
+- **Initialize system/admin channel strategy. Args: channel_type: Type of…** (1 connections) — `server/realtime/channel_broadcasting_strategies.py`
+- **Strategy for unknown channel types.** (1 connections) — `server/realtime/channel_broadcasting_strategies.py`
+- **Initialize unknown channel strategy. Args: channel_type: Unknown channel type** (1 connections) — `server/realtime/channel_broadcasting_strategies.py`
+- **Abstract base class for channel broadcasting strategies.** (1 connections) — `server/realtime/channel_broadcasting_strategies.py`
 
 ## Relationships
 
-- [LucidityTierCache](LucidityTierCache.md) (3 shared connections)
-- [.get_upcoming_holidays](get_upcoming_holidays.md) (3 shared connections)
-- [test_lucidity_recovery_commands.py](test_lucidity_recovery_commands.py.md) (1 shared connections)
+- [test_channel_broadcasting_strategies.py](test_channel_broadcasting_strategies.py.md) (8 shared connections)
+- [WhisperChannelStrategy](WhisperChannelStrategy.md) (5 shared connections)
+- [UUID](UUID.md) (4 shared connections)
+- [ChannelBroadcastingStrategyFactory](ChannelBroadcastingStrategyFactory.md) (3 shared connections)
+- [User](User.md) (2 shared connections)
+- [RoomBasedChannelStrategy](RoomBasedChannelStrategy.md) (2 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/caching/lru_cache.py`
+- `server/realtime/channel_broadcasting_strategies.py`
 
 ## Audit Trail
 
-- EXTRACTED: 25 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 36 (90%)
+- INFERRED: 4 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

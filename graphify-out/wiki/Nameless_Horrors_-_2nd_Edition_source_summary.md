@@ -1,24 +1,25 @@
 # Nameless Horrors - 2nd Edition (source summary)
 
-> 3 nodes · cohesion 1.00
+> 4 nodes
 
 ## Key Concepts
 
-- **apply_account_sanctions_migration.py** (2 connections) — `scripts/apply_account_sanctions_migration.py`
-- **apply_to()** (2 connections) — `scripts/apply_account_sanctions_migration.py`
-- **main()** (2 connections) — `scripts/apply_account_sanctions_migration.py`
+- **Nameless Horrors - 2nd Edition (source summary)** (4 connections) — `data/MythosMUD-Obsidian/wiki/sources/Nameless Horrors - 2nd Edition.md`
+- **External live graph** (1 connections) — `data/MythosMUD-Obsidian/wiki/sources/Nameless Horrors - 2nd Edition.md`
+- **For MythosMUD design** (1 connections) — `data/MythosMUD-Obsidian/wiki/sources/Nameless Horrors - 2nd Edition.md`
+- **Key extractions pages** (1 connections) — `data/MythosMUD-Obsidian/wiki/sources/Nameless Horrors - 2nd Edition.md`
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [Cosmic Horror.md](Cosmic_Horror.md.md) (1 shared connections)
 
 ## Source Files
 
-- `scripts/apply_account_sanctions_migration.py`
+- `data/MythosMUD-Obsidian/wiki/sources/Nameless Horrors - 2nd Edition.md`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

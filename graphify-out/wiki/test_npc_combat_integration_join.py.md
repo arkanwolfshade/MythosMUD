@@ -1,73 +1,52 @@
 # test_npc_combat_integration_join.py
 
-> 272 nodes · cohesion 0.01
+> 34 nodes
 
 ## Key Concepts
 
-- **test_combat_event_publisher.py** (54 connections) — `server/tests/unit/services/test_combat_event_publisher.py`
-- **CombatEventPublisher** (45 connections) — `server/services/combat_event_publisher.py`
-- **CombatEventHandler** (41 connections) — `server/services/combat_event_handler.py`
-- **nats_exceptions.py** (39 connections) — `server/services/nats_exceptions.py`
-- **PlayerDiedEvent** (31 connections) — `server/events/event_types.py`
-- **combat_event_publisher.py** (31 connections) — `server/services/combat_event_publisher.py`
-- **combat_death_handler.py** (30 connections) — `server/services/combat_death_handler.py`
-- **test_combat_npc_disposition.py** (30 connections) — `server/tests/unit/services/test_combat_npc_disposition.py`
-- **CombatDeathHandler** (26 connections) — `server/services/combat_death_handler.py`
-- **PlayerAttackedEvent** (24 connections) — `server/events/combat_events.py`
-- **NPCTookDamageEvent** (23 connections) — `server/events/combat_events.py`
-- **combat_events.py** (22 connections) — `server/events/combat_events.py`
-- **combat_event_handler.py** (21 connections) — `server/services/combat_event_handler.py`
-- **NPCDiedEvent** (20 connections) — `server/events/combat_events.py`
-- **asyncio** (20 connections)
-- **test_combat_event_handler.py** (19 connections) — `server/tests/unit/services/test_combat_event_handler.py`
-- **NPCAttackedEvent** (18 connections) — `server/events/combat_events.py`
-- **CombatEndedEvent** (17 connections) — `server/events/combat_events.py`
-- **._publish_combat_payload()** (17 connections) — `server/services/combat_event_publisher.py`
-- **CombatStartedEvent** (16 connections) — `server/events/combat_events.py`
-- **PlayerMortallyWoundedEvent** (15 connections) — `server/events/event_types.py`
-- **.__init__()** (14 connections) — `server/services/combat_service.py`
-- **CombatTargetSwitchEvent** (13 connections) — `server/events/combat_events.py`
-- **_CombatPublishJob** (13 connections) — `server/services/combat_event_publisher.py`
-- **_participant()** (13 connections) — `server/tests/unit/services/test_combat_event_handler.py`
-- *... and 247 more nodes in this community*
+- **test_combat_attack.py** (23 connections) — `server/tests/unit/commands/test_combat_attack.py`
+- **asyncio** (13 connections)
+- **test_execute_combat_action_reports_the_foe_when_already_engaged()** (5 connections) — `server/tests/unit/commands/test_combat_attack.py`
+- **test_execute_phantom_combat_action_success()** (5 connections) — `server/tests/unit/commands/test_combat_attack.py`
+- **test_run_handle_attack_command_routes_phantom_target()** (5 connections) — `server/tests/unit/commands/test_combat_attack.py`
+- **test_execute_attack_on_npc_goes_through_the_normal_attack_path()** (4 connections) — `server/tests/unit/commands/test_combat_attack.py`
+- **test_execute_combat_action_failure_message()** (4 connections) — `server/tests/unit/commands/test_combat_attack.py`
+- **test_execute_phantom_combat_action_already_dissipated()** (4 connections) — `server/tests/unit/commands/test_combat_attack.py`
+- **test_get_combat_action_context_missing_player()** (4 connections) — `server/tests/unit/commands/test_combat_attack.py`
+- **test_run_handle_attack_command_blocked_by_rest()** (4 connections) — `server/tests/unit/commands/test_combat_attack.py`
+- **test_run_handle_attack_command_success_path()** (4 connections) — `server/tests/unit/commands/test_combat_attack.py`
+- **test_validate_attack_player_and_room_incapacitated()** (4 connections) — `server/tests/unit/commands/test_combat_attack.py`
+- **test_validate_attack_player_and_room_missing_target()** (4 connections) — `server/tests/unit/commands/test_combat_attack.py`
+- **test_validate_attack_player_and_room_no_combat_zone()** (4 connections) — `server/tests/unit/commands/test_combat_attack.py`
+- **test_validate_attack_target_and_action_invalid()** (4 connections) — `server/tests/unit/commands/test_combat_attack.py`
+- **mock_handler()** (3 connections) — `server/tests/unit/commands/test_combat_attack.py`
+- **test_resolve_combat_damage_unarmed_fallback()** (3 connections) — `server/tests/unit/commands/test_combat_attack.py`
+- **fixture** (1 connections)
+- **Unit tests for server.commands.combat_attack (attack preconditions and…** (1 connections) — `server/tests/unit/commands/test_combat_attack.py`
+- **_get_combat_action_context errors when player not in persistence.** (1 connections) — `server/tests/unit/commands/test_combat_attack.py`
+- **Without registry, damage comes from config unarmed value.** (1 connections) — `server/tests/unit/commands/test_combat_attack.py`
+- **When npc_combat_service returns False, user sees cannot attack message.** (1 connections) — `server/tests/unit/commands/test_combat_attack.py`
+- **#833: an engaged player is told which foe they are on, not the generic 'cannot…** (1 connections) — `server/tests/unit/commands/test_combat_attack.py`
+- **#833: assist attacks an already-resolved NPC via the same path as `attack` (so…** (1 connections) — `server/tests/unit/commands/test_combat_attack.py`
+- **check_and_interrupt_rest non-None short-circuits attack.** (1 connections) — `server/tests/unit/commands/test_combat_attack.py`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [PlayerRespawnEventHandler](PlayerRespawnEventHandler.md) (34 shared connections)
-- [DatabaseManager](DatabaseManager.md) (23 shared connections)
-- [PlayerCombatService](PlayerCombatService.md) (20 shared connections)
-- [look_container.py](look_container.py.md) (18 shared connections)
-- [test_player_combat_service.py](test_player_combat_service.py.md) (18 shared connections)
-- [NPCLifecycleManager](NPCLifecycleManager.md) (16 shared connections)
-- [Room](Room.md) (16 shared connections)
-- [InventorySchemaValidationError](InventorySchemaValidationError.md) (14 shared connections)
-- [get_username_from_user](get_username_from_user.md) (11 shared connections)
-- [TestRoomDataFixer](TestRoomDataFixer.md) (11 shared connections)
-- [PlayerEventHandlerUtils](PlayerEventHandlerUtils.md) (8 shared connections)
-- [ConnectionManager](ConnectionManager.md) (8 shared connections)
+- [NpcDisposition](NpcDisposition.md) (15 shared connections)
+- [models/combat.py](models-combat.py.md) (4 shared connections)
+- [CombatParticipant](CombatParticipant.md) (2 shared connections)
+- [test_utility_threat.py](test_utility_threat.py.md) (2 shared connections)
+- [test_spell_targeting.py](test_spell_targeting.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/events/combat_events.py`
-- `server/events/event_types.py`
-- `server/npc/combat_integration.py`
-- `server/npc/combat_integration_protocols.py`
-- `server/services/combat_cleanup_handler.py`
-- `server/services/combat_death_handler.py`
-- `server/services/combat_event_handler.py`
-- `server/services/combat_event_publisher.py`
-- `server/services/combat_messaging/base.py`
-- `server/services/combat_service.py`
-- `server/services/corpse_lifecycle_service.py`
-- `server/services/nats_exceptions.py`
-- `server/tests/unit/services/test_combat_event_handler.py`
-- `server/tests/unit/services/test_combat_event_publisher.py`
-- `server/tests/unit/services/test_combat_npc_disposition.py`
+- `server/tests/unit/commands/test_combat_attack.py`
 
 ## Audit Trail
 
-- EXTRACTED: 718 (88%)
-- INFERRED: 99 (12%)
+- EXTRACTED: 67 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

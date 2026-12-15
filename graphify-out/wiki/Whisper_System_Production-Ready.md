@@ -1,10 +1,10 @@
 # Whisper System Production-Ready
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **load_seed_data_safe.ps1** (0 connections) — `scripts/load_seed_data_safe.ps1`
+- **Whisper System Production-Ready** (0 connections) — `e2e-tests/WHISPER_TESTING_COMPLETE.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/load_seed_data_safe.ps1`
+- `e2e-tests/WHISPER_TESTING_COMPLETE.md`
 
 ## Audit Trail
 

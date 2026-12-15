@@ -1,10 +1,10 @@
 # Dual Connection Monitoring Guide
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Per-Recipient Whisper Rate Limit** (0 connections) — `e2e-tests/scenarios/scenario-15-whisper-rate-limiting.md`
+- **Dual Connection Monitoring Guide** (0 connections) — `docs/archive/DUAL_CONNECTION_MONITORING_GUIDE.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `e2e-tests/scenarios/scenario-15-whisper-rate-limiting.md`
+- `docs/archive/DUAL_CONNECTION_MONITORING_GUIDE.md`
 
 ## Audit Trail
 

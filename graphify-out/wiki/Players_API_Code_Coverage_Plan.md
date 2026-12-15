@@ -1,10 +1,10 @@
 # Players API Code Coverage Plan
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Documentation Issue Template** (0 connections) — `.github/ISSUE_TEMPLATE/documentation.yml`
+- **Players API Code Coverage Plan** (0 connections) — `docs/archive/PLANNING_code_coverage.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `.github/ISSUE_TEMPLATE/documentation.yml`
+- `docs/archive/PLANNING_code_coverage.md`
 
 ## Audit Trail
 

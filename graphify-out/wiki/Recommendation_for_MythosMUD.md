@@ -1,26 +1,25 @@
 # Recommendation for MythosMUD
 
-> 5 nodes · cohesion 0.40
+> 4 nodes
 
 ## Key Concepts
 
-- **3. Anti-patterns and Semantic Problems** (5 connections) — `docs/archive/POSTGRESQL_AUDIT_REPORT_2026.md`
-- **3.1. Explicit Joins (GOOD)** (1 connections) — `docs/archive/POSTGRESQL_AUDIT_REPORT_2026.md`
-- **3.2. `NOT IN` Avoidance** (1 connections) — `docs/archive/POSTGRESQL_AUDIT_REPORT_2026.md`
-- **3.3. `SELECT *` in Non-Test, Non-Migration Code** (1 connections) — `docs/archive/POSTGRESQL_AUDIT_REPORT_2026.md`
-- **3.4. `SELECT *` in Test and Documentation** (1 connections) — `docs/archive/POSTGRESQL_AUDIT_REPORT_2026.md`
+- **Recommendation for MythosMUD** (4 connections) — `docs/archive/anyio_vs_asyncio_comparison.md`
+- **Option 1: Full Migration (Recommended for Long-Term)** (1 connections) — `docs/archive/anyio_vs_asyncio_comparison.md`
+- **Option 2: Hybrid Approach (Pragmatic)** (1 connections) — `docs/archive/anyio_vs_asyncio_comparison.md`
+- **Option 3: Stay with asyncio (Status Quo)** (1 connections) — `docs/archive/anyio_vs_asyncio_comparison.md`
 
 ## Relationships
 
-- [Execution Steps](Execution_Steps.md) (1 shared connections)
+- [AnyIO vs Asyncio: High-Level Comparison and Decision Guide](AnyIO_vs_Asyncio-_High-Level_Comparison_and_Decision_Guide.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/POSTGRESQL_AUDIT_REPORT_2026.md`
+- `docs/archive/anyio_vs_asyncio_comparison.md`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

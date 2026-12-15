@@ -1,10 +1,10 @@
 # Security Auditor Agent
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **verify_ddl.sql** (0 connections) — `db/verification/verify_ddl.sql`
+- **Security Auditor Agent** (0 connections) — `.claude/agents/security-auditor.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `db/verification/verify_ddl.sql`
+- `.claude/agents/security-auditor.md`
 
 ## Audit Trail
 

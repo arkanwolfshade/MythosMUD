@@ -1,55 +1,62 @@
 # TargetType
 
-> 126 nodes · cohesion 0.03
+> 130 nodes
 
 ## Key Concepts
 
-- **test_inventory_helpers.py** (38 connections) — `server/tests/unit/commands/test_inventory_helpers.py`
-- **inventory_item_matching.py** (26 connections) — `server/commands/inventory_item_matching.py`
-- **match_room_drop_by_name()** (22 connections) — `server/commands/inventory_item_matching.py`
-- **match_equipped_item_by_name()** (21 connections) — `server/commands/inventory_item_matching.py`
-- **test_inventory_item_matching.py** (21 connections) — `server/tests/unit/commands/test_inventory_item_matching.py`
-- **match_inventory_item_by_name()** (19 connections) — `server/commands/inventory_item_matching.py`
-- **normalize_slot_name()** (19 connections) — `server/commands/inventory_item_matching.py`
-- **_stack()** (16 connections) — `server/tests/unit/commands/test_inventory_item_matching.py`
-- **test_inventory_commands_helpers.py** (13 connections) — `server/tests/unit/commands/test_inventory_commands_helpers.py`
-- **ALL_FAMILIES** (12 connections)
-- **build_equipped_candidates()** (5 connections) — `server/commands/inventory_item_matching.py`
-- **_earliest_whole_word()** (5 connections) — `server/commands/inventory_item_matching.py`
-- **match_word_drop()** (5 connections) — `server/commands/inventory_item_matching.py`
-- **build_drop_candidates()** (4 connections) — `server/commands/inventory_item_matching.py`
-- **build_inventory_candidates()** (4 connections) — `server/commands/inventory_item_matching.py`
-- **extract_item_identifier()** (4 connections) — `server/commands/inventory_item_matching.py`
-- **match_exact_drop()** (4 connections) — `server/commands/inventory_item_matching.py`
-- **match_prefix_drop()** (4 connections) — `server/commands/inventory_item_matching.py`
-- **match_substring_drop()** (4 connections) — `server/commands/inventory_item_matching.py`
-- **search_word_match()** (4 connections) — `server/commands/inventory_item_matching.py`
-- **_equipped()** (4 connections) — `server/tests/unit/commands/test_inventory_item_matching.py`
-- **test_a_term_inside_an_id_is_not_a_whole_word_of_another_item()** (4 connections) — `server/tests/unit/commands/test_inventory_item_matching.py`
-- **test_ids_are_not_word_matched_ahead_of_name_prefixes()** (4 connections) — `server/tests/unit/commands/test_inventory_item_matching.py`
-- **test_ids_are_the_substring_fallback()** (4 connections) — `server/tests/unit/commands/test_inventory_item_matching.py`
-- **clean_item_value()** (3 connections) — `server/commands/inventory_item_matching.py`
-- *... and 101 more nodes in this community*
+- **TargetResolutionService** (52 connections) — `server/services/target_resolution_service.py`
+- **test_target_resolution_service.py** (42 connections) — `server/tests/unit/services/test_target_resolution_service.py`
+- **target_resolution_service.py** (22 connections) — `server/services/target_resolution_service.py`
+- **asyncio** (21 connections)
+- **.resolve_target()** (9 connections) — `server/services/target_resolution_service.py`
+- **._gather_room_target_matches()** (8 connections) — `server/services/target_resolution_service.py`
+- **._search_npcs_in_room()** (8 connections) — `server/services/target_resolution_service.py`
+- **PersistenceProtocol** (7 connections) — `server/services/target_resolution_service.py`
+- **TargetMatch** (7 connections)
+- **UUID** (7 connections)
+- **._get_player_from_persistence()** (6 connections) — `server/services/target_resolution_service.py`
+- **._match_npcs_by_name()** (6 connections) — `server/services/target_resolution_service.py`
+- **._search_phantoms_in_room()** (6 connections) — `server/services/target_resolution_service.py`
+- **._search_players_in_room()** (6 connections) — `server/services/target_resolution_service.py`
+- **._validate_player_and_room()** (6 connections) — `server/services/target_resolution_service.py`
+- **PlayerServiceProtocol** (5 connections) — `server/services/target_resolution_service.py`
+- **.__init__()** (5 connections) — `server/game/magic/spell_targeting.py`
+- **.get_room()** (5 connections) — `server/services/e2e_player_support.py`
+- **._add_disambiguation_suffixes()** (5 connections) — `server/services/target_resolution_service.py`
+- **._build_target_result()** (5 connections) — `server/services/target_resolution_service.py`
+- **._fetch_players_in_room()** (5 connections) — `server/services/target_resolution_service.py`
+- **._load_npc_ids_with_room_fallback()** (5 connections) — `server/services/target_resolution_service.py`
+- **._validate_room_exists_async()** (5 connections) — `server/services/target_resolution_service.py`
+- **.get_player_by_id()** (4 connections) — `server/services/target_resolution_service.py`
+- **.get_players_in_room()** (4 connections) — `server/services/target_resolution_service.py`
+- *... and 105 more nodes in this community*
 
 ## Relationships
 
-- [test_command_alias.py](test_command_alias.py.md) (9 shared connections)
-- [test_websocket_helpers.py](test_websocket_helpers.py.md) (8 shared connections)
-- [test_event_handler.py](test_event_handler.py.md) (6 shared connections)
-- [TargetMatch](TargetMatch.md) (4 shared connections)
-- [run_flee_effect](run_flee_effect.md) (3 shared connections)
+- [PlayerSnapshot](PlayerSnapshot.md) (6 shared connections)
+- [test_spell_targeting.py](test_spell_targeting.py.md) (6 shared connections)
+- [lifespan_magic.py](lifespan_magic.py.md) (5 shared connections)
+- [SpellTargetingService](SpellTargetingService.md) (4 shared connections)
+- [test_follow_commands_registry.py](test_follow_commands_registry.py.md) (3 shared connections)
+- [party_commands.py](party_commands.py.md) (3 shared connections)
+- [handle_teach_command](handle_teach_command.md) (3 shared connections)
+- [combat_assist.py](combat_assist.py.md) (3 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (3 shared connections)
+- [LoggedHTTPException](LoggedHTTPException.md) (3 shared connections)
+- [CombatCommandHandler](CombatCommandHandler.md) (2 shared connections)
+- [test_utility_threat.py](test_utility_threat.py.md) (2 shared connections)
 
 ## Source Files
 
-- `server/commands/inventory_item_matching.py`
-- `server/tests/unit/commands/test_inventory_commands_helpers.py`
-- `server/tests/unit/commands/test_inventory_helpers.py`
-- `server/tests/unit/commands/test_inventory_item_matching.py`
+- `server/game/magic/spell_targeting.py`
+- `server/services/e2e_player_support.py`
+- `server/services/target_resolution_service.py`
+- `server/tests/unit/services/test_target_resolution_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 243 (99%)
-- INFERRED: 3 (1%)
+- EXTRACTED: 236 (91%)
+- INFERRED: 23 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

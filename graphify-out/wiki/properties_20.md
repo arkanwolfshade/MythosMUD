@@ -1,37 +1,43 @@
 # properties
 
-> 16 nodes · cohesion 0.12
+> 20 nodes
 
 ## Key Concepts
 
-- **UX Writing** (12 connections) — `.claude/skills/frontend-design/reference/ux-writing.md`
-- **Error Messages: The Formula** (3 connections) — `.claude/skills/frontend-design/reference/ux-writing.md`
-- **Writing for Translation** (3 connections) — `.claude/skills/frontend-design/reference/ux-writing.md`
-- **Avoid Redundant Copy** (1 connections) — `.claude/skills/frontend-design/reference/ux-writing.md`
-- **Confirmation Dialogs: Use Sparingly** (1 connections) — `.claude/skills/frontend-design/reference/ux-writing.md`
-- **Consistency: The Terminology Problem** (1 connections) — `.claude/skills/frontend-design/reference/ux-writing.md`
-- **Don't Blame the User** (1 connections) — `.claude/skills/frontend-design/reference/ux-writing.md`
-- **Empty States Are Opportunities** (1 connections) — `.claude/skills/frontend-design/reference/ux-writing.md`
-- **Error Message Templates** (1 connections) — `.claude/skills/frontend-design/reference/ux-writing.md`
-- **Form Instructions** (1 connections) — `.claude/skills/frontend-design/reference/ux-writing.md`
-- **Loading States** (1 connections) — `.claude/skills/frontend-design/reference/ux-writing.md`
-- **Plan for Expansion** (1 connections) — `.claude/skills/frontend-design/reference/ux-writing.md`
-- **The Button Label Problem** (1 connections) — `.claude/skills/frontend-design/reference/ux-writing.md`
-- **Translation-Friendly Patterns** (1 connections) — `.claude/skills/frontend-design/reference/ux-writing.md`
-- **Voice vs Tone** (1 connections) — `.claude/skills/frontend-design/reference/ux-writing.md`
-- **Writing for Accessibility** (1 connections) — `.claude/skills/frontend-design/reference/ux-writing.md`
+- **properties** (9 connections) — `db/static/schemas/holidays.schema.json`
+- **day** (4 connections) — `db/static/schemas/holidays.schema.json`
+- **month** (4 connections) — `db/static/schemas/holidays.schema.json`
+- **id** (3 connections) — `db/static/schemas/holidays.schema.json`
+- **name** (3 connections) — `db/static/schemas/holidays.schema.json`
+- **season** (3 connections) — `db/static/schemas/holidays.schema.json`
+- **tradition** (3 connections) — `db/static/schemas/holidays.schema.json`
+- **maximum** (1 connections) — `db/static/schemas/holidays.schema.json`
+- **minimum** (1 connections) — `db/static/schemas/holidays.schema.json`
+- **type** (1 connections) — `db/static/schemas/holidays.schema.json`
+- **minLength** (1 connections) — `db/static/schemas/holidays.schema.json`
+- **type** (1 connections) — `db/static/schemas/holidays.schema.json`
+- **maximum** (1 connections) — `db/static/schemas/holidays.schema.json`
+- **minimum** (1 connections) — `db/static/schemas/holidays.schema.json`
+- **type** (1 connections) — `db/static/schemas/holidays.schema.json`
+- **minLength** (1 connections) — `db/static/schemas/holidays.schema.json`
+- **type** (1 connections) — `db/static/schemas/holidays.schema.json`
+- **type** (1 connections) — `db/static/schemas/holidays.schema.json`
+- **minLength** (1 connections) — `db/static/schemas/holidays.schema.json`
+- **type** (1 connections) — `db/static/schemas/holidays.schema.json`
 
 ## Relationships
 
-- [test_passive_corruption_flux_service.py](test_passive_corruption_flux_service.py.md) (1 shared connections)
+- [bonus_tags](bonus_tags.md) (2 shared connections)
+- [duration_hours](duration_hours.md) (1 shared connections)
+- [enum](enum.md) (1 shared connections)
 
 ## Source Files
 
-- `.claude/skills/frontend-design/reference/ux-writing.md`
+- `db/static/schemas/holidays.schema.json`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 23 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

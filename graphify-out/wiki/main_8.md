@@ -1,11 +1,13 @@
 # main
 
-> 2 nodes · cohesion 1.00
+> 4 nodes
 
 ## Key Concepts
 
-- **Item System Blueprint** (1 connections) — `docs/archive/ITEM_SYSTEM_SPEC/ITEM_SYSTEM_DESIGN.md`
-- **Item Prototype and Instance Split** (1 connections) — `docs/archive/ITEM_SYSTEM_SPEC/ITEM_SYSTEM_DESIGN.md`
+- **main()** (3 connections) — `scripts/e2e_reset_collect_n_quest.py`
+- **_reset_collect_n_quest()** (2 connections) — `scripts/e2e_reset_collect_n_quest.py`
+- **e2e_reset_collect_n_quest.py** (2 connections) — `scripts/e2e_reset_collect_n_quest.py`
+- **Entry point: ensure the collect_n quest seed via anyio.** (1 connections) — `scripts/e2e_reset_collect_n_quest.py`
 
 ## Relationships
 
@@ -13,12 +15,12 @@
 
 ## Source Files
 
-- `docs/archive/ITEM_SYSTEM_SPEC/ITEM_SYSTEM_DESIGN.md`
+- `scripts/e2e_reset_collect_n_quest.py`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 3 (75%)
+- INFERRED: 1 (25%)
 - AMBIGUOUS: 0 (0%)
 
 ---

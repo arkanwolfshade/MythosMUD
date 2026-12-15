@@ -1,25 +1,27 @@
 # Scenario 20 Logout Errors
 
-> 3 nodes · cohesion 0.67
+> 3 nodes
 
 ## Key Concepts
 
-- **_AliasRow** (3 connections) — `server/alias_storage.py`
-- **Protocol** (1 connections)
-- **Shape of player_aliases procedure result rows.** (1 connections) — `server/alias_storage.py`
+- **Scenario 20 Logout Errors** (2 connections) — `e2e-tests/scenarios/scenario-20-logout-errors.md`
+- **Scenario 19 Logout Button** (1 connections) — `e2e-tests/scenarios/scenario-19-logout-button.md`
+- **Scenario 21 Logout Accessibility** (1 connections) — `e2e-tests/scenarios/scenario-21-logout-accessibility.md`
 
 ## Relationships
 
-- [command_parser.py](command_parser.py.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `server/alias_storage.py`
+- `e2e-tests/scenarios/scenario-19-logout-button.md`
+- `e2e-tests/scenarios/scenario-20-logout-errors.md`
+- `e2e-tests/scenarios/scenario-21-logout-accessibility.md`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 0 (0%)
+- INFERRED: 2 (100%)
 - AMBIGUOUS: 0 (0%)
 
 ---

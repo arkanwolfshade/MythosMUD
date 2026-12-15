@@ -1,61 +1,61 @@
 # test_look_npc.py
 
-> 74 nodes · cohesion 0.05
+> 130 nodes
 
 ## Key Concepts
 
-- **test_lucidity_recovery_commands.py** (32 connections) — `server/tests/unit/commands/test_lucidity_recovery_commands.py`
-- **lucidity_recovery_commands.py** (26 connections) — `server/commands/lucidity_recovery_commands.py`
-- **LucidityActionOnCooldownError** (24 connections) — `server/services/active_lucidity_service.py`
-- **handle_pray_command()** (20 connections) — `server/commands/lucidity_recovery_commands.py`
-- **asyncio** (20 connections)
-- **UnknownLucidityActionError** (13 connections) — `server/services/active_lucidity_service.py`
-- **_perform_recovery_action()** (10 connections) — `server/commands/lucidity_recovery_commands.py`
-- **Any** (10 connections)
-- **handle_meditate_command()** (9 connections) — `server/commands/lucidity_recovery_commands.py`
-- **_run_recovery_session()** (9 connections) — `server/commands/lucidity_recovery_commands.py`
-- **handle_group_solace_command()** (8 connections) — `server/commands/lucidity_recovery_commands.py`
-- **handle_therapy_command()** (7 connections) — `server/commands/lucidity_recovery_commands.py`
-- **_handle_recovery_cooldown_error()** (5 connections) — `server/commands/lucidity_recovery_commands.py`
-- **_restore_mp_for_action()** (5 connections) — `server/commands/lucidity_recovery_commands.py`
-- **_validate_recovery_context()** (5 connections) — `server/commands/lucidity_recovery_commands.py`
-- **test_handle_group_solace_command_unknown_action()** (5 connections) — `server/tests/unit/commands/test_lucidity_recovery_commands.py`
-- **test_handle_meditate_command_cooldown()** (5 connections) — `server/tests/unit/commands/test_lucidity_recovery_commands.py`
-- **test_handle_pray_command_cooldown()** (5 connections) — `server/tests/unit/commands/test_lucidity_recovery_commands.py`
-- **test_handle_pray_command_cooldown_naive_datetime()** (5 connections) — `server/tests/unit/commands/test_lucidity_recovery_commands.py`
-- **test_handle_pray_command_cooldown_no_cooldown_object()** (5 connections) — `server/tests/unit/commands/test_lucidity_recovery_commands.py`
-- **test_handle_pray_command_cooldown_no_expiry()** (5 connections) — `server/tests/unit/commands/test_lucidity_recovery_commands.py`
-- **test_handle_pray_command_unknown_action()** (5 connections) — `server/tests/unit/commands/test_lucidity_recovery_commands.py`
-- **_format_cooldown_message()** (4 connections) — `server/commands/lucidity_recovery_commands.py`
-- **_resolve_catatonia_observer()** (4 connections) — `server/commands/lucidity_recovery_commands.py`
-- **test_handle_group_solace_command_delegates()** (4 connections) — `server/tests/unit/commands/test_lucidity_recovery_commands.py`
-- *... and 49 more nodes in this community*
+- **test_look_npc.py** (59 connections) — `server/tests/unit/commands/test_look_npc.py`
+- **test_look_npc_helpers.py** (34 connections) — `server/tests/unit/commands/test_look_npc_helpers.py`
+- **look_npc.py** (30 connections) — `server/commands/look_npc.py`
+- **_parse_stat_datetime()** (16 connections) — `server/commands/look_npc.py`
+- **_format_npc_description()** (15 connections) — `server/commands/look_npc.py`
+- **_parse_npc_stats_dict()** (14 connections) — `server/commands/look_npc.py`
+- **Any** (14 connections)
+- **_format_npc_stats_for_admin()** (12 connections) — `server/commands/look_npc.py`
+- **_format_lifecycle_info()** (11 connections) — `server/commands/look_npc.py`
+- **_format_core_attributes()** (10 connections) — `server/commands/look_npc.py`
+- **_format_other_stats()** (10 connections) — `server/commands/look_npc.py`
+- **_try_lookup_npc_implicit()** (10 connections) — `server/commands/look_npc.py`
+- **_find_matching_npcs()** (9 connections) — `server/commands/look_npc.py`
+- **_format_single_npc_result()** (9 connections) — `server/commands/look_npc.py`
+- **asyncio** (7 connections)
+- **_format_multiple_npcs_result()** (6 connections) — `server/commands/look_npc.py`
+- **test_format_npc_stats_for_admin_no_npc_id()** (4 connections) — `server/tests/unit/commands/test_look_npc.py`
+- **test_format_npc_stats_for_admin_success()** (4 connections) — `server/tests/unit/commands/test_look_npc.py`
+- **test_format_single_npc_result_success()** (4 connections) — `server/tests/unit/commands/test_look_npc.py`
+- **test_format_single_npc_result_with_admin_stats()** (4 connections) — `server/tests/unit/commands/test_look_npc.py`
+- **test_try_lookup_npc_implicit_multiple_matches()** (4 connections) — `server/tests/unit/commands/test_look_npc.py`
+- **test_try_lookup_npc_implicit_no_npcs()** (4 connections) — `server/tests/unit/commands/test_look_npc.py`
+- **test_try_lookup_npc_implicit_success()** (4 connections) — `server/tests/unit/commands/test_look_npc.py`
+- **test_format_core_attributes()** (3 connections) — `server/tests/unit/commands/test_look_npc_helpers.py`
+- **test_format_core_attributes_empty()** (3 connections) — `server/tests/unit/commands/test_look_npc_helpers.py`
+- *... and 105 more nodes in this community*
 
 ## Relationships
 
-- [scripts](scripts.md) (8 shared connections)
-- [command_parser.py](command_parser.py.md) (7 shared connections)
-- [items/catalog_dml.py](items-catalog_dml.py.md) (5 shared connections)
-- [gen_arena_migration_sql.py](gen_arena_migration_sql.py.md) (4 shared connections)
-- [.get_memory_status_report](get_memory_status_report.md) (4 shared connections)
-- [test_websocket_handler_commands.py](test_websocket_handler_commands.py.md) (3 shared connections)
-- [test_health_service.py](test_health_service.py.md) (3 shared connections)
-- [ItemFactory](ItemFactory.md) (2 shared connections)
-- [log_and_raise_enhanced](log_and_raise_enhanced.md) (2 shared connections)
-- [Room](Room.md) (2 shared connections)
-- [TargetMatch](TargetMatch.md) (2 shared connections)
-- [combat_taunt.py](combat_taunt.py.md) (1 shared connections)
+- [_get_npc_occupants_in_room](_get_npc_occupants_in_room.md) (13 shared connections)
+- [_get_npc_room_id](_get_npc_room_id.md) (10 shared connections)
+- [_get_lifecycle_manager](_get_lifecycle_manager.md) (6 shared connections)
+- [command_error](command_error.md) (3 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (3 shared connections)
+- [mock_lifecycle_manager](mock_lifecycle_manager.md) (2 shared connections)
+- [OccupantFormatter](OccupantFormatter.md) (1 shared connections)
+- [look_command.py](look_command.py.md) (1 shared connections)
+- [NpcDisposition](NpcDisposition.md) (1 shared connections)
+- [event_types.py](event_types.py.md) (1 shared connections)
+- [get_hallucinated_exits](get_hallucinated_exits.md) (1 shared connections)
+- [.container](container.md) (1 shared connections)
 
 ## Source Files
 
-- `server/commands/lucidity_recovery_commands.py`
-- `server/services/active_lucidity_service.py`
-- `server/tests/unit/commands/test_lucidity_recovery_commands.py`
+- `server/commands/look_npc.py`
+- `server/tests/unit/commands/test_look_npc.py`
+- `server/tests/unit/commands/test_look_npc_helpers.py`
 
 ## Audit Trail
 
-- EXTRACTED: 176 (92%)
-- INFERRED: 16 (8%)
+- EXTRACTED: 265 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

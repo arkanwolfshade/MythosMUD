@@ -1,10 +1,10 @@
 # NATS Whisper Subject Pattern
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **generate_sql.mjs Path Resolution Failure** (0 connections) — `scripts/static_data/temp_debug.txt`
+- **NATS Whisper Subject Pattern** (0 connections) — `e2e-tests/WHISPER_SYSTEM_INVESTIGATION_REPORT.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/static_data/temp_debug.txt`
+- `e2e-tests/WHISPER_SYSTEM_INVESTIGATION_REPORT.md`
 
 ## Audit Trail
 

@@ -1,34 +1,40 @@
 # NPCService
 
-> 13 nodes · cohesion 0.15
+> 15 nodes
 
 ## Key Concepts
 
-- **Easy Coverage Wins - Quick Analysis** (9 connections) — `docs/archive/EASY_COVERAGE_WINS.md`
-- **📊 Recommended Priority Order** (4 connections) — `docs/archive/EASY_COVERAGE_WINS.md`
-- **🎉 Summary** (2 connections) — `docs/archive/EASY_COVERAGE_WINS.md`
-- **🚀 Next Steps** (1 connections) — `docs/archive/EASY_COVERAGE_WINS.md`
-- **Phase 1: Quick Wins (Tier 1 + Tier 2) ✅ COMPLETED** (1 connections) — `docs/archive/EASY_COVERAGE_WINS.md`
-- **Phase 2: Medium Effort (Tier 3) ✅ COMPLETED** (1 connections) — `docs/archive/EASY_COVERAGE_WINS.md`
-- **Phase 3: New Small Files (Tier 4) ✅ COMPLETED** (1 connections) — `docs/archive/EASY_COVERAGE_WINS.md`
-- **Phase 4: Additional Realtime Files 🔄 IN PROGRESS** (1 connections) — `docs/archive/EASY_COVERAGE_WINS.md`
-- **🎯 Tier 1: 0% Coverage - Small Files (Easiest Wins) ✅ COMPLETED** (1 connections) — `docs/archive/EASY_COVERAGE_WINS.md`
-- **🎯 Tier 2: Close to 70% (Quick Top-Ups) ✅ COMPLETED** (1 connections) — `docs/archive/EASY_COVERAGE_WINS.md`
-- **🎯 Tier 3: Medium Files with Low Coverage ✅ COMPLETED** (1 connections) — `docs/archive/EASY_COVERAGE_WINS.md`
-- **🎯 Tier 4: New Easy Wins (Small Realtime Files) ✅ COMPLETED** (1 connections) — `docs/archive/EASY_COVERAGE_WINS.md`
-- **💡 Why These Are Easy Wins** (1 connections) — `docs/archive/EASY_COVERAGE_WINS.md`
+- **NPCService** (10 connections) — `server/services/npc_service/__init__.py`
+- **npc_service()** (4 connections) — `server/tests/unit/services/test_npc_service.py`
+- **test_npc_service_init()** (4 connections) — `server/tests/unit/services/test_npc_service.py`
+- **fixture** (4 connections)
+- **mock_session()** (3 connections) — `server/tests/unit/services/test_npc_service.py`
+- **sample_npc_definition()** (3 connections) — `server/tests/unit/services/test_npc_service.py`
+- **sample_spawn_rule()** (3 connections) — `server/tests/unit/services/test_npc_service.py`
+- **.__init__()** (2 connections) — `server/services/npc_service/__init__.py`
+- **Comprehensive NPC management service. Handles CRUD operations for NPC…** (1 connections) — `server/services/npc_service/__init__.py`
+- **Initialize the NPC service.** (1 connections) — `server/services/npc_service/__init__.py`
+- **Test NPCService initialization.** (1 connections) — `server/tests/unit/services/test_npc_service.py`
+- **Create a mock AsyncSession.** (1 connections) — `server/tests/unit/services/test_npc_service.py`
+- **Create NPCService instance.** (1 connections) — `server/tests/unit/services/test_npc_service.py`
+- **Create a sample NPC definition.** (1 connections) — `server/tests/unit/services/test_npc_service.py`
+- **Create a sample spawn rule.** (1 connections) — `server/tests/unit/services/test_npc_service.py`
 
 ## Relationships
 
-- [fix_markdown_file](fix_markdown_file.md) (1 shared connections)
+- [test_npc_service.py](test_npc_service.py.md) (6 shared connections)
+- [NPCSpawnRule](NPCSpawnRule.md) (4 shared connections)
+- [InventoryService](InventoryService.md) (1 shared connections)
+- [asyncio](asyncio.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/EASY_COVERAGE_WINS.md`
+- `server/services/npc_service/__init__.py`
+- `server/tests/unit/services/test_npc_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
+- EXTRACTED: 26 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

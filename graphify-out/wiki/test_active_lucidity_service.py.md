@@ -1,67 +1,61 @@
 # test_active_lucidity_service.py
 
-> 83 nodes · cohesion 0.05
+> 57 nodes
 
 ## Key Concepts
 
-- **server/models/__init__.py** (90 connections) — `server/models/__init__.py`
-- **CorruptionTier** (42 connections) — `server/models/corruption.py`
-- **corruption_service.py** (42 connections) — `server/services/corruption_service.py`
-- **corruption.py** (26 connections) — `server/models/corruption.py`
-- **test_corruption_reactions.py** (22 connections) — `server/tests/unit/npc/test_corruption_reactions.py`
-- **format_occupant_display_name()** (20 connections) — `server/realtime/occupant_display.py`
-- **compute_tier()** (17 connections) — `server/models/corruption.py`
-- **occupant_display.py** (16 connections) — `server/realtime/occupant_display.py`
-- **test_occupant_display.py** (16 connections) — `server/tests/unit/realtime/test_occupant_display.py`
-- **corruption_reactions.py** (13 connections) — `server/npc/corruption_reactions.py`
-- **corruption_tier_cache.py** (12 connections) — `server/services/corruption_tier_cache.py`
-- **build_corruption_aware_greeting()** (10 connections) — `server/npc/corruption_reactions.py`
-- **corruption_hostility_scale()** (9 connections) — `server/npc/corruption_reactions.py`
-- **_reset_cache()** (9 connections) — `server/tests/unit/realtime/test_occupant_display.py`
-- **_pick_greeting()** (7 connections) — `server/npc/corruption_reactions.py`
-- **test_corruption.py** (7 connections) — `server/tests/unit/models/test_corruption.py`
-- **_reset_cache()** (7 connections) — `server/tests/unit/npc/test_corruption_reactions.py`
-- **_no_grace_patches()** (7 connections) — `server/tests/unit/realtime/test_occupant_display.py`
-- **_apply_grace_badges()** (6 connections) — `server/realtime/occupant_display.py`
-- **CorruptionTierCache** (6 connections) — `server/services/corruption_tier_cache.py`
-- **test_compute_tier_boundaries()** (6 connections) — `server/tests/unit/models/test_corruption.py`
-- **test_format_occupant_display_name_no_badge_when_touched()** (6 connections) — `server/tests/unit/realtime/test_occupant_display.py`
-- **UUID** (5 connections)
-- **test_build_corruption_aware_greeting_fires_on_entry_to_the_npcs_room()** (5 connections) — `server/tests/unit/npc/test_corruption_reactions.py`
-- **test_pick_greeting_uses_normal_greeting_for_touched_player()** (5 connections) — `server/tests/unit/npc/test_corruption_reactions.py`
-- *... and 58 more nodes in this community*
+- **test_active_lucidity_service.py** (29 connections) — `server/tests/unit/services/test_active_lucidity_service.py`
+- **active_lucidity_service.py** (28 connections) — `server/services/active_lucidity_service.py`
+- **ActiveLucidityService** (26 connections) — `server/services/active_lucidity_service.py`
+- **_harness()** (17 connections) — `server/tests/unit/services/test_active_lucidity_service.py`
+- **_service()** (14 connections) — `server/tests/unit/services/test_active_lucidity_service.py`
+- **npc_combat_lucidity.py** (14 connections) — `server/services/npc_combat_lucidity.py`
+- **UnknownLucidityActionError** (11 connections) — `server/services/active_lucidity_service.py`
+- **asyncio** (11 connections)
+- **UnknownEncounterCategoryError** (9 connections) — `server/services/active_lucidity_service.py`
+- **.apply_encounter_lucidity_loss()** (9 connections) — `server/services/active_lucidity_service.py`
+- **.apply_timed_recovery()** (9 connections) — `server/services/active_lucidity_service.py`
+- **.perform_recovery_action()** (7 connections) — `server/services/active_lucidity_service.py`
+- **LucidityActionError** (6 connections) — `server/services/active_lucidity_service.py`
+- **.__init__()** (6 connections) — `server/services/active_lucidity_service.py`
+- **test_a_timed_recovery_applies_the_gain_and_starts_the_cooldown_in_one_commit()** (6 connections) — `server/tests/unit/services/test_active_lucidity_service.py`
+- **test_an_encounter_costs_by_category_and_how_often_the_archetype_was_met()** (6 connections) — `server/tests/unit/services/test_active_lucidity_service.py`
+- **test_an_unknown_recovery_action_is_refused()** (6 connections) — `server/tests/unit/services/test_active_lucidity_service.py`
+- **UUID** (6 connections)
+- **.get_action_cooldown()** (5 connections) — `server/services/active_lucidity_service.py`
+- **_as_uuid()** (5 connections) — `server/services/active_lucidity_service.py`
+- **test_a_timed_recovery_during_its_cooldown_changes_nothing()** (5 connections) — `server/tests/unit/services/test_active_lucidity_service.py`
+- **test_an_encounter_for_an_unknown_player_is_gone()** (5 connections) — `server/tests/unit/services/test_active_lucidity_service.py`
+- **test_an_unknown_category_changes_nothing()** (5 connections) — `server/tests/unit/services/test_active_lucidity_service.py`
+- **test_each_recovery_action_uses_its_profile()** (5 connections) — `server/tests/unit/services/test_active_lucidity_service.py`
+- **.encounter_delta()** (4 connections) — `server/services/active_lucidity_service.py`
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [reset_database](reset_database.md) (14 shared connections)
-- [test_channel_commands.py](test_channel_commands.py.md) (12 shared connections)
-- [BaseEvent](BaseEvent.md) (11 shared connections)
-- [setup_jwt_secret](setup_jwt_secret.md) (9 shared connections)
-- [test_nats_message_handler.py](test_nats_message_handler.py.md) (7 shared connections)
-- [fixtures/auth.ts](fixtures-auth.ts.md) (6 shared connections)
-- [CorruptionTier](CorruptionTier.md) (6 shared connections)
-- [asyncio](asyncio.md) (5 shared connections)
-- [cleanse_command.py](cleanse_command.py.md) (5 shared connections)
-- [container_endpoints_basic.py](container_endpoints_basic.py.md) (5 shared connections)
-- [endpoints.py](endpoints.py.md) (5 shared connections)
-- [retry.py](retry.py.md) (4 shared connections)
+- [LucidityService](LucidityService.md) (17 shared connections)
+- [test_lucidity_recovery_commands.py](test_lucidity_recovery_commands.py.md) (14 shared connections)
+- [NPCCombatLucidity](NPCCombatLucidity.md) (9 shared connections)
+- [PlayerAggregate](PlayerAggregate.md) (8 shared connections)
+- [InventoryService](InventoryService.md) (5 shared connections)
+- [test_inventory_use_command.py](test_inventory_use_command.py.md) (4 shared connections)
+- [LucidityHarness](LucidityHarness.md) (4 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (4 shared connections)
+- [test_scripted_actions.py](test_scripted_actions.py.md) (3 shared connections)
+- [PlayerRegistry](PlayerRegistry.md) (3 shared connections)
+- [lucidity_registry](lucidity_registry.md) (2 shared connections)
+- [CatatoniaObserverProtocol](CatatoniaObserverProtocol.md) (1 shared connections)
 
 ## Source Files
 
-- `server/models/__init__.py`
-- `server/models/corruption.py`
-- `server/npc/corruption_reactions.py`
-- `server/realtime/occupant_display.py`
-- `server/services/corruption_service.py`
-- `server/services/corruption_tier_cache.py`
-- `server/tests/unit/models/test_corruption.py`
-- `server/tests/unit/npc/test_corruption_reactions.py`
-- `server/tests/unit/realtime/test_occupant_display.py`
+- `server/services/active_lucidity_service.py`
+- `server/services/npc_combat_lucidity.py`
+- `server/tests/unit/services/test_active_lucidity_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 340 (93%)
-- INFERRED: 24 (7%)
+- EXTRACTED: 181 (93%)
+- INFERRED: 13 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

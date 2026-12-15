@@ -1,10 +1,10 @@
 # Pydantic Testing Patterns
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **generate_nats_local_certs.ps1** (0 connections) — `scripts/generate_nats_local_certs.ps1`
+- **Pydantic Testing Patterns** (0 connections) — `docs/TESTING_PYDANTIC_PATTERNS.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/generate_nats_local_certs.ps1`
+- `docs/TESTING_PYDANTIC_PATTERNS.md`
 
 ## Audit Trail
 

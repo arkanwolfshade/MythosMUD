@@ -1,25 +1,25 @@
 # Hierarchical Test Structure
 
-> 2 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **test_profession_get_stat_requirements_none()** (3 connections) — `server/tests/unit/models/test_profession.py`
-- **Test get_stat_requirements returns empty dict for invalid value.** (1 connections) — `server/tests/unit/models/test_profession.py`
+- **Hierarchical Test Structure** (1 connections) — `docs/archive/TEST_REFACTORING_FINAL_SUMMARY.md`
+- **Phased Test Migration** (1 connections) — `docs/archive/TEST_REFACTORING_IMPLEMENTATION_SUMMARY.md`
 
 ## Relationships
 
-- [properties](properties.md) (1 shared connections)
-- [required](required.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `server/tests/unit/models/test_profession.py`
+- `docs/archive/TEST_REFACTORING_FINAL_SUMMARY.md`
+- `docs/archive/TEST_REFACTORING_IMPLEMENTATION_SUMMARY.md`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 0 (0%)
+- INFERRED: 1 (100%)
 - AMBIGUOUS: 0 (0%)
 
 ---

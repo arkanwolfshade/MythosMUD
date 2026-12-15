@@ -1,10 +1,10 @@
 # MythosMUD Full-Stack Feature
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **start_e2e_test.ps1** (0 connections) — `scripts/start_e2e_test.ps1`
+- **MythosMUD Full-Stack Feature** (0 connections) — `.cursor/skills/mythosmud-full-stack-feature/SKILL.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/start_e2e_test.ps1`
+- `.cursor/skills/mythosmud-full-stack-feature/SKILL.md`
 
 ## Audit Trail
 

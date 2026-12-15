@@ -1,10 +1,10 @@
 # AI READING INSTRUCTION
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Cult Chat Seam** (0 connections) — `docs/subsystems/SUBSYSTEM_CULT_CHAT_DESIGN.md`
+- **AI READING INSTRUCTION** (0 connections) — `docs/architecture/decisions/ADR-020-websocket-authentication-and-csrf.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/subsystems/SUBSYSTEM_CULT_CHAT_DESIGN.md`
+- `docs/architecture/decisions/ADR-020-websocket-authentication-and-csrf.md`
 
 ## Audit Trail
 

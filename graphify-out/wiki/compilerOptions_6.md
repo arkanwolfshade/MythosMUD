@@ -1,33 +1,42 @@
 # compilerOptions
 
-> 9 nodes · cohesion 0.22
+> 20 nodes
 
 ## Key Concepts
 
-- **preferences_service()** (4 connections) — `server/tests/unit/services/test_player_preferences_service.py`
-- **fixture** (4 connections)
-- **sample_preferences()** (4 connections) — `server/tests/unit/services/test_player_preferences_service.py`
-- **mock_session()** (3 connections) — `server/tests/unit/services/test_player_preferences_service.py`
-- **sample_player_id()** (3 connections) — `server/tests/unit/services/test_player_preferences_service.py`
-- **Create a PlayerPreferencesService instance.** (1 connections) — `server/tests/unit/services/test_player_preferences_service.py`
-- **Create a mock async session.** (1 connections) — `server/tests/unit/services/test_player_preferences_service.py`
-- **Create a sample player ID.** (1 connections) — `server/tests/unit/services/test_player_preferences_service.py`
-- **Create sample player preferences.** (1 connections) — `server/tests/unit/services/test_player_preferences_service.py`
+- **compilerOptions** (18 connections) — `client/tsconfig.node.json`
+- **lib** (2 connections) — `client/tsconfig.node.json`
+- **types** (2 connections) — `client/tsconfig.node.json`
+- **allowImportingTsExtensions** (1 connections) — `client/tsconfig.node.json`
+- **composite** (1 connections) — `client/tsconfig.node.json`
+- **declarationDir** (1 connections) — `client/tsconfig.node.json`
+- **emitDeclarationOnly** (1 connections) — `client/tsconfig.node.json`
+- **module** (1 connections) — `client/tsconfig.node.json`
+- **moduleDetection** (1 connections) — `client/tsconfig.node.json`
+- **moduleResolution** (1 connections) — `client/tsconfig.node.json`
+- **noFallthroughCasesInSwitch** (1 connections) — `client/tsconfig.node.json`
+- **noUnusedLocals** (1 connections) — `client/tsconfig.node.json`
+- **noUnusedParameters** (1 connections) — `client/tsconfig.node.json`
+- **skipLibCheck** (1 connections) — `client/tsconfig.node.json`
+- **strict** (1 connections) — `client/tsconfig.node.json`
+- **target** (1 connections) — `client/tsconfig.node.json`
+- **tsBuildInfoFile** (1 connections) — `client/tsconfig.node.json`
+- **verbatimModuleSyntax** (1 connections) — `client/tsconfig.node.json`
+- **ES2020** (1 connections) — `client/tsconfig.node.json`
+- **node** (1 connections) — `client/tsconfig.node.json`
 
 ## Relationships
 
-- [MessageQueue](MessageQueue.md) (4 shared connections)
-- [server/tests/conftest.py](server-tests-conftest.py.md) (1 shared connections)
-- [test_connection_event_helpers.py](test_connection_event_helpers.py.md) (1 shared connections)
+- [include](include.md) (1 shared connections)
 
 ## Source Files
 
-- `server/tests/unit/services/test_player_preferences_service.py`
+- `client/tsconfig.node.json`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (86%)
-- INFERRED: 2 (14%)
+- EXTRACTED: 20 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

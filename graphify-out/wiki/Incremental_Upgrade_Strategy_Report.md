@@ -1,24 +1,24 @@
 # Incremental Upgrade Strategy (Report)
 
-> 2 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **test_collect_room_targets()** (2 connections) — `server/tests/unit/realtime/test_message_filtering.py`
-- **Test collect_room_targets() returns subscribed players.** (1 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- **Incremental Upgrade Strategy (Report)** (1 connections) — `scripts/dependency_upgrade_report.md`
+- **Upgrade Rollback Plan** (1 connections) — `scripts/dependency_upgrade_report.md`
 
 ## Relationships
 
-- [Chaosium CoC Catalog](Chaosium_CoC_Catalog.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `server/tests/unit/realtime/test_message_filtering.py`
+- `scripts/dependency_upgrade_report.md`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 0 (0%)
+- INFERRED: 1 (100%)
 - AMBIGUOUS: 0 (0%)
 
 ---

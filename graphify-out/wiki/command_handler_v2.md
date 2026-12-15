@@ -1,10 +1,10 @@
 # command_handler_v2
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Feature Request Issue Template** (0 connections) — `.github/ISSUE_TEMPLATE/feature_request.yml`
+- **command_handler_v2** (0 connections) — `docs/archive/PLANNING_unified_command_handler.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `.github/ISSUE_TEMPLATE/feature_request.yml`
+- `docs/archive/PLANNING_unified_command_handler.md`
 
 ## Audit Trail
 

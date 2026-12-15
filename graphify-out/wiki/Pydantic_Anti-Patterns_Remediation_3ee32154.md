@@ -1,10 +1,10 @@
 # Pydantic Anti-Patterns Remediation (3ee32154)
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **temp_init_npc_unit_test.py** (0 connections) — `scripts/temp_init_npc_unit_test.py`
+- **Pydantic Anti-Patterns Remediation (3ee32154)** (0 connections) — `.cursor/plans/pydantic_anti-patterns_remediation_3ee32154.plan.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/temp_init_npc_unit_test.py`
+- `.cursor/plans/pydantic_anti-patterns_remediation_3ee32154.plan.md`
 
 ## Audit Trail
 

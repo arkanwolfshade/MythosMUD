@@ -1,23 +1,22 @@
 # Server Authority
 
-> 2 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **test_normalize_event_ids_string_ids()** (2 connections) — `server/tests/unit/realtime/test_player_event_handlers_utils.py`
-- **Test normalize_event_ids() with string IDs.** (1 connections) — `server/tests/unit/realtime/test_player_event_handlers_utils.py`
+- **Server Authority** (0 connections) — `.claude/rules/server-management.md`
 
 ## Relationships
 
-- [TaskRegistry](TaskRegistry.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `server/tests/unit/realtime/test_player_event_handlers_utils.py`
+- `.claude/rules/server-management.md`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 0 (0%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

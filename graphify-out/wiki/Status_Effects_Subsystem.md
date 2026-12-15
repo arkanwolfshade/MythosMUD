@@ -1,10 +1,10 @@
 # Status Effects Subsystem
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **find_priority_files.py** (0 connections) — `scripts/find_priority_files.py`
+- **Status Effects Subsystem** (0 connections) — `docs/subsystems/SUBSYSTEM_STATUS_EFFECTS_DESIGN.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/find_priority_files.py`
+- `docs/subsystems/SUBSYSTEM_STATUS_EFFECTS_DESIGN.md`
 
 ## Audit Trail
 

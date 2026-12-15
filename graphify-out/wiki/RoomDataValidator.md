@@ -1,59 +1,52 @@
 # RoomDataValidator
 
-> 32 nodes · cohesion 0.09
+> 45 nodes
 
 ## Key Concepts
 
-- **AsciiMapRenderer** (81 connections) — `server/services/ascii_map_renderer.py`
-- **TestVerticalExitCharBetween** (9 connections) — `server/tests/unit/services/test_ascii_map_renderer_exits.py`
-- **TestRendererDelegation** (7 connections) — `server/tests/unit/services/test_ascii_map_exits.py`
-- **TestBridgeComputation** (6 connections) — `server/tests/unit/services/test_ascii_map_renderer_bridges.py`
-- **.test_a_diagonal_target_is_ignored()** (3 connections) — `server/tests/unit/services/test_ascii_map_renderer_bridges.py`
-- **.test_only_interior_cells_are_bridged()** (3 connections) — `server/tests/unit/services/test_ascii_map_renderer_bridges.py`
-- **.test_westward_and_northward_spans_are_bridged_too()** (3 connections) — `server/tests/unit/services/test_ascii_map_renderer_bridges.py`
-- **.test_bidirectional_returns_pipe()** (3 connections) — `server/tests/unit/services/test_ascii_map_renderer_exits.py`
-- **.test_no_exit_returns_none()** (3 connections) — `server/tests/unit/services/test_ascii_map_renderer_exits.py`
-- **.test_one_way_north_and_one_way_south_assign_caret_and_v_by_target()** (3 connections) — `server/tests/unit/services/test_ascii_map_renderer_exits.py`
-- **.test_one_way_north_returns_caret()** (3 connections) — `server/tests/unit/services/test_ascii_map_renderer_exits.py`
-- **.test_one_way_north_uses_caret_bidirectional_uses_pipe()** (3 connections) — `server/tests/unit/services/test_ascii_map_renderer_exits.py`
-- **.test_one_way_south_returns_v()** (3 connections) — `server/tests/unit/services/test_ascii_map_renderer_exits.py`
-- **.__init__()** (2 connections) — `server/services/ascii_map_renderer.py`
-- **.test_bridges_delegate()** (2 connections) — `server/tests/unit/services/test_ascii_map_exits.py`
-- **.test_horizontal_char_delegates()** (2 connections) — `server/tests/unit/services/test_ascii_map_exits.py`
-- **.test_reverse_direction_delegates()** (2 connections) — `server/tests/unit/services/test_ascii_map_exits.py`
-- **.test_vertical_char_delegates()** (2 connections) — `server/tests/unit/services/test_ascii_map_exits.py`
-- **.test_adjacent_rooms_produce_no_bridge_cells()** (2 connections) — `server/tests/unit/services/test_ascii_map_renderer_bridges.py`
-- **Renders ASCII maps from room coordinate data. Supports multiple map styles…** (1 connections) — `server/services/ascii_map_renderer.py`
-- **Initialize the ASCII map renderer.** (1 connections) — `server/services/ascii_map_renderer.py`
-- **The renderer's methods must stay equivalent to the functions they delegate to.** (1 connections) — `server/tests/unit/services/test_ascii_map_exits.py`
-- **The endpoints are rooms; only the cells strictly between them are filled.** (1 connections) — `server/tests/unit/services/test_ascii_map_renderer_bridges.py`
-- **Only axis-aligned spans can be drawn; a diagonal would fill the wrong cells.** (1 connections) — `server/tests/unit/services/test_ascii_map_renderer_bridges.py`
-- **Spans are directional; the lower endpoint is not always the source.** (1 connections) — `server/tests/unit/services/test_ascii_map_renderer_bridges.py`
-- *... and 7 more nodes in this community*
+- **RoomDataValidator** (30 connections) — `server/services/room_data_validator.py`
+- **test_room_data_validator.py** (16 connections) — `server/tests/unit/services/test_room_data_validator.py`
+- **.validate_room_data()** (10 connections) — `server/services/room_data_validator.py`
+- **Any** (8 connections)
+- **.validate_room_consistency()** (7 connections) — `server/services/room_data_validator.py`
+- **.check_duplicate_occupants()** (6 connections) — `server/services/room_data_validator.py`
+- **.validate_field_types()** (6 connections) — `server/services/room_data_validator.py`
+- **.validate_required_fields()** (6 connections) — `server/services/room_data_validator.py`
+- **.check_empty_room_with_occupants()** (5 connections) — `server/services/room_data_validator.py`
+- **.check_occupant_count_consistency()** (5 connections) — `server/services/room_data_validator.py`
+- **.validate_occupant_consistency()** (4 connections) — `server/services/room_data_validator.py`
+- **test_check_duplicate_occupants()** (4 connections) — `server/tests/unit/services/test_room_data_validator.py`
+- **test_check_duplicate_occupants_no_duplicates()** (4 connections) — `server/tests/unit/services/test_room_data_validator.py`
+- **test_check_empty_room_with_occupants()** (4 connections) — `server/tests/unit/services/test_room_data_validator.py`
+- **test_check_occupant_count_consistency()** (4 connections) — `server/tests/unit/services/test_room_data_validator.py`
+- **test_validate_field_types()** (4 connections) — `server/tests/unit/services/test_room_data_validator.py`
+- **test_validate_field_types_valid()** (4 connections) — `server/tests/unit/services/test_room_data_validator.py`
+- **test_validate_required_fields()** (4 connections) — `server/tests/unit/services/test_room_data_validator.py`
+- **test_validate_required_fields_all_present()** (4 connections) — `server/tests/unit/services/test_room_data_validator.py`
+- **test_validate_room_consistency()** (4 connections) — `server/tests/unit/services/test_room_data_validator.py`
+- **test_validate_room_data_invalid()** (4 connections) — `server/tests/unit/services/test_room_data_validator.py`
+- **test_validate_room_data_room_id()** (4 connections) — `server/tests/unit/services/test_room_data_validator.py`
+- **test_validate_room_data_valid()** (4 connections) — `server/tests/unit/services/test_room_data_validator.py`
+- **Validate occupant count consistency. Args: room_data: Room data to validate…** (1 connections) — `server/services/room_data_validator.py`
+- **Check if occupant count matches the actual occupants list length. Args:…** (1 connections) — `server/services/room_data_validator.py`
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
-- [ItemCatalogService](ItemCatalogService.md) (20 shared connections)
-- [Migration Strategy](Migration_Strategy.md) (11 shared connections)
-- [ClientLogger](ClientLogger.md) (8 shared connections)
-- [field_validator](field_validator.md) (6 shared connections)
-- [POSTGRESQL_AUDIT_REPORT_2026.md](POSTGRESQL_AUDIT_REPORT_2026.md.md) (5 shared connections)
-- [client/package.json](client-package.json.md) (5 shared connections)
-- [active_lucidity_service.py](active_lucidity_service.py.md) (4 shared connections)
-- [mock_container](mock_container.md) (4 shared connections)
-- [NATS Complete Remediation Summary](NATS_Complete_Remediation_Summary.md) (2 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (4 shared connections)
+- [.is_valid_room_id](is_valid_room_id.md) (4 shared connections)
+- [test_room_sync_service.py](test_room_sync_service.py.md) (2 shared connections)
+- [_NPCCombatIntegrationValidationDeps](_NPCCombatIntegrationValidationDeps.md) (1 shared connections)
 
 ## Source Files
 
-- `server/services/ascii_map_renderer.py`
-- `server/tests/unit/services/test_ascii_map_exits.py`
-- `server/tests/unit/services/test_ascii_map_renderer_bridges.py`
-- `server/tests/unit/services/test_ascii_map_renderer_exits.py`
+- `server/services/room_data_validator.py`
+- `server/tests/unit/services/test_room_data_validator.py`
 
 ## Audit Trail
 
-- EXTRACTED: 96 (87%)
-- INFERRED: 14 (13%)
+- EXTRACTED: 77 (84%)
+- INFERRED: 15 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

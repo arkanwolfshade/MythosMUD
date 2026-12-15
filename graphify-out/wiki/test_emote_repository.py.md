@@ -1,33 +1,36 @@
 # test_emote_repository.py
 
-> 11 nodes · cohesion 0.27
+> 13 nodes
 
 ## Key Concepts
 
-- **e2e_reset_players.py** (5 connections) — `scripts/e2e_reset_players.py`
-- **_reset_e2e_players()** (5 connections) — `scripts/e2e_reset_players.py`
-- **_clear_folk_tonic_cooldowns()** (4 connections) — `scripts/e2e_reset_players.py`
-- **_reset_tutorial_character()** (4 connections) — `scripts/e2e_reset_players.py`
-- **_load_default_respawn_room()** (3 connections) — `scripts/e2e_reset_players.py`
-- **main()** (3 connections) — `scripts/e2e_reset_players.py`
-- **Connection** (2 connections)
-- **Forget the folk tonic cooldown (30 min) for the shared E2E players, so reruns…** (1 connections) — `scripts/e2e_reset_players.py`
-- **Entry point: run E2E player reset via anyio.** (1 connections) — `scripts/e2e_reset_players.py`
-- **Load DEFAULT_RESPAWN_ROOM from disk so analyzers do not need to resolve the…** (1 connections) — `scripts/e2e_reset_players.py`
-- **Put E2ETutorial back at the start of the tutorial, holding one Sling, with…** (1 connections) — `scripts/e2e_reset_players.py`
+- **test_emote_repository.py** (14 connections) — `server/tests/unit/persistence/repositories/test_emote_repository.py`
+- **asyncio** (5 connections)
+- **_mock_session()** (4 connections) — `server/tests/unit/persistence/repositories/test_emote_repository.py`
+- **test_get_emote_aliases()** (4 connections) — `server/tests/unit/persistence/repositories/test_emote_repository.py`
+- **test_get_emotes()** (4 connections) — `server/tests/unit/persistence/repositories/test_emote_repository.py`
+- **repo()** (3 connections) — `server/tests/unit/persistence/repositories/test_emote_repository.py`
+- **test_get_emote_aliases_db_error()** (3 connections) — `server/tests/unit/persistence/repositories/test_emote_repository.py`
+- **test_get_emotes_db_error()** (3 connections) — `server/tests/unit/persistence/repositories/test_emote_repository.py`
+- **test_get_emotes_empty()** (3 connections) — `server/tests/unit/persistence/repositories/test_emote_repository.py`
+- **_alias_row()** (2 connections) — `server/tests/unit/persistence/repositories/test_emote_repository.py`
+- **_emote_row()** (2 connections) — `server/tests/unit/persistence/repositories/test_emote_repository.py`
+- **fixture** (1 connections)
+- **Unit tests for EmoteRepository (#624).** (1 connections) — `server/tests/unit/persistence/repositories/test_emote_repository.py`
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [DatabaseError](DatabaseError.md) (4 shared connections)
+- [log_and_raise](log_and_raise.md) (3 shared connections)
 
 ## Source Files
 
-- `scripts/e2e_reset_players.py`
+- `server/tests/unit/persistence/repositories/test_emote_repository.py`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 25 (89%)
+- INFERRED: 3 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

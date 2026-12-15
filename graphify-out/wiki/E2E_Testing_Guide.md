@@ -1,10 +1,10 @@
 # E2E Testing Guide
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Pydantic Anti-Patterns Remediation (3ee32154)** (0 connections) — `.cursor/plans/pydantic_anti-patterns_remediation_3ee32154.plan.md`
+- **E2E Testing Guide** (0 connections) — `docs/E2E_TESTING_GUIDE.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `.cursor/plans/pydantic_anti-patterns_remediation_3ee32154.plan.md`
+- `docs/E2E_TESTING_GUIDE.md`
 
 ## Audit Trail
 

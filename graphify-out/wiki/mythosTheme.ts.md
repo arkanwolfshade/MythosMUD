@@ -1,11 +1,12 @@
 # mythosTheme.ts
 
-> 2 nodes · cohesion 1.00
+> 3 nodes
 
 ## Key Concepts
 
-- **Playwright MCP Timing Limitation** (1 connections) — `e2e-tests/SCENARIO_15_TEST_LIMITATION.md`
-- **Whisper Rate Limit Sliding Window** (1 connections) — `e2e-tests/SCENARIO_15_TEST_LIMITATION.md`
+- **mythosTheme.ts** (2 connections) — `client/src/theme/mythosTheme.ts`
+- **mythosTheme** (2 connections) — `client/src/theme/mythosTheme.ts`
+- **mythosTheme.test.ts** (2 connections) — `client/src/theme/__tests__/mythosTheme.test.ts`
 
 ## Relationships
 
@@ -13,11 +14,12 @@
 
 ## Source Files
 
-- `e2e-tests/SCENARIO_15_TEST_LIMITATION.md`
+- `client/src/theme/__tests__/mythosTheme.test.ts`
+- `client/src/theme/mythosTheme.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,54 +1,60 @@
 # MonitoringDashboard
 
-> 83 nodes · cohesion 0.04
+> 66 nodes
 
 ## Key Concepts
 
-- **CircuitBreaker** (43 connections) — `server/realtime/circuit_breaker.py`
-- **test_circuit_breaker.py** (32 connections) — `server/tests/unit/realtime/test_circuit_breaker.py`
-- **CircuitState** (25 connections) — `server/realtime/circuit_breaker.py`
-- **CircuitBreakerOpen** (12 connections) — `server/realtime/circuit_breaker.py`
-- **asyncio** (8 connections)
-- **test_call_rejects_when_open()** (7 connections) — `server/tests/unit/realtime/test_circuit_breaker.py`
-- **._transition_to()** (6 connections) — `server/realtime/circuit_breaker.py`
-- **test_call_closes_from_half_open_on_success()** (6 connections) — `server/tests/unit/realtime/test_circuit_breaker.py`
-- **test_call_failure_closed_state()** (6 connections) — `server/tests/unit/realtime/test_circuit_breaker.py`
-- **test_call_opens_circuit_after_threshold()** (6 connections) — `server/tests/unit/realtime/test_circuit_breaker.py`
-- **test_call_reopens_from_half_open_on_failure()** (6 connections) — `server/tests/unit/realtime/test_circuit_breaker.py`
-- **test_call_transitions_to_half_open_after_timeout()** (6 connections) — `server/tests/unit/realtime/test_circuit_breaker.py`
-- **.get_stats()** (4 connections) — `server/realtime/circuit_breaker.py`
-- **._on_failure()** (4 connections) — `server/realtime/circuit_breaker.py`
-- **._on_success()** (4 connections) — `server/realtime/circuit_breaker.py`
-- **._time_until_retry()** (4 connections) — `server/realtime/circuit_breaker.py`
-- **test_call_success_closed_state()** (4 connections) — `server/tests/unit/realtime/test_circuit_breaker.py`
-- **test_circuit_breaker_init()** (4 connections) — `server/tests/unit/realtime/test_circuit_breaker.py`
-- **test_get_state()** (4 connections) — `server/tests/unit/realtime/test_circuit_breaker.py`
-- **test_on_failure_opens_circuit_at_threshold()** (4 connections) — `server/tests/unit/realtime/test_circuit_breaker.py`
-- **test_on_failure_resets_success_count()** (4 connections) — `server/tests/unit/realtime/test_circuit_breaker.py`
-- **test_on_success_increments_success_count_half_open()** (4 connections) — `server/tests/unit/realtime/test_circuit_breaker.py`
-- **test_reset()** (4 connections) — `server/tests/unit/realtime/test_circuit_breaker.py`
-- **test_should_attempt_reset_returns_false_before_timeout()** (4 connections) — `server/tests/unit/realtime/test_circuit_breaker.py`
-- **test_should_attempt_reset_returns_false_when_not_open()** (4 connections) — `server/tests/unit/realtime/test_circuit_breaker.py`
-- *... and 58 more nodes in this community*
+- **MonitoringDashboard** (35 connections) — `server/monitoring/monitoring_dashboard.py`
+- **monitoring_dashboard.py** (26 connections) — `server/monitoring/monitoring_dashboard.py`
+- **test_monitoring_dashboard.py** (17 connections) — `server/tests/unit/monitoring/test_monitoring_dashboard.py`
+- **Alert** (12 connections) — `server/monitoring/monitoring_dashboard.py`
+- **.get_system_health()** (11 connections) — `server/monitoring/monitoring_dashboard.py`
+- **_dashboard()** (11 connections) — `server/tests/unit/monitoring/test_monitoring_dashboard.py`
+- **LogAggregationStats** (10 connections) — `server/structured_logging/log_aggregator.py`
+- **.record_custom_alert()** (9 connections) — `server/monitoring/monitoring_dashboard.py`
+- **.check_alerts()** (7 connections) — `server/monitoring/monitoring_dashboard.py`
+- **._generate_recommendations()** (7 connections) — `server/monitoring/monitoring_dashboard.py`
+- **MonitoringSummary** (6 connections) — `server/monitoring/monitoring_dashboard.py`
+- **SystemHealth** (6 connections) — `server/monitoring/monitoring_dashboard.py`
+- **.get_monitoring_summary()** (6 connections) — `server/monitoring/monitoring_dashboard.py`
+- **Any** (6 connections)
+- **.export_monitoring_data()** (5 connections) — `server/monitoring/monitoring_dashboard.py`
+- **.record_durability_anomaly()** (5 connections) — `server/monitoring/monitoring_dashboard.py`
+- **.record_registry_failure()** (5 connections) — `server/monitoring/monitoring_dashboard.py`
+- **.record_summon_quantity_spike()** (5 connections) — `server/monitoring/monitoring_dashboard.py`
+- **._calculate_performance_score()** (4 connections) — `server/monitoring/monitoring_dashboard.py`
+- **._get_memory_leak_metrics()** (4 connections) — `server/monitoring/monitoring_dashboard.py`
+- **._determine_health_status()** (3 connections) — `server/monitoring/monitoring_dashboard.py`
+- **._get_active_users()** (3 connections) — `server/monitoring/monitoring_dashboard.py`
+- **.get_alert_history()** (3 connections) — `server/monitoring/monitoring_dashboard.py`
+- **._get_disk_usage()** (3 connections) — `server/monitoring/monitoring_dashboard.py`
+- **._get_memory_usage()** (3 connections) — `server/monitoring/monitoring_dashboard.py`
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
-- [Room](Room.md) (10 shared connections)
-- [look_container.py](look_container.py.md) (8 shared connections)
-- [test_lucidity_recovery_commands.py](test_lucidity_recovery_commands.py.md) (6 shared connections)
-- [NPCPopulationController](NPCPopulationController.md) (3 shared connections)
-- [_handle_admin_hallucinate_command](_handle_admin_hallucinate_command.md) (1 shared connections)
-- [deque](deque.md) (1 shared connections)
+- [ExceptionTracker](ExceptionTracker.md) (8 shared connections)
+- [PerformanceMonitor](PerformanceMonitor.md) (7 shared connections)
+- [LogAggregator](LogAggregator.md) (6 shared connections)
+- [ApplicationContainer](ApplicationContainer.md) (5 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (4 shared connections)
+- [TestMonitoringEndpoints](TestMonitoringEndpoints.md) (3 shared connections)
+- [fastapi_integration.py](fastapi_integration.py.md) (3 shared connections)
+- [InventoryMutationGuard](InventoryMutationGuard.md) (1 shared connections)
+- [lifespan.py](lifespan.py.md) (1 shared connections)
+- [test_admin_summon_command.py](test_admin_summon_command.py.md) (1 shared connections)
+- [resolve_weapon_attack_from_equipped](resolve_weapon_attack_from_equipped.md) (1 shared connections)
 
 ## Source Files
 
-- `server/realtime/circuit_breaker.py`
-- `server/tests/unit/realtime/test_circuit_breaker.py`
+- `server/monitoring/monitoring_dashboard.py`
+- `server/structured_logging/log_aggregator.py`
+- `server/tests/unit/monitoring/test_monitoring_dashboard.py`
 
 ## Audit Trail
 
-- EXTRACTED: 131 (78%)
-- INFERRED: 38 (22%)
+- EXTRACTED: 144 (91%)
+- INFERRED: 14 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

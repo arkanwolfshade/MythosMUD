@@ -1,10 +1,10 @@
 # vitest-jest-dom.d.ts
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **ADR-019: Player Effects System** (0 connections) — `docs/architecture/decisions/ADR-019-player-effects-system.md`
+- **vitest-jest-dom.d.ts** (0 connections) — `client/src/test/vitest-jest-dom.d.ts`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/architecture/decisions/ADR-019-player-effects-system.md`
+- `client/src/test/vitest-jest-dom.d.ts`
 
 ## Audit Trail
 

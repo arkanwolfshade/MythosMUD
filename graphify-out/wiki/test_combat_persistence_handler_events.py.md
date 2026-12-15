@@ -1,49 +1,53 @@
 # test_combat_persistence_handler_events.py
 
-> 33 nodes · cohesion 0.15
+> 52 nodes
 
 ## Key Concepts
 
-- **test_room_write_procedures.py** (14 connections) — `server/tests/integration/test_room_write_procedures.py`
-- **AsyncSession** (13 connections)
-- **async_sessionmaker** (12 connections)
-- **asyncio** (11 connections)
-- **integration** (11 connections)
-- **test_update_room_properties_clears_environment_to_null()** (9 connections) — `server/tests/integration/test_room_write_procedures.py`
-- **test_update_room_properties_leaves_environment_alone_when_not_set()** (9 connections) — `server/tests/integration/test_room_write_procedures.py`
-- **test_update_room_properties_unknown_room_returns_false()** (9 connections) — `server/tests/integration/test_room_write_procedures.py`
-- **test_update_room_properties_writes_and_reads_back()** (9 connections) — `server/tests/integration/test_room_write_procedures.py`
-- **_call_update_room_properties()** (7 connections) — `server/tests/integration/test_room_write_procedures.py`
-- **test_create_room_link_duplicate_direction_raises_integrity_error()** (7 connections) — `server/tests/integration/test_room_write_procedures.py`
-- **test_create_room_link_unknown_room_returns_false()** (7 connections) — `server/tests/integration/test_room_write_procedures.py`
-- **test_create_room_link_writes_a_single_row()** (7 connections) — `server/tests/integration/test_room_write_procedures.py`
-- **test_delete_room_link_missing_exit_returns_false()** (7 connections) — `server/tests/integration/test_room_write_procedures.py`
-- **test_delete_room_link_removes_the_row()** (7 connections) — `server/tests/integration/test_room_write_procedures.py`
-- **test_update_room_link_changes_target_and_attributes()** (7 connections) — `server/tests/integration/test_room_write_procedures.py`
-- **test_update_room_link_missing_exit_returns_false()** (7 connections) — `server/tests/integration/test_room_write_procedures.py`
-- **room_pair()** (6 connections) — `server/tests/integration/test_room_write_procedures.py`
-- **fixture** (1 connections)
-- **Integration tests for the room-editor write procedures…** (1 connections) — `server/tests/integration/test_room_write_procedures.py`
-- **update_room_properties() updates name/description/environment and can be read…** (1 connections) — `server/tests/integration/test_room_write_procedures.py`
-- **update_room_properties() with p_set_environment=TRUE and NULL clears the…** (1 connections) — `server/tests/integration/test_room_write_procedures.py`
-- **p_set_environment=FALSE leaves rooms.environment untouched, regardless of…** (1 connections) — `server/tests/integration/test_room_write_procedures.py`
-- **update_room_properties() on a nonexistent stable_id returns FALSE, no exception.** (1 connections) — `server/tests/integration/test_room_write_procedures.py`
-- **create_room_link() writes exactly one room_links row for the given direction.** (1 connections) — `server/tests/integration/test_room_write_procedures.py`
-- *... and 8 more nodes in this community*
+- **test_combat_persistence_handler_events.py** (16 connections) — `server/tests/unit/services/test_combat_persistence_handler_events.py`
+- **CombatPersistenceHandler** (14 connections) — `server/services/combat_persistence_handler.py`
+- **asyncio** (10 connections)
+- **combat_persistence_handler.py** (9 connections) — `server/services/combat_persistence_handler.py`
+- **test_combat_persistence_handler.py** (7 connections) — `server/tests/unit/services/test_combat_persistence_handler.py`
+- **._publish_player_dp_update_event_impl()** (6 connections) — `server/services/combat_persistence_handler.py`
+- **._publish_dp_event_to_bus()** (4 connections) — `server/services/combat_persistence_handler.py`
+- **.publish_player_dp_update_event()** (4 connections) — `server/services/combat_persistence_handler.py`
+- **persistence_handler()** (4 connections) — `server/tests/unit/services/test_combat_persistence_handler_events.py`
+- **persistence_handler()** (4 connections) — `server/tests/unit/services/test_combat_persistence_handler.py`
+- **UUID** (4 connections)
+- **.__init__()** (3 connections) — `server/services/combat_persistence_handler.py`
+- **._publish_dp_update_to_nats()** (3 connections) — `server/services/combat_persistence_handler.py`
+- **mock_combat_service()** (3 connections) — `server/tests/unit/services/test_combat_persistence_handler_events.py`
+- **test_publish_player_dp_update_event()** (3 connections) — `server/tests/unit/services/test_combat_persistence_handler_events.py`
+- **test_publish_player_dp_update_event_impl()** (3 connections) — `server/tests/unit/services/test_combat_persistence_handler_events.py`
+- **test_publish_player_dp_update_event_impl_all_parameters()** (3 connections) — `server/tests/unit/services/test_combat_persistence_handler_events.py`
+- **test_publish_player_dp_update_event_impl_error()** (3 connections) — `server/tests/unit/services/test_combat_persistence_handler_events.py`
+- **test_publish_player_dp_update_event_impl_event_bus_publish_error()** (3 connections) — `server/tests/unit/services/test_combat_persistence_handler_events.py`
+- **test_publish_player_dp_update_event_impl_legacy_subject()** (3 connections) — `server/tests/unit/services/test_combat_persistence_handler_events.py`
+- **test_publish_player_dp_update_event_impl_nats_error()** (3 connections) — `server/tests/unit/services/test_combat_persistence_handler_events.py`
+- **test_publish_player_dp_update_event_impl_no_event_bus()** (3 connections) — `server/tests/unit/services/test_combat_persistence_handler_events.py`
+- **test_publish_player_dp_update_event_impl_no_nats()** (3 connections) — `server/tests/unit/services/test_combat_persistence_handler_events.py`
+- **test_publish_player_dp_update_event_impl_with_nats()** (3 connections) — `server/tests/unit/services/test_combat_persistence_handler_events.py`
+- **mock_combat_service()** (3 connections) — `server/tests/unit/services/test_combat_persistence_handler.py`
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [CombatBroadcastMixin](CombatBroadcastMixin.md) (12 shared connections)
-- [endpoints.py](endpoints.py.md) (4 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (3 shared connections)
+- [CombatService](CombatService.md) (2 shared connections)
+- [test_nats_message_handler.py](test_nats_message_handler.py.md) (2 shared connections)
+- [event_types.py](event_types.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/tests/integration/test_room_write_procedures.py`
+- `server/services/combat_persistence_handler.py`
+- `server/tests/unit/services/test_combat_persistence_handler.py`
+- `server/tests/unit/services/test_combat_persistence_handler_events.py`
 
 ## Audit Trail
 
-- EXTRACTED: 79 (83%)
-- INFERRED: 16 (17%)
+- EXTRACTED: 80 (96%)
+- INFERRED: 3 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

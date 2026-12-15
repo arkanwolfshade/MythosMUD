@@ -1,10 +1,10 @@
 # create_arkan_player.sql
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **server/__init__.py** (0 connections) — `server/__init__.py`
+- **create_arkan_player.sql** (0 connections) — `scripts/create_arkan_player.sql`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `server/__init__.py`
+- `scripts/create_arkan_player.sql`
 
 ## Audit Trail
 

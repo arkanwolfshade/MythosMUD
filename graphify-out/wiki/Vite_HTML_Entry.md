@@ -1,10 +1,10 @@
 # Vite HTML Entry
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **ADR-015: PostgreSQL Procedures and Functions for Data Access** (0 connections) — `docs/architecture/decisions/ADR-015-postgresql-procedures-migration.md`
+- **Vite HTML Entry** (0 connections) — `client/index.html`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/architecture/decisions/ADR-015-postgresql-procedures-migration.md`
+- `client/index.html`
 
 ## Audit Trail
 

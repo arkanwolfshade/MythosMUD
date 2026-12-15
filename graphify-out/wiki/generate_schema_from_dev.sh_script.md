@@ -1,24 +1,23 @@
 # generate_schema_from_dev.sh script
 
-> 3 nodes · cohesion 0.67
+> 2 nodes
 
 ## Key Concepts
 
-- **test_extract_occupant_names_none()** (2 connections) — `server/tests/unit/realtime/test_player_event_handlers_utils.py`
-- **test_extract_occupant_names_valid_names()** (2 connections) — `server/tests/unit/realtime/test_player_event_handlers_utils.py`
-- **Test extract_occupant_names() with valid names.** (1 connections) — `server/tests/unit/realtime/test_player_event_handlers_utils.py`
+- **generate_schema_from_dev.sh script** (1 connections) — `scripts/generate_schema_from_dev.sh`
+- **generate_schema_from_dev.sh** (1 connections) — `scripts/generate_schema_from_dev.sh`
 
 ## Relationships
 
-- [TaskRegistry](TaskRegistry.md) (2 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `server/tests/unit/realtime/test_player_event_handlers_utils.py`
+- `scripts/generate_schema_from_dev.sh`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 1 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,10 +1,10 @@
 # run_integration_tests_playwright.ps1
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Adapt Skill** (0 connections) — `.cursor/skills/adapt/SKILL.md`
+- **run_integration_tests_playwright.ps1** (0 connections) — `scripts/run_integration_tests_playwright.ps1`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `.cursor/skills/adapt/SKILL.md`
+- `scripts/run_integration_tests_playwright.ps1`
 
 ## Audit Trail
 

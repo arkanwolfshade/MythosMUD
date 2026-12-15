@@ -1,11 +1,12 @@
 # Chaosium graphify snapshot - Alone Against the Dark
 
-> 2 nodes · cohesion 1.00
+> 3 nodes
 
 ## Key Concepts
 
-- **Issue Template Config** (1 connections) — `.github/ISSUE_TEMPLATE/config.yml`
-- **Private Security Advisory Channel** (1 connections) — `.github/ISSUE_TEMPLATE/config.yml`
+- **Chaosium graphify snapshot - Alone Against the Dark** (2 connections) — `data/MythosMUD-Obsidian/raw/chaosium/alone-against-the-dark/MANIFEST.md`
+- **alone-against-the-dark/MANIFEST.md** (1 connections) — `data/MythosMUD-Obsidian/raw/chaosium/alone-against-the-dark/MANIFEST.md`
+- **Honesty notes** (1 connections) — `data/MythosMUD-Obsidian/raw/chaosium/alone-against-the-dark/MANIFEST.md`
 
 ## Relationships
 
@@ -13,11 +14,11 @@
 
 ## Source Files
 
-- `.github/ISSUE_TEMPLATE/config.yml`
+- `data/MythosMUD-Obsidian/raw/chaosium/alone-against-the-dark/MANIFEST.md`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

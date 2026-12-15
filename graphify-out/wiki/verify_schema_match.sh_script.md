@@ -1,11 +1,13 @@
 # verify_schema_match.sh script
 
-> 2 nodes · cohesion 1.00
+> 4 nodes
 
 ## Key Concepts
 
-- **Migration Final Report** (1 connections) — `docs/archive/MIGRATION_FINAL_REPORT.md`
-- **Argon2 Implementation Plan** (1 connections) — `docs/archive/PLANNING_argon2.md`
+- **verify_schema_match.sh script** (3 connections) — `scripts/verify_schema_match.sh`
+- **verify_schema_match.sh** (3 connections) — `scripts/verify_schema_match.sh`
+- **find_pg_dump()** (2 connections) — `scripts/verify_schema_match.sh`
+- **find_pg_isready()** (2 connections) — `scripts/verify_schema_match.sh`
 
 ## Relationships
 
@@ -13,13 +15,12 @@
 
 ## Source Files
 
-- `docs/archive/MIGRATION_FINAL_REPORT.md`
-- `docs/archive/PLANNING_argon2.md`
+- `scripts/verify_schema_match.sh`
 
 ## Audit Trail
 
-- EXTRACTED: 0 (0%)
-- INFERRED: 1 (100%)
+- EXTRACTED: 5 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

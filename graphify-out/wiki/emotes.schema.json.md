@@ -1,27 +1,29 @@
 # emotes.schema.json
 
-> 6 nodes · cohesion 0.33
+> 8 nodes
 
 ## Key Concepts
 
-- **Enhanced Logging Migration Report** (5 connections) — `docs/archive/migration_report.md`
-- **migration_report.md** (1 connections) — `docs/archive/migration_report.md`
-- **Enhanced Logging Features** (1 connections) — `docs/archive/migration_report.md`
-- **Next Steps** (1 connections) — `docs/archive/migration_report.md`
-- **Successfully Updated Files** (1 connections) — `docs/archive/migration_report.md`
-- **Summary** (1 connections) — `docs/archive/migration_report.md`
+- **emotes.schema.json** (7 connections) — `db/static/schemas/emotes.schema.json`
+- **required** (2 connections) — `db/static/schemas/emotes.schema.json`
+- **additionalProperties** (1 connections) — `db/static/schemas/emotes.schema.json`
+- **$id** (1 connections) — `db/static/schemas/emotes.schema.json`
+- **$schema** (1 connections) — `db/static/schemas/emotes.schema.json`
+- **title** (1 connections) — `db/static/schemas/emotes.schema.json`
+- **type** (1 connections) — `db/static/schemas/emotes.schema.json`
+- **emotes** (1 connections) — `db/static/schemas/emotes.schema.json`
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [additionalProperties](additionalProperties.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/migration_report.md`
+- `db/static/schemas/emotes.schema.json`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

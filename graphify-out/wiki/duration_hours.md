@@ -1,25 +1,26 @@
 # duration_hours
 
-> 3 nodes · cohesion 1.00
+> 4 nodes
 
 ## Key Concepts
 
-- **e2e_player_state.py** (2 connections) — `scripts/e2e_player_state.py`
-- **main()** (2 connections) — `scripts/e2e_player_state.py`
-- **_print_state()** (2 connections) — `scripts/e2e_player_state.py`
+- **duration_hours** (4 connections) — `db/static/schemas/holidays.schema.json`
+- **maximum** (1 connections) — `db/static/schemas/holidays.schema.json`
+- **minimum** (1 connections) — `db/static/schemas/holidays.schema.json`
+- **type** (1 connections) — `db/static/schemas/holidays.schema.json`
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [properties](properties.md) (1 shared connections)
 
 ## Source Files
 
-- `scripts/e2e_player_state.py`
+- `db/static/schemas/holidays.schema.json`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (67%)
-- INFERRED: 1 (33%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

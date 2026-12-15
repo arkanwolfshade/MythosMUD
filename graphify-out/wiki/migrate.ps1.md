@@ -1,10 +1,10 @@
 # migrate.ps1
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **unit/realtime/__init__.py** (0 connections) — `server/tests/unit/realtime/__init__.py`
+- **migrate.ps1** (0 connections) — `scripts/migrate.ps1`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `server/tests/unit/realtime/__init__.py`
+- `scripts/migrate.ps1`
 
 ## Audit Trail
 

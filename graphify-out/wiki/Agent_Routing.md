@@ -1,10 +1,10 @@
 # Agent Routing
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **users_players.sql** (0 connections) — `db/verification/users_players.sql`
+- **Agent Routing** (0 connections) — `.claude/rules/agent-routing.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `db/verification/users_players.sql`
+- `.claude/rules/agent-routing.md`
 
 ## Audit Trail
 

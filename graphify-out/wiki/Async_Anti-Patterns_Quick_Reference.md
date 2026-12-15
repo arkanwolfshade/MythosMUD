@@ -1,10 +1,10 @@
 # Async Anti-Patterns Quick Reference
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Grype SCA exclude paths** (0 connections) — `.grype.yaml`
+- **Async Anti-Patterns Quick Reference** (0 connections) — `docs/ASYNC_ANTI_PATTERNS_QUICK_REF.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `.grype.yaml`
+- `docs/ASYNC_ANTI_PATTERNS_QUICK_REF.md`
 
 ## Audit Trail
 

@@ -1,10 +1,10 @@
 # Dependency Upgrade Report
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Pydantic Testing Patterns** (0 connections) — `docs/TESTING_PYDANTIC_PATTERNS.md`
+- **Dependency Upgrade Report** (0 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/dependency_upgrade_report.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/TESTING_PYDANTIC_PATTERNS.md`
+- `docs/archive/DEPENDENCY_UPGRADE_SPEC/dependency_upgrade_report.md`
 
 ## Audit Trail
 

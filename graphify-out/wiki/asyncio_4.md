@@ -1,60 +1,49 @@
 # asyncio
 
-> 56 nodes · cohesion 0.05
+> 19 nodes
 
 ## Key Concepts
 
-- **UUID** (18 connections)
-- **.send_initial_game_state()** (15 connections) — `server/realtime/integration/game_state_provider.py`
-- **Any** (12 connections)
-- **._process_occupants_with_grace_periods()** (10 connections) — `server/realtime/integration/game_state_provider.py`
-- **.connection_manager()** (10 connections) — `server/realtime/nats_message_handler.py`
-- **._get_player_data_for_client()** (9 connections) — `server/realtime/integration/game_state_provider.py`
-- **._apply_grace_period_suffixes()** (8 connections) — `server/realtime/integration/game_state_provider.py`
-- **.convert_room_uuids_to_names()** (8 connections) — `server/realtime/integration/game_state_provider.py`
-- **._add_grace_period_indicators()** (7 connections) — `server/realtime/integration/game_state_provider.py`
-- **._get_player_name_with_grace_periods()** (7 connections) — `server/realtime/integration/game_state_provider.py`
-- **._get_quest_log_for_client()** (7 connections) — `server/realtime/integration/game_state_provider.py`
-- **._build_client_player_data()** (6 connections) — `server/realtime/integration/game_state_provider.py`
-- **._convert_player_uuids_to_names()** (6 connections) — `server/realtime/integration/game_state_provider.py`
-- **._get_fallback_player_data()** (6 connections) — `server/realtime/integration/game_state_provider.py`
-- **._get_following_for_client()** (6 connections) — `server/realtime/integration/game_state_provider.py`
-- **Player** (6 connections)
-- **._get_lucidity_for_client()** (5 connections) — `server/realtime/integration/game_state_provider.py`
-- **.get_player()** (5 connections) — `server/realtime/integration/game_state_provider.py`
-- **._get_room_data_with_conversion()** (5 connections) — `server/realtime/integration/game_state_provider.py`
-- **.get_npcs_batch()** (4 connections) — `server/realtime/integration/game_state_provider.py`
-- **.get_players_batch()** (4 connections) — `server/realtime/integration/game_state_provider.py`
-- **.get_room_occupants()** (4 connections) — `server/realtime/integration/game_state_provider.py`
-- **.__init__()** (4 connections) — `server/realtime/integration/game_state_provider.py`
-- **._resolve_player_service()** (4 connections) — `server/realtime/integration/game_state_provider.py`
-- **.get_player_by_id()** (3 connections) — `server/realtime/integration/game_state_provider.py`
-- *... and 31 more nodes in this community*
+- **asyncio** (18 connections)
+- **test_apply_dampening_and_send_message_blocked()** (3 connections) — `server/tests/unit/realtime/test_nats_message_handler_chat.py`
+- **test_apply_dampening_and_send_message_no_original_content()** (3 connections) — `server/tests/unit/realtime/test_nats_message_handler_chat.py`
+- **test_echo_message_to_sender_exception()** (3 connections) — `server/tests/unit/realtime/test_nats_message_handler_chat.py`
+- **test_get_player_lucidity_tier()** (3 connections) — `server/tests/unit/realtime/test_nats_message_handler_chat.py`
+- **test_get_player_lucidity_tier_exception_in_processing()** (3 connections) — `server/tests/unit/realtime/test_nats_message_handler_chat.py`
+- **test_get_player_lucidity_tier_with_uuid()** (3 connections) — `server/tests/unit/realtime/test_nats_message_handler_chat.py`
+- **test_send_messages_to_players_blocked()** (3 connections) — `server/tests/unit/realtime/test_nats_message_handler_chat.py`
+- **test_send_messages_to_players_invalid_player_id()** (3 connections) — `server/tests/unit/realtime/test_nats_message_handler_chat.py`
+- **test_send_messages_to_players_with_tags()** (3 connections) — `server/tests/unit/realtime/test_nats_message_handler_chat.py`
+- **Test _send_messages_to_players skips blocked messages.** (1 connections) — `server/tests/unit/realtime/test_nats_message_handler_chat.py`
+- **Test _send_messages_to_players adds tags from dampening.** (1 connections) — `server/tests/unit/realtime/test_nats_message_handler_chat.py`
+- **Test _send_messages_to_players handles invalid player_id.** (1 connections) — `server/tests/unit/realtime/test_nats_message_handler_chat.py`
+- **Test _echo_message_to_sender handles exceptions.** (1 connections) — `server/tests/unit/realtime/test_nats_message_handler_chat.py`
+- **Test _apply_dampening_and_send_message handles blocked messages.** (1 connections) — `server/tests/unit/realtime/test_nats_message_handler_chat.py`
+- **Test _apply_dampening_and_send_message handles missing original_content.** (1 connections) — `server/tests/unit/realtime/test_nats_message_handler_chat.py`
+- **Test _get_player_lucidity_tier handles UUID objects.** (1 connections) — `server/tests/unit/realtime/test_nats_message_handler_chat.py`
+- **Test _get_player_lucidity_tier handles exceptions during processing.** (1 connections) — `server/tests/unit/realtime/test_nats_message_handler_chat.py`
+- **Test _get_player_lucidity_tier gets tier.** (1 connections) — `server/tests/unit/realtime/test_nats_message_handler_chat.py`
 
 ## Relationships
 
-- [test_container_helpers_inventory_find.py](test_container_helpers_inventory_find.py.md) (22 shared connections)
-- [ChatLogger](ChatLogger.md) (7 shared connections)
-- [test_container_helpers_inventory_ops.py](test_container_helpers_inventory_ops.py.md) (4 shared connections)
-- [alias_storage.py](alias_storage.py.md) (4 shared connections)
-- [test_look_npc_helpers.py](test_look_npc_helpers.py.md) (2 shared connections)
-- [security.ts](security.ts.md) (2 shared connections)
-- [test_async_persistence_room_cache.py](test_async_persistence_room_cache.py.md) (1 shared connections)
-- [ItemFactory](ItemFactory.md) (1 shared connections)
-- [command_parser.py](command_parser.py.md) (1 shared connections)
-- [test_rest_and_grace_period.py](test_rest_and_grace_period.py.md) (1 shared connections)
-- [required](required.md) (1 shared connections)
-- [.publish_with_pool](publish_with_pool.md) (1 shared connections)
+- [test_nats_message_handler_chat.py](test_nats_message_handler_chat.py.md) (9 shared connections)
+- [NATSMessageHandler](NATSMessageHandler.md) (2 shared connections)
+- [test_apply_dampening_and_send_message_exception](test_apply_dampening_and_send_message_exception.md) (1 shared connections)
+- [test_broadcast_by_channel_type_exception](test_broadcast_by_channel_type_exception.md) (1 shared connections)
+- [test_broadcast_to_room_with_filtering_exception](test_broadcast_to_room_with_filtering_exception.md) (1 shared connections)
+- [test_echo_message_to_sender_success](test_echo_message_to_sender_success.md) (1 shared connections)
+- [test_get_player_lucidity_tier_default](test_get_player_lucidity_tier_default.md) (1 shared connections)
+- [test_process_message_with_retry_failure](test_process_message_with_retry_failure.md) (1 shared connections)
+- [test_send_messages_to_players_no_original_content](test_send_messages_to_players_no_original_content.md) (1 shared connections)
 
 ## Source Files
 
-- `server/realtime/integration/game_state_provider.py`
-- `server/realtime/nats_message_handler.py`
+- `server/tests/unit/realtime/test_nats_message_handler_chat.py`
 
 ## Audit Trail
 
-- EXTRACTED: 119 (89%)
-- INFERRED: 15 (11%)
+- EXTRACTED: 36 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

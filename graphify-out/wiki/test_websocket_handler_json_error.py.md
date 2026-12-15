@@ -1,26 +1,29 @@
 # test_websocket_handler_json_error.py
 
-> 5 nodes · cohesion 0.40
+> 8 nodes
 
 ## Key Concepts
 
-- **global-teardown.ts** (4 connections) — `client/tests/e2e/runtime/global-teardown.ts`
-- **__dirname** (1 connections) — `client/tests/e2e/runtime/global-teardown.ts`
-- **__filename** (1 connections) — `client/tests/e2e/runtime/global-teardown.ts`
-- **globalTeardown()** (1 connections) — `client/tests/e2e/runtime/global-teardown.ts`
-- **projectRoot** (1 connections) — `client/tests/e2e/runtime/global-teardown.ts`
+- **test_websocket_handler_json_error.py** (4 connections) — `server/tests/unit/realtime/test_websocket_handler_json_error.py`
+- **mock_websocket()** (3 connections) — `server/tests/unit/realtime/test_websocket_handler_json_error.py`
+- **test_handle_json_decode_error()** (3 connections) — `server/tests/unit/realtime/test_websocket_handler_json_error.py`
+- **asyncio** (1 connections)
+- **fixture** (1 connections)
+- **Unit tests for websocket handler JSON error handling. Tests the JSON decode…** (1 connections) — `server/tests/unit/realtime/test_websocket_handler_json_error.py`
+- **Create a mock WebSocket.** (1 connections) — `server/tests/unit/realtime/test_websocket_handler_json_error.py`
+- **Test _handle_json_decode_error() sends error response.** (1 connections) — `server/tests/unit/realtime/test_websocket_handler_json_error.py`
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [ErrorType](ErrorType.md) (1 shared connections)
 
 ## Source Files
 
-- `client/tests/e2e/runtime/global-teardown.ts`
+- `server/tests/unit/realtime/test_websocket_handler_json_error.py`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

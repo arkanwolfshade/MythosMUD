@@ -1,10 +1,10 @@
 # Tailwind CSS Anti-Pattern Remediation
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **temp_verify_invites.py** (0 connections) — `scripts/temp_verify_invites.py`
+- **Tailwind CSS Anti-Pattern Remediation** (0 connections) — `.cursor/plans/tailwind_css_anti-pattern_remediation_af2debc7.plan.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/temp_verify_invites.py`
+- `.cursor/plans/tailwind_css_anti-pattern_remediation_af2debc7.plan.md`
 
 ## Audit Trail
 

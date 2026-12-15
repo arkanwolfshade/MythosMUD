@@ -1,53 +1,38 @@
 # UUID
 
-> 79 nodes · cohesion 0.04
+> 15 nodes
 
 ## Key Concepts
 
-- **ChatModeration** (27 connections) — `server/game/chat_moderation.py`
-- **UserManagerProtocol** (19 connections) — `server/game/chat_moderation.py`
-- **normalize_player_id()** (18 connections) — `server/game/chat_moderation.py`
-- **UUID** (17 connections)
-- **Any** (8 connections)
-- **PlayerServiceProtocol** (6 connections) — `server/game/chat_moderation.py`
-- **._format_mute_entry()** (5 connections) — `server/game/chat_moderation.py`
-- **._format_mute_section()** (5 connections) — `server/game/chat_moderation.py`
-- **.get_player_mutes()** (5 connections) — `server/game/chat_moderation.py`
-- **.add_admin()** (4 connections) — `server/game/chat_moderation.py`
-- **._format_mute_duration()** (4 connections) — `server/game/chat_moderation.py`
-- **.get_mute_status()** (4 connections) — `server/game/chat_moderation.py`
-- **.is_admin()** (4 connections) — `server/game/chat_moderation.py`
-- **.is_channel_muted()** (4 connections) — `server/game/chat_moderation.py`
-- **.is_globally_muted()** (4 connections) — `server/game/chat_moderation.py`
-- **.is_player_muted()** (4 connections) — `server/game/chat_moderation.py`
-- **.mute_channel()** (4 connections) — `server/game/chat_moderation.py`
-- **.mute_global()** (4 connections) — `server/game/chat_moderation.py`
-- **.mute_player()** (4 connections) — `server/game/chat_moderation.py`
-- **.remove_admin()** (4 connections) — `server/game/chat_moderation.py`
-- **.unmute_channel()** (4 connections) — `server/game/chat_moderation.py`
-- **.unmute_global()** (4 connections) — `server/game/chat_moderation.py`
-- **.unmute_player()** (4 connections) — `server/game/chat_moderation.py`
-- **.get_user_management_stats()** (3 connections) — `server/game/chat_moderation.py`
-- **.get_player_by_id()** (3 connections) — `server/game/chat_moderation.py`
-- *... and 54 more nodes in this community*
+- **UUID** (7 connections)
+- **.convert_to_uuid()** (4 connections) — `server/services/npc_combat_uuid_mapping.py`
+- **.get_original_string_id()** (3 connections) — `server/services/npc_combat_uuid_mapping.py`
+- **.get_uuid_for_string_id()** (3 connections) — `server/services/npc_combat_uuid_mapping.py`
+- **.get_xp_value()** (3 connections) — `server/services/npc_combat_uuid_mapping.py`
+- **.is_valid_uuid()** (3 connections) — `server/services/npc_combat_uuid_mapping.py`
+- **.store_string_id_mapping()** (3 connections) — `server/services/npc_combat_uuid_mapping.py`
+- **.store_xp_mapping()** (3 connections) — `server/services/npc_combat_uuid_mapping.py`
+- **Get the original string ID from a UUID. Args: uuid_id: The UUID to look up…** (1 connections) — `server/services/npc_combat_uuid_mapping.py`
+- **Get XP value for a UUID. Args: uuid_id: The UUID to look up Returns: XP value…** (1 connections) — `server/services/npc_combat_uuid_mapping.py`
+- **Check if a string is a valid UUID. Args: uuid_string: String to check Returns:…** (1 connections) — `server/services/npc_combat_uuid_mapping.py`
+- **Convert string ID to UUID, creating new UUID if needed. For non-UUID string IDs…** (1 connections) — `server/services/npc_combat_uuid_mapping.py`
+- **Store UUID-to-string ID mapping. Args: uuid_id: UUID of the entity string_id:…** (1 connections) — `server/services/npc_combat_uuid_mapping.py`
+- **Store UUID-to-XP mapping. Args: uuid_id: UUID of the NPC xp_value: XP value for…** (1 connections) — `server/services/npc_combat_uuid_mapping.py`
+- **Get the UUID that was stored for a given string ID (reverse of…** (1 connections) — `server/services/npc_combat_uuid_mapping.py`
 
 ## Relationships
 
-- [Room](Room.md) (6 shared connections)
-- [.check_bidirectional_connections](check_bidirectional_connections.md) (4 shared connections)
-- [test_monitoring_endpoints.py](test_monitoring_endpoints.py.md) (3 shared connections)
-- [Graph Report - C:\Users\arkan\Proton Drive\arkanwolfshade\My files\Chaosium\Berlin - The Wicked City  (2026-08-11)](Graph_Report_-_C-_Users_arkan_Proton_Drive_arkanwolfshade_My_files_Chaosium_Berlin_-_The_Wicked_City__2026-08-11.md) (1 shared connections)
-- [ContainerData](ContainerData.md) (1 shared connections)
+- [NPCCombatUUIDMapping](NPCCombatUUIDMapping.md) (7 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/game/chat_moderation.py`
-- `server/tests/unit/game/test_chat_moderation.py`
+- `server/services/npc_combat_uuid_mapping.py`
 
 ## Audit Trail
 
-- EXTRACTED: 128 (98%)
-- INFERRED: 2 (2%)
+- EXTRACTED: 22 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

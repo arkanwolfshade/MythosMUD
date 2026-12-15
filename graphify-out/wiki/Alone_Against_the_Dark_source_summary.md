@@ -1,27 +1,26 @@
 # Alone Against the Dark (source summary)
 
-> 3 nodes · cohesion 0.67
+> 4 nodes
 
 ## Key Concepts
 
-- **Scenario 34 Two Players Same Room Visibility** (2 connections) — `e2e-tests/scenarios/scenario-34-two-players-same-room.md`
-- **Scenario 36 Movement Visibility** (1 connections) — `e2e-tests/scenarios/scenario-36-movement-visibility.md`
-- **Scenario 37 Chat Message Ordering** (1 connections) — `e2e-tests/scenarios/scenario-37-chat-message-ordering.md`
+- **Alone Against the Dark (source summary)** (3 connections) — `data/MythosMUD-Obsidian/wiki/sources/Alone Against the Dark.md`
+- **Alone Against the Dark.md** (2 connections) — `data/MythosMUD-Obsidian/wiki/sources/Alone Against the Dark.md`
+- **For MythosMUD design** (1 connections) — `data/MythosMUD-Obsidian/wiki/sources/Alone Against the Dark.md`
+- **Links** (1 connections) — `data/MythosMUD-Obsidian/wiki/sources/Alone Against the Dark.md`
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [Chaosium CoC Catalog.md](Chaosium_CoC_Catalog.md.md) (1 shared connections)
 
 ## Source Files
 
-- `e2e-tests/scenarios/scenario-34-two-players-same-room.md`
-- `e2e-tests/scenarios/scenario-36-movement-visibility.md`
-- `e2e-tests/scenarios/scenario-37-chat-message-ordering.md`
+- `data/MythosMUD-Obsidian/wiki/sources/Alone Against the Dark.md`
 
 ## Audit Trail
 
-- EXTRACTED: 0 (0%)
-- INFERRED: 2 (100%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

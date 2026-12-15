@@ -1,23 +1,22 @@
 # unit/app/__init__.py
 
-> 2 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **test_create_summon_command()** (2 connections) — `server/tests/unit/utils/test_command_factories.py`
-- **Test create_summon_command delegates to utility factory.** (1 connections) — `server/tests/unit/utils/test_command_factories.py`
+- **unit/app/__init__.py** (0 connections) — `server/tests/unit/app/__init__.py`
 
 ## Relationships
 
-- [test_who_commands.py](test_who_commands.py.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `server/tests/unit/utils/test_command_factories.py`
+- `server/tests/unit/app/__init__.py`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 0 (0%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

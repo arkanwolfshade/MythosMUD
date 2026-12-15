@@ -1,10 +1,10 @@
 # roles.sql
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Legacy Test File Consolidation** (0 connections) — `docs/archive/TEST_REFACTORING_PROJECT_COMPLETE.md`
+- **roles.sql** (0 connections) — `db/roles/roles.sql`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/archive/TEST_REFACTORING_PROJECT_COMPLETE.md`
+- `db/roles/roles.sql`
 
 ## Audit Trail
 

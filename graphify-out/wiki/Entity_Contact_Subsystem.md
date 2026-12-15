@@ -1,10 +1,10 @@
 # Entity Contact Subsystem
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **e2e-run-parallel.ps1** (0 connections) — `scripts/e2e-run-parallel.ps1`
+- **Entity Contact Subsystem** (0 connections) — `docs/subsystems/SUBSYSTEM_ENTITY_CONTACT_DESIGN.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/e2e-run-parallel.ps1`
+- `docs/subsystems/SUBSYSTEM_ENTITY_CONTACT_DESIGN.md`
 
 ## Audit Trail
 

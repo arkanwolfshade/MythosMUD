@@ -1,10 +1,10 @@
 # Performance Profiler Agent
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **roles.sql** (0 connections) — `db/roles/roles.sql`
+- **Performance Profiler Agent** (0 connections) — `.claude/agents/performance-profiler.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `db/roles/roles.sql`
+- `.claude/agents/performance-profiler.md`
 
 ## Audit Trail
 

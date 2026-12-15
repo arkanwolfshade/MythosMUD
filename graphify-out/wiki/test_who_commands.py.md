@@ -1,47 +1,62 @@
 # test_who_commands.py
 
-> 14 nodes · cohesion 0.16
+> 108 nodes
 
 ## Key Concepts
 
-- **test_command_factories.py** (64 connections) — `server/tests/unit/utils/test_command_factories.py`
-- **test_create_add_admin_command()** (2 connections) — `server/tests/unit/utils/test_command_factories.py`
-- **test_create_admin_command()** (2 connections) — `server/tests/unit/utils/test_command_factories.py`
-- **test_create_alias_command()** (2 connections) — `server/tests/unit/utils/test_command_factories.py`
-- **test_create_cast_command()** (2 connections) — `server/tests/unit/utils/test_command_factories.py`
-- **test_create_quit_command()** (2 connections) — `server/tests/unit/utils/test_command_factories.py`
-- **test_create_unmute_global_command()** (2 connections) — `server/tests/unit/utils/test_command_factories.py`
-- **test_create_whoami_command()** (2 connections) — `server/tests/unit/utils/test_command_factories.py`
-- **Unit tests for command factories. Tests the CommandFactory class.** (1 connections) — `server/tests/unit/utils/test_command_factories.py`
-- **Test create_unmute_global_command delegates to moderation factory.** (1 connections) — `server/tests/unit/utils/test_command_factories.py`
-- **Test create_add_admin_command delegates to moderation factory.** (1 connections) — `server/tests/unit/utils/test_command_factories.py`
-- **Test create_whoami_command delegates to player_state factory.** (1 connections) — `server/tests/unit/utils/test_command_factories.py`
-- **Test create_quit_command delegates to player_state factory.** (1 connections) — `server/tests/unit/utils/test_command_factories.py`
-- **Test create_alias_command delegates to utility factory.** (1 connections) — `server/tests/unit/utils/test_command_factories.py`
+- **test_who_commands.py** (47 connections) — `server/tests/unit/commands/test_who_commands.py`
+- **utility_commands.py** (20 connections) — `server/commands/utility_commands.py`
+- **who_commands.py** (16 connections) — `server/commands/who_commands.py`
+- **handle_who_command()** (15 connections) — `server/commands/who_commands.py`
+- **filter_players_by_name()** (14 connections) — `server/commands/who_commands.py`
+- **parse_last_active_datetime()** (14 connections) — `server/commands/who_commands.py`
+- **format_player_entry()** (13 connections) — `server/commands/who_commands.py`
+- **format_player_location()** (13 connections) — `server/commands/who_commands.py`
+- **test_who_commands_helpers.py** (12 connections) — `server/tests/unit/commands/test_who_commands_helpers.py`
+- **filter_online_players()** (10 connections) — `server/commands/who_commands.py`
+- **format_who_result()** (10 connections) — `server/commands/who_commands.py`
+- **asyncio** (9 connections)
+- **get_players_for_who()** (8 connections) — `server/commands/who_commands.py`
+- **Any** (6 connections)
+- **test_handle_who_command_error_handling()** (5 connections) — `server/tests/unit/commands/test_who_commands.py`
+- **Test parse_last_active_datetime with None.** (5 connections) — `server/tests/unit/commands/test_who_commands.py`
+- **test_filter_online_players_all_online()** (4 connections) — `server/tests/unit/commands/test_who_commands.py`
+- **test_filter_online_players_invalid_last_active()** (4 connections) — `server/tests/unit/commands/test_who_commands.py`
+- **test_filter_online_players_no_last_active()** (4 connections) — `server/tests/unit/commands/test_who_commands.py`
+- **test_filter_online_players_some_offline()** (4 connections) — `server/tests/unit/commands/test_who_commands.py`
+- **test_format_player_entry_error_handling()** (4 connections) — `server/tests/unit/commands/test_who_commands.py`
+- **test_handle_who_command_no_persistence()** (4 connections) — `server/tests/unit/commands/test_who_commands.py`
+- **test_handle_who_command_no_players()** (4 connections) — `server/tests/unit/commands/test_who_commands.py`
+- **test_handle_who_command_success()** (4 connections) — `server/tests/unit/commands/test_who_commands.py`
+- **test_handle_who_command_with_filter()** (4 connections) — `server/tests/unit/commands/test_who_commands.py`
+- *... and 83 more nodes in this community*
 
 ## Relationships
 
-- [NPCCombatIntegration](NPCCombatIntegration.md) (1 shared connections)
-- [SecureBaseModel](SecureBaseModel.md) (1 shared connections)
-- [test_overflow_spills_into_a_real_players_json_backed_inventory](test_overflow_spills_into_a_real_players_json_backed_inventory.md) (1 shared connections)
-- [test_handle_container_overflow](test_handle_container_overflow.md) (1 shared connections)
-- [test_get_enum_value_with_string](test_get_enum_value_with_string.md) (1 shared connections)
-- [test_handle_container_overflow_empty_overflow](test_handle_container_overflow_empty_overflow.md) (1 shared connections)
-- [test_create_reply_command](test_create_reply_command.md) (1 shared connections)
-- [test_create_channel_command](test_create_channel_command.md) (1 shared connections)
-- [test_create_go_command](test_create_go_command.md) (1 shared connections)
-- [test_create_sit_command](test_create_sit_command.md) (1 shared connections)
-- [test_create_stand_command](test_create_stand_command.md) (1 shared connections)
-- [test_create_lie_command](test_create_lie_command.md) (1 shared connections)
+- [logout_commands.py](logout_commands.py.md) (4 shared connections)
+- [test_alias_commands.py](test_alias_commands.py.md) (3 shared connections)
+- [.state](state.md) (3 shared connections)
+- [test_status_commands.py](test_status_commands.py.md) (3 shared connections)
+- [AttributeError](AttributeError.md) (1 shared connections)
+- [ValueError](ValueError.md) (1 shared connections)
+- [MythosTickScheduler](MythosTickScheduler.md) (1 shared connections)
+- [TestLogoutCommand](TestLogoutCommand.md) (1 shared connections)
+- [test_utility_commands_whoami.py](test_utility_commands_whoami.py.md) (1 shared connections)
+- [PlayerSnapshot](PlayerSnapshot.md) (1 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (1 shared connections)
+- [command_error](command_error.md) (1 shared connections)
 
 ## Source Files
 
-- `server/tests/unit/utils/test_command_factories.py`
+- `server/commands/utility_commands.py`
+- `server/commands/who_commands.py`
+- `server/tests/unit/commands/test_who_commands.py`
+- `server/tests/unit/commands/test_who_commands_helpers.py`
 
 ## Audit Trail
 
-- EXTRACTED: 71 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 210 (98%)
+- INFERRED: 4 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,61 +1,67 @@
 # ZoneConfiguration
 
-> 135 nodes · cohesion 0.03
+> 208 nodes
 
 ## Key Concepts
 
-- **player_event_handlers.py** (41 connections) — `server/realtime/player_event_handlers.py`
-- **PlayerRoomEventHandler** (34 connections) — `server/realtime/player_event_handlers_room.py`
-- **PlayerEventHandler** (32 connections) — `server/realtime/player_event_handlers.py`
-- **player_event_handlers_room.py** (31 connections) — `server/realtime/player_event_handlers_room.py`
-- **realtime/conftest.py** (23 connections) — `server/tests/unit/realtime/conftest.py`
-- **UUID** (17 connections)
-- **fixture** (15 connections)
-- **PlayerRoomEventHandlerDeps** (12 connections) — `server/realtime/player_event_handlers_room.py`
-- **.__init__()** (10 connections) — `server/realtime/player_event_handlers.py`
-- **_as_map()** (10 connections) — `server/realtime/player_event_handlers_room.py`
-- **.handle_player_entered()** (10 connections) — `server/realtime/player_event_handlers_room.py`
-- **JsonMap** (10 connections)
-- **RoomConnectionManager** (10 connections) — `server/realtime/player_event_handlers_room.py`
-- **_snapshot_payload()** (10 connections) — `server/realtime/player_event_handlers_room.py`
-- **OccupantsUpdateFn** (9 connections) — `server/realtime/player_event_handlers_room.py`
-- **._initialize_handlers()** (8 connections) — `server/realtime/player_event_handlers.py`
-- **._build_room_update_data()** (8 connections) — `server/realtime/player_event_handlers_room.py`
-- **.handle_player_left()** (8 connections) — `server/realtime/player_event_handlers_room.py`
-- **._prepare_room_data()** (8 connections) — `server/realtime/player_event_handlers_room.py`
-- **.send_occupants_snapshot_to_player()** (8 connections) — `server/realtime/player_event_handlers_room.py`
-- **.send_room_update_to_player()** (8 connections) — `server/realtime/player_event_handlers_room.py`
-- **_NamedRoom** (7 connections) — `server/realtime/player_event_handlers_room.py`
-- **.get_room_state_event()** (7 connections) — `server/realtime/player_event_handlers_room.py`
-- **.send_room_state_to_player()** (7 connections) — `server/realtime/player_event_handlers_room.py`
-- **.send_room_updates_to_entering_player()** (7 connections) — `server/realtime/player_event_handlers_room.py`
-- *... and 110 more nodes in this community*
+- **ZoneConfiguration** (54 connections) — `server/npc/zone_configuration.py`
+- **NPCSpawnRule** (47 connections) — `server/models/npc.py`
+- **test_zone_config_loader.py** (35 connections) — `server/tests/unit/npc/test_zone_config_loader.py`
+- **should_spawn_npc()** (24 connections) — `server/npc/spawn_validator.py`
+- **test_spawn_validator.py** (24 connections) — `server/tests/unit/npc/test_spawn_validator.py`
+- **test_zone_configuration.py** (23 connections) — `server/tests/unit/npc/test_zone_configuration.py`
+- **zone_config_loader.py** (22 connections) — `server/npc/zone_config_loader.py`
+- **async_load_zone_configurations()** (14 connections) — `server/npc/zone_config_loader.py`
+- **process_zone_rows()** (14 connections) — `server/npc/zone_config_loader.py`
+- **spawn_validator.py** (14 connections) — `server/npc/spawn_validator.py`
+- **_empty_zone_load_result()** (13 connections) — `server/tests/unit/npc/test_zone_config_loader.py`
+- **parse_json_field()** (11 connections) — `server/npc/zone_config_loader.py`
+- **zone_configuration.py** (11 connections) — `server/npc/zone_configuration.py`
+- **asyncio** (11 connections)
+- **_store_subzone_row()** (10 connections) — `server/npc/zone_config_loader.py`
+- **ZoneLoadResult** (9 connections) — `server/npc/zone_config_loader.py`
+- **extract_zone_name()** (9 connections) — `server/npc/zone_config_loader.py`
+- **load_zone_configurations()** (9 connections) — `server/npc/zone_config_loader.py`
+- **process_subzone_rows()** (9 connections) — `server/npc/zone_config_loader.py`
+- **_try_spawn_rules()** (8 connections) — `server/npc/spawn_validator.py`
+- **ZoneConfigurationData** (7 connections) — `server/npc/zone_configuration.py`
+- **._check_dict_condition()** (6 connections) — `server/models/npc.py`
+- **._spawn_value_allows_spawn()** (6 connections) — `server/models/npc.py`
+- **_spawn_rule_passes()** (6 connections) — `server/npc/spawn_validator.py`
+- **._calculate_spawn_priority()** (6 connections) — `server/npc/spawning_service.py`
+- *... and 183 more nodes in this community*
 
 ## Relationships
 
-- [ConnectionManager](ConnectionManager.md) (22 shared connections)
-- [look_container.py](look_container.py.md) (14 shared connections)
-- [BaseEvent](BaseEvent.md) (12 shared connections)
-- [Room](Room.md) (8 shared connections)
-- [Communities (355 total, 223 thin omitted)](Communities_355_total,_223_thin_omitted.md) (8 shared connections)
-- [ChatHistoryPanel.tsx](ChatHistoryPanel.tsx.md) (8 shared connections)
-- [deque](deque.md) (5 shared connections)
-- [asyncio](asyncio.md) (3 shared connections)
-- [test_rate_limiter_utils.py](test_rate_limiter_utils.py.md) (3 shared connections)
-- [.publish_with_pool](publish_with_pool.md) (3 shared connections)
-- [test_npc_combat_integration_join.py](test_npc_combat_integration_join.py.md) (2 shared connections)
-- [test_command_admin.py](test_command_admin.py.md) (2 shared connections)
+- [event_types.py](event_types.py.md) (29 shared connections)
+- [NPCSpawnRule](NPCSpawnRule.md) (28 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (5 shared connections)
+- [test_rate_overrides.py](test_rate_overrides.py.md) (2 shared connections)
+- [test_npc_definitions_api.py](test_npc_definitions_api.py.md) (1 shared connections)
+- [server/models/__init__.py](server-models-__init__.py.md) (1 shared connections)
+- [test_npc_service.py](test_npc_service.py.md) (1 shared connections)
+- [models/user.py](models-user.py.md) (1 shared connections)
+- [ValueError](ValueError.md) (1 shared connections)
+- [.__init__](__init__.md) (1 shared connections)
+- [log_and_raise](log_and_raise.md) (1 shared connections)
 
 ## Source Files
 
-- `server/realtime/player_event_handlers.py`
-- `server/realtime/player_event_handlers_room.py`
-- `server/tests/unit/realtime/conftest.py`
+- `server/models/npc.py`
+- `server/npc/population_control.py`
+- `server/npc/spawn_validator.py`
+- `server/npc/spawning_service.py`
+- `server/npc/zone_config_loader.py`
+- `server/npc/zone_configuration.py`
+- `server/tests/unit/npc/test_population_control.py`
+- `server/tests/unit/npc/test_spawn_validator.py`
+- `server/tests/unit/npc/test_zone_config_loader.py`
+- `server/tests/unit/npc/test_zone_configuration.py`
 
 ## Audit Trail
 
-- EXTRACTED: 313 (92%)
-- INFERRED: 29 (8%)
+- EXTRACTED: 417 (97%)
+- INFERRED: 15 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

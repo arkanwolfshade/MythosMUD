@@ -1,10 +1,10 @@
 # Dream Messaging Subsystem
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **deploy_monitoring.ps1** (0 connections) — `scripts/deploy_monitoring.ps1`
+- **Dream Messaging Subsystem** (0 connections) — `docs/subsystems/SUBSYSTEM_DREAM_MESSAGING_DESIGN.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/deploy_monitoring.ps1`
+- `docs/subsystems/SUBSYSTEM_DREAM_MESSAGING_DESIGN.md`
 
 ## Audit Trail
 

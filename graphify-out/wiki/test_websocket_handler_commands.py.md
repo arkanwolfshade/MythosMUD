@@ -1,60 +1,57 @@
 # test_websocket_handler_commands.py
 
-> 50 nodes · cohesion 0.08
+> 48 nodes
 
 ## Key Concepts
 
-- **debrief_command.py** (25 connections) — `server/commands/debrief_command.py`
-- **test_debrief_command.py** (25 connections) — `server/tests/unit/commands/test_debrief_command.py`
-- **handle_debrief_command()** (18 connections) — `server/commands/debrief_command.py`
-- **_generate_narrative_recap()** (9 connections) — `server/commands/debrief_command.py`
-- **_perform_therapy_if_requested()** (9 connections) — `server/commands/debrief_command.py`
-- **asyncio** (9 connections)
-- **Any** (8 connections)
-- **_check_debrief_availability()** (7 connections) — `server/commands/debrief_command.py`
-- **_validate_debrief_context()** (7 connections) — `server/commands/debrief_command.py`
-- **_get_catatonia_registry_from_app()** (6 connections) — `server/commands/debrief_command.py`
-- **_get_persistence_from_app()** (6 connections) — `server/commands/debrief_command.py`
-- **_complete_debrief()** (5 connections) — `server/commands/debrief_command.py`
-- **test_handle_debrief_command_success()** (5 connections) — `server/tests/unit/commands/test_debrief_command.py`
-- **test_perform_therapy_on_cooldown()** (5 connections) — `server/tests/unit/commands/test_debrief_command.py`
-- **test_check_debrief_availability_not_pending()** (4 connections) — `server/tests/unit/commands/test_debrief_command.py`
-- **test_handle_debrief_command_no_persistence()** (4 connections) — `server/tests/unit/commands/test_debrief_command.py`
-- **test_handle_debrief_command_not_available()** (4 connections) — `server/tests/unit/commands/test_debrief_command.py`
-- **test_perform_therapy_if_not_requested()** (4 connections) — `server/tests/unit/commands/test_debrief_command.py`
-- **test_perform_therapy_success()** (4 connections) — `server/tests/unit/commands/test_debrief_command.py`
-- **test_validate_debrief_context_no_persistence()** (4 connections) — `server/tests/unit/commands/test_debrief_command.py`
-- **test_validate_debrief_context_player_missing()** (4 connections) — `server/tests/unit/commands/test_debrief_command.py`
-- **test_generate_narrative_recap_exception_fallback()** (3 connections) — `server/tests/unit/commands/test_debrief_command.py`
-- **test_generate_narrative_recap_no_adjustments()** (3 connections) — `server/tests/unit/commands/test_debrief_command.py`
-- **test_generate_narrative_recap_with_adjustments()** (3 connections) — `server/tests/unit/commands/test_debrief_command.py`
-- **test_get_catatonia_registry_from_state_fallback()** (3 connections) — `server/tests/unit/commands/test_debrief_command.py`
-- *... and 25 more nodes in this community*
+- **test_websocket_handler_commands.py** (41 connections) — `server/tests/unit/realtime/test_websocket_handler_commands.py`
+- **asyncio** (18 connections)
+- **Path** (11 connections)
+- **resolve_websocket_connection_manager()** (10 connections) — `server/realtime/websocket_handler_commands.py`
+- **_run_game_command_with_unified_result()** (10 connections) — `server/tests/unit/realtime/test_websocket_handler_commands.py`
+- **validate_player_and_persistence()** (9 connections) — `server/realtime/websocket_handler_commands.py`
+- **_attach_room_state_to_result()** (8 connections) — `server/realtime/websocket_handler_commands.py`
+- **parse_game_command_tokens()** (8 connections) — `server/realtime/websocket_handler_commands.py`
+- **_player_cm()** (7 connections) — `server/tests/unit/realtime/test_websocket_handler_commands.py`
+- **test_command_response_keeps_system_error_from_command_error()** (7 connections) — `server/tests/unit/realtime/test_websocket_handler_commands.py`
+- **_resolve_get_room_state_callable()** (6 connections) — `server/realtime/websocket_handler_commands.py`
+- **test_command_response_carries_the_handlers_segments_untouched()** (6 connections) — `server/tests/unit/realtime/test_websocket_handler_commands.py`
+- **test_command_response_defaults_to_command_output_category()** (6 connections) — `server/tests/unit/realtime/test_websocket_handler_commands.py`
+- **test_command_response_keeps_a_handler_supplied_category()** (6 connections) — `server/tests/unit/realtime/test_websocket_handler_commands.py`
+- **test_process_websocket_command_attaches_room_state()** (6 connections) — `server/tests/unit/realtime/test_websocket_handler_commands.py`
+- **test_process_websocket_command_room_state_get_room_fails_softly()** (6 connections) — `server/tests/unit/realtime/test_websocket_handler_commands.py`
+- **test_room_broadcast_defaults_to_command_output_category()** (6 connections) — `server/tests/unit/realtime/test_websocket_handler_commands.py`
+- **test_room_broadcast_uses_broadcast_category_override()** (6 connections) — `server/tests/unit/realtime/test_websocket_handler_commands.py`
+- **test_process_websocket_command_room_changed_no_player_handler_skips_room_state()** (5 connections) — `server/tests/unit/realtime/test_websocket_handler_commands.py`
+- **_cm_with_player_and_app()** (4 connections) — `server/tests/unit/realtime/test_websocket_handler_commands.py`
+- **test_handle_game_command_broadcasts_when_result_requests()** (4 connections) — `server/tests/unit/realtime/test_websocket_handler_commands.py`
+- **test_process_websocket_command_player_not_found_is_system_error()** (4 connections) — `server/tests/unit/realtime/test_websocket_handler_commands.py`
+- **test_validate_player_and_persistence_missing_room_attr()** (4 connections) — `server/tests/unit/realtime/test_websocket_handler_commands.py`
+- **_invoke_get_room_state_event()** (3 connections) — `server/realtime/websocket_handler_commands.py`
+- **test_attach_room_state_to_result_adds_room_state_when_available()** (3 connections) — `server/tests/unit/realtime/test_websocket_handler_commands.py`
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [PopulationStats](PopulationStats.md) (6 shared connections)
-- [test_command_registry_consistency.py](test_command_registry_consistency.py.md) (3 shared connections)
-- [command_parser.py](command_parser.py.md) (3 shared connections)
-- [test_look_npc.py](test_look_npc.py.md) (3 shared connections)
-- [ItemFactory](ItemFactory.md) (2 shared connections)
-- [log_and_raise_enhanced](log_and_raise_enhanced.md) (2 shared connections)
-- [Room](Room.md) (2 shared connections)
-- [scripts](scripts.md) (2 shared connections)
-- [combat_taunt.py](combat_taunt.py.md) (1 shared connections)
-- [CommandFactory](CommandFactory.md) (1 shared connections)
-- [.load_room_data](load_room_data.md) (1 shared connections)
-- [inventory_item_matching.py](inventory_item_matching.py.md) (1 shared connections)
+- [test_websocket_handler_core.py](test_websocket_handler_core.py.md) (13 shared connections)
+- [ErrorType](ErrorType.md) (9 shared connections)
+- [MessageCategory](MessageCategory.md) (7 shared connections)
+- [command_error](command_error.md) (3 shared connections)
+- [.state](state.md) (2 shared connections)
+- [event_handler.py](event_handler.py.md) (1 shared connections)
+- [AttributeError](AttributeError.md) (1 shared connections)
+- [test_websocket_handler_validation_errors.py](test_websocket_handler_validation_errors.py.md) (1 shared connections)
+- [object](object.md) (1 shared connections)
 
 ## Source Files
 
-- `server/commands/debrief_command.py`
-- `server/tests/unit/commands/test_debrief_command.py`
+- `server/realtime/websocket_handler_commands.py`
+- `server/tests/unit/realtime/test_websocket_handler_commands.py`
 
 ## Audit Trail
 
-- EXTRACTED: 116 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 132 (94%)
+- INFERRED: 9 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,10 +1,10 @@
 # apply_procedures.ps1
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **nats_client_port_probe.Tests.ps1** (0 connections) — `scripts/tests/nats_client_port_probe.Tests.ps1`
+- **apply_procedures.ps1** (0 connections) — `scripts/apply_procedures.ps1`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/tests/nats_client_port_probe.Tests.ps1`
+- `scripts/apply_procedures.ps1`
 
 ## Audit Trail
 

@@ -1,63 +1,70 @@
 # NPCSpawnRule
 
-> 63 nodes · cohesion 0.06
+> 184 nodes
 
 ## Key Concepts
 
-- **lifespan.py** (51 connections) — `server/app/lifespan.py`
-- **test_lifespan_helpers.py** (28 connections) — `server/tests/unit/app/test_lifespan_helpers.py`
-- **_startup_application()** (18 connections) — `server/app/lifespan.py`
-- **lifespan()** (16 connections) — `server/app/lifespan.py`
-- **_shutdown_with_error_handling()** (12 connections) — `server/app/lifespan.py`
-- **_initialize_enhanced_systems()** (10 connections) — `server/app/lifespan.py`
-- **set_auth_epoch()** (10 connections) — `server/auth/token_epoch.py`
-- **asyncio** (10 connections)
-- **_cleanup_container_on_error()** (8 connections) — `server/app/lifespan.py`
-- **token_epoch.py** (8 connections) — `server/auth/token_epoch.py`
-- **update_logging_with_player_service()** (8 connections) — `server/structured_logging/enhanced_logging_config.py`
-- **_calculate_metrics_delta()** (7 connections) — `server/app/lifespan.py`
-- **_cleanup_dead_letter_queue_periodically()** (7 connections) — `server/app/lifespan.py`
-- **_persist_mythos_state_on_error()** (7 connections) — `server/app/lifespan.py`
-- **_persist_metrics_to_file()** (6 connections) — `server/app/lifespan.py`
-- **auth/conftest.py** (6 connections) — `server/tests/unit/auth/conftest.py`
-- **_log_memory_metrics_periodically()** (4 connections) — `server/app/lifespan.py`
-- **FastAPI** (4 connections)
-- **_mock_task_registry()** (4 connections) — `server/tests/unit/app/test_lifespan_helpers.py`
-- **test_cleanup_dead_letter_queue_periodically_runs_cleanup()** (4 connections) — `server/tests/unit/app/test_lifespan_helpers.py`
-- **test_cleanup_dead_letter_queue_periodically_swallows_cleanup_errors()** (4 connections) — `server/tests/unit/app/test_lifespan_helpers.py`
-- **test_persist_metrics_to_file_writes_json()** (4 connections) — `server/tests/unit/app/test_lifespan_helpers.py`
-- **test_startup_application_minimal()** (4 connections) — `server/tests/unit/app/test_lifespan_helpers.py`
-- **test_startup_application_registers_dlq_cleanup_when_nats_available()** (4 connections) — `server/tests/unit/app/test_lifespan_helpers.py`
-- **set_auth_epoch_for_tests()** (4 connections) — `server/tests/unit/auth/conftest.py`
-- *... and 38 more nodes in this community*
+- **NPCDefinition** (110 connections) — `server/models/npc.py`
+- **test_npc_models.py** (33 connections) — `server/tests/unit/models/test_npc_models.py`
+- **npc_service/__init__.py** (22 connections) — `server/services/npc_service/__init__.py`
+- **NPCDefinitionCRUDMixin** (18 connections) — `server/services/npc_service/definition_crud.py`
+- **definition_crud.py** (15 connections) — `server/services/npc_service/definition_crud.py`
+- **npc_service_models.py** (13 connections) — `server/services/npc_service_models.py`
+- **_row_to_npc_definition()** (12 connections) — `server/services/npc_service_models.py`
+- **NPCDefinitionUpdateParams** (11 connections) — `server/services/npc_service_models.py`
+- **queries.py** (11 connections) — `server/services/npc_service/queries.py`
+- **spawn_rule_crud.py** (11 connections) — `server/services/npc_service/spawn_rule_crud.py`
+- **NPCSpawnRuleCRUDMixin** (10 connections) — `server/services/npc_service/spawn_rule_crud.py`
+- **_JSONDict** (10 connections)
+- **NPCRelationship** (9 connections) — `server/models/npc.py`
+- **.update_npc_definition()** (9 connections) — `server/services/npc_service/definition_crud.py`
+- **.create_npc_definition()** (8 connections) — `server/services/npc_service/definition_crud.py`
+- **._execute_create_npc_definition()** (8 connections) — `server/services/npc_service/definition_crud.py`
+- **._execute_npc_update()** (8 connections) — `server/services/npc_service/definition_crud.py`
+- **_row_to_npc_spawn_rule()** (8 connections) — `server/services/npc_service_models.py`
+- **._execute_create_spawn_rule()** (8 connections) — `server/services/npc_service/spawn_rule_crud.py`
+- **AsyncSession** (8 connections)
+- **NPCQueryMixin** (7 connections) — `server/services/npc_service/queries.py`
+- **_loads_json_dict()** (7 connections) — `server/models/npc.py`
+- **._build_npc_update_data()** (7 connections) — `server/services/npc_service/definition_crud.py`
+- **.get_npc_definition()** (7 connections) — `server/services/npc_service/definition_crud.py`
+- **.get_npc_definitions()** (7 connections) — `server/services/npc_service/definition_crud.py`
+- *... and 159 more nodes in this community*
 
 ## Relationships
 
-- [Room](Room.md) (9 shared connections)
-- [ValueError](ValueError.md) (7 shared connections)
-- [rescue_commands.py](rescue_commands.py.md) (7 shared connections)
-- [._create_grid_map](_create_grid_map.md) (6 shared connections)
-- [test_message_handlers.py](test_message_handlers.py.md) (5 shared connections)
-- [useGameClientV2ContainerNetworkPhase.ts](useGameClientV2ContainerNetworkPhase.ts.md) (4 shared connections)
-- [_prepare_command_for_processing](_prepare_command_for_processing.md) (3 shared connections)
-- [PlayerDeathService](PlayerDeathService.md) (3 shared connections)
-- [test_alias_commands.py](test_alias_commands.py.md) (3 shared connections)
-- [CombatService](CombatService.md) (3 shared connections)
-- [NPCThreadManager](NPCThreadManager.md) (3 shared connections)
-- [test_combat_flee_helpers.py](test_combat_flee_helpers.py.md) (3 shared connections)
+- [event_types.py](event_types.py.md) (28 shared connections)
+- [ZoneConfiguration](ZoneConfiguration.md) (28 shared connections)
+- [NPCLifecycleManager](NPCLifecycleManager.md) (14 shared connections)
+- [DatabaseError](DatabaseError.md) (12 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (9 shared connections)
+- [migrate_combat_data.py](migrate_combat_data.py.md) (7 shared connections)
+- [test_npc_definitions_api.py](test_npc_definitions_api.py.md) (6 shared connections)
+- [command_error](command_error.md) (6 shared connections)
+- [NPCBase](NPCBase.md) (5 shared connections)
+- [NPCThreadManager](NPCThreadManager.md) (5 shared connections)
+- [NPCService](NPCService.md) (4 shared connections)
+- [test_lifecycle_periodic.py](test_lifecycle_periodic.py.md) (3 shared connections)
 
 ## Source Files
 
-- `server/app/lifespan.py`
-- `server/auth/token_epoch.py`
-- `server/structured_logging/enhanced_logging_config.py`
-- `server/tests/unit/app/test_lifespan_helpers.py`
-- `server/tests/unit/auth/conftest.py`
+- `server/models/npc.py`
+- `server/npc/lifecycle_manager.py`
+- `server/npc/lifecycle_types.py`
+- `server/npc/npc_base.py`
+- `server/npc/population_control.py`
+- `server/npc/spawning_models.py`
+- `server/services/npc_service/__init__.py`
+- `server/services/npc_service/definition_crud.py`
+- `server/services/npc_service/queries.py`
+- `server/services/npc_service/spawn_rule_crud.py`
+- `server/services/npc_service_models.py`
+- `server/tests/unit/models/test_npc_models.py`
 
 ## Audit Trail
 
-- EXTRACTED: 188 (98%)
-- INFERRED: 3 (2%)
+- EXTRACTED: 426 (99%)
+- INFERRED: 6 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

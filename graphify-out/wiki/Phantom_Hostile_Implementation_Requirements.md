@@ -1,10 +1,10 @@
 # Phantom Hostile Implementation Requirements
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Bug Report issue template** (0 connections) — `.github/ISSUE_TEMPLATE/bug_report.yml`
+- **Phantom Hostile Implementation Requirements** (0 connections) — `docs/archive/phantom-hostile-requirements.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `.github/ISSUE_TEMPLATE/bug_report.yml`
+- `docs/archive/phantom-hostile-requirements.md`
 
 ## Audit Trail
 

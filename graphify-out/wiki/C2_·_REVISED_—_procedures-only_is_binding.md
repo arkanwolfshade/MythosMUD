@@ -1,23 +1,25 @@
 # C2 · REVISED — procedures-only is binding
 
-> 6 nodes · cohesion 0.33
+> 8 nodes
 
 ## Key Concepts
 
-- **Performance Logging** (4 connections) — `docs/archive/LOGGING_BEST_PRACTICES.md`
-- **Structured Logging Patterns** (4 connections) — `docs/archive/LOGGING_BEST_PRACTICES.md`
-- **API Request Logging** (1 connections) — `docs/archive/LOGGING_BEST_PRACTICES.md`
-- **Basic Logging** (1 connections) — `docs/archive/LOGGING_BEST_PRACTICES.md`
-- **Database Query Logging** (1 connections) — `docs/archive/LOGGING_BEST_PRACTICES.md`
-- **Error Logging with Context** (1 connections) — `docs/archive/LOGGING_BEST_PRACTICES.md`
+- **C2 · REVISED — procedures-only is binding** (6 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/C2-Revised-Ruling.md`
+- **The rule** (2 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/C2-Revised-Ruling.md`
+- **C2-Revised-Ruling.md** (1 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/C2-Revised-Ruling.md`
+- **Consequence for enforcement (#618)** (1 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/C2-Revised-Ruling.md`
+- **Consequence for the code — migration backlog** (1 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/C2-Revised-Ruling.md`
+- **Consequence for the documents** (1 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/C2-Revised-Ruling.md`
+- **Known bounded exception** (1 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/C2-Revised-Ruling.md`
+- **Status** (1 connections) — `data/MythosMUD-Obsidian/Design Audit 2026-08-18/C2-Revised-Ruling.md`
 
 ## Relationships
 
-- [system_commands.py](system_commands.py.md) (2 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `docs/archive/LOGGING_BEST_PRACTICES.md`
+- `data/MythosMUD-Obsidian/Design Audit 2026-08-18/C2-Revised-Ruling.md`
 
 ## Audit Trail
 

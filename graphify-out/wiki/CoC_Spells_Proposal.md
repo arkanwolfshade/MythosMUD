@@ -1,23 +1,23 @@
 # CoC Spells Proposal
 
-> 2 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **test_generate_room_id_from_zone_data_with_prefix()** (2 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_cache.py`
-- **Test _generate_room_id_from_zone_data when stable_id already has full path.** (1 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_cache.py`
+- **Spell Pydantic model** (1 connections) — `.cursor/plans/coc_spells_proposal_d3705253.plan.md`
+- **CoC Spells Proposal** (1 connections) — `.cursor/plans/coc_spells_proposal_d3705253.plan.md`
 
 ## Relationships
 
-- [PanelContextRuntime.tsx](PanelContextRuntime.tsx.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `server/tests/unit/infrastructure/test_async_persistence_room_cache.py`
+- `.cursor/plans/coc_spells_proposal_d3705253.plan.md`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 1 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

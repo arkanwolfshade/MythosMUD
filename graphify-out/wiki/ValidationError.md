@@ -1,78 +1,62 @@
 # ValidationError
 
-> 350 nodes · cohesion 0.01
+> 200 nodes
 
 ## Key Concepts
 
-- **NPCCombatIntegrationService** (100 connections) — `server/services/npc_combat_integration_service.py`
-- **npc_combat_integration_service.py** (60 connections) — `server/services/npc_combat_integration_service.py`
-- **test_npc_combat_integration_service.py** (47 connections) — `server/tests/unit/services/test_npc_combat_integration_service.py`
-- **NPCCombatUUIDMapping** (40 connections) — `server/services/npc_combat_uuid_mapping.py`
-- **NPCCombatMemory** (28 connections) — `server/services/npc_combat_memory.py`
-- **asyncio** (25 connections)
-- **test_npc_combat_integration_join.py** (24 connections) — `server/tests/unit/services/test_npc_combat_integration_join.py`
-- **npc_combat_integration_validation_mixin.py** (22 connections) — `server/services/npc_combat_integration_validation_mixin.py`
-- **test_npc_combat_handlers.py** (22 connections) — `server/tests/unit/services/test_npc_combat_handlers.py`
-- **TestNPCCombatUUIDMapping** (22 connections) — `server/tests/unit/services/test_npc_combat_uuid_mapping.py`
-- **NPCCombatHandlers** (18 connections) — `server/services/npc_combat_handlers.py`
-- **npc_combat_handlers.py** (16 connections) — `server/services/npc_combat_handlers.py`
-- **TestNPCCombatMemory** (16 connections) — `server/tests/unit/services/test_npc_combat_memory.py`
-- **NPCCombatLifecycle** (15 connections) — `server/services/npc_combat_lifecycle.py`
-- **.__init__()** (13 connections) — `server/services/npc_combat_integration_service.py`
-- **npc_combat_lucidity.py** (13 connections) — `server/services/npc_combat_lucidity.py`
-- **NPCCombatRewards** (13 connections) — `server/services/npc_combat_rewards.py`
-- **spawn_defaults.py** (12 connections) — `server/constants/spawn_defaults.py`
-- **CombatResultCtx** (12 connections) — `server/services/npc_combat_handlers.py`
-- **NPCCombatIntegrationValidationMixin** (12 connections) — `server/services/npc_combat_integration_validation_mixin.py`
-- **NPCCombatIntegrationCombatMixin** (11 connections) — `server/services/npc_combat_integration_combat_mixin.py`
-- **._init_npc_submodules()** (9 connections) — `server/services/npc_combat_integration_service.py`
-- **npc_combat_uuid_mapping.py** (9 connections) — `server/services/npc_combat_uuid_mapping.py`
-- **asyncio** (9 connections)
-- **fixture** (8 connections)
-- *... and 325 more nodes in this community*
+- **ValidationError** (336 connections) — `server/exceptions.py`
+- **InventoryCommandFactory** (98 connections) — `server/utils/command_factories_inventory.py`
+- **test_command_factories_inventory.py** (70 connections) — `server/tests/unit/utils/test_command_factories_inventory.py`
+- **test_command_factories_inventory_helpers.py** (22 connections) — `server/tests/unit/utils/test_command_factories_inventory_helpers.py`
+- **.create_get_command()** (20 connections) — `server/utils/command_factories_inventory.py`
+- **.create_pickup_command()** (19 connections) — `server/utils/command_factories_inventory.py`
+- **.create_put_command()** (19 connections) — `server/utils/command_factories_inventory.py`
+- **command_factories_inventory.py** (17 connections) — `server/utils/command_factories_inventory.py`
+- **.create_equip_command()** (16 connections) — `server/utils/command_factories_inventory.py`
+- **.create_unequip_command()** (14 connections) — `server/utils/command_factories_inventory.py`
+- **.create_drop_command()** (9 connections) — `server/utils/command_factories_inventory.py`
+- **.create_use_command()** (7 connections) — `server/utils/command_factories_inventory.py`
+- **test_create_get_command_separator_needs_both_sides()** (6 connections) — `server/tests/unit/utils/test_command_factories_inventory.py`
+- **test_create_put_command_separator_needs_both_sides()** (6 connections) — `server/tests/unit/utils/test_command_factories_inventory.py`
+- **test_create_use_command_rejects_missing_or_zero_selector()** (6 connections) — `server/tests/unit/utils/test_command_factories_inventory.py`
+- **.create_inventory_command()** (6 connections) — `server/utils/command_factories_inventory.py`
+- **_pop_trailing_quantity()** (6 connections) — `server/utils/command_factories_inventory.py`
+- **_split_item_container()** (6 connections) — `server/utils/command_factories_inventory.py`
+- **parametrize** (6 connections)
+- **test_create_drop_command_invalid_index()** (5 connections) — `server/tests/unit/utils/test_command_factories_inventory_helpers.py`
+- **test_create_inventory_command_with_args()** (5 connections) — `server/tests/unit/utils/test_command_factories_inventory_helpers.py`
+- **test_create_pickup_command_invalid_index()** (5 connections) — `server/tests/unit/utils/test_command_factories_inventory_helpers.py`
+- **test_create_pickup_command_invalid_quantity()** (5 connections) — `server/tests/unit/utils/test_command_factories_inventory_helpers.py`
+- **test_bank_verbs_are_registered_end_to_end()** (5 connections) — `server/tests/unit/utils/test_command_factories_inventory.py`
+- **test_create_drop_command_invalid_index()** (5 connections) — `server/tests/unit/utils/test_command_factories_inventory.py`
+- *... and 175 more nodes in this community*
 
 ## Relationships
 
-- [Room](Room.md) (18 shared connections)
-- [InventorySchemaValidationError](InventorySchemaValidationError.md) (16 shared connections)
-- [ground_channel.py](ground_channel.py.md) (15 shared connections)
-- [PostgreSQL & SQL Audit Report](PostgreSQL_&_SQL_Audit_Report.md) (14 shared connections)
-- [PlayerRespawnEventHandler](PlayerRespawnEventHandler.md) (12 shared connections)
-- [log_and_raise_enhanced](log_and_raise_enhanced.md) (9 shared connections)
-- [NPCLifecycleManager](NPCLifecycleManager.md) (9 shared connections)
-- [_complete_tutorial_with_rewards](_complete_tutorial_with_rewards.md) (7 shared connections)
-- [look_container.py](look_container.py.md) (6 shared connections)
-- [test_windows_safe_rotation.py](test_windows_safe_rotation.py.md) (6 shared connections)
-- [test_npc_combat_integration_join.py](test_npc_combat_integration_join.py.md) (5 shared connections)
-- [PlayerPositionService](PlayerPositionService.md) (5 shared connections)
+- [UtilityCommandFactory](UtilityCommandFactory.md) (38 shared connections)
+- [command_parser.py](command_parser.py.md) (26 shared connections)
+- [DatabaseError](DatabaseError.md) (18 shared connections)
+- [test_player_respawn_api.py](test_player_respawn_api.py.md) (16 shared connections)
+- [CommunicationCommandFactory](CommunicationCommandFactory.md) (15 shared connections)
+- [ExplorationCommandFactory](ExplorationCommandFactory.md) (15 shared connections)
+- [ModerationCommandFactory](ModerationCommandFactory.md) (13 shared connections)
+- [test_player_service_mutations.py](test_player_service_mutations.py.md) (11 shared connections)
+- [DatabaseManager](DatabaseManager.md) (11 shared connections)
+- [PlayerStateCommandFactory](PlayerStateCommandFactory.md) (11 shared connections)
+- [log_and_raise](log_and_raise.md) (8 shared connections)
+- [BaseCommand](BaseCommand.md) (8 shared connections)
 
 ## Source Files
 
-- `server/constants/spawn_defaults.py`
-- `server/models/combat.py`
-- `server/services/npc_combat_handlers.py`
-- `server/services/npc_combat_integration_combat_mixin.py`
-- `server/services/npc_combat_integration_service.py`
-- `server/services/npc_combat_integration_validation_mixin.py`
-- `server/services/npc_combat_lifecycle.py`
-- `server/services/npc_combat_lucidity.py`
-- `server/services/npc_combat_memory.py`
-- `server/services/npc_combat_rewards.py`
-- `server/services/npc_combat_uuid_mapping.py`
-- `server/services/player_combat_service_support.py`
-- `server/tests/unit/services/test_combat_status_segments.py`
-- `server/tests/unit/services/test_npc_combat_handlers.py`
-- `server/tests/unit/services/test_npc_combat_integration_join.py`
-- `server/tests/unit/services/test_npc_combat_integration_service.py`
-- `server/tests/unit/services/test_npc_combat_lifecycle.py`
-- `server/tests/unit/services/test_npc_combat_memory.py`
-- `server/tests/unit/services/test_npc_combat_rewards.py`
-- `server/tests/unit/services/test_npc_combat_uuid_mapping.py`
+- `server/exceptions.py`
+- `server/tests/unit/utils/test_command_factories_inventory.py`
+- `server/tests/unit/utils/test_command_factories_inventory_helpers.py`
+- `server/utils/command_factories_inventory.py`
 
 ## Audit Trail
 
-- EXTRACTED: 674 (89%)
-- INFERRED: 86 (11%)
+- EXTRACTED: 473 (63%)
+- INFERRED: 281 (37%)
 - AMBIGUOUS: 0 (0%)
 
 ---

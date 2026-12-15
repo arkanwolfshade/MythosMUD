@@ -1,10 +1,10 @@
 # Dependency Upgrade Tasks
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Troubleshooting Guide for MythosMUD** (0 connections) — `docs/TROUBLESHOOTING_GUIDE.md`
+- **Dependency Upgrade Tasks** (0 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/tasks.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/TROUBLESHOOTING_GUIDE.md`
+- `docs/archive/DEPENDENCY_UPGRADE_SPEC/tasks.md`
 
 ## Audit Trail
 

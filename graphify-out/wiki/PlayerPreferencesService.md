@@ -1,48 +1,52 @@
 # PlayerPreferencesService
 
-> 27 nodes · cohesion 0.13
+> 31 nodes
 
 ## Key Concepts
 
-- **properties** (11 connections) — `db/static/schemas/room.schema.json`
-- **null** (11 connections) — `db/static/schemas/room.schema.json`
-- **string** (11 connections) — `db/static/schemas/room.schema.json`
-- **exits** (4 connections) — `db/static/schemas/room.schema.json`
-- **type** (3 connections) — `db/static/schemas/room.schema.json`
-- **type** (3 connections) — `db/static/schemas/room.schema.json`
-- **type** (3 connections) — `db/static/schemas/room.schema.json`
-- **type** (3 connections) — `db/static/schemas/room.schema.json`
-- **type** (3 connections) — `db/static/schemas/room.schema.json`
-- **type** (3 connections) — `db/static/schemas/room.schema.json`
-- **type** (3 connections) — `db/static/schemas/room.schema.json`
-- **type** (3 connections) — `db/static/schemas/room.schema.json`
-- **type** (3 connections) — `db/static/schemas/room.schema.json`
-- **type** (3 connections) — `db/static/schemas/room.schema.json`
-- **type** (3 connections) — `db/static/schemas/room.schema.json`
-- **additionalProperties** (2 connections) — `db/static/schemas/room.schema.json`
-- **down** (2 connections) — `db/static/schemas/room.schema.json`
-- **east** (2 connections) — `db/static/schemas/room.schema.json`
-- **north** (2 connections) — `db/static/schemas/room.schema.json`
-- **northeast** (2 connections) — `db/static/schemas/room.schema.json`
-- **northwest** (2 connections) — `db/static/schemas/room.schema.json`
-- **south** (2 connections) — `db/static/schemas/room.schema.json`
-- **southeast** (2 connections) — `db/static/schemas/room.schema.json`
-- **southwest** (2 connections) — `db/static/schemas/room.schema.json`
-- **up** (2 connections) — `db/static/schemas/room.schema.json`
-- *... and 2 more nodes in this community*
+- **PlayerPreferencesService** (19 connections) — `server/services/player_preferences_service.py`
+- **._is_valid_player_id()** (11 connections) — `server/services/player_preferences_service.py`
+- **UUID** (10 connections)
+- **player_preferences_service.py** (9 connections) — `server/services/player_preferences_service.py`
+- **Any** (8 connections)
+- **AsyncSession** (8 connections)
+- **.create_player_preferences()** (7 connections) — `server/services/player_preferences_service.py`
+- **.is_channel_muted()** (7 connections) — `server/services/player_preferences_service.py`
+- **.mute_channel()** (7 connections) — `server/services/player_preferences_service.py`
+- **.unmute_channel()** (7 connections) — `server/services/player_preferences_service.py`
+- **.update_default_channel()** (7 connections) — `server/services/player_preferences_service.py`
+- **.delete_player_preferences()** (6 connections) — `server/services/player_preferences_service.py`
+- **.get_muted_channels()** (6 connections) — `server/services/player_preferences_service.py`
+- **.get_player_preferences()** (6 connections) — `server/services/player_preferences_service.py`
+- **._is_valid_channel()** (6 connections) — `server/services/player_preferences_service.py`
+- **.__init__()** (2 connections) — `server/services/player_preferences_service.py`
+- **._is_valid_json_array()** (2 connections) — `server/services/player_preferences_service.py`
+- **Player Preferences Service for Advanced Chat Channels. This module provides…** (1 connections) — `server/services/player_preferences_service.py`
+- **Get preferences for a player. Args: session: Database session player_id: The…** (1 connections) — `server/services/player_preferences_service.py`
+- **Update a player's default channel. Args: session: Database session player_id:…** (1 connections) — `server/services/player_preferences_service.py`
+- **Mute a channel for a player. Args: session: Database session player_id: The…** (1 connections) — `server/services/player_preferences_service.py`
+- **Unmute a channel for a player. Args: session: Database session player_id: The…** (1 connections) — `server/services/player_preferences_service.py`
+- **Service for managing player channel preferences. This service handles: - Player…** (1 connections) — `server/services/player_preferences_service.py`
+- **Get list of muted channels for a player. Args: session: Database session…** (1 connections) — `server/services/player_preferences_service.py`
+- **Check if a specific channel is muted for a player. Args: session: Database…** (1 connections) — `server/services/player_preferences_service.py`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [test_quality_fragmentation_guard.py](test_quality_fragmentation_guard.py.md) (1 shared connections)
+- [test_channel_commands.py](test_channel_commands.py.md) (3 shared connections)
+- [test_player_preferences_service.py](test_player_preferences_service.py.md) (3 shared connections)
+- [PlayerInventory](PlayerInventory.md) (3 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (2 shared connections)
+- [server/models/__init__.py](server-models-__init__.py.md) (1 shared connections)
 
 ## Source Files
 
-- `db/static/schemas/room.schema.json`
+- `server/services/player_preferences_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 75 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

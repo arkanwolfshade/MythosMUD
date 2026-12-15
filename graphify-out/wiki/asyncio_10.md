@@ -1,54 +1,52 @@
 # asyncio
 
-> 35 nodes · cohesion 0.06
+> 22 nodes
 
 ## Key Concepts
 
-- **test_user_manager.py** (62 connections) — `server/tests/unit/services/test_user_manager.py`
-- **test_load_all_mutes_indexes_every_type()** (7 connections) — `server/tests/unit/services/test_user_manager.py`
-- **_mute()** (5 connections) — `server/tests/unit/services/test_user_manager.py`
-- **test_is_globally_muted_true()** (5 connections) — `server/tests/unit/services/test_user_manager.py`
-- **.delete()** (4 connections) — `server/tests/unit/services/test_user_manager.py`
-- **test_can_send_message_true()** (4 connections) — `server/tests/unit/services/test_user_manager.py`
-- **test_cleanup_expired_mutes()** (4 connections) — `server/tests/unit/services/test_user_manager.py`
-- **test_get_player_mutes_empty()** (4 connections) — `server/tests/unit/services/test_user_manager.py`
-- **test_is_admin_sync_false()** (4 connections) — `server/tests/unit/services/test_user_manager.py`
-- **test_is_admin_sync_true()** (4 connections) — `server/tests/unit/services/test_user_manager.py`
-- **test_is_channel_muted_false()** (4 connections) — `server/tests/unit/services/test_user_manager.py`
-- **test_is_globally_muted_false()** (4 connections) — `server/tests/unit/services/test_user_manager.py`
-- **test_is_player_muted_by_others_false()** (4 connections) — `server/tests/unit/services/test_user_manager.py`
-- **test_is_player_muted_expired()** (4 connections) — `server/tests/unit/services/test_user_manager.py`
-- **test_normalize_to_uuid_invalid()** (4 connections) — `server/tests/unit/services/test_user_manager.py`
-- **test_normalize_to_uuid_string()** (4 connections) — `server/tests/unit/services/test_user_manager.py`
-- **test_normalize_to_uuid_uuid()** (4 connections) — `server/tests/unit/services/test_user_manager.py`
-- **test_user_manager_init()** (4 connections) — `server/tests/unit/services/test_user_manager.py`
-- **UUID** (3 connections)
-- **MuteType** (2 connections)
-- **Unit tests for user manager service. Tests the UserManager class. Mute…** (1 connections) — `server/tests/unit/services/test_user_manager.py`
-- **Test _normalize_to_uuid() with invalid format.** (1 connections) — `server/tests/unit/services/test_user_manager.py`
-- **Test is_admin_sync() returns True for admin.** (1 connections) — `server/tests/unit/services/test_user_manager.py`
-- **Test is_admin_sync() returns False for non-admin.** (1 connections) — `server/tests/unit/services/test_user_manager.py`
-- **load_all_mutes() fills all three in-memory indexes from the repository.** (1 connections) — `server/tests/unit/services/test_user_manager.py`
-- *... and 10 more nodes in this community*
+- **asyncio** (19 connections)
+- **.check_involuntary_flee()** (10 connections) — `server/services/combat_service.py`
+- **test_involuntary_flee_waits_out_its_cooldown()** (8 connections) — `server/tests/unit/services/test_combat_flee_handler.py`
+- **test_involuntary_flee_blocked_by_tier_and_damage_starts_no_cooldown()** (7 connections) — `server/tests/unit/services/test_combat_flee_handler.py`
+- **test_involuntary_flee_starts_its_cooldown_in_one_commit()** (7 connections) — `server/tests/unit/services/test_combat_flee_handler.py`
+- **test_check_involuntary_flee_without_a_registry_returns_false()** (5 connections) — `server/tests/unit/services/test_combat_flee_handler.py`
+- **test_check_involuntary_flee_zero_max_dp_returns_false()** (5 connections) — `server/tests/unit/services/test_combat_flee_handler.py`
+- **test_execute_voluntary_flee_free_hits_error_logged()** (5 connections) — `server/tests/unit/services/test_combat_flee_handler.py`
+- **test_execute_voluntary_flee_missing_participant_returns_false()** (5 connections) — `server/tests/unit/services/test_combat_flee_handler.py`
+- **test_execute_voluntary_flee_success_moves_player()** (5 connections) — `server/tests/unit/services/test_combat_flee_handler.py`
+- **test_involuntary_flee_for_a_target_the_registry_does_not_know_counts_them_lucid()** (5 connections) — `server/tests/unit/services/test_combat_flee_handler.py`
+- **test_execute_flee_failed_free_hits_missing_combat_noop()** (4 connections) — `server/tests/unit/services/test_combat_flee_handler.py`
+- **timedelta** (2 connections)
+- **parametrize** (1 connections)
+- **Return True if player should involuntarily flee due to lucidity effects.** (1 connections) — `server/services/combat_service.py`
+- **execute_voluntary_flee returns False when participant not in combat.** (1 connections) — `server/tests/unit/services/test_combat_flee_handler.py`
+- **Successful flee ends combat and moves player.** (1 connections) — `server/tests/unit/services/test_combat_flee_handler.py`
+- **check_involuntary_flee returns False when max_dp is zero.** (1 connections) — `server/tests/unit/services/test_combat_flee_handler.py`
+- **Without the registry neither the tier nor the cooldown can be read.** (1 connections) — `server/tests/unit/services/test_combat_flee_handler.py`
+- **The target's tier comes from the registry; a check that does not pass leaves no…** (1 connections) — `server/tests/unit/services/test_combat_flee_handler.py`
+- **Free hit execution errors are logged but flee still fails.** (1 connections) — `server/tests/unit/services/test_combat_flee_handler.py`
+- **Missing combat is a no-op (no process_attack).** (1 connections) — `server/tests/unit/services/test_combat_flee_handler.py`
 
 ## Relationships
 
-- [Stats](Stats.md) (42 shared connections)
-- [asyncio](asyncio.md) (16 shared connections)
-- [ItemPrototypeModel](ItemPrototypeModel.md) (14 shared connections)
-- [test_aggression.py](test_aggression.py.md) (4 shared connections)
-- [LoggingPatternLinter](LoggingPatternLinter.md) (2 shared connections)
-- [AttributeError](AttributeError.md) (1 shared connections)
-- [Room](Room.md) (1 shared connections)
+- [test_combat_flee_handler.py](test_combat_flee_handler.py.md) (26 shared connections)
+- [lucidity_registry](lucidity_registry.md) (4 shared connections)
+- [CombatService](CombatService.md) (3 shared connections)
+- [combat_flee_handler.py](combat_flee_handler.py.md) (3 shared connections)
+- [PlayerAggregate](PlayerAggregate.md) (3 shared connections)
+- [test_execute_voluntary_flee_move_fails_returns_false](test_execute_voluntary_flee_move_fails_returns_false.md) (1 shared connections)
+- [test_execute_voluntary_flee_no_exits_returns_false](test_execute_voluntary_flee_no_exits_returns_false.md) (1 shared connections)
+- [test_execute_voluntary_flee_roll_fail_consumes_action](test_execute_voluntary_flee_roll_fail_consumes_action.md) (1 shared connections)
 
 ## Source Files
 
-- `server/tests/unit/services/test_user_manager.py`
+- `server/services/combat_service.py`
+- `server/tests/unit/services/test_combat_flee_handler.py`
 
 ## Audit Trail
 
-- EXTRACTED: 103 (87%)
-- INFERRED: 15 (13%)
+- EXTRACTED: 63 (91%)
+- INFERRED: 6 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

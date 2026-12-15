@@ -1,10 +1,10 @@
 # SECURITY.md
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **jsonschema dependency** (0 connections) — `tools/room_toolkit/room_validator/requirements.txt`
+- **SECURITY.md** (0 connections) — `SECURITY.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `tools/room_toolkit/room_validator/requirements.txt`
+- `SECURITY.md`
 
 ## Audit Trail
 

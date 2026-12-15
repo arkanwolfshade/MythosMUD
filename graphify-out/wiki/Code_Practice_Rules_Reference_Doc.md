@@ -1,10 +1,10 @@
 # Code Practice Rules Reference Doc
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **temp_generate_unit_test_invites.py** (0 connections) — `scripts/temp_generate_unit_test_invites.py`
+- **Code Practice Rules Reference Doc** (0 connections) — `.cursor/plans/code_practice_rules_reference_doc.plan.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/temp_generate_unit_test_invites.py`
+- `.cursor/plans/code_practice_rules_reference_doc.plan.md`
 
 ## Audit Trail
 

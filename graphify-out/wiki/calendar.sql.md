@@ -1,11 +1,12 @@
 # calendar.sql
 
-> 2 nodes · cohesion 1.00
+> 3 nodes
 
 ## Key Concepts
 
-- **app.state Global State Anti-Pattern** (1 connections) — `.cursor/plans/uvicorn_best_practices_remediation_plan.md`
-- **Uvicorn Best Practices Remediation** (1 connections) — `.cursor/plans/uvicorn_best_practices_remediation_plan.md`
+- **calendar.sql** (2 connections) — `db/procedures/calendar.sql`
+- **schema_name.get_calendar_holidays()** (1 connections) — `db/procedures/calendar.sql`
+- **schema_name.get_calendar_npc_schedules()** (1 connections) — `db/procedures/calendar.sql`
 
 ## Relationships
 
@@ -13,11 +14,11 @@
 
 ## Source Files
 
-- `.cursor/plans/uvicorn_best_practices_remediation_plan.md`
+- `db/procedures/calendar.sql`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

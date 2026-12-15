@@ -1,10 +1,10 @@
 # Things and notes to expand on
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **1. Overview** (1 connections) — `docs/architecture/decisions/ADR-026-item-catalog-metadata-contracts.md`
+- **Things and notes to expand on** (0 connections) — `data/MythosMUD-Obsidian/raw/sources/Things and notes to expand on.md`
 
 ## Relationships
 
@@ -12,11 +12,11 @@
 
 ## Source Files
 
-- `docs/architecture/decisions/ADR-026-item-catalog-metadata-contracts.md`
+- `data/MythosMUD-Obsidian/raw/sources/Things and notes to expand on.md`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
+- EXTRACTED: 0 (0%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

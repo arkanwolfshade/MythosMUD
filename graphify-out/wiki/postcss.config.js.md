@@ -1,10 +1,10 @@
 # postcss.config.js
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **2. Context** (0 connections) — `docs/architecture/decisions/ADR-019-player-effects-system.md`
+- **postcss.config.js** (0 connections) — `client/postcss.config.js`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/architecture/decisions/ADR-019-player-effects-system.md`
+- `client/postcss.config.js`
 
 ## Audit Trail
 

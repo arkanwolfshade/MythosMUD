@@ -1,10 +1,10 @@
 # Map Regression Tests Proposal
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **fix_professions_flavor_text.py** (0 connections) — `scripts/fix_professions_flavor_text.py`
+- **Map Regression Tests Proposal** (0 connections) — `docs/testing/map-regression-tests.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/fix_professions_flavor_text.py`
+- `docs/testing/map-regression-tests.md`
 
 ## Audit Trail
 

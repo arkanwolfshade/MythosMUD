@@ -1,30 +1,49 @@
 # UUID
 
-> 9 nodes · cohesion 0.22
+> 57 nodes
 
 ## Key Concepts
 
-- **emote_schema.json** (8 connections) — `schemas/emote_schema.json`
-- **required** (2 connections) — `schemas/emote_schema.json`
-- **additionalProperties** (1 connections) — `schemas/emote_schema.json`
-- **description** (1 connections) — `schemas/emote_schema.json`
-- **$id** (1 connections) — `schemas/emote_schema.json`
-- **emotes** (1 connections) — `schemas/emote_schema.json`
-- **$schema** (1 connections) — `schemas/emote_schema.json`
-- **title** (1 connections) — `schemas/emote_schema.json`
-- **type** (1 connections) — `schemas/emote_schema.json`
+- **UUID** (28 connections)
+- **.send_say_message()** (9 connections) — `server/game/chat_service.py`
+- **.send_emote_message()** (8 connections) — `server/game/chat_service.py`
+- **._chat_send_services()** (7 connections) — `server/game/chat_service.py`
+- **._normalize_player_id()** (5 connections) — `server/game/chat_service.py`
+- **.send_global_message()** (4 connections) — `server/game/chat_service.py`
+- **.send_local_message()** (4 connections) — `server/game/chat_service.py`
+- **.send_system_message()** (4 connections) — `server/game/chat_service.py`
+- **.send_whisper_message()** (4 connections) — `server/game/chat_service.py`
+- **.add_admin()** (3 connections) — `server/game/chat_service.py`
+- **.clear_player_pose()** (3 connections) — `server/game/chat_service.py`
+- **.get_mute_status()** (3 connections) — `server/game/chat_service.py`
+- **.get_player_mutes()** (3 connections) — `server/game/chat_service.py`
+- **.get_player_pose()** (3 connections) — `server/game/chat_service.py`
+- **.is_admin()** (3 connections) — `server/game/chat_service.py`
+- **.is_channel_muted()** (3 connections) — `server/game/chat_service.py`
+- **.is_globally_muted()** (3 connections) — `server/game/chat_service.py`
+- **.is_player_muted()** (3 connections) — `server/game/chat_service.py`
+- **.mute_channel()** (3 connections) — `server/game/chat_service.py`
+- **.mute_global()** (3 connections) — `server/game/chat_service.py`
+- **.mute_player()** (3 connections) — `server/game/chat_service.py`
+- **.remove_admin()** (3 connections) — `server/game/chat_service.py`
+- **.send_party_message()** (3 connections) — `server/game/chat_service.py`
+- **.send_personal_system_message()** (3 connections) — `server/game/chat_service.py`
+- **.set_player_pose()** (3 connections) — `server/game/chat_service.py`
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [9. Command Blocking During Grace Period](9._Command_Blocking_During_Grace_Period.md) (1 shared connections)
+- [ChatService](ChatService.md) (27 shared connections)
+- [chat_service.py](chat_service.py.md) (9 shared connections)
+- [test_chat_message_senders.py](test_chat_message_senders.py.md) (2 shared connections)
 
 ## Source Files
 
-- `schemas/emote_schema.json`
+- `server/game/chat_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 101 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

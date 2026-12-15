@@ -1,60 +1,63 @@
 # fastapi_integration.py
 
-> 49 nodes · cohesion 0.09
+> 88 nodes
 
 ## Key Concepts
 
-- **SpellLearningService** (49 connections) — `server/game/magic/spell_learning_service.py`
-- **spell_learning_service.py** (25 connections) — `server/game/magic/spell_learning_service.py`
-- **test_spell_learning_service.py** (16 connections) — `server/tests/unit/game/magic/test_spell_learning_service.py`
-- **Any** (12 connections)
-- **.learn_spell()** (12 connections) — `server/game/magic/spell_learning_service.py`
-- **asyncio** (12 connections)
-- **UUID** (10 connections)
-- **._validate_prerequisites()** (9 connections) — `server/game/magic/spell_learning_service.py`
-- **._load_spell_learn_context()** (6 connections) — `server/game/magic/spell_learning_service.py`
-- **._apply_mythos_corruption_on_learn()** (5 connections) — `server/game/magic/spell_learning_service.py`
-- **._check_required_spell_prerequisites()** (5 connections) — `server/game/magic/spell_learning_service.py`
-- **.__init__()** (5 connections) — `server/game/magic/spell_learning_service.py`
-- **.learn_spell_from_book()** (5 connections) — `server/game/magic/spell_learning_service.py`
-- **.learn_spell_from_npc()** (5 connections) — `server/game/magic/spell_learning_service.py`
-- **.learn_spell_from_quest()** (5 connections) — `server/game/magic/spell_learning_service.py`
-- **._persist_spell_learning()** (5 connections) — `server/game/magic/spell_learning_service.py`
-- **test_learn_mythos_spell_applies_corruption()** (5 connections) — `server/tests/unit/game/magic/test_spell_learning_service.py`
-- **._check_intelligence_requirement()** (4 connections) — `server/game/magic/spell_learning_service.py`
-- **._check_power_requirement()** (4 connections) — `server/game/magic/spell_learning_service.py`
-- **._spell_learn_success_response()** (4 connections) — `server/game/magic/spell_learning_service.py`
-- **.increase_mastery_on_cast()** (3 connections) — `server/game/magic/spell_learning_service.py`
-- **._resolve_spell()** (3 connections) — `server/game/magic/spell_learning_service.py`
-- **learning_service()** (3 connections) — `server/tests/unit/game/magic/test_spell_learning_service.py`
-- **test_increase_mastery_on_cast()** (3 connections) — `server/tests/unit/game/magic/test_spell_learning_service.py`
-- **test_learn_spell_already_known()** (3 connections) — `server/tests/unit/game/magic/test_spell_learning_service.py`
-- *... and 24 more nodes in this community*
+- **fastapi_integration.py** (27 connections) — `docs/examples/logging/fastapi_integration.py`
+- **bind_request_context()** (21 connections) — `server/structured_logging/logging_context.py`
+- **clear_request_context()** (16 connections) — `server/structured_logging/logging_context.py`
+- **log_with_context()** (14 connections) — `server/structured_logging/logging_context.py`
+- **test_websocket_correlation_context.py** (12 connections) — `server/tests/unit/realtime/test_websocket_correlation_context.py`
+- **test_logging_context.py** (12 connections) — `server/tests/unit/structured_logging/test_logging_context.py`
+- **get_current_context()** (10 connections) — `server/structured_logging/logging_context.py`
+- **logging_context.py** (10 connections) — `server/structured_logging/logging_context.py`
+- **player_service()** (7 connections) — `docs/examples/logging/fastapi_integration.py`
+- **http_exception_handler()** (7 connections) — `docs/examples/logging/fastapi_integration.py`
+- **update_player_background_task()** (7 connections) — `docs/examples/logging/fastapi_integration.py`
+- **add_request_context()** (6 connections) — `docs/examples/logging/fastapi_integration.py`
+- **general_exception_handler()** (6 connections) — `docs/examples/logging/fastapi_integration.py`
+- **get_current_user()** (6 connections) — `docs/examples/logging/fastapi_integration.py`
+- **upload_avatar()** (6 connections) — `docs/examples/logging/fastapi_integration.py`
+- **websocket_endpoint()** (6 connections) — `docs/examples/logging/fastapi_integration.py`
+- **HTTPException** (6 connections)
+- **WebSocket** (5 connections) — `docs/examples/logging/fastapi_integration.py`
+- **create_player()** (5 connections) — `docs/examples/logging/fastapi_integration.py`
+- **list_players()** (5 connections) — `docs/examples/logging/fastapi_integration.py`
+- **update_player_background()** (5 connections) — `docs/examples/logging/fastapi_integration.py`
+- **test_connection_binds_context_fields_before_message_loop()** (5 connections) — `server/tests/unit/realtime/test_websocket_correlation_context.py`
+- **correct_request_context()** (4 connections) — `docs/examples/logging/correct_patterns.py`
+- **get_player()** (4 connections) — `docs/examples/logging/fastapi_integration.py`
+- **_clear_context_around_test()** (4 connections) — `server/tests/unit/realtime/test_websocket_correlation_context.py`
+- *... and 63 more nodes in this community*
 
 ## Relationships
 
-- [test_nats_message_handler.py](test_nats_message_handler.py.md) (14 shared connections)
-- [test_event_bus_lifecycle.py](test_event_bus_lifecycle.py.md) (6 shared connections)
-- [reset_database](reset_database.md) (5 shared connections)
-- [GameClientV2ContainerView.tsx](GameClientV2ContainerView.tsx.md) (4 shared connections)
-- [CORSConfig](CORSConfig.md) (4 shared connections)
-- [test_security_validator.py](test_security_validator.py.md) (3 shared connections)
-- [container_endpoints_basic.py](container_endpoints_basic.py.md) (3 shared connections)
-- [Room](Room.md) (2 shared connections)
-- [test_item.py](test_item.py.md) (2 shared connections)
-- [_str_id](_str_id.md) (2 shared connections)
-- [test_message_handlers.py](test_message_handlers.py.md) (2 shared connections)
-- [endpoints.py](endpoints.py.md) (1 shared connections)
+- [ErrorType](ErrorType.md) (14 shared connections)
+- [PerformanceMonitor](PerformanceMonitor.md) (8 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (6 shared connections)
+- [middleware](middleware.md) (4 shared connections)
+- [ExceptionTracker](ExceptionTracker.md) (4 shared connections)
+- [test_websocket_handler_app_state_connection.py](test_websocket_handler_app_state_connection.py.md) (4 shared connections)
+- [correct_patterns.py](correct_patterns.py.md) (3 shared connections)
+- [_Request](_Request.md) (3 shared connections)
+- [MonitoringDashboard](MonitoringDashboard.md) (3 shared connections)
+- [testing_examples.py](testing_examples.py.md) (2 shared connections)
+- [WebSocketManager](WebSocketManager.md) (2 shared connections)
+- [User](User.md) (1 shared connections)
 
 ## Source Files
 
-- `server/game/magic/spell_learning_service.py`
-- `server/tests/unit/game/magic/test_spell_learning_service.py`
+- `docs/examples/logging/correct_patterns.py`
+- `docs/examples/logging/fastapi_integration.py`
+- `server/structured_logging/logging_context.py`
+- `server/tests/unit/realtime/test_websocket_correlation_context.py`
+- `server/tests/unit/structured_logging/test_logging_context.py`
 
 ## Audit Trail
 
-- EXTRACTED: 133 (86%)
-- INFERRED: 22 (14%)
+- EXTRACTED: 159 (85%)
+- INFERRED: 27 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

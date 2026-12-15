@@ -1,10 +1,10 @@
 # stop_monitoring.ps1
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Distill Skill** (0 connections) — `.cursor/skills/distill/SKILL.md`
+- **stop_monitoring.ps1** (0 connections) — `scripts/stop_monitoring.ps1`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `.cursor/skills/distill/SKILL.md`
+- `scripts/stop_monitoring.ps1`
 
 ## Audit Trail
 

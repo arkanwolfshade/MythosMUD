@@ -1,22 +1,24 @@
 # test_get_attack_damage_from_behavior_config
 
-> 1 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **ADR-017: AST-Based Console Pruning** (0 connections) — `docs/architecture/decisions/ADR-017-ast-console-pruning-client-build.md`
+- **test_get_attack_damage_from_behavior_config()** (3 connections) — `server/tests/unit/npc/test_aggressive_mob_npc.py`
+- **_get_attack_damage coerces behavior_config attack_damage robustly.** (1 connections) — `server/tests/unit/npc/test_aggressive_mob_npc.py`
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [AggressiveMobNPC](AggressiveMobNPC.md) (1 shared connections)
+- [test_aggressive_mob_npc.py](test_aggressive_mob_npc.py.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/architecture/decisions/ADR-017-ast-console-pruning-client-build.md`
+- `server/tests/unit/npc/test_aggressive_mob_npc.py`
 
 ## Audit Trail
 
-- EXTRACTED: 0 (0%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

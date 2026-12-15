@@ -1,33 +1,40 @@
 # .__init__
 
-> 11 nodes · cohesion 0.18
+> 13 nodes
 
 ## Key Concepts
 
-- **Models Package Design** (11 connections) — `docs/packages/PACKAGE_MODELS_DESIGN.md`
-- **1. Overview** (1 connections) — `docs/packages/PACKAGE_MODELS_DESIGN.md`
-- **2. Members** (1 connections) — `docs/packages/PACKAGE_MODELS_DESIGN.md`
-- **3. Boundary contract** (1 connections) — `docs/packages/PACKAGE_MODELS_DESIGN.md`
-- **4. Key design decisions** (1 connections) — `docs/packages/PACKAGE_MODELS_DESIGN.md`
-- **5. Constraints** (1 connections) — `docs/packages/PACKAGE_MODELS_DESIGN.md`
-- **6. Developer guide** (1 connections) — `docs/packages/PACKAGE_MODELS_DESIGN.md`
-- **7. Troubleshooting** (1 connections) — `docs/packages/PACKAGE_MODELS_DESIGN.md`
-- **8. Related docs** (1 connections) — `docs/packages/PACKAGE_MODELS_DESIGN.md`
-- **9. Changelog** (1 connections) — `docs/packages/PACKAGE_MODELS_DESIGN.md`
-- **AI READING INSTRUCTION** (1 connections) — `docs/packages/PACKAGE_MODELS_DESIGN.md`
+- **.__init__()** (8 connections) — `server/npc/population_control.py`
+- **_PopulationLifecycleManager** (6 connections) — `server/npc/population_control.py`
+- **._load_zone_configurations()** (4 connections) — `server/npc/population_control.py`
+- **.clear_population_stats()** (3 connections) — `server/npc/population_control.py`
+- **._subscribe_to_events()** (3 connections) — `server/npc/population_control.py`
+- **.spawn_npc()** (3 connections) — `server/npc/population_control.py`
+- **Protocol** (1 connections)
+- **Initialize the NPC population controller. Args: event_bus: Event bus for…** (1 connections) — `server/npc/population_control.py`
+- **Load zone and sub-zone configurations from PostgreSQL database.** (1 connections) — `server/npc/population_control.py`
+- **Subscribe to relevant game events.** (1 connections) — `server/npc/population_control.py`
+- **Lifecycle manager surface used by NPCPopulationController (avoids import cycle…** (1 connections) — `server/npc/population_control.py`
+- **Clear all population statistics. This ensures a clean state when the server…** (1 connections) — `server/npc/population_control.py`
+- **Spawn an NPC instance; returns (npc_id, None) or (None, failure_reason).** (1 connections) — `server/npc/population_control.py`
 
 ## Relationships
 
-- [properties](properties.md) (1 shared connections)
+- [event_types.py](event_types.py.md) (5 shared connections)
+- [NPCBase](NPCBase.md) (1 shared connections)
+- [EventBus](EventBus.md) (1 shared connections)
+- [ValueError](ValueError.md) (1 shared connections)
+- [ZoneConfiguration](ZoneConfiguration.md) (1 shared connections)
+- [NPCSpawnRule](NPCSpawnRule.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/packages/PACKAGE_MODELS_DESIGN.md`
+- `server/npc/population_control.py`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 20 (91%)
+- INFERRED: 2 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

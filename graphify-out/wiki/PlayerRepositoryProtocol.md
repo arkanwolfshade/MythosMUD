@@ -1,60 +1,58 @@
 # PlayerRepositoryProtocol
 
-> 71 nodes · cohesion 0.05
+> 50 nodes
 
 ## Key Concepts
 
-- **test_look_npc_helpers.py** (34 connections) — `server/tests/unit/commands/test_look_npc_helpers.py`
-- **look_npc.py** (30 connections) — `server/commands/look_npc.py`
-- **_parse_stat_datetime()** (16 connections) — `server/commands/look_npc.py`
-- **_format_npc_description()** (15 connections) — `server/commands/look_npc.py`
-- **_parse_npc_stats_dict()** (14 connections) — `server/commands/look_npc.py`
-- **Any** (14 connections)
-- **_should_include_npc()** (14 connections) — `server/commands/look_npc.py`
-- **_format_npc_stats_for_admin()** (12 connections) — `server/commands/look_npc.py`
-- **_try_lookup_npc_implicit()** (12 connections) — `server/commands/look_npc.py`
-- **_find_matching_npcs()** (11 connections) — `server/commands/look_npc.py`
-- **_format_lifecycle_info()** (11 connections) — `server/commands/look_npc.py`
-- **_format_core_attributes()** (10 connections) — `server/commands/look_npc.py`
-- **_format_other_stats()** (10 connections) — `server/commands/look_npc.py`
-- **_format_single_npc_result()** (9 connections) — `server/commands/look_npc.py`
-- **_format_multiple_npcs_result()** (6 connections) — `server/commands/look_npc.py`
-- **test_format_core_attributes()** (3 connections) — `server/tests/unit/commands/test_look_npc_helpers.py`
-- **test_format_core_attributes_empty()** (3 connections) — `server/tests/unit/commands/test_look_npc_helpers.py`
-- **test_format_lifecycle_info()** (3 connections) — `server/tests/unit/commands/test_look_npc_helpers.py`
-- **test_format_lifecycle_info_no_lifecycle_state()** (3 connections) — `server/tests/unit/commands/test_look_npc_helpers.py`
-- **test_format_npc_description()** (3 connections) — `server/tests/unit/commands/test_look_npc_helpers.py`
-- **test_format_npc_description_fallback()** (3 connections) — `server/tests/unit/commands/test_look_npc_helpers.py`
-- **test_format_npc_description_no_description()** (3 connections) — `server/tests/unit/commands/test_look_npc_helpers.py`
-- **test_format_other_stats()** (3 connections) — `server/tests/unit/commands/test_look_npc_helpers.py`
-- **test_format_other_stats_empty()** (3 connections) — `server/tests/unit/commands/test_look_npc_helpers.py`
-- **test_parse_npc_stats_dict_from_dict()** (3 connections) — `server/tests/unit/commands/test_look_npc_helpers.py`
-- *... and 46 more nodes in this community*
+- **PlayerRepositoryProtocol** (24 connections) — `server/persistence/protocols.py`
+- **test_protocol_ellipsis_bodies_via_unbound_methods()** (20 connections) — `server/tests/unit/persistence/test_protocols.py`
+- **protocols.py** (14 connections) — `server/persistence/protocols.py`
+- **RoomRepositoryProtocol** (10 connections) — `server/persistence/protocols.py`
+- **test_protocols.py** (10 connections) — `server/tests/unit/persistence/test_protocols.py`
+- **CurrentLcdReader** (7 connections) — `server/persistence/protocols.py`
+- **UUID** (6 connections)
+- **.get_players_batch()** (5 connections) — `server/persistence/protocols.py`
+- **test_player_repository_protocol_stub()** (5 connections) — `server/tests/unit/persistence/test_protocols.py`
+- **_StubRoomRepo** (4 connections) — `server/tests/unit/persistence/test_protocols.py`
+- **.delete_player()** (4 connections) — `server/persistence/protocols.py`
+- **.get_active_players_by_user_id()** (4 connections) — `server/persistence/protocols.py`
+- **.get_player_by_id()** (4 connections) — `server/persistence/protocols.py`
+- **.get_player_by_name()** (4 connections) — `server/persistence/protocols.py`
+- **.get_player_by_user_id()** (4 connections) — `server/persistence/protocols.py`
+- **.get_players_by_user_id()** (4 connections) — `server/persistence/protocols.py`
+- **.get_players_in_room()** (4 connections) — `server/persistence/protocols.py`
+- **.save_player()** (4 connections) — `server/persistence/protocols.py`
+- **.soft_delete_player()** (4 connections) — `server/persistence/protocols.py`
+- **.validate_and_fix_player_room()** (4 connections) — `server/persistence/protocols.py`
+- **.get_current_lcd()** (3 connections) — `server/persistence/protocols.py`
+- **.get_players_not_clearly_alive()** (3 connections) — `server/persistence/protocols.py`
+- **.list_players()** (3 connections) — `server/persistence/protocols.py`
+- **.get_room_by_id()** (3 connections) — `server/persistence/protocols.py`
+- **.list_rooms()** (3 connections) — `server/persistence/protocols.py`
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [test_websocket_handler_core.py](test_websocket_handler_core.py.md) (50 shared connections)
-- [Commands](Commands.md) (6 shared connections)
-- [PassiveMobNPC](PassiveMobNPC.md) (5 shared connections)
-- [generate_invites_db.py](generate_invites_db.py.md) (4 shared connections)
-- [command_parser.py](command_parser.py.md) (3 shared connections)
-- [_RecordingRoom](_RecordingRoom.md) (3 shared connections)
-- [Room](Room.md) (2 shared connections)
-- [session](session.md) (1 shared connections)
-- [look_container.py](look_container.py.md) (1 shared connections)
-- [alias_storage.py](alias_storage.py.md) (1 shared connections)
-- [CombatInstance](CombatInstance.md) (1 shared connections)
-- [player_presence_tracker.py](player_presence_tracker.py.md) (1 shared connections)
+- [PlayerSnapshot](PlayerSnapshot.md) (13 shared connections)
+- [test_look_player.py](test_look_player.py.md) (3 shared connections)
+- [ApplicationContainer](ApplicationContainer.md) (3 shared connections)
+- [logout_commands.py](logout_commands.py.md) (3 shared connections)
+- [ContainerData](ContainerData.md) (3 shared connections)
+- [_StubPlayerRepo](_StubPlayerRepo.md) (3 shared connections)
+- [test_status_commands.py](test_status_commands.py.md) (2 shared connections)
+- [object](object.md) (2 shared connections)
+- [player_snapshot.py](player_snapshot.py.md) (1 shared connections)
+- [event_types.py](event_types.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/commands/look_npc.py`
-- `server/tests/unit/commands/test_look_npc_helpers.py`
+- `server/persistence/protocols.py`
+- `server/tests/unit/persistence/test_protocols.py`
 
 ## Audit Trail
 
-- EXTRACTED: 197 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 105 (94%)
+- INFERRED: 7 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

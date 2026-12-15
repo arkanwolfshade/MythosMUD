@@ -1,23 +1,22 @@
 # server/game/__init__.py
 
-> 2 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **test_is_player_disconnecting_no_connection_manager()** (2 connections) — `server/tests/unit/realtime/test_player_event_handlers_utils.py`
-- **Test is_player_disconnecting() returns False when connection manager not…** (1 connections) — `server/tests/unit/realtime/test_player_event_handlers_utils.py`
+- **server/game/__init__.py** (0 connections) — `server/game/__init__.py`
 
 ## Relationships
 
-- [TaskRegistry](TaskRegistry.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `server/tests/unit/realtime/test_player_event_handlers_utils.py`
+- `server/game/__init__.py`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 0 (0%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

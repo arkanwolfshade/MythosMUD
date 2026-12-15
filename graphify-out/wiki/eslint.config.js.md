@@ -1,11 +1,12 @@
 # eslint.config.js
 
-> 2 nodes · cohesion 1.00
+> 3 nodes
 
 ## Key Concepts
 
-- **Mute Command Server Error (Bug #1)** (1 connections) — `e2e-tests/BUGS_FOUND.md`
-- **Teleport Command Server Error (Bug #3)** (1 connections) — `e2e-tests/BUGS_FOUND.md`
+- **eslint.config.js** (2 connections) — `client/eslint.config.js`
+- **jsxA11yRecommendedWarnRules** (1 connections) — `client/eslint.config.js`
+- **jsxA11yRulesOff** (1 connections) — `client/eslint.config.js`
 
 ## Relationships
 
@@ -13,11 +14,11 @@
 
 ## Source Files
 
-- `e2e-tests/BUGS_FOUND.md`
+- `client/eslint.config.js`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,10 +1,10 @@
 # 20260914_npc_catalog_scaffold_e2e.sql
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Dependency Upgrade Implementation Plan** (0 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/upgrade_implementation_plan.md`
+- **20260914_npc_catalog_scaffold_e2e.sql** (0 connections) — `data/npc_catalog/generated/20260914_npc_catalog_scaffold_e2e.sql`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/archive/DEPENDENCY_UPGRADE_SPEC/upgrade_implementation_plan.md`
+- `data/npc_catalog/generated/20260914_npc_catalog_scaffold_e2e.sql`
 
 ## Audit Trail
 

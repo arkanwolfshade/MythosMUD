@@ -1,75 +1,61 @@
 # look_command.py
 
-> 94 nodes · cohesion 0.05
+> 84 nodes
 
 ## Key Concepts
 
-- **fixtures/auth.ts** (107 connections) — `client/tests/e2e/runtime/fixtures/auth.ts`
-- **loginPlayer()** (46 connections) — `client/tests/e2e/runtime/fixtures/auth.ts`
-- **multiplayer-colocated.ts** (45 connections) — `client/tests/e2e/runtime/fixtures/multiplayer-colocated.ts`
-- **test-data.ts** (33 connections) — `client/tests/e2e/runtime/fixtures/test-data.ts`
-- **multiplayer-ready.ts** (28 connections) — `client/tests/e2e/runtime/fixtures/multiplayer-ready.ts`
-- **multiplayer-contexts.ts** (26 connections) — `client/tests/e2e/runtime/fixtures/multiplayer-contexts.ts`
-- **waitForPlayableSession()** (19 connections) — `client/tests/e2e/runtime/fixtures/auth.ts`
-- **recoverPlayableSession()** (17 connections) — `client/tests/e2e/runtime/fixtures/auth.ts`
-- **TEST_TIMEOUTS** (16 connections) — `client/tests/e2e/runtime/fixtures/test-data.ts`
-- **basic-connection.spec.ts** (15 connections) — `client/tests/e2e/runtime/connection/basic-connection.spec.ts`
-- **isVisibleWithin()** (14 connections) — `client/tests/e2e/runtime/fixtures/auth.ts`
-- **logoutPlayer()** (13 connections) — `client/tests/e2e/runtime/fixtures/auth.ts`
-- **reopenClosedPage()** (11 connections) — `client/tests/e2e/runtime/fixtures/auth.ts`
-- **resyncE2ePlayersAfterDatabaseReset()** (11 connections) — `client/tests/e2e/runtime/fixtures/multiplayer-colocated.ts`
-- **executeCommandTrusted()** (10 connections) — `client/tests/e2e/runtime/fixtures/auth.ts`
-- **pages/index.ts** (10 connections) — `client/tests/e2e/runtime/pages/index.ts`
-- **respawn-occupants.spec.ts** (9 connections) — `client/tests/e2e/runtime/character/respawn-occupants.spec.ts`
-- **assertCommandChannelReady()** (9 connections) — `client/tests/e2e/runtime/fixtures/auth.ts`
-- **resetE2ePlayerRoomsInDatabase()** (9 connections) — `client/tests/e2e/runtime/fixtures/multiplayer-colocated.ts`
-- **runCoLocateTeleportAttempt()** (9 connections) — `client/tests/e2e/runtime/fixtures/multiplayer-colocated.ts`
-- **command-registry-routing.spec.ts** (8 connections) — `client/tests/e2e/runtime/commands/command-registry-routing.spec.ts`
-- **resolveActivePage()** (8 connections) — `client/tests/e2e/runtime/fixtures/auth.ts`
-- **catalog-visibility.spec.ts** (7 connections) — `client/tests/e2e/runtime/character/catalog-visibility.spec.ts`
-- **skills-visibility.spec.ts** (7 connections) — `client/tests/e2e/runtime/character/skills-visibility.spec.ts`
-- **assertNoRestDisconnectPollution()** (7 connections) — `client/tests/e2e/runtime/fixtures/auth.ts`
-- *... and 69 more nodes in this community*
+- **look_command.py** (44 connections) — `server/commands/look_command.py`
+- **test_look_command.py** (25 connections) — `server/tests/unit/commands/test_look_command.py`
+- **handle_look_command()** (17 connections) — `server/commands/look_command.py`
+- **.connection_manager()** (15 connections) — `server/commands/shutdown_sequence.py`
+- **_setup_look_command()** (13 connections) — `server/commands/look_command.py`
+- **_get_app_and_persistence()** (12 connections) — `server/commands/look_command.py`
+- **_route_look_command()** (11 connections) — `server/commands/look_command.py`
+- **_get_room_drops()** (10 connections) — `server/commands/look_command.py`
+- **_try_explicit_player_look()** (10 connections) — `server/commands/look_command.py`
+- **_validate_look_prerequisites()** (10 connections) — `server/commands/look_command.py`
+- **FastAPI** (10 connections)
+- **asyncio** (10 connections)
+- **_LookPersistence** (9 connections) — `server/commands/look_command.py`
+- **_handle_implicit_target_lookup()** (9 connections) — `server/commands/look_command.py`
+- **_try_direction_look()** (9 connections) — `server/commands/look_command.py`
+- **CommandResponse** (9 connections)
+- **LookRouteCtx** (8 connections) — `server/commands/look_command.py`
+- **_as_response()** (8 connections) — `server/commands/look_command.py`
+- **_container_from_app()** (8 connections) — `server/commands/look_command.py`
+- **_try_explicit_item_look()** (8 connections) — `server/commands/look_command.py`
+- **_LookRoom** (7 connections) — `server/commands/look_command.py`
+- **_connection_manager_from_app()** (7 connections) — `server/commands/look_command.py`
+- **_try_explicit_container_look()** (7 connections) — `server/commands/look_command.py`
+- **_prototype_registry_from_app()** (6 connections) — `server/commands/look_command.py`
+- **_try_implicit_target_lookup()** (6 connections) — `server/commands/look_command.py`
+- *... and 59 more nodes in this community*
 
 ## Relationships
 
-- [ChatModeration](ChatModeration.md) (104 shared connections)
-- [CorpseLifecycleService](CorpseLifecycleService.md) (51 shared connections)
-- [NPCMovementIntegration](NPCMovementIntegration.md) (50 shared connections)
-- [properties](properties.md) (15 shared connections)
-- [Test Pruning Candidates - Detailed List](Test_Pruning_Candidates_-_Detailed_List.md) (13 shared connections)
-- [PassiveCorruptionFluxService](PassiveCorruptionFluxService.md) (9 shared connections)
-- [required](required.md) (7 shared connections)
-- [🟢 MEDIUM PRIORITY IMPROVEMENTS](🟢_MEDIUM_PRIORITY_IMPROVEMENTS.md) (2 shared connections)
-- [multiplayer-browser-helpers.js](multiplayer-browser-helpers.js.md) (2 shared connections)
+- [test_look_player.py](test_look_player.py.md) (5 shared connections)
+- [PlayerSnapshot](PlayerSnapshot.md) (5 shared connections)
+- [logout_commands.py](logout_commands.py.md) (3 shared connections)
+- [test_alias_commands.py](test_alias_commands.py.md) (3 shared connections)
+- [WebSocketRequestContext](WebSocketRequestContext.md) (3 shared connections)
+- [test_shutdown_sequence.py](test_shutdown_sequence.py.md) (2 shared connections)
+- [CombatCommandHandler](CombatCommandHandler.md) (2 shared connections)
+- [.container](container.md) (1 shared connections)
+- [bank_commands.py](bank_commands.py.md) (1 shared connections)
+- [test_go_command.py](test_go_command.py.md) (1 shared connections)
+- [resolve_state](resolve_state.md) (1 shared connections)
+- [MagicCommandHandler](MagicCommandHandler.md) (1 shared connections)
 
 ## Source Files
 
-- `client/tests/e2e/runtime/character/catalog-visibility.spec.ts`
-- `client/tests/e2e/runtime/character/character-deletion.spec.ts`
-- `client/tests/e2e/runtime/character/character-name-uniqueness.spec.ts`
-- `client/tests/e2e/runtime/character/character-selection.spec.ts`
-- `client/tests/e2e/runtime/character/multi-character-creation.spec.ts`
-- `client/tests/e2e/runtime/character/respawn-occupants.spec.ts`
-- `client/tests/e2e/runtime/character/skills-visibility.spec.ts`
-- `client/tests/e2e/runtime/commands/command-registry-routing.spec.ts`
-- `client/tests/e2e/runtime/commands/look-command-game-info.spec.ts`
-- `client/tests/e2e/runtime/connection/basic-connection.spec.ts`
-- `client/tests/e2e/runtime/connection/login-bootstrap.spec.ts`
-- `client/tests/e2e/runtime/fixtures/auth.ts`
-- `client/tests/e2e/runtime/fixtures/e2e-browser-helpers.ts`
-- `client/tests/e2e/runtime/fixtures/multiplayer-browser-window.d.ts`
-- `client/tests/e2e/runtime/fixtures/multiplayer-colocated.ts`
-- `client/tests/e2e/runtime/fixtures/multiplayer-contexts.ts`
-- `client/tests/e2e/runtime/fixtures/multiplayer-ready.ts`
-- `client/tests/e2e/runtime/fixtures/test-data.ts`
-- `client/tests/e2e/runtime/pages/CharacterSelectionPage.ts`
-- `client/tests/e2e/runtime/pages/MotdPage.ts`
+- `server/commands/look_command.py`
+- `server/commands/shutdown_sequence.py`
+- `server/tests/unit/commands/test_look_command.py`
 
 ## Audit Trail
 
-- EXTRACTED: 482 (98%)
-- INFERRED: 10 (2%)
+- EXTRACTED: 209 (92%)
+- INFERRED: 17 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

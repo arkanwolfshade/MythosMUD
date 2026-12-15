@@ -1,10 +1,10 @@
 # check_professions_schema.py
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **run_tests.ps1** (0 connections) — `scripts/tests/run_tests.ps1`
+- **check_professions_schema.py** (0 connections) — `scripts/check_professions_schema.py`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/tests/run_tests.ps1`
+- `scripts/check_professions_schema.py`
 
 ## Audit Trail
 

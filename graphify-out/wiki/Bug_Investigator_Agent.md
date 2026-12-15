@@ -1,10 +1,10 @@
 # Bug Investigator Agent
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Database Schema Management** (0 connections) — `db/README.md`
+- **Bug Investigator Agent** (0 connections) — `.claude/agents/bug-investigator.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `db/README.md`
+- `.claude/agents/bug-investigator.md`
 
 ## Audit Trail
 

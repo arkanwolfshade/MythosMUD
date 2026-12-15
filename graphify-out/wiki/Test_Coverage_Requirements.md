@@ -1,26 +1,28 @@
 # Test Coverage Requirements
 
-> 5 nodes · cohesion 0.40
+> 7 nodes
 
 ## Key Concepts
 
-- **Phase 1: Quantitative Analysis Results** (5 connections) — `docs/archive/TEST_QUALITY_AUDIT_REPORT.md`
-- **1.1 Test Distribution by Category** (1 connections) — `docs/archive/TEST_QUALITY_AUDIT_REPORT.md`
-- **1.2 Largest Test Files (Splitting/Pruning Candidates)** (1 connections) — `docs/archive/TEST_QUALITY_AUDIT_REPORT.md`
-- **1.3 Infrastructure Test Analysis** (1 connections) — `docs/archive/TEST_QUALITY_AUDIT_REPORT.md`
-- **Files** (1 connections) — `docs/archive/TEST_QUALITY_AUDIT_REPORT.md`
+- **Test Coverage Requirements** (4 connections) — `.claude/rules/test-coverage.md`
+- **Test Quality Standards** (3 connections) — `.claude/rules/test-coverage.md`
+- **test-coverage.md** (1 connections) — `.claude/rules/test-coverage.md`
+- **Coverage Measurement** (1 connections) — `.claude/rules/test-coverage.md`
+- **Forbidden Test Patterns** (1 connections) — `.claude/rules/test-coverage.md`
+- **Minimum Coverage Standard** (1 connections) — `.claude/rules/test-coverage.md`
+- **Required Test Patterns** (1 connections) — `.claude/rules/test-coverage.md`
 
 ## Relationships
 
-- [✨ Key Achievements](✨_Key_Achievements.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `docs/archive/TEST_QUALITY_AUDIT_REPORT.md`
+- `.claude/rules/test-coverage.md`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

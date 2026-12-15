@@ -1,47 +1,59 @@
 # AliasGraph
 
-> 17 nodes · cohesion 0.20
+> 54 nodes
 
 ## Key Concepts
 
-- **ComprehensiveLoggingMiddleware** (16 connections) — `server/middleware/comprehensive_logging.py`
-- **test_comprehensive_logging.py** (9 connections) — `server/tests/unit/middleware/test_comprehensive_logging.py`
-- **comprehensive_logging.py** (7 connections) — `server/middleware/comprehensive_logging.py`
+- **AliasGraph** (22 connections) — `server/utils/alias_graph.py`
+- **alias_expansion.py** (19 connections) — `server/command_handler/alias_expansion.py`
+- **test_alias_expansion.py** (17 connections) — `server/tests/unit/commands/test_alias_expansion.py`
+- **test_alias_graph.py** (11 connections) — `server/tests/unit/utils/test_alias_graph.py`
+- **alias_graph.py** (9 connections) — `server/utils/alias_graph.py`
+- **handle_expanded_command()** (8 connections) — `server/command_handler/alias_expansion.py`
+- **check_alias_safety()** (7 connections) — `server/command_handler/alias_expansion.py`
+- **validate_expanded_command()** (7 connections) — `server/command_handler/alias_expansion.py`
+- **test_alias_graph_build_graph()** (5 connections) — `server/tests/unit/utils/test_alias_graph.py`
+- **test_alias_graph_clear()** (5 connections) — `server/tests/unit/utils/test_alias_graph.py`
+- **test_alias_graph_detect_cycle_no_cycle()** (5 connections) — `server/tests/unit/utils/test_alias_graph.py`
+- **test_alias_graph_get_expansion_depth()** (5 connections) — `server/tests/unit/utils/test_alias_graph.py`
+- **test_alias_graph_is_safe_to_expand()** (5 connections) — `server/tests/unit/utils/test_alias_graph.py`
 - **asyncio** (5 connections)
-- **test_comprehensive_logging_dispatch_error()** (4 connections) — `server/tests/unit/middleware/test_comprehensive_logging.py`
-- **test_comprehensive_logging_passes_non_http()** (4 connections) — `server/tests/unit/middleware/test_comprehensive_logging.py`
-- **test_comprehensive_logging_reraises_exception()** (4 connections) — `server/tests/unit/middleware/test_comprehensive_logging.py`
-- **test_comprehensive_logging_successful_request()** (4 connections) — `server/tests/unit/middleware/test_comprehensive_logging.py`
-- **.__init__()** (3 connections) — `server/middleware/comprehensive_logging.py`
-- **test_comprehensive_logging_dispatch_success()** (3 connections) — `server/tests/unit/middleware/test_comprehensive_logging.py`
-- **test_log_request_start_long_auth_header()** (3 connections) — `server/tests/unit/middleware/test_comprehensive_logging.py`
-- **.default()** (2 connections) — `server/realtime/envelope.py`
-- **ASGIApp** (1 connections)
-- **Comprehensive logging middleware for MythosMUD server. This module provides a…** (1 connections) — `server/middleware/comprehensive_logging.py`
-- **Pure ASGI middleware that combines access, error, and request logging. This…** (1 connections) — `server/middleware/comprehensive_logging.py`
-- **Initialize comprehensive logging middleware. Args: app: ASGI application…** (1 connections) — `server/middleware/comprehensive_logging.py`
-- **Unit tests for comprehensive logging middleware.** (1 connections) — `server/tests/unit/middleware/test_comprehensive_logging.py`
+- **asyncio** (5 connections)
+- **test_check_alias_safety_cycle_detected()** (4 connections) — `server/tests/unit/commands/test_alias_expansion.py`
+- **test_check_alias_safety_depth_too_deep()** (4 connections) — `server/tests/unit/commands/test_alias_expansion.py`
+- **test_check_alias_safety_ok()** (4 connections) — `server/tests/unit/commands/test_alias_expansion.py`
+- **test_handle_expanded_command_depth_limit()** (4 connections) — `server/tests/unit/commands/test_alias_expansion.py`
+- **test_alias_graph_init()** (4 connections) — `server/tests/unit/utils/test_alias_graph.py`
+- **test_handle_expanded_command_delegates()** (3 connections) — `server/tests/unit/commands/test_alias_expansion.py`
+- **.build_graph()** (3 connections) — `server/utils/alias_graph.py`
+- **.detect_cycle()** (3 connections) — `server/utils/alias_graph.py`
+- **._extract_alias_references()** (3 connections) — `server/utils/alias_graph.py`
+- **.__init__()** (3 connections) — `server/utils/alias_graph.py`
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [Graph Report - C:\Users\arkan\Proton Drive\arkanwolfshade\My files\Chaosium\Does Love Forgive_  (2026-08-12)](Graph_Report_-_C-_Users_arkan_Proton_Drive_arkanwolfshade_My_files_Chaosium_Does_Love_Forgive___2026-08-12.md) (5 shared connections)
-- [test_player_repository_room.py](test_player_repository_room.py.md) (3 shared connections)
-- [Room](Room.md) (2 shared connections)
-- [test_combat_flee_helpers.py](test_combat_flee_helpers.py.md) (2 shared connections)
-- [test_container_persistence_async_helpers.py](test_container_persistence_async_helpers.py.md) (1 shared connections)
-- [.publish_with_pool](publish_with_pool.md) (1 shared connections)
-- [test_lucidity_recovery_commands.py](test_lucidity_recovery_commands.py.md) (1 shared connections)
+- [command_error](command_error.md) (10 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (4 shared connections)
+- [test_security_validator.py](test_security_validator.py.md) (3 shared connections)
+- [MessageCategory](MessageCategory.md) (3 shared connections)
+- [test_alias_storage.py](test_alias_storage.py.md) (3 shared connections)
+- [processing.py](processing.py.md) (2 shared connections)
+- [_prepare_command_for_processing](_prepare_command_for_processing.md) (2 shared connections)
+- [.state](state.md) (2 shared connections)
+- [AuditLogger](AuditLogger.md) (1 shared connections)
 
 ## Source Files
 
-- `server/middleware/comprehensive_logging.py`
-- `server/realtime/envelope.py`
-- `server/tests/unit/middleware/test_comprehensive_logging.py`
+- `server/command_handler/alias_expansion.py`
+- `server/tests/unit/commands/test_alias_expansion.py`
+- `server/tests/unit/utils/test_alias_graph.py`
+- `server/utils/alias_graph.py`
 
 ## Audit Trail
 
-- EXTRACTED: 32 (76%)
-- INFERRED: 10 (24%)
+- EXTRACTED: 103 (87%)
+- INFERRED: 15 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

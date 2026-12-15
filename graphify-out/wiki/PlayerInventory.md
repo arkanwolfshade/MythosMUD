@@ -1,50 +1,53 @@
 # PlayerInventory
 
-> 27 nodes · cohesion 0.11
+> 41 nodes
 
 ## Key Concepts
 
-- **test_emote.py** (13 connections) — `server/tests/unit/models/test_emote.py`
-- **EmoteAlias** (11 connections) — `server/models/emote.py`
-- **Emote** (10 connections) — `server/models/emote.py`
-- **emote.py** (7 connections) — `server/models/emote.py`
-- **test_emote_alias_case_sensitive()** (3 connections) — `server/tests/unit/models/test_emote.py`
-- **test_emote_alias_creation()** (3 connections) — `server/tests/unit/models/test_emote.py`
-- **test_emote_alias_multiple_aliases()** (3 connections) — `server/tests/unit/models/test_emote.py`
-- **test_emote_alias_repr()** (3 connections) — `server/tests/unit/models/test_emote.py`
-- **test_emote_alias_table_name()** (3 connections) — `server/tests/unit/models/test_emote.py`
-- **test_emote_creation()** (3 connections) — `server/tests/unit/models/test_emote.py`
-- **test_emote_repr()** (3 connections) — `server/tests/unit/models/test_emote.py`
-- **test_emote_table_name()** (3 connections) — `server/tests/unit/models/test_emote.py`
-- **test_emote_with_placeholders()** (3 connections) — `server/tests/unit/models/test_emote.py`
-- **Base** (2 connections)
-- **SQLAlchemy models for emotes.** (1 connections) — `server/models/emote.py`
-- **Predefined emote definitions.** (1 connections) — `server/models/emote.py`
-- **Aliases for predefined emotes.** (1 connections) — `server/models/emote.py`
-- **Unit tests for emote models. Tests the Emote and EmoteAlias SQLAlchemy models.** (1 connections) — `server/tests/unit/models/test_emote.py`
-- **Test EmoteAlias aliases are case sensitive.** (1 connections) — `server/tests/unit/models/test_emote.py`
-- **Test Emote can be instantiated with required fields.** (1 connections) — `server/tests/unit/models/test_emote.py`
-- **Test Emote has correct table name.** (1 connections) — `server/tests/unit/models/test_emote.py`
-- **Test Emote __repr__ method.** (1 connections) — `server/tests/unit/models/test_emote.py`
-- **Test Emote can have placeholders in messages.** (1 connections) — `server/tests/unit/models/test_emote.py`
-- **Test EmoteAlias can be instantiated with required fields.** (1 connections) — `server/tests/unit/models/test_emote.py`
-- **Test EmoteAlias has correct table name.** (1 connections) — `server/tests/unit/models/test_emote.py`
-- *... and 2 more nodes in this community*
+- **test_player_related_models.py** (19 connections) — `server/tests/unit/models/test_player_related_models.py`
+- **PlayerChannelPreferences** (15 connections) — `server/models/player.py`
+- **PlayerExploration** (10 connections) — `server/models/player.py`
+- **test_player_server_defaults.py** (7 connections) — `server/tests/unit/models/test_player_server_defaults.py`
+- **test_server_default_renders_the_same_ddl()** (4 connections) — `server/tests/unit/models/test_player_server_defaults.py`
+- **Base** (4 connections)
+- **test_player_channel_preferences_creation()** (3 connections) — `server/tests/unit/models/test_player_related_models.py`
+- **test_player_channel_preferences_defaults()** (3 connections) — `server/tests/unit/models/test_player_related_models.py`
+- **test_player_channel_preferences_repr()** (3 connections) — `server/tests/unit/models/test_player_related_models.py`
+- **test_player_channel_preferences_table_name()** (3 connections) — `server/tests/unit/models/test_player_related_models.py`
+- **test_player_channel_preferences_with_muted_channels()** (3 connections) — `server/tests/unit/models/test_player_related_models.py`
+- **test_player_exploration_creation()** (3 connections) — `server/tests/unit/models/test_player_related_models.py`
+- **test_player_exploration_multiple_rooms()** (3 connections) — `server/tests/unit/models/test_player_related_models.py`
+- **test_player_exploration_repr()** (3 connections) — `server/tests/unit/models/test_player_related_models.py`
+- **test_player_exploration_table_name()** (3 connections) — `server/tests/unit/models/test_player_related_models.py`
+- **test_player_inventory_creation()** (3 connections) — `server/tests/unit/models/test_player_related_models.py`
+- **test_player_inventory_defaults()** (3 connections) — `server/tests/unit/models/test_player_related_models.py`
+- **test_player_inventory_repr()** (3 connections) — `server/tests/unit/models/test_player_related_models.py`
+- **test_player_inventory_table_name()** (3 connections) — `server/tests/unit/models/test_player_related_models.py`
+- **test_player_inventory_with_data()** (3 connections) — `server/tests/unit/models/test_player_related_models.py`
+- **_default_of()** (3 connections) — `server/tests/unit/models/test_player_server_defaults.py`
+- **Table** (2 connections)
+- **parametrize** (1 connections)
+- **Player channel preferences model for Advanced Chat Channels. Stores player…** (1 connections) — `server/models/player.py`
+- **Junction table tracking which rooms each player has explored.** (1 connections) — `server/models/player.py`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [test_channel_commands.py](test_channel_commands.py.md) (4 shared connections)
-- [test_active_lucidity_service.py](test_active_lucidity_service.py.md) (3 shared connections)
+- [PlayerRepository](PlayerRepository.md) (8 shared connections)
+- [server/models/__init__.py](server-models-__init__.py.md) (6 shared connections)
+- [PlayerPreferencesService](PlayerPreferencesService.md) (3 shared connections)
+- [test_player_preferences_service.py](test_player_preferences_service.py.md) (2 shared connections)
 
 ## Source Files
 
-- `server/models/emote.py`
-- `server/tests/unit/models/test_emote.py`
+- `server/models/player.py`
+- `server/tests/unit/models/test_player_related_models.py`
+- `server/tests/unit/models/test_player_server_defaults.py`
 
 ## Audit Trail
 
-- EXTRACTED: 41 (91%)
-- INFERRED: 4 (9%)
+- EXTRACTED: 67 (93%)
+- INFERRED: 5 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

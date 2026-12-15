@@ -1,12 +1,14 @@
 # report_any_baseline.py
 
-> 3 nodes · cohesion 0.67
+> 5 nodes
 
 ## Key Concepts
 
-- **Chaosium graphify snapshot - Pulp Cthulhu (7th edition Call of Cthulhu)** (2 connections) — `data/MythosMUD-Obsidian/raw/chaosium/pulp-cthulhu-7th-edition-call-of-cthulhu/MANIFEST.md`
-- **pulp-cthulhu-7th-edition-call-of-cthulhu/MANIFEST.md** (1 connections) — `data/MythosMUD-Obsidian/raw/chaosium/pulp-cthulhu-7th-edition-call-of-cthulhu/MANIFEST.md`
-- **Honesty notes** (1 connections) — `data/MythosMUD-Obsidian/raw/chaosium/pulp-cthulhu-7th-edition-call-of-cthulhu/MANIFEST.md`
+- **main()** (4 connections) — `scripts/report_any_baseline.py`
+- **report_any_baseline.py** (4 connections) — `scripts/report_any_baseline.py`
+- **_group_of()** (2 connections) — `scripts/report_any_baseline.py`
+- **_load()** (2 connections) — `scripts/report_any_baseline.py`
+- **_rule_of()** (2 connections) — `scripts/report_any_baseline.py`
 
 ## Relationships
 
@@ -14,11 +16,11 @@
 
 ## Source Files
 
-- `data/MythosMUD-Obsidian/raw/chaosium/pulp-cthulhu-7th-edition-call-of-cthulhu/MANIFEST.md`
+- `scripts/report_any_baseline.py`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 7 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

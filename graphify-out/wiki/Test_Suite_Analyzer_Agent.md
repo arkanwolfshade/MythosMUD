@@ -1,10 +1,10 @@
 # Test Suite Analyzer Agent
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **AI Development Workflow** (0 connections) — `docs/AI_DEVELOPMENT_WORKFLOW.md`
+- **Test Suite Analyzer Agent** (0 connections) — `.claude/agents/test-analyzer.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/AI_DEVELOPMENT_WORKFLOW.md`
+- `.claude/agents/test-analyzer.md`
 
 ## Audit Trail
 

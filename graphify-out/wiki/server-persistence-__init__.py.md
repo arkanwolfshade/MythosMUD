@@ -1,49 +1,58 @@
 # server/persistence/__init__.py
 
-> 46 nodes · cohesion 0.04
+> 32 nodes
 
 ## Key Concepts
 
-- **Test Suite Optimization Roadmap** (15 connections) — `docs/archive/TEST_OPTIMIZATION_ROADMAP.md`
-- **Phase 1: Quick Wins (Week 1)** (5 connections) — `docs/archive/TEST_OPTIMIZATION_ROADMAP.md`
-- **Phase 2: Infrastructure Test Reduction (Week 2)** (5 connections) — `docs/archive/TEST_OPTIMIZATION_ROADMAP.md`
-- **Phase 4: Test Consolidation (Week 4)** (5 connections) — `docs/archive/TEST_OPTIMIZATION_ROADMAP.md`
-- **Phase 6: Long-Term Optimizations (Ongoing)** (5 connections) — `docs/archive/TEST_OPTIMIZATION_ROADMAP.md`
-- **Implementation Timeline** (4 connections) — `docs/archive/TEST_OPTIMIZATION_ROADMAP.md`
-- **Net Impact Projection** (4 connections) — `docs/archive/TEST_OPTIMIZATION_ROADMAP.md`
-- **Phase 3: Coverage Test Optimization (Week 3)** (4 connections) — `docs/archive/TEST_OPTIMIZATION_ROADMAP.md`
-- **Monitoring and Validation** (3 connections) — `docs/archive/TEST_OPTIMIZATION_ROADMAP.md`
-- **Optimization Strategy Overview** (3 connections) — `docs/archive/TEST_OPTIMIZATION_ROADMAP.md`
-- **Success Criteria** (3 connections) — `docs/archive/TEST_OPTIMIZATION_ROADMAP.md`
-- **Risk Mitigation Strategy** (2 connections) — `docs/archive/TEST_OPTIMIZATION_ROADMAP.md`
-- **After Month 1 (Pruning Phase)** (1 connections) — `docs/archive/TEST_OPTIMIZATION_ROADMAP.md`
-- **After Month 2 (Consolidation + Additions)** (1 connections) — `docs/archive/TEST_OPTIMIZATION_ROADMAP.md`
-- **After Month 3+ (Continuous Improvement)** (1 connections) — `docs/archive/TEST_OPTIMIZATION_ROADMAP.md`
-- **Guiding Principles** (1 connections) — `docs/archive/TEST_OPTIMIZATION_ROADMAP.md`
-- **Month 1: Pruning and Quick Wins** (1 connections) — `docs/archive/TEST_OPTIMIZATION_ROADMAP.md`
-- **Month 2: Consolidation and Additions** (1 connections) — `docs/archive/TEST_OPTIMIZATION_ROADMAP.md`
-- **Month 3+: Continuous Improvement** (1 connections) — `docs/archive/TEST_OPTIMIZATION_ROADMAP.md`
-- **Monthly Review Questions** (1 connections) — `docs/archive/TEST_OPTIMIZATION_ROADMAP.md`
-- **Qualitative Goals** (1 connections) — `docs/archive/TEST_OPTIMIZATION_ROADMAP.md`
-- **Quantitative Goals** (1 connections) — `docs/archive/TEST_OPTIMIZATION_ROADMAP.md`
-- **Recommended Execution Order** (1 connections) — `docs/archive/TEST_OPTIMIZATION_ROADMAP.md`
-- **Rollback Plan** (1 connections) — `docs/archive/TEST_OPTIMIZATION_ROADMAP.md`
-- **Safety Measures** (1 connections) — `docs/archive/TEST_OPTIMIZATION_ROADMAP.md`
-- *... and 21 more nodes in this community*
+- **item_instance_persistence.py** (21 connections) — `server/persistence/item_instance_persistence.py`
+- **test_item_instance_persistence.py** (16 connections) — `server/tests/unit/persistence/test_item_instance_persistence.py`
+- **create_item_instance()** (11 connections) — `server/persistence/item_instance_persistence.py`
+- **ensure_item_instance()** (11 connections) — `server/persistence/item_instance_persistence.py`
+- **CreateItemInstanceInput** (10 connections) — `server/async_persistence_constants.py`
+- **EnsureItemInstanceInput** (8 connections) — `server/async_persistence_constants.py`
+- **async_persistence_constants.py** (8 connections) — `server/async_persistence_constants.py`
+- **Any** (7 connections)
+- **_execute_item_instance_upsert()** (6 connections) — `server/persistence/item_instance_persistence.py`
+- **get_item_instance()** (6 connections) — `server/persistence/item_instance_persistence.py`
+- **item_instance_exists()** (6 connections) — `server/persistence/item_instance_persistence.py`
+- **_handle_item_instance_db_error()** (5 connections) — `server/persistence/item_instance_persistence.py`
+- **_item_instance_row_values()** (4 connections) — `server/persistence/item_instance_persistence.py`
+- **test_create_item_instance_db_error()** (3 connections) — `server/tests/unit/persistence/test_item_instance_persistence.py`
+- **test_create_item_instance_missing_id()** (3 connections) — `server/tests/unit/persistence/test_item_instance_persistence.py`
+- **test_create_item_instance_success()** (2 connections) — `server/tests/unit/persistence/test_item_instance_persistence.py`
+- **test_ensure_item_instance_calls_create()** (2 connections) — `server/tests/unit/persistence/test_item_instance_persistence.py`
+- **test_get_item_instance_found()** (2 connections) — `server/tests/unit/persistence/test_item_instance_persistence.py`
+- **test_get_item_instance_not_found()** (2 connections) — `server/tests/unit/persistence/test_item_instance_persistence.py`
+- **test_item_instance_exists_false()** (2 connections) — `server/tests/unit/persistence/test_item_instance_persistence.py`
+- **test_item_instance_exists_true()** (2 connections) — `server/tests/unit/persistence/test_item_instance_persistence.py`
+- **TypedDict** (2 connections)
+- **Exception** (1 connections)
+- **Constants and shared types for async persistence layer. Extracted to keep…** (1 connections) — `server/async_persistence_constants.py`
+- **Optional fields for create_item_instance. owner_type, owner_id, etc. with…** (1 connections) — `server/async_persistence_constants.py`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [extract_player_name](extract_player_name.md) (1 shared connections)
-- [Top Time Consumers (>10 seconds)](Top_Time_Consumers__10_seconds.md) (1 shared connections)
+- [item_instance_persistence_async.py](item_instance_persistence_async.py.md) (8 shared connections)
+- [test_container_persistence_extended_row_helpers.py](test_container_persistence_extended_row_helpers.py.md) (5 shared connections)
+- [log_and_raise](log_and_raise.md) (4 shared connections)
+- [DatabaseError](DatabaseError.md) (4 shared connections)
+- [ValidationError](ValidationError.md) (3 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (2 shared connections)
+- [ApplicationContainer](ApplicationContainer.md) (1 shared connections)
+- [AsyncPersistenceContainerFacade](AsyncPersistenceContainerFacade.md) (1 shared connections)
+- [ContainerData](ContainerData.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/TEST_OPTIMIZATION_ROADMAP.md`
+- `server/async_persistence_constants.py`
+- `server/persistence/item_instance_persistence.py`
+- `server/tests/unit/persistence/test_item_instance_persistence.py`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 85 (96%)
+- INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

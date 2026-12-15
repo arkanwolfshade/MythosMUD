@@ -1,10 +1,10 @@
 # Codebase Explorer Agent
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Database Roles** (0 connections) — `db/roles/README.md`
+- **Codebase Explorer Agent** (0 connections) — `.claude/agents/codebase-explorer.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `db/roles/README.md`
+- `.claude/agents/codebase-explorer.md`
 
 ## Audit Trail
 

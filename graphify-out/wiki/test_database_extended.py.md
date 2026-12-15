@@ -1,61 +1,62 @@
 # test_database_extended.py
 
-> 76 nodes · cohesion 0.05
+> 64 nodes
 
 ## Key Concepts
 
-- **test_lucidity_event_dispatcher.py** (35 connections) — `server/tests/unit/services/test_lucidity_event_dispatcher.py`
-- **send_game_event()** (33 connections) — `server/realtime/connection_manager_api.py`
-- **send_rescue_update_event()** (25 connections) — `server/services/lucidity_event_dispatcher.py`
-- **asyncio** (25 connections)
-- **lucidity_event_dispatcher.py** (22 connections) — `server/services/lucidity_event_dispatcher.py`
-- **send_lucidity_change_event()** (19 connections) — `server/services/lucidity_event_dispatcher.py`
-- **send_catatonia_event()** (14 connections) — `server/services/lucidity_event_dispatcher.py`
-- **LucidityChangeEventExtras** (12 connections) — `server/services/lucidity_event_dispatcher.py`
-- **_lucidity_change_payload_with_liabilities()** (11 connections) — `server/tests/unit/services/test_lucidity_event_dispatcher.py`
-- **_dispatch_player_event()** (10 connections) — `server/services/lucidity_event_dispatcher.py`
-- **send_hallucination_event()** (9 connections) — `server/services/lucidity_event_dispatcher.py`
-- **UUID** (6 connections)
-- **test_send_lucidity_change_event_with_liabilities()** (5 connections) — `server/tests/unit/services/test_lucidity_event_dispatcher.py`
-- **test_send_lucidity_change_event_with_max_lcd()** (5 connections) — `server/tests/unit/services/test_lucidity_event_dispatcher.py`
-- **test_send_lucidity_change_event_with_metadata()** (5 connections) — `server/tests/unit/services/test_lucidity_event_dispatcher.py`
-- **test_send_lucidity_change_event_with_reason_and_source()** (5 connections) — `server/tests/unit/services/test_lucidity_event_dispatcher.py`
-- **_format_liabilities()** (4 connections) — `server/services/lucidity_event_dispatcher.py`
-- **test_dispatch_player_event_import_error()** (4 connections) — `server/tests/unit/services/test_lucidity_event_dispatcher.py`
-- **test_dispatch_player_event_uuid_conversion()** (4 connections) — `server/tests/unit/services/test_lucidity_event_dispatcher.py`
-- **test_format_liabilities_empty()** (4 connections) — `server/tests/unit/services/test_lucidity_event_dispatcher.py`
-- **test_format_liabilities_empty_code()** (4 connections) — `server/tests/unit/services/test_lucidity_event_dispatcher.py`
-- **test_format_liabilities_invalid_stacks()** (4 connections) — `server/tests/unit/services/test_lucidity_event_dispatcher.py`
-- **test_format_liabilities_multiple_entries()** (4 connections) — `server/tests/unit/services/test_lucidity_event_dispatcher.py`
-- **test_format_liabilities_multiple_stacks()** (4 connections) — `server/tests/unit/services/test_lucidity_event_dispatcher.py`
-- **test_format_liabilities_single()** (4 connections) — `server/tests/unit/services/test_lucidity_event_dispatcher.py`
-- *... and 51 more nodes in this community*
+- **test_database_extended.py** (43 connections) — `server/tests/unit/infrastructure/test_database_extended.py`
+- **get_async_session()** (29 connections) — `server/database.py`
+- **get_database_path()** (12 connections) — `server/database.py`
+- **asyncio** (12 connections)
+- **init_db()** (10 connections) — `server/database.py`
+- **get_engine()** (9 connections) — `server/database.py`
+- **close_db()** (8 connections) — `server/database.py`
+- **get_database_url()** (6 connections) — `server/database.py`
+- **test_database_manager_close_dispose_error()** (6 connections) — `server/tests/unit/infrastructure/test_database_extended.py`
+- **test_database_manager_close_with_engine()** (6 connections) — `server/tests/unit/infrastructure/test_database_extended.py`
+- **test_database_manager_close_without_engine()** (6 connections) — `server/tests/unit/infrastructure/test_database_extended.py`
+- **test_get_database_path_none_url()** (6 connections) — `server/tests/unit/infrastructure/test_database_extended.py`
+- **.get_database_path()** (5 connections) — `server/database.py`
+- **test_get_async_session_rollback_error()** (5 connections) — `server/tests/unit/infrastructure/test_database_extended.py`
+- **test_get_async_session_rollback_on_error()** (5 connections) — `server/tests/unit/infrastructure/test_database_extended.py`
+- **test_get_database_url_initializes_database()** (5 connections) — `server/tests/unit/infrastructure/test_database_extended.py`
+- **test_get_engine_initializes_database()** (5 connections) — `server/tests/unit/infrastructure/test_database_extended.py`
+- **test_get_session_maker_initializes_database()** (5 connections) — `server/tests/unit/infrastructure/test_database_extended.py`
+- **ensure_database_directory()** (4 connections) — `server/database.py`
+- **test_close_db_error()** (4 connections) — `server/tests/unit/infrastructure/test_database_extended.py`
+- **test_close_db_success()** (4 connections) — `server/tests/unit/infrastructure/test_database_extended.py`
+- **test_get_async_session_http_exception_re_raised()** (4 connections) — `server/tests/unit/infrastructure/test_database_extended.py`
+- **test_get_async_session_success()** (4 connections) — `server/tests/unit/infrastructure/test_database_extended.py`
+- **test_get_database_path_unsupported()** (4 connections) — `server/tests/unit/infrastructure/test_database_extended.py`
+- **test_init_db_connection_error()** (4 connections) — `server/tests/unit/infrastructure/test_database_extended.py`
+- *... and 39 more nodes in this community*
 
 ## Relationships
 
-- [PopulationStats](PopulationStats.md) (15 shared connections)
-- [passive_lucidity_flux/service.py](passive_lucidity_flux-service.py.md) (8 shared connections)
-- [look_container.py](look_container.py.md) (7 shared connections)
-- [PlayerCombatService](PlayerCombatService.md) (7 shared connections)
-- [test_connection_establishment.py](test_connection_establishment.py.md) (5 shared connections)
-- [test_nats_message_handler.py](test_nats_message_handler.py.md) (3 shared connections)
-- [NATSService](NATSService.md) (3 shared connections)
-- [ManualPage.tsx](ManualPage.tsx.md) (2 shared connections)
-- [test_command_admin.py](test_command_admin.py.md) (2 shared connections)
-- [Room](Room.md) (2 shared connections)
-- [test_combat_service_modules.py](test_combat_service_modules.py.md) (2 shared connections)
-- [test_container_helpers_inventory_ops.py](test_container_helpers_inventory_ops.py.md) (2 shared connections)
+- [DatabaseManager](DatabaseManager.md) (36 shared connections)
+- [log_and_raise](log_and_raise.md) (19 shared connections)
+- [ValidationError](ValidationError.md) (3 shared connections)
+- [reset_database](reset_database.md) (3 shared connections)
+- [fixtures/integration/__init__.py](fixtures-integration-__init__.py.md) (2 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (2 shared connections)
+- [RoomCacheLoader](RoomCacheLoader.md) (2 shared connections)
+- [test_channel_commands.py](test_channel_commands.py.md) (2 shared connections)
+- [connection_initialization.py](connection_initialization.py.md) (2 shared connections)
+- [ApplicationContainer](ApplicationContainer.md) (2 shared connections)
+- [ValueError](ValueError.md) (2 shared connections)
+- [test_npc_definitions_api.py](test_npc_definitions_api.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/realtime/connection_manager_api.py`
-- `server/services/lucidity_event_dispatcher.py`
-- `server/tests/unit/services/test_lucidity_event_dispatcher.py`
+- `scripts/add_flavor_text_column.py`
+- `scripts/load_seed_using_project_db.py`
+- `server/database.py`
+- `server/tests/unit/infrastructure/test_database_extended.py`
 
 ## Audit Trail
 
-- EXTRACTED: 216 (97%)
-- INFERRED: 7 (3%)
+- EXTRACTED: 166 (94%)
+- INFERRED: 10 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

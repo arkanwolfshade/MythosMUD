@@ -1,10 +1,10 @@
 # Codacy CLI Config
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **3. Decision** (0 connections) — `docs/architecture/decisions/ADR-020-websocket-authentication-and-csrf.md`
+- **Codacy CLI Config** (0 connections) — `.codacy/cli-config.yaml`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/architecture/decisions/ADR-020-websocket-authentication-and-csrf.md`
+- `.codacy/cli-config.yaml`
 
 ## Audit Trail
 

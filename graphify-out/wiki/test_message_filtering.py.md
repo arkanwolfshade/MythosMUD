@@ -1,58 +1,52 @@
 # test_message_filtering.py
 
-> 130 nodes · cohesion 0.03
+> 59 nodes
 
 ## Key Concepts
 
-- **UtilityCommandFactory** (71 connections) — `server/utils/command_factories_utility.py`
-- **test_command_factories_utility.py** (55 connections) — `server/tests/unit/utils/test_command_factories_utility.py`
-- **.create_summon_command()** (13 connections) — `server/utils/command_factories_utility.py`
-- **.create_cast_command()** (12 connections) — `server/utils/command_factories_utility.py`
-- **.create_teleport_command()** (10 connections) — `server/utils/command_factories_utility.py`
-- **.create_alias_command()** (7 connections) — `server/utils/command_factories_utility.py`
-- **.create_learn_command()** (7 connections) — `server/utils/command_factories_utility.py`
-- **.create_spell_command()** (7 connections) — `server/utils/command_factories_utility.py`
-- **.create_unalias_command()** (7 connections) — `server/utils/command_factories_utility.py`
-- **.create_aliases_command()** (6 connections) — `server/utils/command_factories_utility.py`
-- **.create_goto_command()** (6 connections) — `server/utils/command_factories_utility.py`
-- **.create_spells_command()** (6 connections) — `server/utils/command_factories_utility.py`
-- **.create_stop_command()** (6 connections) — `server/utils/command_factories_utility.py`
-- **test_create_alias_command_no_args()** (5 connections) — `server/tests/unit/utils/test_command_factories_utility.py`
-- **test_create_aliases_command_with_args()** (5 connections) — `server/tests/unit/utils/test_command_factories_utility.py`
-- **test_create_cast_command_no_args()** (5 connections) — `server/tests/unit/utils/test_command_factories_utility.py`
-- **test_create_goto_command_no_args()** (5 connections) — `server/tests/unit/utils/test_command_factories_utility.py`
-- **test_create_learn_command_no_args()** (5 connections) — `server/tests/unit/utils/test_command_factories_utility.py`
-- **test_create_spell_command_no_args()** (5 connections) — `server/tests/unit/utils/test_command_factories_utility.py`
-- **test_create_spells_command_with_args()** (5 connections) — `server/tests/unit/utils/test_command_factories_utility.py`
-- **test_create_stop_command_with_args()** (5 connections) — `server/tests/unit/utils/test_command_factories_utility.py`
-- **test_create_summon_command_extra_args()** (5 connections) — `server/tests/unit/utils/test_command_factories_utility.py`
-- **test_create_summon_command_invalid_quantity()** (5 connections) — `server/tests/unit/utils/test_command_factories_utility.py`
-- **test_create_summon_command_invalid_token()** (5 connections) — `server/tests/unit/utils/test_command_factories_utility.py`
-- **test_create_summon_command_negative_quantity()** (5 connections) — `server/tests/unit/utils/test_command_factories_utility.py`
-- *... and 105 more nodes in this community*
+- **test_message_filtering.py** (39 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- **asyncio** (13 connections)
+- **BroadcastFilterContext** (8 connections) — `server/realtime/message_filtering.py`
+- **test_filter_target_players_includes_allowed_player()** (5 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- **test_filter_target_players_skips_mute_check_for_non_sensitive_channel()** (5 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- **test_filter_target_players_room_and_mute()** (3 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- **test_get_player_room_from_online_players_malformed_entry()** (3 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- **test_get_player_room_from_online_players_uuid_lookup()** (3 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- **test_get_player_room_from_persistence()** (3 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- **test_get_player_room_from_persistence_not_found()** (3 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- **test_is_player_in_room_error_returns_false()** (3 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- **test_is_player_in_room_false()** (3 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- **test_is_player_in_room_true()** (3 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- **test_check_player_mute_status_patched_and_emote()** (2 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- **test_collect_room_targets()** (2 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- **test_collect_room_targets_empty()** (2 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- **test_collect_room_targets_with_canonical_id()** (2 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- **test_compare_canonical_rooms_different()** (2 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- **test_compare_canonical_rooms_same()** (2 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- **test_extract_chat_event_info()** (2 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- **test_get_player_room_from_online_players()** (2 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- **test_get_player_room_from_online_players_not_found()** (2 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- **test_get_player_room_from_persistence_mock_player()** (2 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- **test_get_player_room_from_persistence_no_layer()** (2 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- **test_get_user_manager_custom()** (2 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
-- [NPCCombatIntegrationService](NPCCombatIntegrationService.md) (19 shared connections)
-- [SecureBaseModel](SecureBaseModel.md) (12 shared connections)
-- [ContainerComponent](ContainerComponent.md) (11 shared connections)
-- [AttributeError](AttributeError.md) (3 shared connections)
-- [LucidityRepository](LucidityRepository.md) (3 shared connections)
-- [container_query_helpers.py](container_query_helpers.py.md) (2 shared connections)
-- [HeaderBar.tsx](HeaderBar.tsx.md) (1 shared connections)
-- [NPCCombatIntegration](NPCCombatIntegration.md) (1 shared connections)
-- [EmoteService](EmoteService.md) (1 shared connections)
-- [useMythosAppActions.ts](useMythosAppActions.ts.md) (1 shared connections)
+- [MessageFilteringHelper](MessageFilteringHelper.md) (7 shared connections)
+- [NpcDisposition](NpcDisposition.md) (2 shared connections)
+- [test_nats_message_handler.py](test_nats_message_handler.py.md) (2 shared connections)
+- [message_filtering_helper](message_filtering_helper.md) (2 shared connections)
 
 ## Source Files
 
-- `server/tests/unit/utils/test_command_factories_utility.py`
-- `server/utils/command_factories_utility.py`
+- `server/realtime/message_filtering.py`
+- `server/tests/unit/realtime/test_message_filtering.py`
 
 ## Audit Trail
 
-- EXTRACTED: 217 (76%)
-- INFERRED: 69 (24%)
+- EXTRACTED: 79 (91%)
+- INFERRED: 8 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

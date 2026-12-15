@@ -1,10 +1,10 @@
 # quick_metrics_check.ps1
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **unit/utils/__init__.py** (0 connections) — `server/tests/unit/utils/__init__.py`
+- **quick_metrics_check.ps1** (0 connections) — `scripts/quick_metrics_check.ps1`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `server/tests/unit/utils/__init__.py`
+- `scripts/quick_metrics_check.ps1`
 
 ## Audit Trail
 

@@ -1,53 +1,62 @@
 # test_websocket_initial_state.py
 
-> 30 nodes · cohesion 0.07
+> 115 nodes
 
 ## Key Concepts
 
-- **test_look_item.py** (55 connections) — `server/tests/unit/commands/test_look_item.py`
-- **test_check_equipped_item_no_get_equipped_items_method()** (3 connections) — `server/tests/unit/commands/test_look_item.py`
-- **test_check_equipped_item_not_found()** (3 connections) — `server/tests/unit/commands/test_look_item.py`
-- **test_check_equipped_item_success()** (3 connections) — `server/tests/unit/commands/test_look_item.py`
-- **test_check_item_in_location_fallback_name()** (3 connections) — `server/tests/unit/commands/test_look_item.py`
-- **test_check_item_in_location_no_prototype()** (3 connections) — `server/tests/unit/commands/test_look_item.py`
-- **test_check_item_in_location_not_found()** (3 connections) — `server/tests/unit/commands/test_look_item.py`
-- **test_check_item_in_location_success()** (3 connections) — `server/tests/unit/commands/test_look_item.py`
-- **test_check_item_in_location_with_location_name()** (3 connections) — `server/tests/unit/commands/test_look_item.py`
-- **test_find_item_in_inventory_by_item_id()** (3 connections) — `server/tests/unit/commands/test_look_item.py`
-- **test_find_item_in_inventory_not_found()** (3 connections) — `server/tests/unit/commands/test_look_item.py`
-- **test_find_item_in_inventory_success()** (3 connections) — `server/tests/unit/commands/test_look_item.py`
-- **test_find_item_in_inventory_with_name_field()** (3 connections) — `server/tests/unit/commands/test_look_item.py`
-- **test_find_item_in_room_drops_instance_number_out_of_range()** (3 connections) — `server/tests/unit/commands/test_look_item.py`
-- **test_find_item_in_room_drops_multiple_matches()** (3 connections) — `server/tests/unit/commands/test_look_item.py`
-- **test_find_item_in_room_drops_with_instance_number()** (3 connections) — `server/tests/unit/commands/test_look_item.py`
-- **Unit tests for item look functionality. Tests the helper functions for looking…** (1 connections) — `server/tests/unit/commands/test_look_item.py`
-- **Test finding item in room drops with instance number.** (1 connections) — `server/tests/unit/commands/test_look_item.py`
-- **Test finding item in inventory by name.** (1 connections) — `server/tests/unit/commands/test_look_item.py`
-- **Test finding item in inventory when not found.** (1 connections) — `server/tests/unit/commands/test_look_item.py`
-- **Test checking item in location successfully.** (1 connections) — `server/tests/unit/commands/test_look_item.py`
-- **Test checking item in location with location name.** (1 connections) — `server/tests/unit/commands/test_look_item.py`
-- **Test checking item in location when item not found.** (1 connections) — `server/tests/unit/commands/test_look_item.py`
-- **Test checking item in location when prototype not found.** (1 connections) — `server/tests/unit/commands/test_look_item.py`
-- **Test checking equipped item successfully.** (1 connections) — `server/tests/unit/commands/test_look_item.py`
-- *... and 5 more nodes in this community*
+- **test_websocket_initial_state.py** (52 connections) — `server/tests/unit/realtime/test_websocket_initial_state.py`
+- **websocket_initial_state.py** (49 connections) — `server/realtime/websocket_initial_state.py`
+- **asyncio** (26 connections)
+- **websocket_handler_connection.py** (24 connections) — `server/realtime/websocket_handler_connection.py`
+- **send_initial_room_state()** (20 connections) — `server/realtime/websocket_initial_state.py`
+- **send_initial_game_state()** (19 connections) — `server/realtime/websocket_initial_state.py`
+- **check_and_send_death_notification()** (15 connections) — `server/realtime/websocket_initial_state.py`
+- **get_occupant_names()** (11 connections) — `server/realtime/websocket_helpers.py`
+- **setup_initial_connection_state()** (10 connections) — `server/realtime/websocket_handler_connection.py`
+- **check_and_send_delirium_notification()** (10 connections) — `server/realtime/websocket_initial_state.py`
+- **get_event_handler_for_initial_state()** (10 connections) — `server/realtime/websocket_initial_state.py`
+- **send_game_state_event_safely()** (10 connections) — `server/realtime/websocket_initial_state.py`
+- **prepare_room_data_with_occupants()** (9 connections) — `server/realtime/websocket_initial_state.py`
+- **send_occupants_snapshot_if_needed()** (9 connections) — `server/realtime/websocket_initial_state.py`
+- **UUID** (9 connections)
+- **add_npc_occupants_to_list()** (8 connections) — `server/realtime/websocket_initial_state.py`
+- **_resolve_stored_death_location()** (7 connections) — `server/realtime/websocket_initial_state.py`
+- **_container_with_lucidity()** (7 connections) — `server/tests/unit/realtime/test_websocket_initial_state.py`
+- **_RealTimeEventHandlerForInitialState** (6 connections) — `server/realtime/websocket_initial_state.py`
+- **test_check_and_send_death_notification_location_display()** (6 connections) — `server/tests/unit/realtime/test_websocket_initial_state.py`
+- **test_send_initial_game_state_includes_lucidity_tier()** (6 connections) — `server/tests/unit/realtime/test_websocket_initial_state.py`
+- **test_send_initial_game_state_no_lucidity_row()** (6 connections) — `server/tests/unit/realtime/test_websocket_initial_state.py`
+- **_get_event_handler_from_app_host()** (5 connections) — `server/realtime/websocket_initial_state.py`
+- **_get_lucidity_for_client()** (5 connections) — `server/realtime/websocket_initial_state.py`
+- **_get_player_for_death_check()** (5 connections) — `server/realtime/websocket_initial_state.py`
+- *... and 90 more nodes in this community*
 
 ## Relationships
 
-- [Actionable Recommendations](Actionable_Recommendations.md) (18 shared connections)
-- [compilerOptions](compilerOptions.md) (12 shared connections)
-- [lucidity.py](lucidity.py.md) (8 shared connections)
-- [Graph Report - C:\Users\arkan\Proton Drive\arkanwolfshade\My files\Chaosium\Malleus Monstrorum - Cthulhu Mythos Bestiary  (2026-08-12)](Graph_Report_-_C-_Users_arkan_Proton_Drive_arkanwolfshade_My_files_Chaosium_Malleus_Monstrorum_-_Cthulhu_Mythos_Bestiary__2026-08-12.md) (8 shared connections)
-- [resolve_npc_attack_damage](resolve_npc_attack_damage.md) (4 shared connections)
-- [description](description.md) (4 shared connections)
+- [test_websocket_helpers.py](test_websocket_helpers.py.md) (11 shared connections)
+- [Protocol](Protocol.md) (10 shared connections)
+- [websocket_helpers.py](websocket_helpers.py.md) (10 shared connections)
+- [test_superseded_connection_cleanup.py](test_superseded_connection_cleanup.py.md) (9 shared connections)
+- [PlayerSnapshot](PlayerSnapshot.md) (9 shared connections)
+- [ErrorType](ErrorType.md) (7 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (6 shared connections)
+- [player_event_handlers_respawn_room.py](player_event_handlers_respawn_room.py.md) (4 shared connections)
+- [mock_connection_manager](mock_connection_manager.md) (4 shared connections)
+- [AttributeError](AttributeError.md) (3 shared connections)
+- [ConnectionManager](ConnectionManager.md) (3 shared connections)
+- [event_types.py](event_types.py.md) (3 shared connections)
 
 ## Source Files
 
-- `server/tests/unit/commands/test_look_item.py`
+- `server/realtime/websocket_handler_connection.py`
+- `server/realtime/websocket_helpers.py`
+- `server/realtime/websocket_initial_state.py`
+- `server/tests/unit/realtime/test_websocket_initial_state.py`
 
 ## Audit Trail
 
-- EXTRACTED: 85 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 301 (97%)
+- INFERRED: 10 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

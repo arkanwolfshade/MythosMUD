@@ -1,36 +1,38 @@
 # properties
 
-> 15 nodes · cohesion 0.13
+> 17 nodes
 
 ## Key Concepts
 
-- **Spatial Design** (7 connections) — `.claude/skills/frontend-design/reference/spatial-design.md`
-- **Visual Hierarchy** (4 connections) — `.claude/skills/frontend-design/reference/spatial-design.md`
-- **spatial-design.md** (3 connections) — `.claude/skills/frontend-design/reference/spatial-design.md`
-- **Spacing Systems** (3 connections) — `.claude/skills/frontend-design/reference/spatial-design.md`
-- **Grid Systems** (2 connections) — `.claude/skills/frontend-design/reference/spatial-design.md`
-- **Optical Adjustments** (2 connections) — `.claude/skills/frontend-design/reference/spatial-design.md`
-- **Cards Are Not Required** (1 connections) — `.claude/skills/frontend-design/reference/spatial-design.md`
-- **Container Queries** (1 connections) — `.claude/skills/frontend-design/reference/spatial-design.md`
-- **Depth & Elevation** (1 connections) — `.claude/skills/frontend-design/reference/spatial-design.md`
-- **Hierarchy Through Multiple Dimensions** (1 connections) — `.claude/skills/frontend-design/reference/spatial-design.md`
-- **Name Tokens Semantically** (1 connections) — `.claude/skills/frontend-design/reference/spatial-design.md`
-- **The Self-Adjusting Grid** (1 connections) — `.claude/skills/frontend-design/reference/spatial-design.md`
-- **The Squint Test** (1 connections) — `.claude/skills/frontend-design/reference/spatial-design.md`
-- **Touch Targets vs Visual Size** (1 connections) — `.claude/skills/frontend-design/reference/spatial-design.md`
-- **Use 4pt Base, Not 8pt** (1 connections) — `.claude/skills/frontend-design/reference/spatial-design.md`
+- **properties** (7 connections) — `schemas/intersection_schema.json`
+- **exits** (5 connections) — `schemas/intersection_schema.json`
+- **down** (2 connections) — `schemas/intersection_schema.json`
+- **east** (2 connections) — `schemas/intersection_schema.json`
+- **north** (2 connections) — `schemas/intersection_schema.json`
+- **south** (2 connections) — `schemas/intersection_schema.json`
+- **up** (2 connections) — `schemas/intersection_schema.json`
+- **west** (2 connections) — `schemas/intersection_schema.json`
+- **oneOf** (1 connections) — `schemas/intersection_schema.json`
+- **oneOf** (1 connections) — `schemas/intersection_schema.json`
+- **additionalProperties** (1 connections) — `schemas/intersection_schema.json`
+- **description** (1 connections) — `schemas/intersection_schema.json`
+- **type** (1 connections) — `schemas/intersection_schema.json`
+- **oneOf** (1 connections) — `schemas/intersection_schema.json`
+- **oneOf** (1 connections) — `schemas/intersection_schema.json`
+- **oneOf** (1 connections) — `schemas/intersection_schema.json`
+- **oneOf** (1 connections) — `schemas/intersection_schema.json`
 
 ## Relationships
 
-- [test_passive_corruption_flux_service.py](test_passive_corruption_flux_service.py.md) (2 shared connections)
+- [properties](properties.md) (1 shared connections)
 
 ## Source Files
 
-- `.claude/skills/frontend-design/reference/spatial-design.md`
+- `schemas/intersection_schema.json`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 17 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

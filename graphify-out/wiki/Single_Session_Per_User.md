@@ -1,11 +1,12 @@
 # Single Session Per User
 
-> 2 nodes · cohesion 1.00
+> 3 nodes
 
 ## Key Concepts
 
-- **High-Risk Major Package Updates** (1 connections) — `scripts/dependency_upgrade_report.md`
-- **pytest-asyncio Major Upgrade** (1 connections) — `scripts/dependency_upgrade_report.md`
+- **Single Session Per User** (2 connections) — `docs/archive/connection_termination_demo.md`
+- **force_disconnect_player** (1 connections) — `docs/archive/connection_termination_demo.md`
+- **Player Spawn Protection** (1 connections) — `docs/archive/player_protection_system_dec_21.plan.md`
 
 ## Relationships
 
@@ -13,12 +14,13 @@
 
 ## Source Files
 
-- `scripts/dependency_upgrade_report.md`
+- `docs/archive/connection_termination_demo.md`
+- `docs/archive/player_protection_system_dec_21.plan.md`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 1 (50%)
+- INFERRED: 1 (50%)
 - AMBIGUOUS: 0 (0%)
 
 ---

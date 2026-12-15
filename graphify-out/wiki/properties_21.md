@@ -1,39 +1,48 @@
 # properties
 
-> 16 nodes · cohesion 0.12
+> 49 nodes
 
 ## Key Concepts
 
-- **holiday.schema.json** (8 connections) — `schemas/calendar/holiday.schema.json`
-- **holiday** (5 connections) — `schemas/calendar/holiday.schema.json`
-- **holidays** (4 connections) — `schemas/calendar/holiday.schema.json`
-- **$defs** (2 connections) — `schemas/calendar/holiday.schema.json`
-- **items** (2 connections) — `schemas/calendar/holiday.schema.json`
-- **properties** (2 connections) — `schemas/calendar/holiday.schema.json`
-- **additionalProperties** (1 connections) — `schemas/calendar/holiday.schema.json`
-- **additionalProperties** (1 connections) — `schemas/calendar/holiday.schema.json`
-- **type** (1 connections) — `schemas/calendar/holiday.schema.json`
-- **minItems** (1 connections) — `schemas/calendar/holiday.schema.json`
-- **type** (1 connections) — `schemas/calendar/holiday.schema.json`
-- **$id** (1 connections) — `schemas/calendar/holiday.schema.json`
-- **$ref** (1 connections) — `schemas/calendar/holiday.schema.json`
-- **$schema** (1 connections) — `schemas/calendar/holiday.schema.json`
-- **title** (1 connections) — `schemas/calendar/holiday.schema.json`
-- **type** (1 connections) — `schemas/calendar/holiday.schema.json`
+- **properties** (10 connections) — `db/static/schemas/npc_schedules.schema.json`
+- **npc_schedules.schema.json** (7 connections) — `db/static/schemas/npc_schedules.schema.json`
+- **applies_to** (5 connections) — `db/static/schemas/npc_schedules.schema.json`
+- **days** (5 connections) — `db/static/schemas/npc_schedules.schema.json`
+- **effects** (5 connections) — `db/static/schemas/npc_schedules.schema.json`
+- **items** (5 connections) — `db/static/schemas/npc_schedules.schema.json`
+- **type** (4 connections) — `db/static/schemas/npc_schedules.schema.json`
+- **end_hour** (4 connections) — `db/static/schemas/npc_schedules.schema.json`
+- **schedules** (4 connections) — `db/static/schemas/npc_schedules.schema.json`
+- **start_hour** (4 connections) — `db/static/schemas/npc_schedules.schema.json`
+- **items** (3 connections) — `db/static/schemas/npc_schedules.schema.json`
+- **items** (3 connections) — `db/static/schemas/npc_schedules.schema.json`
+- **items** (3 connections) — `db/static/schemas/npc_schedules.schema.json`
+- **minLength** (3 connections) — `db/static/schemas/npc_schedules.schema.json`
+- **category** (3 connections) — `db/static/schemas/npc_schedules.schema.json`
+- **id** (3 connections) — `db/static/schemas/npc_schedules.schema.json`
+- **name** (3 connections) — `db/static/schemas/npc_schedules.schema.json`
+- **properties** (2 connections) — `db/static/schemas/npc_schedules.schema.json`
+- **notes** (2 connections) — `db/static/schemas/npc_schedules.schema.json`
+- **additionalProperties** (1 connections) — `db/static/schemas/npc_schedules.schema.json`
+- **minItems** (1 connections) — `db/static/schemas/npc_schedules.schema.json`
+- **type** (1 connections) — `db/static/schemas/npc_schedules.schema.json`
+- **uniqueItems** (1 connections) — `db/static/schemas/npc_schedules.schema.json`
+- **minLength** (1 connections) — `db/static/schemas/npc_schedules.schema.json`
+- **type** (1 connections) — `db/static/schemas/npc_schedules.schema.json`
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [Schemas Package Design](Schemas_Package_Design.md) (1 shared connections)
-- [enum](enum.md) (1 shared connections)
-- [properties](properties.md) (1 shared connections)
+- [schedule.schema.json](schedule.schema.json.md) (1 shared connections)
+- [required](required.md) (1 shared connections)
 
 ## Source Files
 
-- `schemas/calendar/holiday.schema.json`
+- `db/static/schemas/npc_schedules.schema.json`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
+- EXTRACTED: 55 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

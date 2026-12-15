@@ -1,10 +1,10 @@
 # Dependabot Dependency Updates
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **populate_npc_sample_data.ps1** (0 connections) — `scripts/populate_npc_sample_data.ps1`
+- **Dependabot Dependency Updates** (0 connections) — `.github/dependabot.yml`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/populate_npc_sample_data.ps1`
+- `.github/dependabot.yml`
 
 ## Audit Trail
 

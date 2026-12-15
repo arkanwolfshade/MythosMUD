@@ -1,36 +1,18 @@
 # asyncio
 
-> 15 nodes · cohesion 0.13
+> 1 nodes
 
 ## Key Concepts
 
-- **required** (15 connections) — `schemas/items/item_prototype.schema.json`
-- **base_value** (1 connections) — `schemas/items/item_prototype.schema.json`
-- **effect_components** (1 connections) — `schemas/items/item_prototype.schema.json`
-- **flags** (1 connections) — `schemas/items/item_prototype.schema.json`
-- **item_type** (1 connections) — `schemas/items/item_prototype.schema.json`
-- **long_description** (1 connections) — `schemas/items/item_prototype.schema.json`
-- **metadata** (1 connections) — `schemas/items/item_prototype.schema.json`
-- **prototype_id** (1 connections) — `schemas/items/item_prototype.schema.json`
-- **short_description** (1 connections) — `schemas/items/item_prototype.schema.json`
-- **stacking_rules** (1 connections) — `schemas/items/item_prototype.schema.json`
-- **tags** (1 connections) — `schemas/items/item_prototype.schema.json`
-- **usage_restrictions** (1 connections) — `schemas/items/item_prototype.schema.json`
-- **wear_slots** (1 connections) — `schemas/items/item_prototype.schema.json`
-- **weight** (1 connections) — `schemas/items/item_prototype.schema.json`
-- **name** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **asyncio** (0 connections)
 
 ## Relationships
 
-- [lint_optional_auth_no_guard.py](lint_optional_auth_no_guard.py.md) (1 shared connections)
-
-## Source Files
-
-- `schemas/items/item_prototype.schema.json`
+- No strong cross-community connections detected
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 0 (0%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

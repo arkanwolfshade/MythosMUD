@@ -1,23 +1,24 @@
 # test_get_adjacent_rooms_no_exits
 
-> 2 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **unit/validators/__init__.py** (1 connections) — `server/tests/unit/validators/__init__.py`
-- **Validators unit tests.** (1 connections) — `server/tests/unit/validators/__init__.py`
+- **test_get_adjacent_rooms_no_exits()** (3 connections) — `server/tests/unit/game/test_room_service.py`
+- **Test get_adjacent_rooms() handles room with no exits.** (1 connections) — `server/tests/unit/game/test_room_service.py`
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [asyncio](asyncio.md) (1 shared connections)
+- [test_room_service.py](test_room_service.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/tests/unit/validators/__init__.py`
+- `server/tests/unit/game/test_room_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
+- EXTRACTED: 3 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

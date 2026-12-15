@@ -1,40 +1,55 @@
 # test_mp_regeneration_service.py
 
-> 12 nodes · cohesion 0.18
+> 33 nodes
 
 ## Key Concepts
 
-- **PERSISTENCE_REFACTORING_COMPLETE.md** (4 connections) — `docs/archive/PERSISTENCE_REFACTORING_COMPLETE.md`
-- **Persistence Async Migration Plan** (3 connections) — `docs/archive/PERSISTENCE_ASYNC_MIGRATION_PLAN.md`
-- **Gradual File-by-File Async Migration** (3 connections) — `docs/archive/PERSISTENCE_ASYNC_MIGRATION_PLAN.md`
-- **PersistenceLayer Sync Facade** (3 connections) — `docs/archive/PERSISTENCE_EXTRACTION_COMPLETE.md`
-- **PlayerRepository** (3 connections) — `docs/archive/PERSISTENCE_EXTRACTION_COMPLETE.md`
-- **Sync-to-Async Delegation** (3 connections) — `docs/archive/PERSISTENCE_EXTRACTION_COMPLETE.md`
-- **PERSISTENCE_EXTRACTION_COMPLETE.md** (2 connections) — `docs/archive/PERSISTENCE_EXTRACTION_COMPLETE.md`
-- **Implementation Pattern** (2 connections) — `docs/archive/PERSISTENCE_EXTRACTION_COMPLETE.md`
-- **PERSISTENCE_REFACTORING_SUMMARY.md** (2 connections) — `docs/archive/PERSISTENCE_REFACTORING_SUMMARY.md`
-- **Opt-In Async Persistence** (2 connections) — `docs/archive/PERSISTENCE_REFACTORING_SUMMARY.md`
-- **HealthRepository** (1 connections) — `docs/archive/PERSISTENCE_EXTRACTION_COMPLETE.md`
-- **Seven Async Repositories** (1 connections) — `docs/archive/PERSISTENCE_REFACTORING_COMPLETE.md`
+- **test_mp_regeneration_service.py** (35 connections) — `server/tests/unit/game/magic/test_mp_regeneration_service.py`
+- **_service()** (25 connections) — `server/tests/unit/game/magic/test_mp_regeneration_service.py`
+- **asyncio** (18 connections)
+- **_Reader** (7 connections) — `server/tests/unit/game/magic/test_mp_regeneration_service.py`
+- **_mp()** (6 connections) — `server/tests/unit/game/magic/test_mp_regeneration_service.py`
+- **test_ticks_write_only_when_a_whole_mp_has_accrued()** (6 connections) — `server/tests/unit/game/magic/test_mp_regeneration_service.py`
+- **test_item_prefers_the_magic_service()** (5 connections) — `server/tests/unit/game/magic/test_mp_regeneration_service.py`
+- **test_item_restores_mp_capped_at_max()** (4 connections) — `server/tests/unit/game/magic/test_mp_regeneration_service.py`
+- **test_meditation_restores_more_than_rest()** (4 connections) — `server/tests/unit/game/magic/test_mp_regeneration_service.py`
+- **test_rest_restores_mp_through_the_registry()** (4 connections) — `server/tests/unit/game/magic/test_mp_regeneration_service.py`
+- **test_resting_postures_regenerate_faster()** (4 connections) — `server/tests/unit/game/magic/test_mp_regeneration_service.py`
+- **test_tick_computes_max_from_power()** (4 connections) — `server/tests/unit/game/magic/test_mp_regeneration_service.py`
+- **.get_player_by_id()** (3 connections) — `server/tests/unit/game/magic/test_mp_regeneration_service.py`
+- **_restored()** (3 connections) — `server/tests/unit/game/magic/test_mp_regeneration_service.py`
+- **test_a_failed_write_keeps_the_accrued_mp_for_the_next_tick()** (3 connections) — `server/tests/unit/game/magic/test_mp_regeneration_service.py`
+- **test_a_regenerated_mp_tells_the_client()** (3 connections) — `server/tests/unit/game/magic/test_mp_regeneration_service.py`
+- **test_a_write_removes_the_old_stored_fraction()** (3 connections) — `server/tests/unit/game/magic/test_mp_regeneration_service.py`
+- **test_get_regen_multiplier()** (3 connections) — `server/tests/unit/game/magic/test_mp_regeneration_service.py`
+- **test_item_computes_max_from_power()** (3 connections) — `server/tests/unit/game/magic/test_mp_regeneration_service.py`
+- **test_item_for_an_unknown_player_fails()** (3 connections) — `server/tests/unit/game/magic/test_mp_regeneration_service.py`
+- **test_rest_and_meditation_at_max_say_so()** (3 connections) — `server/tests/unit/game/magic/test_mp_regeneration_service.py`
+- **test_rest_and_meditation_for_an_unknown_player_fail()** (3 connections) — `server/tests/unit/game/magic/test_mp_regeneration_service.py`
+- **test_rest_without_a_registry_fails()** (3 connections) — `server/tests/unit/game/magic/test_mp_regeneration_service.py`
+- **test_tick_at_max_writes_nothing()** (3 connections) — `server/tests/unit/game/magic/test_mp_regeneration_service.py`
+- **test_tick_for_an_unknown_player_is_a_no_op()** (3 connections) — `server/tests/unit/game/magic/test_mp_regeneration_service.py`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [applies_to](applies_to.md) (2 shared connections)
-- [test_inventory_command_prototype.py](test_inventory_command_prototype.py.md) (1 shared connections)
-- [RateLimiter](RateLimiter.md) (1 shared connections)
-- [test_connection_error_methods.py](test_connection_error_methods.py.md) (1 shared connections)
+- [PlayerSnapshot](PlayerSnapshot.md) (3 shared connections)
+- [LucidityHarness](LucidityHarness.md) (3 shared connections)
+- [lifespan_magic.py](lifespan_magic.py.md) (3 shared connections)
+- [LoggedHTTPException](LoggedHTTPException.md) (3 shared connections)
+- [lucidity_registry](lucidity_registry.md) (2 shared connections)
+- [player_service.py](player_service.py.md) (2 shared connections)
+- [player_snapshot.py](player_snapshot.py.md) (1 shared connections)
+- [PlayerAggregate](PlayerAggregate.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/PERSISTENCE_ASYNC_MIGRATION_PLAN.md`
-- `docs/archive/PERSISTENCE_EXTRACTION_COMPLETE.md`
-- `docs/archive/PERSISTENCE_REFACTORING_COMPLETE.md`
-- `docs/archive/PERSISTENCE_REFACTORING_SUMMARY.md`
+- `server/tests/unit/game/magic/test_mp_regeneration_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (88%)
-- INFERRED: 2 (12%)
+- EXTRACTED: 91 (95%)
+- INFERRED: 5 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

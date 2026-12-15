@@ -1,10 +1,10 @@
 # Client message handling and GameState projection
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **MythosMUD Worktree Workflow** (0 connections) — `.cursor/skills/mythosmud-worktree-workflow/SKILL.md`
+- **Client message handling and GameState projection** (0 connections) — `docs/client-message-handling.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `.cursor/skills/mythosmud-worktree-workflow/SKILL.md`
+- `docs/client-message-handling.md`
 
 ## Audit Trail
 

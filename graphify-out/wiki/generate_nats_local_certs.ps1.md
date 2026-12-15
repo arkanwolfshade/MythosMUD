@@ -1,10 +1,10 @@
 # generate_nats_local_certs.ps1
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **unit/config/__init__.py** (0 connections) — `server/tests/unit/config/__init__.py`
+- **generate_nats_local_certs.ps1** (0 connections) — `scripts/generate_nats_local_certs.ps1`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `server/tests/unit/config/__init__.py`
+- `scripts/generate_nats_local_certs.ps1`
 
 ## Audit Trail
 

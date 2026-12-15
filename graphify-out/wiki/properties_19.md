@@ -1,43 +1,49 @@
 # properties
 
-> 18 nodes · cohesion 0.11
+> 27 nodes
 
 ## Key Concepts
 
-- **properties** (10 connections) — `schemas/calendar/holiday.schema.json`
-- **day** (4 connections) — `schemas/calendar/holiday.schema.json`
-- **id** (4 connections) — `schemas/calendar/holiday.schema.json`
-- **month** (4 connections) — `schemas/calendar/holiday.schema.json`
-- **name** (3 connections) — `schemas/calendar/holiday.schema.json`
-- **notes** (2 connections) — `schemas/calendar/holiday.schema.json`
-- **maximum** (1 connections) — `schemas/calendar/holiday.schema.json`
-- **minimum** (1 connections) — `schemas/calendar/holiday.schema.json`
-- **type** (1 connections) — `schemas/calendar/holiday.schema.json`
-- **minLength** (1 connections) — `schemas/calendar/holiday.schema.json`
-- **pattern** (1 connections) — `schemas/calendar/holiday.schema.json`
-- **type** (1 connections) — `schemas/calendar/holiday.schema.json`
-- **maximum** (1 connections) — `schemas/calendar/holiday.schema.json`
-- **minimum** (1 connections) — `schemas/calendar/holiday.schema.json`
-- **type** (1 connections) — `schemas/calendar/holiday.schema.json`
-- **minLength** (1 connections) — `schemas/calendar/holiday.schema.json`
-- **type** (1 connections) — `schemas/calendar/holiday.schema.json`
-- **type** (1 connections) — `schemas/calendar/holiday.schema.json`
+- **properties** (6 connections) — `schemas/npcs/npc_base_stats.schema.json`
+- **catalogMetadata** (5 connections) — `schemas/npcs/npc_base_stats.schema.json`
+- **canonical_id** (4 connections) — `schemas/npcs/npc_base_stats.schema.json`
+- **era** (4 connections) — `schemas/npcs/npc_base_stats.schema.json`
+- **namespace** (4 connections) — `schemas/npcs/npc_base_stats.schema.json`
+- **source_key** (4 connections) — `schemas/npcs/npc_base_stats.schema.json`
+- **variant_of** (4 connections) — `schemas/npcs/npc_base_stats.schema.json`
+- **required** (2 connections) — `schemas/items/item_prototype.schema.json`
+- **required** (2 connections) — `schemas/npcs/npc_base_stats.schema.json`
+- **namespace** (2 connections) — `schemas/npcs/npc_base_stats.schema.json`
+- **maxLength** (1 connections) — `schemas/npcs/npc_base_stats.schema.json`
+- **minLength** (1 connections) — `schemas/npcs/npc_base_stats.schema.json`
+- **type** (1 connections) — `schemas/npcs/npc_base_stats.schema.json`
+- **additionalProperties** (1 connections) — `schemas/npcs/npc_base_stats.schema.json`
+- **type** (1 connections) — `schemas/npcs/npc_base_stats.schema.json`
+- **maxLength** (1 connections) — `schemas/npcs/npc_base_stats.schema.json`
+- **minLength** (1 connections) — `schemas/npcs/npc_base_stats.schema.json`
+- **type** (1 connections) — `schemas/npcs/npc_base_stats.schema.json`
+- **maxLength** (1 connections) — `schemas/npcs/npc_base_stats.schema.json`
+- **minLength** (1 connections) — `schemas/npcs/npc_base_stats.schema.json`
+- **type** (1 connections) — `schemas/npcs/npc_base_stats.schema.json`
+- **maxLength** (1 connections) — `schemas/npcs/npc_base_stats.schema.json`
+- **minLength** (1 connections) — `schemas/npcs/npc_base_stats.schema.json`
+- **type** (1 connections) — `schemas/npcs/npc_base_stats.schema.json`
+- **maxLength** (1 connections) — `schemas/npcs/npc_base_stats.schema.json`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
 - [properties](properties.md) (1 shared connections)
-- [check_file](check_file.md) (1 shared connections)
-- [.__init__](__init__.md) (1 shared connections)
-- [SkillUseLog](SkillUseLog.md) (1 shared connections)
-- [useGridLayout.ts](useGridLayout.ts.md) (1 shared connections)
+- [npc_base_stats.schema.json](npc_base_stats.schema.json.md) (1 shared connections)
 
 ## Source Files
 
-- `schemas/calendar/holiday.schema.json`
+- `schemas/items/item_prototype.schema.json`
+- `schemas/npcs/npc_base_stats.schema.json`
 
 ## Audit Trail
 
-- EXTRACTED: 22 (100%)
+- EXTRACTED: 28 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

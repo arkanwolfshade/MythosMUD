@@ -1,53 +1,63 @@
 # test_inventory_use_command.py
 
-> 53 nodes · cohesion 0.06
+> 96 nodes
 
 ## Key Concepts
 
-- **npcs/catalog_dml.py** (21 connections) — `server/game/npcs/catalog_dml.py`
-- **prepare_npc_definition()** (13 connections) — `server/game/npcs/catalog_dml.py`
-- **NpcBaseStats** (8 connections) — `server/game/npcs/base_stats_models.py`
-- **render_migration()** (8 connections) — `server/game/npcs/catalog_dml.py`
-- **test_base_stats_models.py** (8 connections) — `server/tests/unit/game/npcs/test_base_stats_models.py`
-- **base_stats_models.py** (7 connections) — `server/game/npcs/base_stats_models.py`
-- **npcs/test_catalog_dml.py** (7 connections) — `server/tests/unit/game/npcs/test_catalog_dml.py`
-- **npc_catalog/generate_dml.py** (6 connections) — `data/npc_catalog/generate_dml.py`
-- **_load_catalog()** (5 connections) — `data/npc_catalog/generate_dml.py`
-- **_dual_write_one_attack()** (5 connections) — `server/game/npcs/catalog_dml.py`
-- **_load_json_object()** (5 connections) — `server/tests/unit/game/npcs/test_base_stats_models.py`
-- **BaseModel** (4 connections)
-- **apply_attack_dual_write()** (4 connections) — `server/game/npcs/catalog_dml.py`
-- **_ensure_behavior_config()** (4 connections) — `server/game/npcs/catalog_dml.py`
-- **render_npc_insert()** (4 connections) — `server/game/npcs/catalog_dml.py`
-- **_load_json()** (3 connections) — `data/npc_catalog/generate_dml.py`
-- **main()** (3 connections) — `data/npc_catalog/generate_dml.py`
-- **NpcArmorMetadata** (3 connections) — `server/game/npcs/base_stats_models.py`
-- **NpcAttackMetadata** (3 connections) — `server/game/npcs/base_stats_models.py`
-- **NpcCatalogMetadata** (3 connections) — `server/game/npcs/base_stats_models.py`
-- **_as_str_object_dict()** (3 connections) — `server/game/npcs/catalog_dml.py`
-- **_normalize_damage_expr()** (3 connections) — `server/game/npcs/catalog_dml.py`
-- **_optional_description()** (3 connections) — `server/game/npcs/catalog_dml.py`
-- **_require_name()** (3 connections) — `server/game/npcs/catalog_dml.py`
-- **sql_escape()** (3 connections) — `server/game/npcs/catalog_dml.py`
-- *... and 28 more nodes in this community*
+- **test_inventory_use_command.py** (31 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
+- **inventory_use_command.py** (28 connections) — `server/commands/inventory_use_command.py`
+- **test_item_effects.py** (22 connections) — `server/tests/unit/game/items/test_item_effects.py`
+- **item_effects.py** (19 connections) — `server/game/items/item_effects.py`
+- **FakePlayer** (17 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
+- **EffectProbe** (16 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
+- **_use()** (16 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
+- **handle_use_command()** (15 connections) — `server/commands/inventory_use_command.py`
+- **MonkeyPatch** (12 connections)
+- **SimpleNamespace** (12 connections)
+- **ItemEffectResult** (11 connections) — `server/game/items/item_effects.py`
+- **ItemUseContext** (10 connections) — `server/game/items/item_effects.py`
+- **test_a_catatonic_player_cannot_use_an_item_that_does_not_restore_lcd()** (10 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
+- **test_an_item_that_does_not_restore_lcd_works_for_a_player_who_is_not_catatonic()** (10 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
+- **_prototype()** (10 connections) — `server/tests/unit/game/items/test_item_effects.py`
+- **asyncio** (10 connections)
+- **find_effect()** (9 connections) — `server/game/items/item_effects.py`
+- **_stack()** (9 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
+- **test_a_catatonic_player_can_use_an_item_that_restores_lcd()** (9 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
+- **test_a_failed_save_keeps_the_item_but_the_effect_stands()** (9 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
+- **test_a_refused_effect_keeps_the_item()** (9 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
+- **test_unresolvable_selectors_report_what_is_missing()** (9 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
+- **test_use_decrements_a_stack_and_reports_to_player_and_room()** (9 connections) — `server/tests/unit/commands/test_inventory_use_command.py`
+- **_resolve_usable_or_error()** (8 connections) — `server/commands/inventory_use_command.py`
+- **_lucidity_recovery()** (8 connections) — `server/game/items/item_effects.py`
+- *... and 71 more nodes in this community*
 
 ## Relationships
 
-- [catalog_commands.py](catalog_commands.py.md) (3 shared connections)
-- [test_lucidity_recovery_commands.py](test_lucidity_recovery_commands.py.md) (3 shared connections)
+- [install_player_registry](install_player_registry.md) (6 shared connections)
+- [test_lucidity_recovery_commands.py](test_lucidity_recovery_commands.py.md) (5 shared connections)
+- [inventory_equip_command.py](inventory_equip_command.py.md) (5 shared connections)
+- [test_active_lucidity_service.py](test_active_lucidity_service.py.md) (4 shared connections)
+- [ItemPrototypeModel](ItemPrototypeModel.md) (4 shared connections)
+- [PlayerSnapshot](PlayerSnapshot.md) (3 shared connections)
+- [emit_inventory_updated](emit_inventory_updated.md) (3 shared connections)
+- [test_equipment_helpers.py](test_equipment_helpers.py.md) (3 shared connections)
+- [inventory_command_helpers.py](inventory_command_helpers.py.md) (2 shared connections)
+- [test_catatonia_state.py](test_catatonia_state.py.md) (2 shared connections)
+- [.container](container.md) (2 shared connections)
+- [PlayerRegistry](PlayerRegistry.md) (2 shared connections)
 
 ## Source Files
 
-- `data/npc_catalog/generate_dml.py`
-- `server/game/npcs/base_stats_models.py`
-- `server/game/npcs/catalog_dml.py`
-- `server/tests/unit/game/npcs/test_base_stats_models.py`
-- `server/tests/unit/game/npcs/test_catalog_dml.py`
+- `server/commands/inventory_command_helpers.py`
+- `server/commands/inventory_use_command.py`
+- `server/game/items/item_effects.py`
+- `server/tests/unit/commands/test_inventory_use_command.py`
+- `server/tests/unit/game/items/test_item_effects.py`
 
 ## Audit Trail
 
-- EXTRACTED: 89 (94%)
-- INFERRED: 6 (6%)
+- EXTRACTED: 276 (97%)
+- INFERRED: 9 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

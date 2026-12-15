@@ -1,10 +1,10 @@
 # Languages Config
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **5. Consequences** (0 connections) — `docs/architecture/decisions/ADR-020-websocket-authentication-and-csrf.md`
+- **Languages Config** (0 connections) — `.codacy/tools-configs/languages-config.yaml`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/architecture/decisions/ADR-020-websocket-authentication-and-csrf.md`
+- `.codacy/tools-configs/languages-config.yaml`
 
 ## Audit Trail
 

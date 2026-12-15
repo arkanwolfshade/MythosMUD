@@ -1,10 +1,10 @@
 # Codacy MCP Rules
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **ADR-005: Repository Pattern for Data Access** (0 connections) — `docs/architecture/decisions/ADR-005-repository-pattern-data-access.md`
+- **Codacy MCP Rules** (0 connections) — `.claude/rules/codacy.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/architecture/decisions/ADR-005-repository-pattern-data-access.md`
+- `.claude/rules/codacy.md`
 
 ## Audit Trail
 

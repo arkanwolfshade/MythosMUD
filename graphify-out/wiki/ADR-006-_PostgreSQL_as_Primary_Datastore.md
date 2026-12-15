@@ -1,10 +1,10 @@
 # ADR-006: PostgreSQL as Primary Datastore
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Client Layout Baseline** (0 connections) — `docs/CLIENT_LAYOUT_BASELINE.md`
+- **ADR-006: PostgreSQL as Primary Datastore** (0 connections) — `docs/architecture/decisions/ADR-006-postgresql-primary-datastore.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/CLIENT_LAYOUT_BASELINE.md`
+- `docs/architecture/decisions/ADR-006-postgresql-primary-datastore.md`
 
 ## Audit Trail
 

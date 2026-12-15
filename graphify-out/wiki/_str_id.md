@@ -1,60 +1,54 @@
 # _str_id
 
-> 41 nodes · cohesion 0.10
+> 55 nodes
 
 ## Key Concepts
 
-- **magic_service_completion.py** (25 connections) — `server/game/magic/magic_service_completion.py`
-- **SpellCostsService** (19 connections) — `server/game/magic/spell_costs.py`
-- **MagicServiceCompletionMixin** (12 connections) — `server/game/magic/magic_service_completion.py`
-- **UUID** (12 connections)
+- **PartyService** (39 connections) — `server/game/party_service.py`
+- **_str_id()** (16 connections) — `server/game/party_service.py`
+- **UUID** (15 connections)
 - **Any** (11 connections)
-- **._execute_casting_immediately()** (9 connections) — `server/game/magic/magic_service_completion.py`
-- **._complete_casting()** (8 connections) — `server/game/magic/magic_service_completion.py`
-- **._recreate_target_from_state()** (7 connections) — `server/game/magic/magic_service_completion.py`
-- **.apply_costs()** (7 connections) — `server/game/magic/spell_costs.py`
-- **._notify_mp_update()** (7 connections) — `server/game/magic/spell_costs.py`
-- **._try_complete_casting_via_combat()** (6 connections) — `server/game/magic/magic_service_completion.py`
-- **._try_queue_spell_for_combat()** (6 connections) — `server/game/magic/magic_service_completion.py`
-- **UUID** (6 connections)
-- **._apply_corruption_if_mythos()** (6 connections) — `server/game/magic/spell_costs.py`
-- **._spend_lucidity_if_required()** (6 connections) — `server/game/magic/spell_costs.py`
-- **._apply_spell_costs_and_effects()** (5 connections) — `server/game/magic/magic_service_completion.py`
-- **._get_player_and_room()** (5 connections) — `server/game/magic/magic_service_completion.py`
-- **._parse_casting_target_id()** (5 connections) — `server/game/magic/magic_service_completion.py`
-- **_is_heal_other_target()** (4 connections) — `server/game/magic/magic_service_completion.py`
-- **_send_healing_update_event()** (4 connections) — `server/game/magic/magic_service_completion.py`
-- **_send_spell_completion_message()** (4 connections) — `server/game/magic/magic_service_completion.py`
-- **.restore_mp()** (4 connections) — `server/game/magic/spell_costs.py`
-- **Any** (3 connections)
-- **.__init__()** (3 connections) — `server/game/magic/spell_costs.py`
-- **Casting completion flow for spellcasting. Mixin that handles completing a…** (1 connections) — `server/game/magic/magic_service_completion.py`
-- *... and 16 more nodes in this community*
+- **._emit_party_updated()** (9 connections) — `server/game/party_service.py`
+- **.accept_party_invite()** (8 connections) — `server/game/party_service.py`
+- **.disband_party()** (8 connections) — `server/game/party_service.py`
+- **.get_party_for_player()** (8 connections) — `server/game/party_service.py`
+- **.kick_member()** (8 connections) — `server/game/party_service.py`
+- **.remove_member()** (8 connections) — `server/game/party_service.py`
+- **._send_result_to_player()** (8 connections) — `server/game/party_service.py`
+- **.add_member()** (7 connections) — `server/game/party_service.py`
+- **.create_party()** (7 connections) — `server/game/party_service.py`
+- **.decline_party_invite()** (7 connections) — `server/game/party_service.py`
+- **._expire_pending_invites()** (7 connections) — `server/game/party_service.py`
+- **.request_party_invite()** (7 connections) — `server/game/party_service.py`
+- **.__init__()** (6 connections) — `server/game/party_service.py`
+- **._notify_player_removed_from_party()** (6 connections) — `server/game/party_service.py`
+- **.on_player_disconnect()** (6 connections) — `server/game/party_service.py`
+- **._schedule_notification()** (6 connections) — `server/game/party_service.py`
+- **.is_in_same_party()** (5 connections) — `server/game/party_service.py`
+- **.is_leader()** (5 connections) — `server/game/party_service.py`
+- **._notify_party_disbanded()** (5 connections) — `server/game/party_service.py`
+- **._cancel_pending_invites_for()** (4 connections) — `server/game/party_service.py`
+- **.get_party_members()** (4 connections) — `server/game/party_service.py`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [test_nats_message_handler.py](test_nats_message_handler.py.md) (10 shared connections)
-- [test_item.py](test_item.py.md) (5 shared connections)
-- [GameClientV2ContainerView.tsx](GameClientV2ContainerView.tsx.md) (4 shared connections)
-- [RoomService](RoomService.md) (3 shared connections)
-- [test_security_validator.py](test_security_validator.py.md) (3 shared connections)
-- [reset_database](reset_database.md) (3 shared connections)
-- [InventorySchemaValidationError](InventorySchemaValidationError.md) (2 shared connections)
-- [Room](Room.md) (2 shared connections)
-- [fastapi_integration.py](fastapi_integration.py.md) (2 shared connections)
-- [handle_whisper_command](handle_whisper_command.md) (2 shared connections)
-- [NPCLifecycleManager](NPCLifecycleManager.md) (1 shared connections)
-- [container_endpoints_basic.py](container_endpoints_basic.py.md) (1 shared connections)
+- [PartyService](PartyService.md) (12 shared connections)
+- [test_party_service.py](test_party_service.py.md) (5 shared connections)
+- [EventBus](EventBus.md) (2 shared connections)
+- [ConnectionManager](ConnectionManager.md) (1 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (1 shared connections)
+- [AttributeError](AttributeError.md) (1 shared connections)
+- [resolve_lazy_attr](resolve_lazy_attr.md) (1 shared connections)
 
 ## Source Files
 
-- `server/game/magic/magic_service_completion.py`
-- `server/game/magic/spell_costs.py`
+- `server/game/party_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 114 (94%)
-- INFERRED: 7 (6%)
+- EXTRACTED: 134 (95%)
+- INFERRED: 7 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

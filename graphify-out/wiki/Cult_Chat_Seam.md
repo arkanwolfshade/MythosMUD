@@ -1,10 +1,10 @@
 # Cult Chat Seam
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **cursor-cli-test-fix.ps1** (0 connections) — `scripts/cursor-cli-test-fix.ps1`
+- **Cult Chat Seam** (0 connections) — `docs/subsystems/SUBSYSTEM_CULT_CHAT_DESIGN.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/cursor-cli-test-fix.ps1`
+- `docs/subsystems/SUBSYSTEM_CULT_CHAT_DESIGN.md`
 
 ## Audit Trail
 

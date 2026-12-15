@@ -1,26 +1,31 @@
 # _AsyncPersistenceLike
 
-> 4 nodes · cohesion 0.50
+> 7 nodes
 
 ## Key Concepts
 
-- **Call of Cthulhu Starter Set (source summary)** (3 connections) — `data/MythosMUD-Obsidian/wiki/sources/Call of Cthulhu Starter Set.md`
-- **Call of Cthulhu Starter Set.md** (2 connections) — `data/MythosMUD-Obsidian/wiki/sources/Call of Cthulhu Starter Set.md`
-- **For MythosMUD design** (1 connections) — `data/MythosMUD-Obsidian/wiki/sources/Call of Cthulhu Starter Set.md`
-- **Links** (1 connections) — `data/MythosMUD-Obsidian/wiki/sources/Call of Cthulhu Starter Set.md`
+- **_AsyncPersistenceLike** (4 connections) — `server/realtime/integration/game_state_provider.py`
+- **_PlayerServiceLike** (4 connections) — `server/realtime/integration/game_state_provider.py`
+- **.convert_player_to_schema()** (3 connections) — `server/realtime/integration/game_state_provider.py`
+- **Protocol** (2 connections)
+- **Minimal duck-type for the app's PlayerService (issue #787: avoid Any at the…** (1 connections) — `server/realtime/integration/game_state_provider.py`
+- **Convert a Player model to its client-facing schema representation.** (1 connections) — `server/realtime/integration/game_state_provider.py`
+- **Minimal duck-type for the async persistence layer's player lookup.** (1 connections) — `server/realtime/integration/game_state_provider.py`
 
 ## Relationships
 
-- [test_inventory_commands_helpers.py](test_inventory_commands_helpers.py.md) (1 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (2 shared connections)
+- [UUID](UUID.md) (1 shared connections)
+- [websocket_helpers.py](websocket_helpers.py.md) (1 shared connections)
 
 ## Source Files
 
-- `data/MythosMUD-Obsidian/wiki/sources/Call of Cthulhu Starter Set.md`
+- `server/realtime/integration/game_state_provider.py`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 9 (90%)
+- INFERRED: 1 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

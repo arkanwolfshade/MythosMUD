@@ -1,10 +1,10 @@
 # MythosMUD Worldbuilding Source
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Admin Teleport Feature** (0 connections) — `docs/archive/ADMIN_TELEPORT_FRD.md`
+- **MythosMUD Worldbuilding Source** (0 connections) — `data/MythosMUD-Obsidian/wiki/sources/MythosMUD worldbuilding.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/archive/ADMIN_TELEPORT_FRD.md`
+- `data/MythosMUD-Obsidian/wiki/sources/MythosMUD worldbuilding.md`
 
 ## Audit Trail
 

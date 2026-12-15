@@ -1,10 +1,10 @@
 # Corruption Subsystem
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **cursor-cli-review.ps1** (0 connections) — `scripts/cursor-cli-review.ps1`
+- **Corruption Subsystem** (0 connections) — `docs/subsystems/SUBSYSTEM_CORRUPTION_DESIGN.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/cursor-cli-review.ps1`
+- `docs/subsystems/SUBSYSTEM_CORRUPTION_DESIGN.md`
 
 ## Audit Trail
 

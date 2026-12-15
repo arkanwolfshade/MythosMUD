@@ -1,11 +1,12 @@
 # Chaosium graphify snapshot - Call of Cthulhu Investigator Handbook 7th Edition
 
-> 2 nodes · cohesion 1.00
+> 3 nodes
 
 ## Key Concepts
 
-- **UI Panel Resize Bug** (1 connections) — `investigations/sessions/2025-01-XX_session-ui-panel-resize-bug.md`
-- **UI Panel Resize Fix Verified** (1 connections) — `investigations/sessions/2025-01-XX_verification-ui-panel-resize-fix.md`
+- **Chaosium graphify snapshot - Call of Cthulhu Investigator Handbook 7th Edition** (2 connections) — `data/MythosMUD-Obsidian/raw/chaosium/call-of-cthulhu-investigator-handbook-7th-edition/MANIFEST.md`
+- **call-of-cthulhu-investigator-handbook-7th-edition/MANIFEST.md** (1 connections) — `data/MythosMUD-Obsidian/raw/chaosium/call-of-cthulhu-investigator-handbook-7th-edition/MANIFEST.md`
+- **Honesty notes** (1 connections) — `data/MythosMUD-Obsidian/raw/chaosium/call-of-cthulhu-investigator-handbook-7th-edition/MANIFEST.md`
 
 ## Relationships
 
@@ -13,12 +14,11 @@
 
 ## Source Files
 
-- `investigations/sessions/2025-01-XX_session-ui-panel-resize-bug.md`
-- `investigations/sessions/2025-01-XX_verification-ui-panel-resize-fix.md`
+- `data/MythosMUD-Obsidian/raw/chaosium/call-of-cthulhu-investigator-handbook-7th-edition/MANIFEST.md`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

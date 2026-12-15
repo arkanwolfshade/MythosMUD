@@ -1,59 +1,52 @@
 # connection_cleanup_methods.py
 
-> 55 nodes · cohesion 0.09
+> 26 nodes
 
 ## Key Concepts
 
-- **test_chat_nats_publisher.py** (35 connections) — `server/tests/unit/game/test_chat_nats_publisher.py`
-- **chat_nats_publisher.py** (34 connections) — `server/game/chat_nats_publisher.py`
-- **publish_chat_message_to_nats()** (31 connections) — `server/game/chat_nats_publisher.py`
-- **_message()** (24 connections) — `server/tests/unit/game/test_chat_nats_publisher.py`
-- **build_nats_subject()** (13 connections) — `server/game/chat_nats_publisher.py`
-- **_build_legacy_subject()** (11 connections) — `server/game/chat_nats_publisher.py`
-- **_build_nats_message_data()** (8 connections) — `server/game/chat_nats_publisher.py`
-- **_build_standardized_subject()** (8 connections) — `server/game/chat_nats_publisher.py`
-- **_nats_service_ready()** (8 connections) — `server/game/chat_nats_publisher.py`
-- **Any** (8 connections)
-- **_extract_subzone_from_room()** (7 connections) — `server/game/chat_nats_publisher.py`
-- **_subject_system_standardized()** (5 connections) — `server/game/chat_nats_publisher.py`
-- **_subject_whisper_standardized()** (5 connections) — `server/game/chat_nats_publisher.py`
+- **test_connection_cleanup_methods.py** (16 connections) — `server/tests/unit/realtime/test_connection_cleanup_methods.py`
+- **cleanup_dead_connections_impl()** (8 connections) — `server/realtime/connection_cleanup_methods.py`
+- **check_and_cleanup_impl()** (7 connections) — `server/realtime/connection_cleanup_methods.py`
+- **cleanup_orphaned_data_impl()** (7 connections) — `server/realtime/connection_cleanup_methods.py`
+- **cleanup_ghost_players_impl()** (6 connections) — `server/realtime/connection_cleanup_methods.py`
+- **force_cleanup_impl()** (6 connections) — `server/realtime/connection_cleanup_methods.py`
+- **prune_stale_players_impl()** (6 connections) — `server/realtime/connection_cleanup_methods.py`
+- **Any** (6 connections)
 - **asyncio** (5 connections)
-- **test_publish_chat_message_to_nats_handles_publish_error()** (5 connections) — `server/tests/unit/game/test_chat_nats_publisher.py`
-- **_log_nats_publish_error()** (4 connections) — `server/game/chat_nats_publisher.py`
-- **_log_nats_unexpected_error()** (4 connections) — `server/game/chat_nats_publisher.py`
-- **_subject_party_standardized()** (4 connections) — `server/game/chat_nats_publisher.py`
-- **test_publish_chat_message_to_nats_room_access_failure()** (4 connections) — `server/tests/unit/game/test_chat_nats_publisher.py`
-- **test_publish_chat_message_to_nats_success()** (4 connections) — `server/tests/unit/game/test_chat_nats_publisher.py`
-- **test_publish_chat_message_to_nats_unexpected_error()** (4 connections) — `server/tests/unit/game/test_chat_nats_publisher.py`
-- **test_publish_chat_message_to_nats_validation_failure()** (4 connections) — `server/tests/unit/game/test_chat_nats_publisher.py`
-- **test_build_legacy_subject_global()** (3 connections) — `server/tests/unit/game/test_chat_nats_publisher.py`
-- **test_build_legacy_subject_local_uses_subzone()** (3 connections) — `server/tests/unit/game/test_chat_nats_publisher.py`
-- **test_build_legacy_subject_party_with_id()** (3 connections) — `server/tests/unit/game/test_chat_nats_publisher.py`
-- *... and 30 more nodes in this community*
+- **test_check_and_cleanup_impl_delegates()** (3 connections) — `server/tests/unit/realtime/test_connection_cleanup_methods.py`
+- **test_cleanup_dead_connections_default_when_cleaner_missing()** (3 connections) — `server/tests/unit/realtime/test_connection_cleanup_methods.py`
+- **test_cleanup_dead_connections_impl_delegates()** (3 connections) — `server/tests/unit/realtime/test_connection_cleanup_methods.py`
+- **test_cleanup_orphaned_data_impl_ages_sessions()** (3 connections) — `server/tests/unit/realtime/test_connection_cleanup_methods.py`
+- **test_force_cleanup_impl_delegates()** (3 connections) — `server/tests/unit/realtime/test_connection_cleanup_methods.py`
+- **manager()** (2 connections) — `server/tests/unit/realtime/test_connection_cleanup_methods.py`
+- **test_cleanup_ghost_players_impl_delegates()** (2 connections) — `server/tests/unit/realtime/test_connection_cleanup_methods.py`
+- **test_prune_stale_players_impl_delegates()** (2 connections) — `server/tests/unit/realtime/test_connection_cleanup_methods.py`
+- **UUID** (2 connections)
+- **fixture** (1 connections)
+- **Clean up dead connections for a specific player or all players.** (1 connections) — `server/realtime/connection_cleanup_methods.py`
+- **Periodically check for cleanup conditions and perform cleanup if needed.** (1 connections) — `server/realtime/connection_cleanup_methods.py`
+- **Force immediate cleanup of all orphaned data.** (1 connections) — `server/realtime/connection_cleanup_methods.py`
+- **Clean up ghost players from all rooms.** (1 connections) — `server/realtime/connection_cleanup_methods.py`
+- **Remove players whose presence is stale beyond the threshold.** (1 connections) — `server/realtime/connection_cleanup_methods.py`
+- **Clean up orphaned data that might accumulate over time.** (1 connections) — `server/realtime/connection_cleanup_methods.py`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [test_monitoring_endpoints.py](test_monitoring_endpoints.py.md) (11 shared connections)
-- [deque](deque.md) (6 shared connections)
-- [magic_service.py](magic_service.py.md) (5 shared connections)
-- [test_skill_service_graded.py](test_skill_service_graded.py.md) (5 shared connections)
-- [test_database_helpers.py](test_database_helpers.py.md) (5 shared connections)
-- [TestRoomDataFixer](TestRoomDataFixer.md) (4 shared connections)
-- [test_lint_raw_sql_in_python.py](test_lint_raw_sql_in_python.py.md) (3 shared connections)
-- [CircuitBreaker](CircuitBreaker.md) (2 shared connections)
-- [Room](Room.md) (2 shared connections)
-- [TestCombatConfiguration](TestCombatConfiguration.md) (2 shared connections)
-- [test_npc_combat_integration_join.py](test_npc_combat_integration_join.py.md) (2 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (9 shared connections)
+- [connection_delegates.py](connection_delegates.py.md) (4 shared connections)
+- [delegate_connection_cleaner_sync](delegate_connection_cleaner_sync.md) (2 shared connections)
+- [test_player_disconnect_handlers.py](test_player_disconnect_handlers.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/game/chat_nats_publisher.py`
-- `server/tests/unit/game/test_chat_nats_publisher.py`
+- `server/realtime/connection_cleanup_methods.py`
+- `server/tests/unit/realtime/test_connection_cleanup_methods.py`
 
 ## Audit Trail
 
-- EXTRACTED: 173 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 57 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

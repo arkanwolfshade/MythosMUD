@@ -1,10 +1,10 @@
 # UI-v2 Components
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **AI READING INSTRUCTION** (0 connections) — `docs/architecture/decisions/ADR-019-player-effects-system.md`
+- **UI-v2 Components** (0 connections) — `client/src/components/ui-v2`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/architecture/decisions/ADR-019-player-effects-system.md`
+- `client/src/components/ui-v2`
 
 ## Audit Trail
 

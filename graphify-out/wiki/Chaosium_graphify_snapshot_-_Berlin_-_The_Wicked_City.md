@@ -1,11 +1,12 @@
 # Chaosium graphify snapshot - Berlin - The Wicked City
 
-> 2 nodes · cohesion 1.00
+> 3 nodes
 
 ## Key Concepts
 
-- **passive_lucidity_flux_tick Performance Alert** (1 connections) — `investigations/sessions/2025-01-29_session-001_warnings-log-investigation.md`
-- **Warnings Log Investigation** (1 connections) — `investigations/sessions/2025-01-29_session-001_warnings-log-investigation.md`
+- **Chaosium graphify snapshot - Berlin - The Wicked City** (2 connections) — `data/MythosMUD-Obsidian/raw/chaosium/berlin-the-wicked-city/MANIFEST.md`
+- **berlin-the-wicked-city/MANIFEST.md** (1 connections) — `data/MythosMUD-Obsidian/raw/chaosium/berlin-the-wicked-city/MANIFEST.md`
+- **Honesty notes** (1 connections) — `data/MythosMUD-Obsidian/raw/chaosium/berlin-the-wicked-city/MANIFEST.md`
 
 ## Relationships
 
@@ -13,11 +14,11 @@
 
 ## Source Files
 
-- `investigations/sessions/2025-01-29_session-001_warnings-log-investigation.md`
+- `data/MythosMUD-Obsidian/raw/chaosium/berlin-the-wicked-city/MANIFEST.md`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

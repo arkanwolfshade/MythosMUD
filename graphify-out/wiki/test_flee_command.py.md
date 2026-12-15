@@ -1,48 +1,51 @@
 # test_flee_command.py
 
-> 39 nodes · cohesion 0.05
+> 39 nodes
 
 ## Key Concepts
 
-- **test_room_subscription_manager_helpers.py** (22 connections) — `server/tests/unit/realtime/test_room_subscription_manager_helpers.py`
-- **subscription_manager()** (4 connections) — `server/tests/unit/realtime/test_room_subscription_manager_helpers.py`
-- **test_canonical_room_id()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager_helpers.py`
-- **test_canonical_room_id_empty_string()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager_helpers.py`
-- **test_canonical_room_id_error()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager_helpers.py`
-- **test_canonical_room_id_no_persistence()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager_helpers.py`
-- **test_canonical_room_id_no_room_id_attr()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager_helpers.py`
-- **test_canonical_room_id_none()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager_helpers.py`
-- **test_canonical_room_id_with_persistence()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager_helpers.py`
-- **test_get_stats()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager_helpers.py`
-- **test_get_stats_empty()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager_helpers.py`
-- **test_get_stats_error()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager_helpers.py`
-- **test_get_stats_with_data()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager_helpers.py`
-- **test_reconcile_room_presence()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager_helpers.py`
-- **test_reconcile_room_presence_error()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager_helpers.py`
-- **test_reconcile_room_presence_no_online_players()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager_helpers.py`
-- **test_remove_player_from_all_rooms()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager_helpers.py`
-- **test_remove_player_from_all_rooms_error()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager_helpers.py`
-- **test_remove_player_from_all_rooms_no_subscriptions()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager_helpers.py`
-- **test_remove_player_from_all_rooms_with_subscriptions()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager_helpers.py`
-- **fixture** (1 connections)
-- **Unit tests for room subscription manager helper functions. Tests the helper…** (1 connections) — `server/tests/unit/realtime/test_room_subscription_manager_helpers.py`
-- **Test reconcile_room_presence() handles errors gracefully.** (1 connections) — `server/tests/unit/realtime/test_room_subscription_manager_helpers.py`
-- **Test _canonical_room_id() with None.** (1 connections) — `server/tests/unit/realtime/test_room_subscription_manager_helpers.py`
-- **Test _canonical_room_id() resolves via persistence.** (1 connections) — `server/tests/unit/realtime/test_room_subscription_manager_helpers.py`
+- **test_flee_command.py** (28 connections) — `server/tests/unit/commands/test_flee_command.py`
+- **FleeHandlerDeps** (10 connections) — `server/tests/unit/commands/test_flee_command.py`
+- **_request_with_persistence()** (10 connections) — `server/tests/unit/commands/test_flee_command.py`
+- **test_flee_no_exits_returns_no_escape()** (9 connections) — `server/tests/unit/commands/test_flee_command.py`
+- **test_flee_roll_fails_returns_failure_and_uses_action()** (9 connections) — `server/tests/unit/commands/test_flee_command.py`
+- **test_flee_roll_succeeds_returns_success()** (9 connections) — `server/tests/unit/commands/test_flee_command.py`
+- **handler()** (6 connections) — `server/tests/unit/commands/test_flee_command.py`
+- **_make_participant()** (6 connections) — `server/tests/unit/commands/test_flee_command.py`
+- **_standing_player_id()** (6 connections) — `server/tests/unit/commands/test_flee_command.py`
+- **test_flee_not_in_combat_returns_message()** (6 connections) — `server/tests/unit/commands/test_flee_command.py`
+- **test_flee_not_standing_forces_stand_and_returns_message()** (6 connections) — `server/tests/unit/commands/test_flee_command.py`
+- **test_get_combat_command_handler_includes_flee()** (6 connections) — `server/tests/unit/commands/test_flee_command.py`
+- **asyncio** (5 connections)
+- **flee_handler_deps()** (4 connections) — `server/tests/unit/commands/test_flee_command.py`
+- **_FleeCmdAppState** (3 connections) — `server/tests/unit/commands/test_flee_command.py`
+- **_GetCombatHandlerLoaderContainer** (3 connections) — `server/tests/unit/commands/test_flee_command.py`
+- **standing_player()** (3 connections) — `server/tests/unit/commands/test_flee_command.py`
+- **fixture** (3 connections)
+- **UUID** (3 connections)
+- **_FleeCmdApp** (2 connections) — `server/tests/unit/commands/test_flee_command.py`
+- **_FleeCmdRequest** (2 connections) — `server/tests/unit/commands/test_flee_command.py`
+- **_GetCombatHandlerLoaderApp** (2 connections) — `server/tests/unit/commands/test_flee_command.py`
+- **_GetCombatHandlerLoaderAppState** (2 connections) — `server/tests/unit/commands/test_flee_command.py`
+- **TypedDict** (1 connections)
+- **Unit tests for /flee command (handle_flee_command).** (1 connections) — `server/tests/unit/commands/test_flee_command.py`
 - *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [test_container_persistence_async_helpers.py](test_container_persistence_async_helpers.py.md) (3 shared connections)
+- [CombatCommandHandler](CombatCommandHandler.md) (9 shared connections)
+- [CombatParticipant](CombatParticipant.md) (6 shared connections)
+- [models/combat.py](models-combat.py.md) (2 shared connections)
+- [player_snapshot.py](player_snapshot.py.md) (2 shared connections)
 
 ## Source Files
 
-- `server/tests/unit/realtime/test_room_subscription_manager_helpers.py`
+- `server/tests/unit/commands/test_flee_command.py`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 87 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,10 +1,10 @@
 # PostgreSQL Safety Rules
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **ADR-006: PostgreSQL as Primary Datastore** (0 connections) — `docs/architecture/decisions/ADR-006-postgresql-primary-datastore.md`
+- **PostgreSQL Safety Rules** (0 connections) — `.claude/rules/database.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/architecture/decisions/ADR-006-postgresql-primary-datastore.md`
+- `.claude/rules/database.md`
 
 ## Audit Trail
 

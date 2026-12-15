@@ -1,61 +1,59 @@
 # test_command_admin.py
 
-> 57 nodes · cohesion 0.05
+> 113 nodes
 
 ## Key Concepts
 
-- **_Transport** (27 connections) — `server/tests/unit/realtime/test_message_category_invariants.py`
-- **PlayerRespawnedEvent** (25 connections) — `server/events/event_types.py`
-- **Emitted** (17 connections)
-- **_OfflineRespawnHandler** (14 connections) — `server/tests/unit/realtime/test_message_category_invariants.py`
-- **_as()** (11 connections) — `server/tests/unit/realtime/test_message_category_invariants.py`
-- **_drive_admin_broadcasts()** (10 connections) — `server/tests/unit/realtime/test_message_category_invariants.py`
-- **_drive_combat_publisher()** (10 connections) — `server/tests/unit/realtime/test_message_category_invariants.py`
-- **_drive_chat_segments()** (8 connections) — `server/tests/unit/realtime/test_message_category_invariants.py`
-- **_drive_command_chokepoint()** (7 connections) — `server/tests/unit/realtime/test_message_category_invariants.py`
-- **_drive_system_events()** (7 connections) — `server/tests/unit/realtime/test_message_category_invariants.py`
-- **UUID** (7 connections)
-- **_StatsPlayer** (7 connections) — `server/tests/unit/realtime/test_message_category_invariants.py`
-- **_drive_dp_decay()** (6 connections) — `server/tests/unit/realtime/test_message_category_invariants.py`
-- **_drive_npc_died()** (6 connections) — `server/tests/unit/realtime/test_message_category_invariants.py`
-- **_drive_rest_countdown()** (6 connections) — `server/tests/unit/realtime/test_message_category_invariants.py`
-- **_drive_direct_command_response()** (5 connections) — `server/tests/unit/realtime/test_message_category_invariants.py`
-- **_drive_posture()** (5 connections) — `server/tests/unit/realtime/test_message_category_invariants.py`
-- **_drive_respawn()** (5 connections) — `server/tests/unit/realtime/test_message_category_invariants.py`
-- **_drive_combat_messaging()** (4 connections) — `server/tests/unit/realtime/test_message_category_invariants.py`
-- **._record()** (4 connections) — `server/tests/unit/realtime/test_message_category_invariants.py`
-- **.handle_player_respawned()** (3 connections) — `server/realtime/player_event_handlers.py`
-- **_drive_rescue_update()** (3 connections) — `server/tests/unit/realtime/test_message_category_invariants.py`
-- **._resolve_player_data_for_respawn_event()** (3 connections) — `server/tests/unit/realtime/test_message_category_invariants.py`
-- **.get_player()** (3 connections) — `server/tests/unit/realtime/test_message_category_invariants.py`
-- **.send_personal_message()** (3 connections) — `server/tests/unit/realtime/test_message_category_invariants.py`
-- *... and 32 more nodes in this community*
+- **test_command_admin.py** (42 connections) — `server/tests/unit/models/test_command_admin.py`
+- **validate_player_name()** (29 connections) — `server/validators/security_validator.py`
+- **SummonCommand** (20 connections) — `server/models/command_admin.py`
+- **TeleportCommand** (18 connections) — `server/models/command_admin.py`
+- **command_admin.py** (14 connections) — `server/models/command_admin.py`
+- **GotoCommand** (12 connections) — `server/models/command_admin.py`
+- **NPCCommand** (12 connections) — `server/models/command_admin.py`
+- **ShutdownCommand** (11 connections) — `server/models/command_admin.py`
+- **.validate_direction_field()** (5 connections) — `server/models/command_admin.py`
+- **.validate_player_name_field()** (4 connections) — `server/models/command_admin.py`
+- **.validate_prototype_id()** (4 connections) — `server/models/command_admin.py`
+- **.validate_player_name_field()** (4 connections) — `server/models/command_admin.py`
+- **.validate_target_player()** (4 connections) — `server/models/command_player_state.py`
+- **.validate_modifier()** (4 connections) — `server/models/command_player_state.py`
+- **test_teleport_command_validate_direction_valid()** (4 connections) — `server/tests/unit/models/test_command_admin.py`
+- **test_teleport_command_with_direction()** (4 connections) — `server/tests/unit/models/test_command_admin.py`
+- **field_validator** (4 connections)
+- **test_goto_command_player_name_max_length()** (3 connections) — `server/tests/unit/models/test_command_admin.py`
+- **test_goto_command_player_name_min_length()** (3 connections) — `server/tests/unit/models/test_command_admin.py`
+- **test_goto_command_required_fields()** (3 connections) — `server/tests/unit/models/test_command_admin.py`
+- **test_goto_command_validate_player_name_calls_validator()** (3 connections) — `server/tests/unit/models/test_command_admin.py`
+- **test_npc_command_default_values()** (3 connections) — `server/tests/unit/models/test_command_admin.py`
+- **test_npc_command_subcommand_max_length()** (3 connections) — `server/tests/unit/models/test_command_admin.py`
+- **test_npc_command_subcommand_min_length()** (3 connections) — `server/tests/unit/models/test_command_admin.py`
+- **test_npc_command_with_args()** (3 connections) — `server/tests/unit/models/test_command_admin.py`
+- *... and 88 more nodes in this community*
 
 ## Relationships
 
-- [look_container.py](look_container.py.md) (25 shared connections)
-- [ConnectionManager](ConnectionManager.md) (7 shared connections)
-- [asyncio](asyncio.md) (6 shared connections)
-- [test_npc_combat_integration_join.py](test_npc_combat_integration_join.py.md) (5 shared connections)
-- [WearableContainerServiceError](WearableContainerServiceError.md) (4 shared connections)
-- [ChatService](ChatService.md) (4 shared connections)
-- [ui-v2/types.ts](ui-v2-types.ts.md) (3 shared connections)
-- [FollowService](FollowService.md) (2 shared connections)
-- [ZoneConfiguration](ZoneConfiguration.md) (2 shared connections)
-- [._bind_event_type](_bind_event_type.md) (2 shared connections)
-- [test_rest_command.py](test_rest_command.py.md) (2 shared connections)
-- [test_database_extended.py](test_database_extended.py.md) (2 shared connections)
+- [BaseCommand](BaseCommand.md) (24 shared connections)
+- [test_security_validator.py](test_security_validator.py.md) (14 shared connections)
+- [rooms.py](rooms.py.md) (6 shared connections)
+- [UtilityCommandFactory](UtilityCommandFactory.md) (5 shared connections)
+- [ValueError](ValueError.md) (5 shared connections)
+- [test_command_moderation.py](test_command_moderation.py.md) (5 shared connections)
+- [player_search_service.py](player_search_service.py.md) (1 shared connections)
+- [players/__init__.py](players-__init__.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/events/event_types.py`
-- `server/realtime/player_event_handlers.py`
-- `server/tests/unit/realtime/test_message_category_invariants.py`
+- `server/models/command_admin.py`
+- `server/models/command_player_state.py`
+- `server/tests/unit/models/test_command_admin.py`
+- `server/tests/unit/validators/test_security_validator.py`
+- `server/validators/security_validator.py`
 
 ## Audit Trail
 
-- EXTRACTED: 151 (92%)
-- INFERRED: 13 (8%)
+- EXTRACTED: 208 (94%)
+- INFERRED: 13 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

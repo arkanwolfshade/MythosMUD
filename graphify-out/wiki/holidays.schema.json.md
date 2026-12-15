@@ -1,30 +1,33 @@
 # holidays.schema.json
 
-> 7 nodes · cohesion 0.29
+> 9 nodes
 
 ## Key Concepts
 
-- **ui-v2 demos** (4 connections) — `client/src/components/ui-v2/demos/README.md`
-- **UI Primitives README** (3 connections) — `client/src/components/ui-v2/primitives/README.md`
-- **ui-v2 demos README** (2 connections) — `client/src/components/ui-v2/demos/README.md`
-- **Contents** (1 connections) — `client/src/components/ui-v2/demos/README.md`
-- **Entry** (1 connections) — `client/src/components/ui-v2/demos/README.md`
-- **Purpose** (1 connections) — `client/src/components/ui-v2/demos/README.md`
-- **UI Primitives** (1 connections) — `client/src/components/ui-v2/primitives/README.md`
+- **holidays.schema.json** (7 connections) — `db/static/schemas/holidays.schema.json`
+- **required** (2 connections) — `db/static/schemas/holidays.schema.json`
+- **required** (2 connections) — `schemas/calendar/holiday.schema.json`
+- **holidays** (2 connections) — `schemas/calendar/holiday.schema.json`
+- **additionalProperties** (1 connections) — `db/static/schemas/holidays.schema.json`
+- **$id** (1 connections) — `db/static/schemas/holidays.schema.json`
+- **$schema** (1 connections) — `db/static/schemas/holidays.schema.json`
+- **title** (1 connections) — `db/static/schemas/holidays.schema.json`
+- **type** (1 connections) — `db/static/schemas/holidays.schema.json`
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [bonus_tags](bonus_tags.md) (1 shared connections)
+- [holiday.schema.json](holiday.schema.json.md) (1 shared connections)
 
 ## Source Files
 
-- `client/src/components/ui-v2/demos/README.md`
-- `client/src/components/ui-v2/primitives/README.md`
+- `db/static/schemas/holidays.schema.json`
+- `schemas/calendar/holiday.schema.json`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (86%)
-- INFERRED: 1 (14%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

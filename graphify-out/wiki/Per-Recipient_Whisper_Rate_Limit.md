@@ -1,10 +1,10 @@
 # Per-Recipient Whisper Rate Limit
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **validate_prototypes.ps1** (0 connections) — `scripts/items/validate_prototypes.ps1`
+- **Per-Recipient Whisper Rate Limit** (0 connections) — `e2e-tests/scenarios/scenario-15-whisper-rate-limiting.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/items/validate_prototypes.ps1`
+- `e2e-tests/scenarios/scenario-15-whisper-rate-limiting.md`
 
 ## Audit Trail
 

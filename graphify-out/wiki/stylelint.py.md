@@ -1,10 +1,10 @@
 # stylelint.py
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Extract Skill** (0 connections) — `.cursor/skills/extract/SKILL.md`
+- **stylelint.py** (0 connections) — `scripts/stylelint.py`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `.cursor/skills/extract/SKILL.md`
+- `scripts/stylelint.py`
 
 ## Audit Trail
 

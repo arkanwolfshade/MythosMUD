@@ -1,37 +1,49 @@
 # test_async_persistence_room_loading.py
 
-> 15 nodes · cohesion 0.22
+> 53 nodes
 
 ## Key Concepts
 
-- **fix_markdown_common_issues.py** (7 connections) — `scripts/fix_markdown_common_issues.py`
-- **fix_markdown_file()** (7 connections) — `scripts/fix_markdown_common_issues.py`
-- **fix_first_line_heading()** (4 connections) — `scripts/fix_markdown_common_issues.py`
-- **fix_link_fragments()** (4 connections) — `scripts/fix_markdown_common_issues.py`
-- **main()** (4 connections) — `scripts/fix_markdown_common_issues.py`
-- **parse_markdownlint_output()** (4 connections) — `scripts/fix_markdown_common_issues.py`
-- **Path** (4 connections)
-- **fix_emphasis_as_heading()** (3 connections) — `scripts/fix_markdown_common_issues.py`
-- **generate_anchor()** (3 connections) — `scripts/fix_markdown_common_issues.py`
-- **Fix MD051: Fix invalid link fragments by generating proper anchors. Scans for…** (1 connections) — `scripts/fix_markdown_common_issues.py`
-- **Generate a markdown anchor from text.** (1 connections) — `scripts/fix_markdown_common_issues.py`
-- **Fix common markdown issues in a file. Returns: (changed, list of fixes applied)** (1 connections) — `scripts/fix_markdown_common_issues.py`
-- **Parse markdownlint output to get files with fixable issues.** (1 connections) — `scripts/fix_markdown_common_issues.py`
-- **Fix MD041: Add top-level heading if file doesn't start with one. Returns:…** (1 connections) — `scripts/fix_markdown_common_issues.py`
-- **Fix MD036: Convert bold/italic used as headings to proper headings. This is…** (1 connections) — `scripts/fix_markdown_common_issues.py`
+- **test_async_persistence_room_loading.py** (31 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_loading.py`
+- **asyncio** (6 connections)
+- **test_ensure_room_cache_loaded_database_error()** (4 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_loading.py`
+- **test_build_room_objects_with_dict_attributes()** (3 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_loading.py`
+- **test_build_room_objects_without_environment_in_attributes()** (3 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_loading.py`
+- **test_ensure_room_cache_loaded_already_loaded()** (3 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_loading.py`
+- **test_ensure_room_cache_loaded_concurrent_load()** (3 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_loading.py`
+- **test_ensure_room_cache_loaded_os_error()** (3 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_loading.py`
+- **test_ensure_room_cache_loaded_runtime_error()** (3 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_loading.py`
+- **test_build_room_objects_debug_logging()** (2 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_loading.py`
+- **test_build_room_objects_success()** (2 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_loading.py`
+- **test_build_room_objects_with_exits()** (2 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_loading.py`
+- **test_build_room_objects_with_non_dict_attributes()** (2 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_loading.py`
+- **test_load_room_cache_success()** (2 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_loading.py`
+- **test_load_room_cache_with_rooms_logs_sample_ids()** (2 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_loading.py`
+- **test_process_exit_rows_debug_logging()** (2 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_loading.py`
+- **test_process_exit_rows_empty_list()** (2 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_loading.py`
+- **test_process_exit_rows_multiple_exits_same_room()** (2 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_loading.py`
+- **test_process_exit_rows_with_full_room_ids()** (2 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_loading.py`
+- **test_process_exit_rows_with_partial_room_ids()** (2 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_loading.py`
+- **test_process_exit_rows_zone_single_part()** (2 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_loading.py`
+- **test_process_room_rows_empty_list()** (2 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_loading.py`
+- **test_process_room_rows_with_full_room_id()** (2 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_loading.py`
+- **test_process_room_rows_with_none_attributes()** (2 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_loading.py`
+- **test_process_room_rows_with_partial_room_id()** (2 connections) — `server/tests/unit/infrastructure/test_async_persistence_room_loading.py`
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [RoomCacheLoader](RoomCacheLoader.md) (4 shared connections)
+- [DatabaseError](DatabaseError.md) (3 shared connections)
 
 ## Source Files
 
-- `scripts/fix_markdown_common_issues.py`
+- `server/tests/unit/infrastructure/test_async_persistence_room_loading.py`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 61 (95%)
+- INFERRED: 3 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

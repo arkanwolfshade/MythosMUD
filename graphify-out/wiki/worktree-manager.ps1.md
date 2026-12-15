@@ -1,12 +1,14 @@
 # worktree-manager.ps1
 
-> 3 nodes · cohesion 0.67
+> 5 nodes
 
 ## Key Concepts
 
-- **Chaosium graphify snapshot - S. Petersen's Field Guide to Lovecraftian Horrors** (2 connections) — `data/MythosMUD-Obsidian/raw/chaosium/s-petersen-s-field-guide-to-lovecraftian-horrors/MANIFEST.md`
-- **s-petersen-s-field-guide-to-lovecraftian-horrors/MANIFEST.md** (1 connections) — `data/MythosMUD-Obsidian/raw/chaosium/s-petersen-s-field-guide-to-lovecraftian-horrors/MANIFEST.md`
-- **Honesty notes** (1 connections) — `data/MythosMUD-Obsidian/raw/chaosium/s-petersen-s-field-guide-to-lovecraftian-horrors/MANIFEST.md`
+- **worktree-manager.ps1** (4 connections) — `scripts/worktree-manager.ps1`
+- **Remove-LegacyBranch()** (1 connections) — `scripts/worktree-manager.ps1`
+- **Show-WorktreeInfo()** (1 connections) — `scripts/worktree-manager.ps1`
+- **Show-WorktreeStatus()** (1 connections) — `scripts/worktree-manager.ps1`
+- **Switch-ToWorktree()** (1 connections) — `scripts/worktree-manager.ps1`
 
 ## Relationships
 
@@ -14,11 +16,11 @@
 
 ## Source Files
 
-- `data/MythosMUD-Obsidian/raw/chaosium/s-petersen-s-field-guide-to-lovecraftian-horrors/MANIFEST.md`
+- `scripts/worktree-manager.ps1`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

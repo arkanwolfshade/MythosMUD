@@ -1,59 +1,53 @@
 # test_config_models.py
 
-> 44 nodes · cohesion 0.06
+> 26 nodes
 
 ## Key Concepts
 
-- **FakeHallucinationService** (15 connections) — `server/services/fake_hallucination_service.py`
-- **handle_hallucination_triggers()** (12 connections) — `server/services/passive_lucidity_flux/hallucinations.py`
-- **handle_fake_hallucination()** (10 connections) — `server/services/passive_lucidity_flux/hallucinations.py`
-- **handle_room_text_overlay_hallucination()** (10 connections) — `server/services/passive_lucidity_flux/hallucinations.py`
-- **test_passive_lucidity_hallucinations.py** (9 connections) — `server/tests/unit/services/test_passive_lucidity_hallucinations.py`
-- **handle_uneasy_room_entry_hallucination()** (7 connections) — `server/services/passive_lucidity_flux/hallucinations.py`
-- **asyncio** (7 connections)
-- **UUID** (6 connections)
-- **.generate_fake_npc_tell()** (4 connections) — `server/services/fake_hallucination_service.py`
-- **.generate_room_text_overlay()** (4 connections) — `server/services/fake_hallucination_service.py`
-- **FakeNpcTellData** (4 connections) — `server/services/fake_hallucination_service.py`
-- **RoomTextOverlayData** (4 connections) — `server/services/fake_hallucination_service.py`
-- **test_handle_fake_hallucination_npc_tell()** (4 connections) — `server/tests/unit/services/test_passive_lucidity_hallucinations.py`
-- **test_handle_fake_hallucination_room_overlay()** (4 connections) — `server/tests/unit/services/test_passive_lucidity_hallucinations.py`
-- **test_handle_phantom_hostile_hallucination()** (4 connections) — `server/tests/unit/services/test_passive_lucidity_hallucinations.py`
-- **test_handle_uneasy_room_entry_hallucination_delivers_overlay_only()** (4 connections) — `server/tests/unit/services/test_passive_lucidity_hallucinations.py`
-- **UUID** (3 connections)
-- **test_fake_hallucination_generate_npc_tell()** (3 connections) — `server/tests/unit/services/test_hallucination_services.py`
-- **test_fake_hallucination_generate_room_overlay()** (3 connections) — `server/tests/unit/services/test_hallucination_services.py`
-- **test_handle_hallucination_triggers_no_record()** (3 connections) — `server/tests/unit/services/test_passive_lucidity_hallucinations.py`
-- **test_handle_hallucination_triggers_phantom_path()** (3 connections) — `server/tests/unit/services/test_passive_lucidity_hallucinations.py`
-- **test_handle_hallucination_triggers_wrong_tier()** (3 connections) — `server/tests/unit/services/test_passive_lucidity_hallucinations.py`
-- **.__init__()** (2 connections) — `server/services/fake_hallucination_service.py`
-- **.select_hallucination_type()** (2 connections) — `server/services/fake_hallucination_service.py`
-- **TypedDict** (2 connections)
-- *... and 19 more nodes in this community*
+- **test_config_models.py** (27 connections) — `server/tests/unit/config/test_config_models.py`
+- **test_database_config_validate_pool_config_invalid()** (2 connections) — `server/tests/unit/config/test_config_models.py`
+- **test_database_config_validate_pool_config_positive()** (2 connections) — `server/tests/unit/config/test_config_models.py`
+- **test_database_config_validate_url_postgresql()** (2 connections) — `server/tests/unit/config/test_config_models.py`
+- **test_default_cors_origins_no_env()** (2 connections) — `server/tests/unit/config/test_config_models.py`
+- **test_logging_config_rotation_backup_count_override()** (2 connections) — `server/tests/unit/config/test_config_models.py`
+- **test_parse_env_list_csv()** (2 connections) — `server/tests/unit/config/test_config_models.py`
+- **test_parse_env_list_empty_string()** (2 connections) — `server/tests/unit/config/test_config_models.py`
+- **test_parse_env_list_json()** (2 connections) — `server/tests/unit/config/test_config_models.py`
+- **test_server_config_default_host()** (2 connections) — `server/tests/unit/config/test_config_models.py`
+- **test_server_config_validate_port_invalid_high()** (2 connections) — `server/tests/unit/config/test_config_models.py`
+- **test_server_config_validate_port_invalid_low()** (2 connections) — `server/tests/unit/config/test_config_models.py`
+- **test_server_config_validate_port_valid()** (2 connections) — `server/tests/unit/config/test_config_models.py`
+- **Unit tests for configuration models.** (1 connections) — `server/tests/unit/config/test_config_models.py`
+- **Test DatabaseConfig URL validation with PostgreSQL URL.** (1 connections) — `server/tests/unit/config/test_config_models.py`
+- **Test DatabaseConfig pool config validation with positive values.** (1 connections) — `server/tests/unit/config/test_config_models.py`
+- **Test DatabaseConfig pool config validation with invalid value.** (1 connections) — `server/tests/unit/config/test_config_models.py`
+- **An explicit LOGGING_ROTATION_BACKUP_COUNT still wins over the default.** (1 connections) — `server/tests/unit/config/test_config_models.py`
+- **Test parsing empty string as env list.** (1 connections) — `server/tests/unit/config/test_config_models.py`
+- **Test parsing JSON list.** (1 connections) — `server/tests/unit/config/test_config_models.py`
+- **Test parsing CSV list.** (1 connections) — `server/tests/unit/config/test_config_models.py`
+- **Test default CORS origins when no env vars set.** (1 connections) — `server/tests/unit/config/test_config_models.py`
+- **Test ServerConfig default host.** (1 connections) — `server/tests/unit/config/test_config_models.py`
+- **Test ServerConfig port validation with valid port.** (1 connections) — `server/tests/unit/config/test_config_models.py`
+- **Test ServerConfig port validation with port too low.** (1 connections) — `server/tests/unit/config/test_config_models.py`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [look_container.py](look_container.py.md) (10 shared connections)
-- [test_metrics_endpoints.py](test_metrics_endpoints.py.md) (5 shared connections)
-- [test_container_helpers_inventory_ops.py](test_container_helpers_inventory_ops.py.md) (4 shared connections)
-- [Room](Room.md) (4 shared connections)
-- [test_database_helpers.py](test_database_helpers.py.md) (2 shared connections)
-- [test_database_extended.py](test_database_extended.py.md) (2 shared connections)
-- [test_security_headers.py](test_security_headers.py.md) (1 shared connections)
-- [ExitEdge.tsx](ExitEdge.tsx.md) (1 shared connections)
-- [_find_item_in_equipped](_find_item_in_equipped.md) (1 shared connections)
-- [test_container_persistence_extended_row_helpers.py](test_container_persistence_extended_row_helpers.py.md) (1 shared connections)
+- [test_game_config_default_tick_rate](test_game_config_default_tick_rate.md) (5 shared connections)
+- [_make_game_config](_make_game_config.md) (4 shared connections)
+- [GameConfig](GameConfig.md) (1 shared connections)
+- [test_database_config_validate_url_empty](test_database_config_validate_url_empty.md) (1 shared connections)
+- [test_logging_config_rotation_backup_count_default](test_logging_config_rotation_backup_count_default.md) (1 shared connections)
+- [test_parse_env_list_none](test_parse_env_list_none.md) (1 shared connections)
+- [test_default_cors_origins_with_env](test_default_cors_origins_with_env.md) (1 shared connections)
 
 ## Source Files
 
-- `server/services/fake_hallucination_service.py`
-- `server/services/passive_lucidity_flux/hallucinations.py`
-- `server/tests/unit/services/test_hallucination_services.py`
-- `server/tests/unit/services/test_passive_lucidity_hallucinations.py`
+- `server/tests/unit/config/test_config_models.py`
 
 ## Audit Trail
 
-- EXTRACTED: 91 (100%)
+- EXTRACTED: 39 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

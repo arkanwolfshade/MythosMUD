@@ -1,10 +1,10 @@
 # create_e2e_test_players.sql
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **add_npc_name_constraint.sql** (0 connections) — `server/scripts/add_npc_name_constraint.sql`
+- **create_e2e_test_players.sql** (0 connections) — `scripts/create_e2e_test_players.sql`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `server/scripts/add_npc_name_constraint.sql`
+- `scripts/create_e2e_test_players.sql`
 
 ## Audit Trail
 

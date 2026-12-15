@@ -1,56 +1,53 @@
 # asyncio
 
-> 115 nodes · cohesion 0.03
+> 53 nodes
 
 ## Key Concepts
 
-- **look_helpers.py** (30 connections) — `server/commands/look_helpers.py`
-- **test_look_helpers.py** (30 connections) — `server/tests/unit/commands/test_look_helpers.py`
-- **test_look_helpers_functions.py** (29 connections) — `server/tests/unit/commands/test_look_helpers_functions.py`
-- **_get_health_label()** (17 connections) — `server/commands/look_helpers.py`
-- **_get_lucidity_label()** (17 connections) — `server/commands/look_helpers.py`
-- **_get_visible_equipment()** (11 connections) — `server/commands/look_helpers.py`
-- **_get_wearable_container_service()** (11 connections) — `server/commands/look_helpers.py`
-- **_is_direction()** (11 connections) — `server/commands/look_helpers.py`
-- **_parse_instance_number()** (11 connections) — `server/commands/look_helpers.py`
-- **_get_corruption_label()** (9 connections) — `server/commands/look_helpers.py`
-- **_get_corruption_prose()** (9 connections) — `server/commands/look_helpers.py`
-- **Protocol** (5 connections)
-- **_stat_number()** (5 connections) — `server/commands/look_helpers.py`
-- **_EquippedPlayer** (4 connections) — `server/commands/look_helpers.py`
-- **test_get_corruption_label_all_tiers()** (3 connections) — `server/tests/unit/commands/test_look_helpers_functions.py`
-- **test_get_corruption_label_defaults_to_untainted_when_missing()** (3 connections) — `server/tests/unit/commands/test_look_helpers_functions.py`
-- **test_get_corruption_prose_none_below_marked()** (3 connections) — `server/tests/unit/commands/test_look_helpers_functions.py`
-- **test_get_health_label_critical()** (3 connections) — `server/tests/unit/commands/test_look_helpers_functions.py`
-- **test_get_health_label_healthy()** (3 connections) — `server/tests/unit/commands/test_look_helpers_functions.py`
-- **test_get_health_label_mortally_wounded()** (3 connections) — `server/tests/unit/commands/test_look_helpers_functions.py`
-- **test_get_health_label_wounded()** (3 connections) — `server/tests/unit/commands/test_look_helpers_functions.py`
-- **test_get_lucidity_label_disturbed_medium()** (3 connections) — `server/tests/unit/commands/test_look_helpers_functions.py`
-- **test_get_lucidity_label_lucid()** (3 connections) — `server/tests/unit/commands/test_look_helpers_functions.py`
-- **test_get_lucidity_label_mad()** (3 connections) — `server/tests/unit/commands/test_look_helpers_functions.py`
-- **test_get_lucidity_label_mad_negative()** (3 connections) — `server/tests/unit/commands/test_look_helpers_functions.py`
-- *... and 90 more nodes in this community*
+- **asyncio** (18 connections)
+- **TestHelperFunctions** (10 connections) — `server/tests/unit/api/test_containers.py`
+- **TestOpenContainer** (10 connections) — `server/tests/unit/api/test_containers.py`
+- **TestTransferItems** (10 connections) — `server/tests/unit/api/test_containers.py`
+- **TestCloseContainer** (7 connections) — `server/tests/unit/api/test_containers.py`
+- **OpenContainerRequest** (7 connections)
+- **.test_close_container_rate_limit()** (6 connections) — `server/tests/unit/api/test_containers.py`
+- **.test_open_container_access_denied()** (6 connections) — `server/tests/unit/api/test_containers.py`
+- **.test_open_container_locked()** (6 connections) — `server/tests/unit/api/test_containers.py`
+- **.test_open_container_not_found()** (6 connections) — `server/tests/unit/api/test_containers.py`
+- **.test_open_container_rate_limit()** (6 connections) — `server/tests/unit/api/test_containers.py`
+- **.test_close_container_not_authenticated()** (5 connections) — `server/tests/unit/api/test_containers.py`
+- **.test_close_container_success()** (5 connections) — `server/tests/unit/api/test_containers.py`
+- **.test_open_container_not_authenticated()** (5 connections) — `server/tests/unit/api/test_containers.py`
+- **.test_open_container_success()** (5 connections) — `server/tests/unit/api/test_containers.py`
+- **.test_transfer_items_capacity_error()** (5 connections) — `server/tests/unit/api/test_containers.py`
+- **.test_transfer_items_rate_limit()** (5 connections) — `server/tests/unit/api/test_containers.py`
+- **.test_transfer_items_stale_token()** (5 connections) — `server/tests/unit/api/test_containers.py`
+- **.test_get_player_id_from_user_not_found()** (4 connections) — `server/tests/unit/api/test_containers.py`
+- **.test_get_player_id_from_user_success()** (4 connections) — `server/tests/unit/api/test_containers.py`
+- **.test_transfer_items_not_authenticated()** (4 connections) — `server/tests/unit/api/test_containers.py`
+- **.test_transfer_items_to_container()** (4 connections) — `server/tests/unit/api/test_containers.py`
+- **.test_transfer_items_to_player()** (4 connections) — `server/tests/unit/api/test_containers.py`
+- **CloseContainerRequest** (4 connections)
+- **.test_create_error_context()** (3 connections) — `server/tests/unit/api/test_containers.py`
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [FeatureFlagService](FeatureFlagService.md) (12 shared connections)
-- [_RecordingRoom](_RecordingRoom.md) (6 shared connections)
-- [test_active_lucidity_service.py](test_active_lucidity_service.py.md) (5 shared connections)
-- [WebSocketRequestContext](WebSocketRequestContext.md) (3 shared connections)
-- [look_helpers.py](look_helpers.py.md) (3 shared connections)
-- [Room](Room.md) (2 shared connections)
-- [test_lucidity_recovery_commands.py](test_lucidity_recovery_commands.py.md) (1 shared connections)
+- [container_endpoints_basic.py](container_endpoints_basic.py.md) (27 shared connections)
+- [DatabaseError](DatabaseError.md) (6 shared connections)
+- [ContainerServiceError](ContainerServiceError.md) (5 shared connections)
+- [LoggedHTTPException](LoggedHTTPException.md) (4 shared connections)
+- [ContainerService](ContainerService.md) (1 shared connections)
+- [handle_transfer_items_exceptions](handle_transfer_items_exceptions.md) (1 shared connections)
 
 ## Source Files
 
-- `server/commands/look_helpers.py`
-- `server/tests/unit/commands/test_look_helpers.py`
-- `server/tests/unit/commands/test_look_helpers_functions.py`
+- `server/tests/unit/api/test_containers.py`
 
 ## Audit Trail
 
-- EXTRACTED: 210 (100%)
-- INFERRED: 1 (0%)
+- EXTRACTED: 94 (81%)
+- INFERRED: 22 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

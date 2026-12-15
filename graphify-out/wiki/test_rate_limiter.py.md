@@ -1,50 +1,51 @@
 # test_rate_limiter.py
 
-> 28 nodes · cohesion 0.10
+> 90 nodes
 
 ## Key Concepts
 
-- **Stats** (12 connections)
-- **.roll_stats()** (7 connections) — `server/game/stats_generator.py`
-- **.roll_stats_with_profession()** (7 connections) — `server/game/stats_generator.py`
-- **_ProfessionStatRequirementsSource** (6 connections) — `server/game/stats_generator.py`
-- **._roll_until_profession_requirements_met()** (6 connections) — `server/game/stats_generator.py`
-- **.get_available_classes()** (5 connections) — `server/game/stats_generator.py`
-- **._resolve_profession_stat_requirements()** (5 connections) — `server/game/stats_generator.py`
-- **._roll_3d6()** (5 connections) — `server/game/stats_generator.py`
-- **._roll_size()** (5 connections) — `server/game/stats_generator.py`
-- **.roll_stats_with_validation()** (5 connections) — `server/game/stats_generator.py`
-- **._check_profession_requirements()** (4 connections) — `server/game/stats_generator.py`
-- **._roll_4d6_drop_lowest()** (4 connections) — `server/game/stats_generator.py`
-- **._roll_point_buy()** (4 connections) — `server/game/stats_generator.py`
-- **.validate_class_prerequisites()** (4 connections) — `server/game/stats_generator.py`
-- **.get_stat_requirements()** (1 connections) — `server/game/stats_generator.py`
-- **Protocol** (1 connections)
-- **Roll character stats using the specified method. Args: method: Rolling method…** (1 connections) — `server/game/stats_generator.py`
-- **Roll Size using formula: (2D6+6)*5 (range 40-90).** (1 connections) — `server/game/stats_generator.py`
-- **Roll stats using 3d6 method (scaled to 15-90 range).** (1 connections) — `server/game/stats_generator.py`
-- **Roll stats using 4d6 drop lowest method (more generous, scaled to 15-90 range).** (1 connections) — `server/game/stats_generator.py`
-- **Generate stats using a point-buy system (balanced, scaled to 1-100 range).** (1 connections) — `server/game/stats_generator.py`
-- **Check if stats meet the prerequisites for a given class. Args: stats: The…** (1 connections) — `server/game/stats_generator.py`
-- **Get a list of classes that the character qualifies for. Args: stats: The…** (1 connections) — `server/game/stats_generator.py`
-- **Roll stats and validate against class requirements. Args: method: The rolling…** (1 connections) — `server/game/stats_generator.py`
-- **Load stat requirements from the caller-supplied profession object.** (1 connections) — `server/game/stats_generator.py`
-- *... and 3 more nodes in this community*
+- **test_rate_limiter.py** (35 connections) — `server/tests/unit/services/test_rate_limiter.py`
+- **RateLimiter** (17 connections) — `server/services/rate_limiter.py`
+- **._cleanup_old_entries()** (6 connections) — `server/services/rate_limiter.py`
+- **.get_limit()** (6 connections) — `server/services/rate_limiter.py`
+- **.check_rate_limit()** (5 connections) — `server/services/rate_limiter.py`
+- **.get_player_stats()** (5 connections) — `server/services/rate_limiter.py`
+- **rate_limiter()** (5 connections) — `server/tests/unit/services/test_rate_limiter.py`
+- **.get_remaining_messages()** (4 connections) — `server/services/rate_limiter.py`
+- **.__init__()** (4 connections) — `server/services/rate_limiter.py`
+- **.record_message()** (4 connections) — `server/services/rate_limiter.py`
+- **test_rate_limiter_initialization()** (4 connections) — `server/tests/unit/services/test_rate_limiter.py`
+- **test_rate_limiter_legacy_config()** (4 connections) — `server/tests/unit/services/test_rate_limiter.py`
+- **.get_system_stats()** (3 connections) — `server/services/rate_limiter.py`
+- **.is_player_rate_limited()** (3 connections) — `server/services/rate_limiter.py`
+- **mock_config()** (3 connections) — `server/tests/unit/services/test_rate_limiter.py`
+- **.reset_player_limits()** (2 connections) — `server/services/rate_limiter.py`
+- **.set_limit()** (2 connections) — `server/services/rate_limiter.py`
+- **test_check_rate_limit_disabled()** (2 connections) — `server/tests/unit/services/test_rate_limiter.py`
+- **test_check_rate_limit_error_handling()** (2 connections) — `server/tests/unit/services/test_rate_limiter.py`
+- **test_check_rate_limit_exceeds_limit()** (2 connections) — `server/tests/unit/services/test_rate_limiter.py`
+- **test_check_rate_limit_logs_violation()** (2 connections) — `server/tests/unit/services/test_rate_limiter.py`
+- **test_check_rate_limit_within_limits()** (2 connections) — `server/tests/unit/services/test_rate_limiter.py`
+- **test_cleanup_old_entries()** (2 connections) — `server/tests/unit/services/test_rate_limiter.py`
+- **test_get_limit_default()** (2 connections) — `server/tests/unit/services/test_rate_limiter.py`
+- **test_get_limit_existing()** (2 connections) — `server/tests/unit/services/test_rate_limiter.py`
+- *... and 65 more nodes in this community*
 
 ## Relationships
 
-- [testing_examples.py](testing_examples.py.md) (14 shared connections)
-- [test_inventory_mutation_guard_error_handling.py](test_inventory_mutation_guard_error_handling.py.md) (1 shared connections)
-- [test_lucidity_recovery_commands.py](test_lucidity_recovery_commands.py.md) (1 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (4 shared connections)
+- [RateLimiter](RateLimiter.md) (3 shared connections)
+- [test_chat_logger.py](test_chat_logger.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/game/stats_generator.py`
+- `server/services/rate_limiter.py`
+- `server/tests/unit/services/test_rate_limiter.py`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 107 (96%)
+- INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

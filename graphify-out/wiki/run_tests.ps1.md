@@ -1,10 +1,10 @@
 # run_tests.ps1
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **run_invite_tools.ps1** (0 connections) — `tools/invite_tools/run_invite_tools.ps1`
+- **run_tests.ps1** (0 connections) — `scripts/tests/run_tests.ps1`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `tools/invite_tools/run_invite_tools.ps1`
+- `scripts/tests/run_tests.ps1`
 
 ## Audit Trail
 

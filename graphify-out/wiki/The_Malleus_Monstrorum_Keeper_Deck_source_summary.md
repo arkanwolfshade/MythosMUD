@@ -1,24 +1,25 @@
 # The Malleus Monstrorum Keeper Deck (source summary)
 
-> 3 nodes · cohesion 0.67
+> 4 nodes
 
 ## Key Concepts
 
-- **remove_dir()** (2 connections) — `scripts/clean.py`
-- **clean.py** (1 connections) — `scripts/clean.py`
-- **Path** (1 connections)
+- **The Malleus Monstrorum Keeper Deck (source summary)** (3 connections) — `data/MythosMUD-Obsidian/wiki/sources/The Malleus Monstrorum Keeper Deck.md`
+- **The Malleus Monstrorum Keeper Deck.md** (2 connections) — `data/MythosMUD-Obsidian/wiki/sources/The Malleus Monstrorum Keeper Deck.md`
+- **For MythosMUD design** (1 connections) — `data/MythosMUD-Obsidian/wiki/sources/The Malleus Monstrorum Keeper Deck.md`
+- **Links** (1 connections) — `data/MythosMUD-Obsidian/wiki/sources/The Malleus Monstrorum Keeper Deck.md`
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [Chaosium CoC Catalog.md](Chaosium_CoC_Catalog.md.md) (1 shared connections)
 
 ## Source Files
 
-- `scripts/clean.py`
+- `data/MythosMUD-Obsidian/wiki/sources/The Malleus Monstrorum Keeper Deck.md`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

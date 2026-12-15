@@ -1,49 +1,53 @@
 # test_player_repository.py
 
-> 29 nodes · cohesion 0.10
+> 78 nodes
 
 ## Key Concepts
 
-- **ascii_map_exits.py** (15 connections) — `server/services/ascii_map_exits.py`
-- **build_departures()** (5 connections) — `server/services/ascii_map_exits.py`
-- **build_exit_bridges()** (5 connections) — `server/services/ascii_map_exits.py`
-- **get_horizontal_exit_char()** (5 connections) — `server/services/ascii_map_exits.py`
-- **get_vertical_exit_char()** (5 connections) — `server/services/ascii_map_exits.py`
-- **horizontal_exit_char_between()** (4 connections) — `server/services/ascii_map_exits.py`
-- **_index_room_positions()** (4 connections) — `server/services/ascii_map_exits.py`
-- **_room_id()** (4 connections) — `server/services/ascii_map_exits.py`
-- **vertical_exit_char_between()** (4 connections) — `server/services/ascii_map_exits.py`
-- **ExitLookup** (3 connections)
-- **_departing_directions()** (3 connections) — `server/services/ascii_map_exits.py`
-- **_horizontal_bridge_cells()** (3 connections) — `server/services/ascii_map_exits.py`
-- **_vertical_bridge_cells()** (3 connections) — `server/services/ascii_map_exits.py`
-- **ExitInfo** (2 connections)
-- **Grid** (2 connections)
-- **reverse_direction()** (2 connections) — `server/services/ascii_map_exits.py`
-- **Exit geometry for the ASCII map. Extracted from `ascii_map_renderer.py` to…** (1 connections) — `server/services/ascii_map_exits.py`
-- **Exit character shown on the row between (x, y) and the room below it, or None.** (1 connections) — `server/services/ascii_map_exits.py`
-- **Stable identifier for `room`, or "" when it has none.** (1 connections) — `server/services/ascii_map_exits.py`
-- **Room ids present in this view, and the map cell each positioned one occupies.** (1 connections) — `server/services/ascii_map_exits.py`
-- **Directions of `room`'s exits whose target is not part of this view.** (1 connections) — `server/services/ascii_map_exits.py`
-- **Directions in which each room has an exit leading OUT of the loaded area. A map…** (1 connections) — `server/services/ascii_map_exits.py`
-- **Cells strictly between (x, y) and an east/west target more than one column away.** (1 connections) — `server/services/ascii_map_exits.py`
-- **Cells strictly between (x, y) and a north/south target more than one row away.** (1 connections) — `server/services/ascii_map_exits.py`
-- **Cells lying strictly between two rooms joined by a single exit. A grid cell is…** (1 connections) — `server/services/ascii_map_exits.py`
-- *... and 4 more nodes in this community*
+- **test_player_repository.py** (43 connections) — `server/tests/unit/persistence/test_player_repository.py`
+- **asyncio** (23 connections)
+- **_make_mock_row()** (10 connections) — `server/tests/unit/persistence/test_player_repository.py`
+- **_ScalarResult** (6 connections) — `server/tests/unit/persistence/test_player_repository.py`
+- **_SessionCM** (6 connections) — `server/tests/unit/persistence/test_player_repository.py`
+- **test_save_player_allows_new_player()** (6 connections) — `server/tests/unit/persistence/test_player_repository.py`
+- **test_save_player_refuses_deleted_player()** (6 connections) — `server/tests/unit/persistence/test_player_repository.py`
+- **_session_maker_double()** (5 connections) — `server/tests/unit/persistence/test_player_repository.py`
+- **test_get_player_by_name_success()** (5 connections) — `server/tests/unit/persistence/test_player_repository.py`
+- **mock_player()** (4 connections) — `server/tests/unit/persistence/test_player_repository.py`
+- **player_repository()** (4 connections) — `server/tests/unit/persistence/test_player_repository.py`
+- **test_get_active_players_by_user_id_success()** (4 connections) — `server/tests/unit/persistence/test_player_repository.py`
+- **test_get_player_by_id_success()** (4 connections) — `server/tests/unit/persistence/test_player_repository.py`
+- **test_get_player_by_name_database_error()** (4 connections) — `server/tests/unit/persistence/test_player_repository.py`
+- **test_get_player_by_user_id_success()** (4 connections) — `server/tests/unit/persistence/test_player_repository.py`
+- **test_get_players_batch_success()** (4 connections) — `server/tests/unit/persistence/test_player_repository.py`
+- **test_get_players_by_user_id_success()** (4 connections) — `server/tests/unit/persistence/test_player_repository.py`
+- **test_get_players_in_room_success()** (4 connections) — `server/tests/unit/persistence/test_player_repository.py`
+- **test_list_players_database_error()** (4 connections) — `server/tests/unit/persistence/test_player_repository.py`
+- **test_list_players_success()** (4 connections) — `server/tests/unit/persistence/test_player_repository.py`
+- **test_save_player_database_error()** (4 connections) — `server/tests/unit/persistence/test_player_repository.py`
+- **test_delete_player_not_found()** (3 connections) — `server/tests/unit/persistence/test_player_repository.py`
+- **test_delete_player_success()** (3 connections) — `server/tests/unit/persistence/test_player_repository.py`
+- **test_get_player_by_id_not_found()** (3 connections) — `server/tests/unit/persistence/test_player_repository.py`
+- **test_get_player_by_name_not_found()** (3 connections) — `server/tests/unit/persistence/test_player_repository.py`
+- *... and 53 more nodes in this community*
 
 ## Relationships
 
-- [mock_container](mock_container.md) (1 shared connections)
-- [NATS Complete Remediation Summary](NATS_Complete_Remediation_Summary.md) (1 shared connections)
+- [PlayerRepository](PlayerRepository.md) (7 shared connections)
+- [DatabaseError](DatabaseError.md) (5 shared connections)
+- [PlayerSnapshot](PlayerSnapshot.md) (4 shared connections)
+- [player_snapshot.py](player_snapshot.py.md) (1 shared connections)
+- [event_types.py](event_types.py.md) (1 shared connections)
+- [log_and_raise](log_and_raise.md) (1 shared connections)
 
 ## Source Files
 
-- `server/services/ascii_map_exits.py`
+- `server/tests/unit/persistence/test_player_repository.py`
 
 ## Audit Trail
 
-- EXTRACTED: 42 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 124 (94%)
+- INFERRED: 8 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

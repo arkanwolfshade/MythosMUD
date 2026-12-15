@@ -1,10 +1,10 @@
 # Quest Design Guidelines
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **check_professions_structure.py** (0 connections) — `scripts/check_professions_structure.py`
+- **Quest Design Guidelines** (0 connections) — `docs/QUEST_DESIGN_GUIDELINES.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/check_professions_structure.py`
+- `docs/QUEST_DESIGN_GUIDELINES.md`
 
 ## Audit Trail
 

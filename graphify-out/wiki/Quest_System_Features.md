@@ -1,10 +1,10 @@
 # Quest System Features
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **clean_logs.ps1** (0 connections) — `scripts/clean_logs.ps1`
+- **Quest System Features** (0 connections) — `docs/QUEST_SYSTEM_FEATURES.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/clean_logs.ps1`
+- `docs/QUEST_SYSTEM_FEATURES.md`
 
 ## Audit Trail
 

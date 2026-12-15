@@ -1,61 +1,60 @@
 # test_connection_establishment.py
 
-> 125 nodes · cohesion 0.03
+> 102 nodes
 
 ## Key Concepts
 
-- **rescue_commands.py** (45 connections) — `server/commands/rescue_commands.py`
-- **test_rescue_commands.py** (38 connections) — `server/tests/unit/commands/test_rescue_commands.py`
-- **handle_ground_command()** (30 connections) — `server/commands/rescue_commands.py`
-- **asyncio** (20 connections)
-- **ground_commands_test_support.py** (18 connections) — `server/tests/unit/commands/ground_commands_test_support.py`
-- **_ground_rig()** (15 connections) — `server/tests/unit/commands/test_rescue_commands.py`
-- **handle_rescue_command()** (14 connections) — `server/commands/rescue_commands.py`
-- **FakeSession** (11 connections) — `server/tests/unit/commands/ground_commands_test_support.py`
-- **_finish_ground()** (10 connections) — `server/commands/rescue_commands.py`
-- **_run_ground()** (10 connections) — `server/tests/unit/commands/test_rescue_commands.py`
-- **_apply_grounding_adjustment()** (9 connections) — `server/commands/rescue_commands.py`
-- **_GroundRig** (9 connections) — `server/tests/unit/commands/test_rescue_commands.py`
-- **FakePersistence** (8 connections) — `server/tests/unit/commands/ground_commands_test_support.py`
-- **FakePlayer** (7 connections) — `server/tests/unit/commands/ground_commands_test_support.py`
-- **ground_request()** (7 connections) — `server/tests/unit/commands/ground_commands_test_support.py`
-- **_GroundContext** (6 connections) — `server/commands/rescue_commands.py`
-- **_GroundPersistence** (6 connections) — `server/commands/rescue_commands.py`
-- **_GroundPlayer** (6 connections) — `server/commands/rescue_commands.py`
-- **_validate_ground_context()** (6 connections) — `server/commands/rescue_commands.py`
-- **_validate_ground_target()** (6 connections) — `server/commands/rescue_commands.py`
-- **FakeLucidityService** (6 connections) — `server/tests/unit/commands/ground_commands_test_support.py`
-- **patch** (6 connections)
-- **test_handle_ground_command_apply_lucidity_error()** (6 connections) — `server/tests/unit/commands/test_rescue_commands.py`
-- **test_handle_ground_command_not_catatonic()** (6 connections) — `server/tests/unit/commands/test_rescue_commands.py`
-- **test_handle_ground_command_rejects_while_in_combat()** (6 connections) — `server/tests/unit/commands/test_rescue_commands.py`
-- *... and 100 more nodes in this community*
+- **test_connection_establishment.py** (57 connections) — `server/tests/unit/realtime/test_connection_establishment.py`
+- **_as_mgr()** (44 connections) — `server/tests/unit/realtime/test_connection_establishment.py`
+- **_make_manager()** (42 connections) — `server/tests/unit/realtime/test_connection_establishment.py`
+- **connection_establishment.py** (34 connections) — `server/realtime/connection_establishment.py`
+- **_EstablishmentConnectionManager** (21 connections) — `server/realtime/connection_establishment.py`
+- **UUID** (16 connections)
+- **_track_player_presence()** (13 connections) — `server/realtime/connection_establishment.py`
+- **_find_dead_connections()** (11 connections) — `server/realtime/connection_establishment.py`
+- **_setup_player_and_room()** (11 connections) — `server/realtime/connection_establishment.py`
+- **asyncio** (11 connections)
+- **_cleanup_dead_connections()** (10 connections) — `server/realtime/connection_establishment.py`
+- **_bind_accepted_websocket()** (9 connections) — `server/realtime/connection_establishment.py`
+- **_cleanup_failed_connection()** (9 connections) — `server/realtime/connection_establishment.py`
+- **_register_new_connection()** (9 connections) — `server/realtime/connection_establishment.py`
+- **_setup_session_tracking()** (9 connections) — `server/realtime/connection_establishment.py`
+- **_update_player_connection_list()** (9 connections) — `server/realtime/connection_establishment.py`
+- **_setup_connection_metadata()** (8 connections) — `server/realtime/connection_establishment.py`
+- **test_cleanup_failed_connection_success()** (8 connections) — `server/tests/unit/realtime/test_connection_establishment.py`
+- **_remove_dead_connection()** (7 connections) — `server/realtime/connection_establishment.py`
+- **test_cleanup_dead_connections_with_dead()** (7 connections) — `server/tests/unit/realtime/test_connection_establishment.py`
+- **test_find_dead_connections_all_active()** (7 connections) — `server/tests/unit/realtime/test_connection_establishment.py`
+- **test_find_dead_connections_not_connected()** (7 connections) — `server/tests/unit/realtime/test_connection_establishment.py`
+- **test_register_new_connection()** (7 connections) — `server/tests/unit/realtime/test_connection_establishment.py`
+- **test_register_new_connection_existing_player()** (7 connections) — `server/tests/unit/realtime/test_connection_establishment.py`
+- **test_update_player_connection_list_with_active()** (7 connections) — `server/tests/unit/realtime/test_connection_establishment.py`
+- *... and 77 more nodes in this community*
 
 ## Relationships
 
-- [PopulationStats](PopulationStats.md) (17 shared connections)
-- [websocket_helpers.py](websocket_helpers.py.md) (16 shared connections)
-- [command_parser.py](command_parser.py.md) (8 shared connections)
-- [test_database_extended.py](test_database_extended.py.md) (5 shared connections)
-- [ItemFactory](ItemFactory.md) (4 shared connections)
-- [test_combat_service_modules.py](test_combat_service_modules.py.md) (3 shared connections)
-- [test_follow_commands.py](test_follow_commands.py.md) (3 shared connections)
-- [test_command_registry_consistency.py](test_command_registry_consistency.py.md) (3 shared connections)
-- [PlayerCombatState](PlayerCombatState.md) (3 shared connections)
-- [Room](Room.md) (2 shared connections)
-- [test_container_helpers_inventory_ops.py](test_container_helpers_inventory_ops.py.md) (2 shared connections)
-- [.load_room_data](load_room_data.md) (2 shared connections)
+- [establish_websocket_connection](establish_websocket_connection.md) (57 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (9 shared connections)
+- [PlayerSnapshot](PlayerSnapshot.md) (6 shared connections)
+- [_FakeRoomManager](_FakeRoomManager.md) (3 shared connections)
+- [ConnectionMetadata](ConnectionMetadata.md) (2 shared connections)
+- [test_rest_command.py](test_rest_command.py.md) (2 shared connections)
+- [test_rest_and_grace_period.py](test_rest_and_grace_period.py.md) (2 shared connections)
+- [DatabaseError](DatabaseError.md) (2 shared connections)
+- [player_snapshot.py](player_snapshot.py.md) (1 shared connections)
+- [connection_session_management.py](connection_session_management.py.md) (1 shared connections)
+- [test_player_disconnect_handlers.py](test_player_disconnect_handlers.py.md) (1 shared connections)
+- [_FakeClientState](_FakeClientState.md) (1 shared connections)
 
 ## Source Files
 
-- `server/commands/rescue_commands.py`
-- `server/tests/unit/commands/ground_commands_test_support.py`
-- `server/tests/unit/commands/test_rescue_commands.py`
+- `server/realtime/connection_establishment.py`
+- `server/tests/unit/realtime/test_connection_establishment.py`
 
 ## Audit Trail
 
-- EXTRACTED: 284 (95%)
-- INFERRED: 14 (5%)
+- EXTRACTED: 329 (100%)
+- INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

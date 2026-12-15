@@ -1,10 +1,10 @@
 # deploy_monitoring.ps1
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **unit/api/__init__.py** (0 connections) — `server/tests/unit/api/__init__.py`
+- **deploy_monitoring.ps1** (0 connections) — `scripts/deploy_monitoring.ps1`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `server/tests/unit/api/__init__.py`
+- `scripts/deploy_monitoring.ps1`
 
 ## Audit Trail
 

@@ -1,77 +1,54 @@
 # .set_player_skills
 
-> 55 nodes · cohesion 0.11
+> 54 nodes
 
 ## Key Concepts
 
-- **mapUtils.ts** (32 connections) — `client/src/components/map/utils/mapUtils.ts`
-- **RoomMapViewer.tsx** (31 connections) — `client/src/components/map/RoomMapViewer.tsx`
-- **useMapLayout.ts** (23 connections) — `client/src/components/map/hooks/useMapLayout.ts`
-- **useRoomMapData.ts** (22 connections) — `client/src/components/map/hooks/useRoomMapData.ts`
-- **RoomDetailsPanel.tsx** (17 connections) — `client/src/components/map/RoomDetailsPanel.tsx`
-- **RoomMapViewer.map-controls.test.tsx** (16 connections) — `client/src/components/map/__tests__/RoomMapViewer.map-controls.test.tsx`
-- **RoomMapViewer.test-utils.tsx** (16 connections) — `client/src/components/map/__tests__/RoomMapViewer.test-utils.tsx`
-- **Room** (16 connections) — `client/src/components/map/types.ts`
-- **createEdgesFromRooms()** (16 connections) — `client/src/components/map/utils/mapUtils.ts`
-- **useMapLayout()** (15 connections) — `client/src/components/map/hooks/useMapLayout.ts`
-- **roomsToNodes()** (15 connections) — `client/src/components/map/utils/mapUtils.ts`
-- **RoomMapViewer.rendering.test.tsx** (14 connections) — `client/src/components/map/__tests__/RoomMapViewer.rendering.test.tsx`
-- **useRoomMapData()** (13 connections) — `client/src/components/map/hooks/useRoomMapData.ts`
-- **RoomMapViewer.interactions.test.tsx** (12 connections) — `client/src/components/map/__tests__/RoomMapViewer.interactions.test.tsx`
-- **RoomMapViewer()** (11 connections) — `client/src/components/map/RoomMapViewer.tsx`
-- **MapControls.tsx** (10 connections) — `client/src/components/map/MapControls.tsx`
-- **RoomMapViewer.data-loading.test.tsx** (10 connections) — `client/src/components/map/__tests__/RoomMapViewer.data-loading.test.tsx`
-- **setupDefaultMocks()** (9 connections) — `client/src/components/map/__tests__/RoomMapViewer.test-utils.tsx`
-- **mapUtils.test.ts** (9 connections) — `client/src/components/map/utils/__tests__/mapUtils.test.ts`
-- **useRoomMapEditorData()** (8 connections) — `client/src/components/map/RoomMapEditorRuntime.hooks.ts`
-- **applyGridLayout()** (8 connections) — `client/src/components/map/utils/layout.ts`
-- **MapControls()** (6 connections) — `client/src/components/map/MapControls.tsx`
-- **RoomDetailsPanel()** (6 connections) — `client/src/components/map/RoomDetailsPanel.tsx`
-- **theme.test.tsx** (6 connections) — `client/src/components/map/__tests__/theme.test.tsx`
-- **useRoomMapData.test.ts** (5 connections) — `client/src/components/map/hooks/__tests__/useRoomMapData.test.ts`
-- *... and 30 more nodes in this community*
+- **SkillService** (27 connections) — `server/game/skill_service.py`
+- **test_skill_service_graded.py** (16 connections) — `server/tests/unit/game/test_skill_service_graded.py`
+- **.set_player_skills()** (10 connections) — `server/game/skill_service.py`
+- **_service()** (10 connections) — `server/tests/unit/game/test_skill_service_graded.py`
+- **Any** (9 connections)
+- **UUID** (8 connections)
+- **grade_d100()** (7 connections) — `server/game/skill_service.py`
+- **._validate_occupation_slots()** (7 connections) — `server/game/skill_service.py`
+- **._validate_personal_interest()** (7 connections) — `server/game/skill_service.py`
+- **.validate_skills_payload()** (7 connections) — `server/game/skill_service.py`
+- **.roll_best_skill_check()** (6 connections) — `server/game/skill_service.py`
+- **._validate_no_overlap()** (6 connections) — `server/game/skill_service.py`
+- **test_roll_skill_check_shares_the_graded_rule_a_roll_of_one_always_succeeds()** (6 connections) — `server/tests/unit/game/test_skill_service_graded.py`
+- **asyncio** (6 connections)
+- **._build_profession_mod_by_key()** (5 connections) — `server/game/skill_service.py`
+- **._compute_final_skill_values()** (5 connections) — `server/game/skill_service.py`
+- **.record_successful_skill_use()** (5 connections) — `server/game/skill_service.py`
+- **.roll_skill_check()** (5 connections) — `server/game/skill_service.py`
+- **test_best_skill_check_grades_the_roll_and_records_only_successes()** (5 connections) — `server/tests/unit/game/test_skill_service_graded.py`
+- **.get_player_skills()** (4 connections) — `server/game/skill_service.py`
+- **.get_skills_used_this_level()** (4 connections) — `server/game/skill_service.py`
+- **.run_improvement_rolls()** (4 connections) — `server/game/skill_service.py`
+- **test_best_skill_check_ignores_skills_that_were_not_asked_for()** (4 connections) — `server/tests/unit/game/test_skill_service_graded.py`
+- **test_best_skill_check_uses_the_higher_of_the_two_skills()** (4 connections) — `server/tests/unit/game/test_skill_service_graded.py`
+- **test_grade_d100()** (4 connections) — `server/tests/unit/game/test_skill_service_graded.py`
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [properties](properties.md) (32 shared connections)
-- [e2e-bootstrap.ts](e2e-bootstrap.ts.md) (23 shared connections)
-- [event_serialization.py](event_serialization.py.md) (10 shared connections)
-- [Phase 4: Recommendations](Phase_4-_Recommendations.md) (9 shared connections)
-- [test_combat_event_publisher.py](test_combat_event_publisher.py.md) (9 shared connections)
-- [Graph Report - C:\Users\arkan\Proton Drive\arkanwolfshade\My files\Chaosium\Doors to Darkness  (2026-08-12)](Graph_Report_-_C-_Users_arkan_Proton_Drive_arkanwolfshade_My_files_Chaosium_Doors_to_Darkness__2026-08-12.md) (3 shared connections)
-- [party_commands.py](party_commands.py.md) (2 shared connections)
-- [PartyService](PartyService.md) (2 shared connections)
-- [RoomSubscriptionManager](RoomSubscriptionManager.md) (2 shared connections)
-- [test_room_utils.py](test_room_utils.py.md) (2 shared connections)
-- [test_admin_auth_service.py](test_admin_auth_service.py.md) (1 shared connections)
+- [log_and_raise](log_and_raise.md) (8 shared connections)
+- [SuccessLevel](SuccessLevel.md) (6 shared connections)
+- [ValueError](ValueError.md) (5 shared connections)
+- [lifespan_startup.py](lifespan_startup.py.md) (2 shared connections)
+- [test_skill_service.py](test_skill_service.py.md) (2 shared connections)
+- [server/models/__init__.py](server-models-__init__.py.md) (1 shared connections)
 
 ## Source Files
 
-- `client/src/components/map/MapControls.tsx`
-- `client/src/components/map/RoomDetailsPanel.tsx`
-- `client/src/components/map/RoomMapEditorRuntime.hooks.ts`
-- `client/src/components/map/RoomMapViewer.tsx`
-- `client/src/components/map/__tests__/MapControls.test.tsx`
-- `client/src/components/map/__tests__/RoomDetailsPanel.test.tsx`
-- `client/src/components/map/__tests__/RoomMapViewer.data-loading.test.tsx`
-- `client/src/components/map/__tests__/RoomMapViewer.interactions.test.tsx`
-- `client/src/components/map/__tests__/RoomMapViewer.map-controls.test.tsx`
-- `client/src/components/map/__tests__/RoomMapViewer.rendering.test.tsx`
-- `client/src/components/map/__tests__/RoomMapViewer.test-utils.tsx`
-- `client/src/components/map/__tests__/theme.test.tsx`
-- `client/src/components/map/hooks/__tests__/useRoomMapData.test.ts`
-- `client/src/components/map/hooks/useMapLayout.ts`
-- `client/src/components/map/hooks/useRoomMapData.ts`
-- `client/src/components/map/types.ts`
-- `client/src/components/map/utils/__tests__/mapUtils.test.ts`
-- `client/src/components/map/utils/layout.ts`
-- `client/src/components/map/utils/mapUtils.ts`
-- `client/src/utils/apiTypeGuards.ts`
+- `server/game/skill_service.py`
+- `server/tests/unit/game/test_skill_service_graded.py`
 
 ## Audit Trail
 
-- EXTRACTED: 249 (98%)
-- INFERRED: 4 (2%)
+- EXTRACTED: 111 (90%)
+- INFERRED: 13 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

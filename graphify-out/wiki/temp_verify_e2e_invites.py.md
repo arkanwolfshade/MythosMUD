@@ -1,10 +1,10 @@
 # temp_verify_e2e_invites.py
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **WebSocket Best Practices Compliance** (0 connections) — `.cursor/websocket-compliance-verification.md`
+- **temp_verify_e2e_invites.py** (0 connections) — `scripts/temp_verify_e2e_invites.py`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `.cursor/websocket-compliance-verification.md`
+- `scripts/temp_verify_e2e_invites.py`
 
 ## Audit Trail
 

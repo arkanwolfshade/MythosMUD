@@ -1,52 +1,53 @@
 # test_connection_delegates.py
 
-> 117 nodes · cohesion 0.02
+> 61 nodes
 
 ## Key Concepts
 
-- **schema.sql** (168 connections) — `db/schema.sql`
-- **emote_aliases** (2 connections) — `db/schema.sql`
-- **emotes** (2 connections) — `db/schema.sql`
-- **add_player_effect()** (1 connections) — `db/schema.sql`
-- **aliases** (1 connections) — `db/schema.sql`
-- **apply_ban_sanction()** (1 connections) — `db/schema.sql`
-- **apply_kick_sanction()** (1 connections) — `db/schema.sql`
-- **calendar_holidays** (1 connections) — `db/schema.sql`
-- **calendar_npc_schedules** (1 connections) — `db/schema.sql`
-- **capture_invite()** (1 connections) — `db/schema.sql`
-- **clear_container_contents()** (1 connections) — `db/schema.sql`
-- **clear_room_map_origins()** (1 connections) — `db/schema.sql`
-- **create_container()** (1 connections) — `db/schema.sql`
-- **create_npc_definition()** (1 connections) — `db/schema.sql`
-- **create_quest_instance()** (1 connections) — `db/schema.sql`
-- **create_spawn_rule()** (1 connections) — `db/schema.sql`
-- **delete_container()** (1 connections) — `db/schema.sql`
-- **delete_dialogue_definition()** (1 connections) — `db/schema.sql`
-- **delete_npc_definition()** (1 connections) — `db/schema.sql`
-- **delete_player()** (1 connections) — `db/schema.sql`
-- **delete_player_alias()** (1 connections) — `db/schema.sql`
-- **delete_player_aliases_by_id()** (1 connections) — `db/schema.sql`
-- **delete_player_effect()** (1 connections) — `db/schema.sql`
-- **delete_player_mute()** (1 connections) — `db/schema.sql`
-- **delete_player_skills_for_player()** (1 connections) — `db/schema.sql`
-- *... and 92 more nodes in this community*
+- **test_connection_delegates.py** (51 connections) — `server/tests/unit/realtime/test_connection_delegates.py`
+- **asyncio** (27 connections)
+- **cleanup_dead_websocket_impl()** (12 connections) — `server/realtime/connection_delegates.py`
+- **validate_token_impl()** (11 connections) — `server/realtime/connection_delegates.py`
+- **delegate_message_broadcaster()** (9 connections) — `server/realtime/connection_delegates.py`
+- **test_validate_token_impl_database_error()** (5 connections) — `server/tests/unit/realtime/test_connection_delegates.py`
+- **test_cleanup_dead_websocket_impl_close_timeout()** (4 connections) — `server/tests/unit/realtime/test_connection_delegates.py`
+- **test_cleanup_dead_websocket_impl_error()** (4 connections) — `server/tests/unit/realtime/test_connection_delegates.py`
+- **test_cleanup_dead_websocket_impl_none_websocket()** (4 connections) — `server/tests/unit/realtime/test_connection_delegates.py`
+- **test_cleanup_dead_websocket_impl_not_in_active()** (4 connections) — `server/tests/unit/realtime/test_connection_delegates.py`
+- **test_cleanup_dead_websocket_impl_success()** (4 connections) — `server/tests/unit/realtime/test_connection_delegates.py`
+- **test_delegate_connection_cleaner_none()** (4 connections) — `server/tests/unit/realtime/test_connection_delegates.py`
+- **test_delegate_error_handler_none()** (4 connections) — `server/tests/unit/realtime/test_connection_delegates.py`
+- **test_delegate_error_handler_success()** (4 connections) — `server/tests/unit/realtime/test_connection_delegates.py`
+- **test_delegate_game_state_provider_none()** (4 connections) — `server/tests/unit/realtime/test_connection_delegates.py`
+- **test_delegate_game_state_provider_success()** (4 connections) — `server/tests/unit/realtime/test_connection_delegates.py`
+- **test_delegate_health_monitor_none()** (4 connections) — `server/tests/unit/realtime/test_connection_delegates.py`
+- **test_delegate_health_monitor_success()** (4 connections) — `server/tests/unit/realtime/test_connection_delegates.py`
+- **test_delegate_message_broadcaster_broadcast_global()** (4 connections) — `server/tests/unit/realtime/test_connection_delegates.py`
+- **test_delegate_message_broadcaster_broadcast_to_room()** (4 connections) — `server/tests/unit/realtime/test_connection_delegates.py`
+- **test_delegate_message_broadcaster_none()** (4 connections) — `server/tests/unit/realtime/test_connection_delegates.py`
+- **test_delegate_message_broadcaster_success()** (4 connections) — `server/tests/unit/realtime/test_connection_delegates.py`
+- **test_delegate_personal_message_sender_none()** (4 connections) — `server/tests/unit/realtime/test_connection_delegates.py`
+- **test_delegate_personal_message_sender_send_message()** (4 connections) — `server/tests/unit/realtime/test_connection_delegates.py`
+- **test_delegate_personal_message_sender_success()** (4 connections) — `server/tests/unit/realtime/test_connection_delegates.py`
+- *... and 36 more nodes in this community*
 
 ## Relationships
 
-- [packages/README.md](packages-README.md.md) (22 shared connections)
-- [rooms](rooms.md) (11 shared connections)
-- [_make_mock_row](_make_mock_row.md) (8 shared connections)
-- [📋 Test Coverage Breakdown](📋_Test_Coverage_Breakdown.md) (6 shared connections)
-- [Gladiator Ring (Arena) Implementation Plan](Gladiator_Ring_Arena_Implementation_Plan.md) (5 shared connections)
+- [connection_delegates.py](connection_delegates.py.md) (37 shared connections)
+- [delegate_connection_cleaner_sync](delegate_connection_cleaner_sync.md) (5 shared connections)
+- [test_connection_error_methods.py](test_connection_error_methods.py.md) (3 shared connections)
+- [DatabaseError](DatabaseError.md) (2 shared connections)
+- [test_auth_utils.py](test_auth_utils.py.md) (1 shared connections)
 
 ## Source Files
 
-- `db/schema.sql`
+- `server/realtime/connection_delegates.py`
+- `server/tests/unit/realtime/test_connection_delegates.py`
 
 ## Audit Trail
 
-- EXTRACTED: 169 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 153 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

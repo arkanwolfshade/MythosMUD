@@ -1,11 +1,12 @@
 # E2E Session Report 2025-12-02
 
-> 2 nodes · cohesion 1.00
+> 3 nodes
 
 ## Key Concepts
 
-- **server/game/magic/__init__.py** (1 connections) — `server/game/magic/__init__.py`
-- **Magic and spellcasting system for MythosMUD. This package contains the core…** (1 connections) — `server/game/magic/__init__.py`
+- **E2E Session Report 2025-12-02** (2 connections) — `e2e-tests/SESSION_REPORT_2025-12-02.md`
+- **Admin Teleportation Display Bug** (1 connections) — `e2e-tests/SESSION_REPORT_2025-12-02.md`
+- **Whisper Messages Not Received Bug** (1 connections) — `e2e-tests/SESSION_REPORT_2025-12-02.md`
 
 ## Relationships
 
@@ -13,11 +14,11 @@
 
 ## Source Files
 
-- `server/game/magic/__init__.py`
+- `e2e-tests/SESSION_REPORT_2025-12-02.md`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,57 +1,51 @@
 # MemoryThresholdMonitor
 
-> 62 nodes · cohesion 0.07
+> 57 nodes
 
 ## Key Concepts
 
-- **party_commands.py** (26 connections) — `server/commands/party_commands.py`
-- **handle_party_command()** (25 connections) — `server/commands/party_commands.py`
-- **test_party_commands.py** (25 connections) — `server/tests/unit/commands/test_party_commands.py`
-- **asyncio** (16 connections)
-- **_party_request()** (14 connections) — `server/tests/unit/commands/test_party_commands.py`
-- **Any** (11 connections)
-- **_get_party_command_context()** (7 connections) — `server/commands/party_commands.py`
-- **_handle_party_chat()** (7 connections) — `server/commands/party_commands.py`
-- **_resolve_target_for_party_action()** (7 connections) — `server/commands/party_commands.py`
-- **_get_member_display()** (6 connections) — `server/commands/party_commands.py`
-- **_handle_party_invite()** (6 connections) — `server/commands/party_commands.py`
-- **_handle_party_kick()** (6 connections) — `server/commands/party_commands.py`
-- **_handle_party_leave()** (5 connections) — `server/commands/party_commands.py`
-- **test_handle_party_command_invite_no_player_service()** (5 connections) — `server/tests/unit/commands/test_party_commands.py`
-- **test_handle_party_command_invite_no_target()** (5 connections) — `server/tests/unit/commands/test_party_commands.py`
-- **test_handle_party_command_invite_success()** (5 connections) — `server/tests/unit/commands/test_party_commands.py`
-- **test_handle_party_command_kick_not_leader()** (5 connections) — `server/tests/unit/commands/test_party_commands.py`
-- **test_handle_party_command_kick_success()** (5 connections) — `server/tests/unit/commands/test_party_commands.py`
-- **test_handle_party_command_kick_target_resolve_failed()** (5 connections) — `server/tests/unit/commands/test_party_commands.py`
-- **test_handle_party_command_leave()** (5 connections) — `server/tests/unit/commands/test_party_commands.py`
-- **test_handle_party_command_list_not_in_party()** (5 connections) — `server/tests/unit/commands/test_party_commands.py`
-- **test_handle_party_command_list_with_members()** (5 connections) — `server/tests/unit/commands/test_party_commands.py`
-- **test_handle_party_command_player_not_in_game()** (5 connections) — `server/tests/unit/commands/test_party_commands.py`
-- **test_handle_party_command_unknown_subcommand()** (5 connections) — `server/tests/unit/commands/test_party_commands.py`
-- **_get_container()** (4 connections) — `server/commands/party_commands.py`
-- *... and 37 more nodes in this community*
+- **MemoryThresholdMonitor** (25 connections) — `server/app/memory_cleanup_service.py`
+- **test_memory_cleanup_service.py** (21 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
+- **memory_cleanup_service.py** (13 connections) — `server/app/memory_cleanup_service.py`
+- **asyncio** (9 connections)
+- **create_memory_cleanup_monitor()** (8 connections) — `server/app/memory_cleanup_service.py`
+- **get_managed_task_cleanup_implementation_for_task_four_spec_compliance()** (6 connections) — `server/app/memory_cleanup_service.py`
+- **.get_memory_status_report()** (6 connections) — `server/app/memory_cleanup_service.py`
+- **test_task_four_spec_factory()** (5 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
+- **MemoryStatusReport** (4 connections) — `server/app/memory_cleanup_service.py`
+- **._get_current_memory_usage()** (4 connections) — `server/app/memory_cleanup_service.py`
+- **.managed_task_cleanup()** (4 connections) — `server/app/memory_cleanup_service.py`
+- **monitor()** (4 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
+- **test_create_memory_cleanup_monitor()** (4 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
+- **test_get_active_task_count_with_loop()** (4 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
+- **test_get_memory_status_report()** (4 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
+- **test_managed_task_cleanup_execution_failure()** (4 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
+- **test_managed_task_cleanup_skips_on_cooldown()** (4 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
+- **test_managed_task_cleanup_skips_when_below_threshold()** (4 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
+- **test_managed_task_cleanup_success()** (4 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
+- **test_managed_task_cleanup_timeout()** (4 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
+- **._get_active_task_count()** (3 connections) — `server/app/memory_cleanup_service.py`
+- **_rss_bytes_from_memory_info()** (3 connections) — `server/app/memory_cleanup_service.py`
+- **test_flush_memory_indexes_cache_error()** (3 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
+- **test_get_active_task_count_no_loop()** (3 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
+- **test_get_current_memory_usage_failure()** (3 connections) — `server/tests/unit/app/test_memory_cleanup_service.py`
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [command_parser.py](command_parser.py.md) (10 shared connections)
-- [NPCCombatLucidity](NPCCombatLucidity.md) (3 shared connections)
-- [InventorySchemaValidationError](InventorySchemaValidationError.md) (2 shared connections)
-- [test_user_manager.py](test_user_manager.py.md) (2 shared connections)
-- [Room](Room.md) (2 shared connections)
-- [ADR-026: Item Catalog Metadata Contracts](ADR-026-_Item_Catalog_Metadata_Contracts.md) (1 shared connections)
-- [PlayerPositionService](PlayerPositionService.md) (1 shared connections)
-- [CommandFactory](CommandFactory.md) (1 shared connections)
-- [.load_room_data](load_room_data.md) (1 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (6 shared connections)
+- [HealthMonitor](HealthMonitor.md) (3 shared connections)
+- [PeriodicOrphanAuditor](PeriodicOrphanAuditor.md) (1 shared connections)
 
 ## Source Files
 
-- `server/commands/party_commands.py`
-- `server/tests/unit/commands/test_party_commands.py`
+- `server/app/memory_cleanup_service.py`
+- `server/tests/unit/app/test_memory_cleanup_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 148 (98%)
-- INFERRED: 3 (2%)
+- EXTRACTED: 89 (88%)
+- INFERRED: 12 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,23 +1,23 @@
 # unit/realtime/monitoring/__init__.py
 
-> 2 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **test_validate_combat_command_no_target()** (2 connections) — `server/tests/unit/validators/test_combat_validator.py`
-- **Test validate_combat_command with no target.** (1 connections) — `server/tests/unit/validators/test_combat_validator.py`
+- **unit/realtime/monitoring/__init__.py** (1 connections) — `server/tests/unit/realtime/monitoring/__init__.py`
+- **Realtime monitoring unit tests.** (1 connections) — `server/tests/unit/realtime/monitoring/__init__.py`
 
 ## Relationships
 
-- [🔍 Specific File Reviews](🔍_Specific_File_Reviews.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `server/tests/unit/validators/test_combat_validator.py`
+- `server/tests/unit/realtime/monitoring/__init__.py`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 1 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

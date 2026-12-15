@@ -1,11 +1,12 @@
 # Chaosium graphify snapshot - Does Love Forgive_
 
-> 2 nodes · cohesion 1.00
+> 3 nodes
 
 ## Key Concepts
 
-- **One Server Only** (1 connections) — `.claude/rules/server-management.md`
-- **USER_RULES.md** (1 connections) — `USER_RULES.md`
+- **Chaosium graphify snapshot - Does Love Forgive_** (2 connections) — `data/MythosMUD-Obsidian/raw/chaosium/does-love-forgive/MANIFEST.md`
+- **does-love-forgive/MANIFEST.md** (1 connections) — `data/MythosMUD-Obsidian/raw/chaosium/does-love-forgive/MANIFEST.md`
+- **Honesty notes** (1 connections) — `data/MythosMUD-Obsidian/raw/chaosium/does-love-forgive/MANIFEST.md`
 
 ## Relationships
 
@@ -13,12 +14,11 @@
 
 ## Source Files
 
-- `.claude/rules/server-management.md`
-- `USER_RULES.md`
+- `data/MythosMUD-Obsidian/raw/chaosium/does-love-forgive/MANIFEST.md`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,57 +1,56 @@
 # test_wearable_container_service.py
 
-> 52 nodes · cohesion 0.09
+> 143 nodes
 
 ## Key Concepts
 
-- **PartyService** (47 connections) — `server/game/party_service.py`
-- **_str_id()** (16 connections) — `server/game/party_service.py`
-- **UUID** (15 connections)
-- **Any** (11 connections)
-- **._emit_party_updated()** (9 connections) — `server/game/party_service.py`
-- **.accept_party_invite()** (8 connections) — `server/game/party_service.py`
-- **.disband_party()** (8 connections) — `server/game/party_service.py`
-- **.get_party_for_player()** (8 connections) — `server/game/party_service.py`
-- **.kick_member()** (8 connections) — `server/game/party_service.py`
-- **.remove_member()** (8 connections) — `server/game/party_service.py`
-- **._send_result_to_player()** (8 connections) — `server/game/party_service.py`
-- **.add_member()** (7 connections) — `server/game/party_service.py`
-- **.create_party()** (7 connections) — `server/game/party_service.py`
-- **.decline_party_invite()** (7 connections) — `server/game/party_service.py`
-- **._expire_pending_invites()** (7 connections) — `server/game/party_service.py`
-- **.request_party_invite()** (7 connections) — `server/game/party_service.py`
-- **._notify_player_removed_from_party()** (6 connections) — `server/game/party_service.py`
-- **.on_player_disconnect()** (6 connections) — `server/game/party_service.py`
-- **._schedule_notification()** (6 connections) — `server/game/party_service.py`
-- **.is_in_same_party()** (5 connections) — `server/game/party_service.py`
-- **.is_leader()** (5 connections) — `server/game/party_service.py`
-- **._notify_party_disbanded()** (5 connections) — `server/game/party_service.py`
-- **._cancel_pending_invites_for()** (4 connections) — `server/game/party_service.py`
-- **.get_party_members()** (4 connections) — `server/game/party_service.py`
-- **._leave_party_on_disconnect()** (4 connections) — `server/game/party_service.py`
-- *... and 27 more nodes in this community*
+- **test_wearable_container_service.py** (58 connections) — `server/tests/unit/services/test_wearable_container_service.py`
+- **asyncio** (42 connections)
+- **WearableContainerService** (31 connections) — `server/services/wearable_container_service.py`
+- **wearable_container_service.py** (20 connections) — `server/services/wearable_container_service.py`
+- **WearableContainerServiceError** (18 connections) — `server/services/wearable_container_service.py`
+- **UUID** (14 connections)
+- **Any** (9 connections)
+- **_filter_container_data()** (8 connections) — `server/services/wearable_container_service.py`
+- **_get_enum_value()** (8 connections) — `server/services/wearable_container_service.py`
+- **._load_player_wearable_container()** (8 connections) — `server/services/wearable_container_service.py`
+- **_WearablePersistence** (7 connections) — `server/services/wearable_container_service.py`
+- **.handle_equip_wearable_container()** (7 connections) — `server/services/wearable_container_service.py`
+- **.handle_unequip_wearable_container()** (7 connections) — `server/services/wearable_container_service.py`
+- **.add_items_to_wearable_container()** (6 connections) — `server/services/wearable_container_service.py`
+- **._create_equipment_container_record()** (6 connections) — `server/services/wearable_container_service.py`
+- **._find_existing_equipment_container()** (6 connections) — `server/services/wearable_container_service.py`
+- **._update_container_items_or_raise()** (6 connections) — `server/services/wearable_container_service.py`
+- **.update_wearable_container_items()** (6 connections) — `server/services/wearable_container_service.py`
+- **_persistence_row()** (6 connections) — `server/tests/unit/services/test_wearable_container_service.py`
+- **test_equip_reuses_the_existing_row_found_through_metadata_json()** (6 connections) — `server/tests/unit/services/test_wearable_container_service.py`
+- **test_update_items_awaits_update_container_and_raises_when_it_fails()** (6 connections) — `server/tests/unit/services/test_wearable_container_service.py`
+- **_row_metadata()** (5 connections) — `server/services/wearable_container_service.py`
+- **.get_wearable_containers_for_player()** (5 connections) — `server/services/wearable_container_service.py`
+- **._validate_inner_container_capacity()** (5 connections) — `server/services/wearable_container_service.py`
+- **test_equip_awaits_create_container_and_returns_its_id()** (5 connections) — `server/tests/unit/services/test_wearable_container_service.py`
+- *... and 118 more nodes in this community*
 
 ## Relationships
 
-- [test_experience_procedures.py](test_experience_procedures.py.md) (12 shared connections)
-- [LogAggregator](LogAggregator.md) (5 shared connections)
-- [test_message_handlers.py](test_message_handlers.py.md) (3 shared connections)
-- [TestNPCCombatLifecycle](TestNPCCombatLifecycle.md) (3 shared connections)
-- [PlayerPositionService](PlayerPositionService.md) (2 shared connections)
-- [item_catalog.sql](item_catalog.sql.md) (2 shared connections)
-- [get_username_from_user](get_username_from_user.md) (1 shared connections)
-- [ChatService](ChatService.md) (1 shared connections)
-- [.publish_with_pool](publish_with_pool.md) (1 shared connections)
-- [test_database_extended.py](test_database_extended.py.md) (1 shared connections)
+- [InventoryService](InventoryService.md) (10 shared connections)
+- [look_helpers.py](look_helpers.py.md) (3 shared connections)
+- [test_wearable_container_persistence.py](test_wearable_container_persistence.py.md) (3 shared connections)
+- [DatabaseError](DatabaseError.md) (3 shared connections)
+- [ContainerComponent](ContainerComponent.md) (1 shared connections)
+- [ContainerCreateParams](ContainerCreateParams.md) (1 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (1 shared connections)
+- [log_and_raise](log_and_raise.md) (1 shared connections)
 
 ## Source Files
 
-- `server/game/party_service.py`
+- `server/services/wearable_container_service.py`
+- `server/tests/unit/services/test_wearable_container_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 134 (92%)
-- INFERRED: 11 (8%)
+- EXTRACTED: 269 (93%)
+- INFERRED: 20 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

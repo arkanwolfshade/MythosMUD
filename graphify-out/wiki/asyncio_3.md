@@ -1,51 +1,55 @@
 # asyncio
 
-> 81 nodes · cohesion 0.04
+> 22 nodes
 
 ## Key Concepts
 
-- **test_rest_command.py** (45 connections) — `server/tests/unit/commands/test_rest_command.py`
-- **asyncio** (26 connections)
-- **handle_rest_command()** (23 connections) — `server/commands/rest_command.py`
-- **MockPersistence** (21 connections) — `server/tests/unit/commands/test_rest_command.py`
-- **_check_rest_location()** (9 connections) — `server/commands/rest_command.py`
-- **fixture** (5 connections)
-- **test_check_rest_location_false()** (5 connections) — `server/tests/unit/commands/test_rest_command.py`
-- **test_check_rest_location_no_room()** (5 connections) — `server/tests/unit/commands/test_rest_command.py`
-- **test_check_rest_location_true()** (5 connections) — `server/tests/unit/commands/test_rest_command.py`
-- **test_disconnect_player_intentionally()** (5 connections) — `server/tests/unit/commands/test_rest_command.py`
-- **test_handle_rest_command_already_resting()** (5 connections) — `server/tests/unit/commands/test_rest_command.py`
-- **test_handle_rest_command_in_combat()** (5 connections) — `server/tests/unit/commands/test_rest_command.py`
-- **test_handle_rest_command_no_connection_manager()** (5 connections) — `server/tests/unit/commands/test_rest_command.py`
-- **test_handle_rest_command_player_not_found()** (5 connections) — `server/tests/unit/commands/test_rest_command.py`
-- **test_handle_rest_command_rejected_while_channeling_ground()** (5 connections) — `server/tests/unit/commands/test_rest_command.py`
-- **test_handle_rest_command_rest_location_instant()** (5 connections) — `server/tests/unit/commands/test_rest_command.py`
-- **test_handle_rest_command_rest_location_marks_intentional_before_delay()** (5 connections) — `server/tests/unit/commands/test_rest_command.py`
-- **test_handle_rest_command_starts_countdown()** (5 connections) — `server/tests/unit/commands/test_rest_command.py`
-- **test_start_rest_countdown_creates_task()** (5 connections) — `server/tests/unit/commands/test_rest_command.py`
-- **test_start_rest_countdown_timer_expires()** (5 connections) — `server/tests/unit/commands/test_rest_command.py`
-- **mock_persistence()** (4 connections) — `server/tests/unit/commands/test_rest_command.py`
-- **test_cancel_rest_countdown_cancels_task()** (4 connections) — `server/tests/unit/commands/test_rest_command.py`
-- **test_cancel_rest_countdown_not_resting()** (4 connections) — `server/tests/unit/commands/test_rest_command.py`
-- **test_cancel_rest_countdown_restores_standing()** (4 connections) — `server/tests/unit/commands/test_rest_command.py`
-- **test_check_player_in_combat_false()** (4 connections) — `server/tests/unit/commands/test_rest_command.py`
-- *... and 56 more nodes in this community*
+- **asyncio** (38 connections)
+- **test_get_adjacent_rooms_null_exit()** (3 connections) — `server/tests/unit/game/test_room_service.py`
+- **test_get_local_chat_scope()** (3 connections) — `server/tests/unit/game/test_room_service.py`
+- **test_get_room_cache_not_found()** (3 connections) — `server/tests/unit/game/test_room_service.py`
+- **test_get_room_exits_success()** (3 connections) — `server/tests/unit/game/test_room_service.py`
+- **test_get_room_info_success()** (3 connections) — `server/tests/unit/game/test_room_service.py`
+- **test_get_room_occupants_cache_not_found()** (3 connections) — `server/tests/unit/game/test_room_service.py`
+- **test_get_room_occupants_with_cache_dict()** (3 connections) — `server/tests/unit/game/test_room_service.py`
+- **test_list_rooms_with_plane_zone()** (3 connections) — `server/tests/unit/game/test_room_service.py`
+- **test_list_rooms_with_sub_zone()** (3 connections) — `server/tests/unit/game/test_room_service.py`
+- **test_lookup_explored_stable_ids_calls_procedure_and_binds_uuid_list()** (3 connections) — `server/tests/unit/game/test_room_service.py`
+- **test_room_service_init_with_cache()** (3 connections) — `server/tests/unit/game/test_room_service.py`
+- **Test list_rooms() filters by plane and zone.** (2 connections) — `server/tests/unit/game/test_room_service.py`
+- **Test get_adjacent_rooms() skips null exits.** (1 connections) — `server/tests/unit/game/test_room_service.py`
+- **Test get_local_chat_scope() returns current room and adjacent rooms.** (1 connections) — `server/tests/unit/game/test_room_service.py`
+- **Test get_room_occupants() handles room dict.** (1 connections) — `server/tests/unit/game/test_room_service.py`
+- **Test get_room_occupants() returns empty list when room not found.** (1 connections) — `server/tests/unit/game/test_room_service.py`
+- **Test get_room_exits() returns exits dictionary.** (1 connections) — `server/tests/unit/game/test_room_service.py`
+- **Test get_room_info() returns comprehensive room information.** (1 connections) — `server/tests/unit/game/test_room_service.py`
+- **Test _lookup_explored_stable_ids() calls get_room_stable_ids_by_uuids with the…** (1 connections) — `server/tests/unit/game/test_room_service.py`
+- **Test RoomService initialization with cache.** (1 connections) — `server/tests/unit/game/test_room_service.py`
+- **Test get_room() returns None when room not in cache.** (1 connections) — `server/tests/unit/game/test_room_service.py`
 
 ## Relationships
 
-- [test_follow_commands.py](test_follow_commands.py.md) (28 shared connections)
-- [test_look_npc_helpers.py](test_look_npc_helpers.py.md) (5 shared connections)
-- [command_parser.py](command_parser.py.md) (2 shared connections)
+- [test_room_service.py](test_room_service.py.md) (11 shared connections)
+- [test_validate_player_in_room_cache_not_found](test_validate_player_in_room_cache_not_found.md) (2 shared connections)
+- [test_get_adjacent_rooms_no_exits](test_get_adjacent_rooms_no_exits.md) (1 shared connections)
+- [test_get_adjacent_rooms_source_not_found](test_get_adjacent_rooms_source_not_found.md) (1 shared connections)
+- [test_get_adjacent_rooms_success](test_get_adjacent_rooms_success.md) (1 shared connections)
+- [test_get_adjacent_rooms_target_not_found](test_get_adjacent_rooms_target_not_found.md) (1 shared connections)
+- [test_get_local_chat_scope_source_not_found](test_get_local_chat_scope_source_not_found.md) (1 shared connections)
+- [test_get_room_exits_no_exits](test_get_room_exits_no_exits.md) (1 shared connections)
+- [test_get_room_exits_room_not_found](test_get_room_exits_room_not_found.md) (1 shared connections)
+- [test_get_room_info_not_found](test_get_room_info_not_found.md) (1 shared connections)
+- [test_get_room_occupants_with_cache_room_object](test_get_room_occupants_with_cache_room_object.md) (1 shared connections)
+- [test_get_room_occupants_without_cache](test_get_room_occupants_without_cache.md) (1 shared connections)
 
 ## Source Files
 
-- `server/commands/rest_command.py`
-- `server/tests/unit/commands/test_rest_command.py`
+- `server/tests/unit/game/test_room_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 174 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 60 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

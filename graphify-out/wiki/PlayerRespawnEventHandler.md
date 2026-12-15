@@ -1,74 +1,61 @@
 # PlayerRespawnEventHandler
 
-> 228 nodes · cohesion 0.02
+> 50 nodes
 
 ## Key Concepts
 
-- **combat_service.py** (116 connections) — `server/services/combat_service.py`
-- **NATSError** (70 connections) — `server/services/nats_exceptions.py`
-- **test_combat_service_modules.py** (65 connections) — `server/tests/unit/services/test_combat_service_modules.py`
-- **CombatParticipantData** (46 connections) — `server/services/combat_types.py`
-- **asyncio** (38 connections)
-- **combat_service_start.py** (34 connections) — `server/services/combat_service_start.py`
-- **npc_combat_data_provider.py** (24 connections) — `server/services/npc_combat_data_provider.py`
-- **npc_combat_integration_combat_mixin.py** (21 connections) — `server/services/npc_combat_integration_combat_mixin.py`
-- **.create_combat_instance()** (19 connections) — `server/services/combat_initialization.py`
-- **combat_service_events.py** (19 connections) — `server/services/combat_service_events.py`
-- **combat_types.py** (17 connections) — `server/services/combat_types.py`
-- **TestCombatInitializer** (17 connections) — `server/tests/unit/services/test_combat_initialization.py`
-- **combat_initialization.py** (16 connections) — `server/services/combat_initialization.py`
-- **test_message_formatters.py** (16 connections) — `server/tests/unit/realtime/test_message_formatters.py`
-- **combat_hp_sync.py** (15 connections) — `server/services/combat_hp_sync.py`
-- **apply_target_rest_and_grace_checks()** (14 connections) — `server/services/combat_service_start.py`
-- **join_existing_combat()** (14 connections) — `server/services/combat_service_start.py`
-- **_combat_instance()** (14 connections) — `server/tests/unit/services/test_combat_service_modules.py`
-- **_dp_sync()** (14 connections) — `server/tests/unit/services/test_combat_service_modules.py`
-- **CombatDPSync** (13 connections) — `server/services/combat_hp_sync.py`
-- **finalize_attack_result()** (12 connections) — `server/services/combat_service_attack.py`
-- **TestCombatParticipantData** (12 connections) — `server/tests/unit/services/test_combat_types.py`
-- **CombatInitializer** (11 connections) — `server/services/combat_initialization.py`
-- **_participant()** (11 connections) — `server/tests/unit/services/test_combat_service_modules.py`
-- **handle_combat_completion()** (10 connections) — `server/services/combat_service_attack.py`
-- *... and 203 more nodes in this community*
+- **PlayerRespawnEventHandler** (57 connections) — `server/realtime/player_event_handlers_respawn.py`
+- **player_event_handlers_respawn.py** (25 connections) — `server/realtime/player_event_handlers_respawn.py`
+- **RespawnPlayerEventPayload** (13 connections) — `server/realtime/player_event_handlers_respawn_types.py`
+- **.handle_player_delirium_respawned()** (9 connections) — `server/realtime/player_event_handlers_respawn.py`
+- **.handle_player_respawned()** (9 connections) — `server/realtime/player_event_handlers_respawn.py`
+- **._resolve_player_data_for_respawn_event()** (8 connections) — `server/realtime/player_event_handlers_respawn.py`
+- **._fetch_delirium_respawn_player_snapshot()** (7 connections) — `server/realtime/player_event_handlers_respawn.py`
+- **._fetch_fallback_player_data_for_respawn()** (7 connections) — `server/realtime/player_event_handlers_respawn.py`
+- **.get_player_data_for_respawn()** (7 connections) — `server/realtime/player_event_handlers_respawn.py`
+- **UUID** (7 connections)
+- **._build_player_respawned_event()** (6 connections) — `server/realtime/player_event_handlers_respawn.py`
+- **._build_respawn_player_payload()** (6 connections) — `server/realtime/player_event_handlers_respawn.py`
+- **.send_respawn_event_with_retry()** (6 connections) — `server/realtime/player_event_handlers_respawn.py`
+- **RespawnPlayerStatsPayload** (5 connections) — `server/realtime/player_event_handlers_respawn_types.py`
+- **._build_fallback_respawn_player_payload()** (5 connections) — `server/realtime/player_event_handlers_respawn.py`
+- **._emit_respawn_room_posture()** (5 connections) — `server/realtime/player_event_handlers_respawn.py`
+- **.get_player_data_for_delirium_respawn()** (5 connections) — `server/realtime/player_event_handlers_respawn.py`
+- **._prepare_room_data_for_respawn()** (5 connections) — `server/realtime/player_event_handlers_respawn.py`
+- **._send_room_occupants_after_respawn()** (5 connections) — `server/realtime/player_event_handlers_respawn.py`
+- **PlayerRespawnedEvent** (5 connections)
+- **.get_current_lucidity()** (4 connections) — `server/realtime/player_event_handlers_respawn.py`
+- **._position_from_stats()** (4 connections) — `server/realtime/player_event_handlers_respawn.py`
+- **.update_connection_manager_position()** (4 connections) — `server/realtime/player_event_handlers_respawn.py`
+- **._room_data_from_persistence_room()** (3 connections) — `server/realtime/player_event_handlers_respawn.py`
+- **NpcOccupant** (3 connections)
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [InventorySchemaValidationError](InventorySchemaValidationError.md) (57 shared connections)
-- [NPCLifecycleManager](NPCLifecycleManager.md) (35 shared connections)
-- [test_npc_combat_integration_join.py](test_npc_combat_integration_join.py.md) (34 shared connections)
-- [test_player_combat_service.py](test_player_combat_service.py.md) (29 shared connections)
-- [Room](Room.md) (22 shared connections)
-- [look_container.py](look_container.py.md) (17 shared connections)
-- [stateUpdateUtils.ts](stateUpdateUtils.ts.md) (15 shared connections)
-- [ValidationError](ValidationError.md) (12 shared connections)
-- [DatabaseManager](DatabaseManager.md) (10 shared connections)
-- [ground_channel.py](ground_channel.py.md) (10 shared connections)
-- [test_rate_overrides.py](test_rate_overrides.py.md) (10 shared connections)
-- [NPCPopulationController](NPCPopulationController.md) (9 shared connections)
+- [test_player_event_handlers_respawn.py](test_player_event_handlers_respawn.py.md) (29 shared connections)
+- [player_event_handlers.py](player_event_handlers.py.md) (4 shared connections)
+- [test_message_category_invariants.py](test_message_category_invariants.py.md) (4 shared connections)
+- [player_event_handlers_respawn_room.py](player_event_handlers_respawn_room.py.md) (4 shared connections)
+- [player_event_handlers_state.py](player_event_handlers_state.py.md) (3 shared connections)
+- [PlayerSnapshot](PlayerSnapshot.md) (2 shared connections)
+- [PlayerRespawnService](PlayerRespawnService.md) (2 shared connections)
+- [event_types.py](event_types.py.md) (2 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (1 shared connections)
+- [AsyncPersistenceLayer](AsyncPersistenceLayer.md) (1 shared connections)
+- [ApplicationContainer](ApplicationContainer.md) (1 shared connections)
+- [.state](state.md) (1 shared connections)
 
 ## Source Files
 
-- `server/services/combat_hp_sync.py`
-- `server/services/combat_initialization.py`
-- `server/services/combat_service.py`
-- `server/services/combat_service_attack.py`
-- `server/services/combat_service_events.py`
-- `server/services/combat_service_start.py`
-- `server/services/combat_service_types.py`
-- `server/services/combat_types.py`
-- `server/services/nats_exceptions.py`
-- `server/services/npc_combat_data_provider.py`
-- `server/services/npc_combat_integration_combat_mixin.py`
-- `server/tests/unit/realtime/test_message_formatters.py`
-- `server/tests/unit/services/test_combat_initialization.py`
-- `server/tests/unit/services/test_combat_service_modules.py`
-- `server/tests/unit/services/test_combat_types.py`
-- `server/tests/unit/services/test_nats_exceptions.py`
+- `server/realtime/__init__.py`
+- `server/realtime/player_event_handlers_respawn.py`
+- `server/realtime/player_event_handlers_respawn_types.py`
 
 ## Audit Trail
 
-- EXTRACTED: 728 (91%)
-- INFERRED: 76 (9%)
+- EXTRACTED: 125 (82%)
+- INFERRED: 28 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

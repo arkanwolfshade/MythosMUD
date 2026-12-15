@@ -1,34 +1,18 @@
 # users
 
-> 13 nodes · cohesion 0.36
+> 1 nodes
 
 ## Key Concepts
 
-- **ClientLogger** (13 connections) — `client/src/utils/logger.ts`
-- **.info()** (6 connections) — `client/src/utils/logger.ts`
-- **.addToBuffer()** (5 connections) — `client/src/utils/logger.ts`
-- **.createLogEntry()** (5 connections) — `client/src/utils/logger.ts`
-- **.error()** (5 connections) — `client/src/utils/logger.ts`
-- **.initializeLogging()** (5 connections) — `client/src/utils/logger.ts`
-- **.flushLogs()** (4 connections) — `client/src/utils/logger.ts`
-- **.warn()** (4 connections) — `client/src/utils/logger.ts`
-- **.debug()** (3 connections) — `client/src/utils/logger.ts`
-- **.clearLogs()** (2 connections) — `client/src/utils/logger.ts`
-- **.constructor()** (2 connections) — `client/src/utils/logger.ts`
-- **.downloadLogs()** (2 connections) — `client/src/utils/logger.ts`
-- **.getLogBuffer()** (1 connections) — `client/src/utils/logger.ts`
+- **users** (0 connections)
 
 ## Relationships
 
-- [party_commands.py](party_commands.py.md) (1 shared connections)
-
-## Source Files
-
-- `client/src/utils/logger.ts`
+- No strong cross-community connections detected
 
 ## Audit Trail
 
-- EXTRACTED: 29 (100%)
+- EXTRACTED: 0 (0%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

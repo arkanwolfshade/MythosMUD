@@ -1,50 +1,53 @@
 # test_channel_broadcasting_strategies.py
 
-> 21 nodes · cohesion 0.10
+> 27 nodes
 
 ## Key Concepts
 
-- **async_persistence_types.py** (7 connections) — `server/async_persistence_types.py`
-- **InstanceRoomLookup** (7 connections) — `server/async_persistence_types.py`
-- **ContainerCreateKwargs** (6 connections) — `server/async_persistence_types.py`
-- **PlayerEffectOptions** (6 connections) — `server/async_persistence_types.py`
-- **.create_container()** (5 connections) — `server/async_persistence.py`
-- **.add_player_effect()** (4 connections) — `server/async_persistence.py`
-- **.ensure_item_instance()** (4 connections) — `server/async_persistence.py`
-- **.set_instance_manager()** (3 connections) — `server/async_persistence.py`
-- **Unpack** (2 connections)
-- **.get_room_by_id()** (2 connections) — `server/async_persistence_types.py`
-- **TypedDict** (2 connections)
-- **Set the instance manager for instanced room lookup (instance-first).** (1 connections) — `server/async_persistence.py`
-- **Add a player effect. Returns effect id.** (1 connections) — `server/async_persistence.py`
-- **Create a new container. Args: source_type: Type of container source (required)…** (1 connections) — `server/async_persistence.py`
-- **Ensure an item instance exists. Delegates to ItemRepository. Accepts keyword…** (1 connections) — `server/async_persistence.py`
-- **Protocol** (1 connections)
-- **Room** (1 connections)
-- **Shared typing helpers for the async persistence facade.** (1 connections) — `server/async_persistence_types.py`
-- **Minimal instance-manager surface used for instanced room lookup.** (1 connections) — `server/async_persistence_types.py`
-- **Backward-compatible kwargs for create_container when params is omitted.** (1 connections) — `server/async_persistence_types.py`
-- **Optional fields for add_player_effect beyond the required scalars.** (1 connections) — `server/async_persistence_types.py`
+- **test_channel_broadcasting_strategies.py** (27 connections) — `server/tests/unit/realtime/test_channel_broadcasting_strategies.py`
+- **asyncio** (13 connections)
+- **PartyChannelStrategy** (10 connections) — `server/realtime/channel_broadcasting_strategies.py`
+- **test_global_channel_strategy_broadcast()** (4 connections) — `server/tests/unit/realtime/test_channel_broadcasting_strategies.py`
+- **test_party_channel_strategy_broadcast_no_party_id()** (4 connections) — `server/tests/unit/realtime/test_channel_broadcasting_strategies.py`
+- **test_party_channel_strategy_broadcast_no_party_service_no_send()** (4 connections) — `server/tests/unit/realtime/test_channel_broadcasting_strategies.py`
+- **test_party_channel_strategy_broadcast_party_not_found_no_send()** (4 connections) — `server/tests/unit/realtime/test_channel_broadcasting_strategies.py`
+- **test_party_channel_strategy_broadcast_sends_only_to_party_members()** (4 connections) — `server/tests/unit/realtime/test_channel_broadcasting_strategies.py`
+- **test_room_based_channel_strategy_broadcast()** (4 connections) — `server/tests/unit/realtime/test_channel_broadcasting_strategies.py`
+- **test_room_based_channel_strategy_broadcast_no_room_id()** (4 connections) — `server/tests/unit/realtime/test_channel_broadcasting_strategies.py`
+- **test_system_admin_channel_strategy_broadcast()** (4 connections) — `server/tests/unit/realtime/test_channel_broadcasting_strategies.py`
+- **test_system_admin_channel_strategy_personal_target()** (4 connections) — `server/tests/unit/realtime/test_channel_broadcasting_strategies.py`
+- **test_unknown_channel_strategy_broadcast()** (4 connections) — `server/tests/unit/realtime/test_channel_broadcasting_strategies.py`
+- **test_whisper_channel_strategy_broadcast()** (4 connections) — `server/tests/unit/realtime/test_channel_broadcasting_strategies.py`
+- **Strategy for party channel broadcasting. Delivers only to current party members.** (1 connections) — `server/realtime/channel_broadcasting_strategies.py`
+- **Unit tests for channel broadcasting strategies. Tests the…** (1 connections) — `server/tests/unit/realtime/test_channel_broadcasting_strategies.py`
+- **When party_service is missing on handler, no message is sent.** (1 connections) — `server/tests/unit/realtime/test_channel_broadcasting_strategies.py`
+- **When party does not exist, no message is sent.** (1 connections) — `server/tests/unit/realtime/test_channel_broadcasting_strategies.py`
+- **Test PartyChannelStrategy.broadcast() handles missing party_id.** (1 connections) — `server/tests/unit/realtime/test_channel_broadcasting_strategies.py`
+- **Test WhisperChannelStrategy.broadcast() sends personal message.** (1 connections) — `server/tests/unit/realtime/test_channel_broadcasting_strategies.py`
+- **Test SystemAdminChannelStrategy.broadcast() broadcasts globally.** (1 connections) — `server/tests/unit/realtime/test_channel_broadcasting_strategies.py`
+- **Personal system messages deliver to target_player_id only.** (1 connections) — `server/tests/unit/realtime/test_channel_broadcasting_strategies.py`
+- **Test UnknownChannelStrategy.broadcast() handles unknown channel.** (1 connections) — `server/tests/unit/realtime/test_channel_broadcasting_strategies.py`
+- **Test RoomBasedChannelStrategy.broadcast() broadcasts to room.** (1 connections) — `server/tests/unit/realtime/test_channel_broadcasting_strategies.py`
+- **Test RoomBasedChannelStrategy.broadcast() handles missing room_id.** (1 connections) — `server/tests/unit/realtime/test_channel_broadcasting_strategies.py`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [test_party_service.py](test_party_service.py.md) (7 shared connections)
-- [Room](Room.md) (4 shared connections)
-- [whisper-movement.spec.ts](whisper-movement.spec.ts.md) (1 shared connections)
-- [.profession_to_dict](profession_to_dict.md) (1 shared connections)
-- [command_result_text](command_result_text.md) (1 shared connections)
-- [test_combat_monitoring_service.py](test_combat_monitoring_service.py.md) (1 shared connections)
-- [BaseEvent](BaseEvent.md) (1 shared connections)
+- [channel_broadcasting_strategies.py](channel_broadcasting_strategies.py.md) (8 shared connections)
+- [WhisperChannelStrategy](WhisperChannelStrategy.md) (7 shared connections)
+- [ChannelBroadcastingStrategyFactory](ChannelBroadcastingStrategyFactory.md) (7 shared connections)
+- [RoomBasedChannelStrategy](RoomBasedChannelStrategy.md) (4 shared connections)
+- [UUID](UUID.md) (1 shared connections)
 
 ## Source Files
 
-- `server/async_persistence.py`
-- `server/async_persistence_types.py`
+- `server/realtime/channel_broadcasting_strategies.py`
+- `server/tests/unit/realtime/test_channel_broadcasting_strategies.py`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (92%)
-- INFERRED: 3 (8%)
+- EXTRACTED: 56 (84%)
+- INFERRED: 11 (16%)
 - AMBIGUOUS: 0 (0%)
 
 ---

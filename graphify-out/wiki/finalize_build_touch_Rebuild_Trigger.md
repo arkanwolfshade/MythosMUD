@@ -1,10 +1,10 @@
 # finalize_build_touch Rebuild Trigger
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **unit/auth/__init__.py** (0 connections) — `server/tests/unit/auth/__init__.py`
+- **finalize_build_touch Rebuild Trigger** (0 connections) — `scripts/finalize_build_touch.txt`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `server/tests/unit/auth/__init__.py`
+- `scripts/finalize_build_touch.txt`
 
 ## Audit Trail
 

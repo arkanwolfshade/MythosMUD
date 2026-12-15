@@ -1,10 +1,10 @@
 # datetime.utcnow Deprecation Fix
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Map Regression Tests Proposal** (0 connections) — `docs/testing/map-regression-tests.md`
+- **datetime.utcnow Deprecation Fix** (0 connections) — `docs/archive/DATETIME_FIX_SUMMARY.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/testing/map-regression-tests.md`
+- `docs/archive/DATETIME_FIX_SUMMARY.md`
 
 ## Audit Trail
 

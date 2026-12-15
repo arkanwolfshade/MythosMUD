@@ -1,10 +1,10 @@
 # ADR-014: Circuit Breaker + Dead Letter Queue for NATS
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Database Provisioning README** (0 connections) — `db/databases/README.md`
+- **ADR-014: Circuit Breaker + Dead Letter Queue for NATS** (0 connections) — `docs/architecture/decisions/ADR-014-nats-error-boundaries.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `db/databases/README.md`
+- `docs/architecture/decisions/ADR-014-nats-error-boundaries.md`
 
 ## Audit Trail
 

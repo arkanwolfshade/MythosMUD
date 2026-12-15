@@ -1,10 +1,10 @@
 # MythosMUD Code Quality for AI
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **start_client.ps1** (0 connections) — `scripts/start_client.ps1`
+- **MythosMUD Code Quality for AI** (0 connections) — `.cursor/skills/mythosmud-code-quality-ai/SKILL.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/start_client.ps1`
+- `.cursor/skills/mythosmud-code-quality-ai/SKILL.md`
 
 ## Audit Trail
 

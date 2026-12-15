@@ -1,10 +1,10 @@
 # IM Fell English OFL License
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **3. Decision** (0 connections) — `docs/architecture/decisions/ADR-019-player-effects-system.md`
+- **IM Fell English OFL License** (0 connections) — `client/public/fonts/IM-Fell-English-OFL.txt`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/architecture/decisions/ADR-019-player-effects-system.md`
+- `client/public/fonts/IM-Fell-English-OFL.txt`
 
 ## Audit Trail
 

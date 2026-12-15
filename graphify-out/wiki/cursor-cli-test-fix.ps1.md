@@ -1,10 +1,10 @@
 # cursor-cli-test-fix.ps1
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **tests/integration/__init__.py** (0 connections) — `server/tests/integration/__init__.py`
+- **cursor-cli-test-fix.ps1** (0 connections) — `scripts/cursor-cli-test-fix.ps1`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `server/tests/integration/__init__.py`
+- `scripts/cursor-cli-test-fix.ps1`
 
 ## Audit Trail
 

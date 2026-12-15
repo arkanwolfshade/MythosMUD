@@ -1,52 +1,55 @@
 # _get_npc_occupants_in_room
 
-> 25 nodes · cohesion 0.08
+> 30 nodes
 
 ## Key Concepts
 
-- **Scenario 22: Invite-Only Registration Enforcement** (10 connections) — `e2e-tests/scenarios/scenario-22-invite-registration.md`
-- **Execution Steps** (7 connections) — `e2e-tests/scenarios/scenario-22-invite-registration.md`
-- **MythosMUD Server** (4 connections) — `server/README.md`
-- **Prerequisites** (3 connections) — `e2e-tests/scenarios/scenario-22-invite-registration.md`
-- **scenario-22-invite-registration.md** (2 connections) — `e2e-tests/scenarios/scenario-22-invite-registration.md`
-- **Status** (2 connections) — `e2e-tests/scenarios/scenario-22-invite-registration.md`
-- **Server Realtime Module** (2 connections) — `server/realtime/README.md`
-- **Who Subsystem Design** (1 connections) — `docs/subsystems/SUBSYSTEM_WHO_DESIGN.md`
-- **BEFORE EXECUTING THIS SCENARIO, YOU MUST VERIFY** (1 connections) — `e2e-tests/scenarios/scenario-22-invite-registration.md`
-- **Cleanup** (1 connections) — `e2e-tests/scenarios/scenario-22-invite-registration.md`
-- **✅ EXECUTED - ALL STEPS PASSED** (1 connections) — `e2e-tests/scenarios/scenario-22-invite-registration.md`
-- **Execution Record** (1 connections) — `e2e-tests/scenarios/scenario-22-invite-registration.md`
-- **Expected Results** (1 connections) — `e2e-tests/scenarios/scenario-22-invite-registration.md`
-- **⚠️ FAILURE TO VERIFY THESE PREREQUISITES = COMPLETE SCENARIO FAILURE** (1 connections) — `e2e-tests/scenarios/scenario-22-invite-registration.md`
-- **Overview** (1 connections) — `e2e-tests/scenarios/scenario-22-invite-registration.md`
-- **Step 1: Switch to registration mode** (1 connections) — `e2e-tests/scenarios/scenario-22-invite-registration.md`
-- **Step 2: Blank invite code is rejected client-side, no request sent** (1 connections) — `e2e-tests/scenarios/scenario-22-invite-registration.md`
-- **Step 3: Invalid invite code is rejected by the server** (1 connections) — `e2e-tests/scenarios/scenario-22-invite-registration.md`
-- **Step 4: Expired invite code is rejected by the server** (1 connections) — `e2e-tests/scenarios/scenario-22-invite-registration.md`
-- **Step 5: Already-used invite code is rejected by the server** (1 connections) — `e2e-tests/scenarios/scenario-22-invite-registration.md`
-- **Step 6: Valid invite code succeeds (control case)** (1 connections) — `e2e-tests/scenarios/scenario-22-invite-registration.md`
-- **Success Criteria Checklist** (1 connections) — `e2e-tests/scenarios/scenario-22-invite-registration.md`
-- **Test Configuration** (1 connections) — `e2e-tests/scenarios/scenario-22-invite-registration.md`
-- **Persistence Repositories** (1 connections) — `server/persistence/repositories/README.md`
-- **MythosMUD Test Suite** (1 connections) — `server/tests/README.md`
+- **_get_npc_occupants_in_room()** (16 connections) — `server/commands/look_npc.py`
+- **test_look_npc_occupants.py** (13 connections) — `server/tests/unit/commands/test_look_npc_occupants.py`
+- **_should_include_npc()** (12 connections) — `server/commands/look_npc.py`
+- **test_an_unrecognised_type_is_listed_as_a_passive_mob()** (7 connections) — `server/tests/unit/commands/test_look_npc_occupants.py`
+- **test_lists_each_live_npc_in_the_room_with_its_disposition()** (6 connections) — `server/tests/unit/commands/test_look_npc_occupants.py`
+- **_get_npcs_in_room()** (5 connections) — `server/commands/look_npc.py`
+- **_lifecycle()** (5 connections) — `server/tests/unit/commands/test_look_npc_occupants.py`
+- **_npc()** (5 connections) — `server/tests/unit/commands/test_look_npc_occupants.py`
+- **test_skips_the_dead_and_the_unnamed()** (5 connections) — `server/tests/unit/commands/test_look_npc_occupants.py`
+- **test_the_names_helper_is_the_same_list_without_dispositions()** (5 connections) — `server/tests/unit/commands/test_look_npc_occupants.py`
+- **asyncio** (5 connections)
+- **test_should_include_npc()** (3 connections) — `server/tests/unit/commands/test_look_npc_helpers.py`
+- **test_should_include_npc_no_name()** (3 connections) — `server/tests/unit/commands/test_look_npc_helpers.py`
+- **test_should_include_npc_not_alive()** (3 connections) — `server/tests/unit/commands/test_look_npc_helpers.py`
+- **test_no_lifecycle_manager_means_no_npcs()** (3 connections) — `server/tests/unit/commands/test_look_npc_occupants.py`
+- **test_should_include_npc_alive_with_name()** (3 connections) — `server/tests/unit/commands/test_look_npc.py`
+- **test_should_include_npc_dead()** (3 connections) — `server/tests/unit/commands/test_look_npc.py`
+- **test_should_include_npc_no_name()** (3 connections) — `server/tests/unit/commands/test_look_npc.py`
+- **NpcOccupant** (1 connections)
+- **Check if an NPC should be included in the results (has name and is alive).** (1 connections) — `server/commands/look_npc.py`
+- **Get list of NPC names in a room from lifecycle manager.** (1 connections) — `server/commands/look_npc.py`
+- **The NPCs in a room as ``{name, disposition}``, from the lifecycle manager…** (1 connections) — `server/commands/look_npc.py`
+- **Test _should_include_npc() returns True for valid NPC.** (1 connections) — `server/tests/unit/commands/test_look_npc_helpers.py`
+- **Test _should_include_npc() returns False when no name.** (1 connections) — `server/tests/unit/commands/test_look_npc_helpers.py`
+- **Test _should_include_npc() returns False when not alive.** (1 connections) — `server/tests/unit/commands/test_look_npc_helpers.py`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [test_look_npc.py](test_look_npc.py.md) (13 shared connections)
+- [NpcDisposition](NpcDisposition.md) (6 shared connections)
+- [get_hallucinated_exits](get_hallucinated_exits.md) (2 shared connections)
+- [_get_lifecycle_manager](_get_lifecycle_manager.md) (1 shared connections)
+- [_get_npc_room_id](_get_npc_room_id.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/subsystems/SUBSYSTEM_WHO_DESIGN.md`
-- `e2e-tests/scenarios/scenario-22-invite-registration.md`
-- `server/README.md`
-- `server/persistence/repositories/README.md`
-- `server/realtime/README.md`
-- `server/tests/README.md`
+- `server/commands/look_npc.py`
+- `server/tests/unit/commands/test_look_npc.py`
+- `server/tests/unit/commands/test_look_npc_helpers.py`
+- `server/tests/unit/commands/test_look_npc_occupants.py`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (83%)
-- INFERRED: 4 (17%)
+- EXTRACTED: 66 (94%)
+- INFERRED: 4 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

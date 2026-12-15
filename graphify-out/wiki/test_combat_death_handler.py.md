@@ -1,55 +1,55 @@
 # test_combat_death_handler.py
 
-> 50 nodes · cohesion 0.04
+> 34 nodes
 
 ## Key Concepts
 
-- **NATSMetrics** (35 connections) — `server/services/nats_metrics.py`
-- **.__init__()** (6 connections) — `server/services/nats_service.py`
-- **.get_metrics()** (3 connections) — `server/services/nats_metrics.py`
-- **test_nats_metrics_get_metrics()** (3 connections) — `server/tests/unit/services/test_nats_service.py`
-- **test_nats_metrics_get_metrics_empty_processing_times()** (3 connections) — `server/tests/unit/services/test_nats_service.py`
-- **test_nats_metrics_init()** (3 connections) — `server/tests/unit/services/test_nats_service.py`
-- **test_nats_metrics_message_processing_times_maxlen()** (3 connections) — `server/tests/unit/services/test_nats_service.py`
-- **test_nats_metrics_record_batch_flush_error()** (3 connections) — `server/tests/unit/services/test_nats_service.py`
-- **test_nats_metrics_record_batch_flush_success()** (3 connections) — `server/tests/unit/services/test_nats_service.py`
-- **test_nats_metrics_record_publish_error()** (3 connections) — `server/tests/unit/services/test_nats_service.py`
-- **test_nats_metrics_record_publish_success()** (3 connections) — `server/tests/unit/services/test_nats_service.py`
-- **test_nats_metrics_record_subscribe_error()** (3 connections) — `server/tests/unit/services/test_nats_service.py`
-- **test_nats_metrics_record_subscribe_success()** (3 connections) — `server/tests/unit/services/test_nats_service.py`
-- **test_nats_metrics_update_connection_health()** (3 connections) — `server/tests/unit/services/test_nats_service.py`
-- **test_nats_metrics_update_connection_health_clamped()** (3 connections) — `server/tests/unit/services/test_nats_service.py`
-- **test_nats_metrics_update_pool_utilization()** (3 connections) — `server/tests/unit/services/test_nats_service.py`
-- **test_nats_metrics_update_pool_utilization_clamped()** (3 connections) — `server/tests/unit/services/test_nats_service.py`
-- **.record_ack_failure()** (2 connections) — `server/services/nats_metrics.py`
-- **.record_ack_success()** (2 connections) — `server/services/nats_metrics.py`
-- **.record_batch_flush()** (2 connections) — `server/services/nats_metrics.py`
-- **.record_nak()** (2 connections) — `server/services/nats_metrics.py`
-- **.record_publish()** (2 connections) — `server/services/nats_metrics.py`
-- **.record_subscribe()** (2 connections) — `server/services/nats_metrics.py`
-- **.update_connection_health()** (2 connections) — `server/services/nats_metrics.py`
-- **.update_pool_utilization()** (2 connections) — `server/services/nats_metrics.py`
-- *... and 25 more nodes in this community*
+- **test_combat_death_handler.py** (32 connections) — `server/tests/unit/services/test_combat_death_handler.py`
+- **asyncio** (13 connections)
+- **patch** (11 connections)
+- **test_death_location_uses_display_names_never_room_id()** (8 connections) — `server/tests/unit/services/test_combat_death_handler.py`
+- **test_a_failed_corpse_does_not_escape_the_death_handler()** (5 connections) — `server/tests/unit/services/test_combat_death_handler.py`
+- **fixture** (5 connections)
+- **npc_target()** (3 connections) — `server/tests/unit/services/test_combat_death_handler.py`
+- **player_target()** (3 connections) — `server/tests/unit/services/test_combat_death_handler.py`
+- **test_create_corpse_service_error()** (3 connections) — `server/tests/unit/services/test_combat_death_handler.py`
+- **test_create_corpse_skips_without_persistence()** (3 connections) — `server/tests/unit/services/test_combat_death_handler.py`
+- **test_create_corpse_success()** (3 connections) — `server/tests/unit/services/test_combat_death_handler.py`
+- **test_handle_npc_death()** (3 connections) — `server/tests/unit/services/test_combat_death_handler.py`
+- **test_handle_player_death_events_broadcast_error()** (3 connections) — `server/tests/unit/services/test_combat_death_handler.py`
+- **test_handle_player_death_events_success()** (3 connections) — `server/tests/unit/services/test_combat_death_handler.py`
+- **test_handle_target_state_mortally_wounded()** (3 connections) — `server/tests/unit/services/test_combat_death_handler.py`
+- **test_handle_target_state_mortally_wounded_error()** (3 connections) — `server/tests/unit/services/test_combat_death_handler.py`
+- **test_handle_target_state_player_death()** (3 connections) — `server/tests/unit/services/test_combat_death_handler.py`
+- **CombatParticipant** (3 connections)
+- **combat()** (2 connections) — `server/tests/unit/services/test_combat_death_handler.py`
+- **combat_service()** (2 connections) — `server/tests/unit/services/test_combat_death_handler.py`
+- **test_log_room_subscribers()** (2 connections) — `server/tests/unit/services/test_combat_death_handler.py`
+- **test_log_room_subscribers_error()** (2 connections) — `server/tests/unit/services/test_combat_death_handler.py`
+- **test_publish_npc_death_event_error()** (2 connections) — `server/tests/unit/services/test_combat_death_handler.py`
+- **test_publish_npc_death_event_success()** (2 connections) — `server/tests/unit/services/test_combat_death_handler.py`
+- **test_resolve_connection_manager_from_service()** (1 connections) — `server/tests/unit/services/test_combat_death_handler.py`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [CombatAttackHandler](CombatAttackHandler.md) (18 shared connections)
-- [TestRoomDataFixer](TestRoomDataFixer.md) (6 shared connections)
-- [test_quest_service.py](test_quest_service.py.md) (1 shared connections)
-- [GameMechanicsService](GameMechanicsService.md) (1 shared connections)
-- [NPCOccupantProcessor](NPCOccupantProcessor.md) (1 shared connections)
-- [CircuitBreaker](CircuitBreaker.md) (1 shared connections)
+- [test_corpse_lifecycle_decay.py](test_corpse_lifecycle_decay.py.md) (2 shared connections)
+- [CombatDeathHandler](CombatDeathHandler.md) (2 shared connections)
+- [object](object.md) (2 shared connections)
+- [test_lifespan_event_subscriptions.py](test_lifespan_event_subscriptions.py.md) (2 shared connections)
+- [models/combat.py](models-combat.py.md) (1 shared connections)
+- [event_types.py](event_types.py.md) (1 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (1 shared connections)
+- [corpse_lifecycle_service.py](corpse_lifecycle_service.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/services/nats_metrics.py`
-- `server/services/nats_service.py`
-- `server/tests/unit/services/test_nats_service.py`
+- `server/tests/unit/services/test_combat_death_handler.py`
 
 ## Audit Trail
 
-- EXTRACTED: 74 (95%)
-- INFERRED: 4 (5%)
+- EXTRACTED: 70 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

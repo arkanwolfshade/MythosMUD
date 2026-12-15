@@ -1,32 +1,18 @@
-# command
+# Command
 
-> 11 nodes · cohesion 0.18
+> 1 nodes
 
 ## Key Concepts
 
-- **App Package Design** (11 connections) — `docs/packages/PACKAGE_APP_DESIGN.md`
-- **1. Overview** (1 connections) — `docs/packages/PACKAGE_APP_DESIGN.md`
-- **2. Members** (1 connections) — `docs/packages/PACKAGE_APP_DESIGN.md`
-- **3. Boundary contract** (1 connections) — `docs/packages/PACKAGE_APP_DESIGN.md`
-- **4. Key design decisions** (1 connections) — `docs/packages/PACKAGE_APP_DESIGN.md`
-- **5. Constraints** (1 connections) — `docs/packages/PACKAGE_APP_DESIGN.md`
-- **6. Developer guide** (1 connections) — `docs/packages/PACKAGE_APP_DESIGN.md`
-- **7. Troubleshooting** (1 connections) — `docs/packages/PACKAGE_APP_DESIGN.md`
-- **8. Related docs** (1 connections) — `docs/packages/PACKAGE_APP_DESIGN.md`
-- **9. Changelog** (1 connections) — `docs/packages/PACKAGE_APP_DESIGN.md`
-- **AI READING INSTRUCTION** (1 connections) — `docs/packages/PACKAGE_APP_DESIGN.md`
+- **Command** (0 connections)
 
 ## Relationships
 
-- [properties](properties.md) (1 shared connections)
-
-## Source Files
-
-- `docs/packages/PACKAGE_APP_DESIGN.md`
+- No strong cross-community connections detected
 
 ## Audit Trail
 
-- EXTRACTED: 11 (100%)
+- EXTRACTED: 0 (0%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,12 +1,13 @@
 # player_mutes.sql
 
-> 3 nodes · cohesion 1.00
+> 4 nodes
 
 ## Key Concepts
 
-- **e2e_place_player.py** (2 connections) — `scripts/e2e_place_player.py`
-- **main()** (2 connections) — `scripts/e2e_place_player.py`
-- **_place()** (2 connections) — `scripts/e2e_place_player.py`
+- **player_mutes.sql** (3 connections) — `db/procedures/player_mutes.sql`
+- **schema_name.delete_player_mute()** (1 connections) — `db/procedures/player_mutes.sql`
+- **schema_name.get_active_player_mutes()** (1 connections) — `db/procedures/player_mutes.sql`
+- **schema_name.upsert_player_mute()** (1 connections) — `db/procedures/player_mutes.sql`
 
 ## Relationships
 
@@ -14,12 +15,12 @@
 
 ## Source Files
 
-- `scripts/e2e_place_player.py`
+- `db/procedures/player_mutes.sql`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (67%)
-- INFERRED: 1 (33%)
+- EXTRACTED: 3 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

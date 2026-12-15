@@ -1,39 +1,47 @@
 # properties
 
-> 18 nodes · cohesion 0.11
+> 42 nodes
 
 ## Key Concepts
 
-- **Execution Steps** (11 connections) — `e2e-tests/scenarios/scenario-07-who-command.md`
-- **Scenario 7: Who Command **[REQUIRES MULTI-PLAYER]**** (5 connections) — `e2e-tests/scenarios/scenario-07-who-command.md`
-- **Prerequisites** (3 connections) — `e2e-tests/scenarios/scenario-07-who-command.md`
-- **scenario-07-who-command.md** (1 connections) — `e2e-tests/scenarios/scenario-07-who-command.md`
-- **BEFORE EXECUTING THIS SCENARIO, YOU MUST VERIFY** (1 connections) — `e2e-tests/scenarios/scenario-07-who-command.md`
-- **⚠️ FAILURE TO VERIFY THESE PREREQUISITES = COMPLETE SCENARIO FAILURE** (1 connections) — `e2e-tests/scenarios/scenario-07-who-command.md`
-- **Overview** (1 connections) — `e2e-tests/scenarios/scenario-07-who-command.md`
-- **Step 10: Verify Single Player Who List** (1 connections) — `e2e-tests/scenarios/scenario-07-who-command.md`
-- **Step 1: AW Uses Who Command** (1 connections) — `e2e-tests/scenarios/scenario-07-who-command.md`
-- **Step 2: Verify AW Sees Both Players** (1 connections) — `e2e-tests/scenarios/scenario-07-who-command.md`
-- **Step 3: Verify Location Information** (1 connections) — `e2e-tests/scenarios/scenario-07-who-command.md`
-- **Step 4: Ithaqua Uses Who Command** (1 connections) — `e2e-tests/scenarios/scenario-07-who-command.md`
-- **Step 5: Verify Ithaqua Sees Both Players** (1 connections) — `e2e-tests/scenarios/scenario-07-who-command.md`
-- **Step 6: Test Who Command After Movement** (1 connections) — `e2e-tests/scenarios/scenario-07-who-command.md`
-- **Step 7: Verify Updated Location Information** (1 connections) — `e2e-tests/scenarios/scenario-07-who-command.md`
-- **Step 8: Test Who Command Format** (1 connections) — `e2e-tests/scenarios/scenario-07-who-command.md`
-- **Step 9: Test Who Command with Single Player** (1 connections) — `e2e-tests/scenarios/scenario-07-who-command.md`
-- **Test Configuration** (1 connections) — `e2e-tests/scenarios/scenario-07-who-command.md`
+- **properties** (10 connections) — `schemas/calendar/schedule.schema.json`
+- **enum** (8 connections) — `schemas/calendar/schedule.schema.json`
+- **applies_to** (4 connections) — `schemas/calendar/schedule.schema.json`
+- **days** (4 connections) — `schemas/calendar/schedule.schema.json`
+- **end_hour** (4 connections) — `schemas/calendar/schedule.schema.json`
+- **id** (4 connections) — `schemas/calendar/schedule.schema.json`
+- **start_hour** (4 connections) — `schemas/calendar/schedule.schema.json`
+- **items** (3 connections) — `schemas/calendar/schedule.schema.json`
+- **items** (3 connections) — `schemas/calendar/schedule.schema.json`
+- **items** (3 connections) — `schemas/calendar/schedule.schema.json`
+- **type** (3 connections) — `schemas/calendar/schedule.schema.json`
+- **category** (3 connections) — `schemas/calendar/schedule.schema.json`
+- **effects** (3 connections) — `schemas/calendar/schedule.schema.json`
+- **name** (3 connections) — `schemas/calendar/schedule.schema.json`
+- **pattern** (2 connections) — `schemas/calendar/schedule.schema.json`
+- **notes** (2 connections) — `schemas/calendar/schedule.schema.json`
+- **minItems** (1 connections) — `schemas/calendar/schedule.schema.json`
+- **type** (1 connections) — `schemas/calendar/schedule.schema.json`
+- **minLength** (1 connections) — `schemas/calendar/schedule.schema.json`
+- **type** (1 connections) — `schemas/calendar/schedule.schema.json`
+- **minItems** (1 connections) — `schemas/calendar/schedule.schema.json`
+- **type** (1 connections) — `schemas/calendar/schedule.schema.json`
+- **type** (1 connections) — `schemas/calendar/schedule.schema.json`
+- **maximum** (1 connections) — `schemas/calendar/schedule.schema.json`
+- **minimum** (1 connections) — `schemas/calendar/schedule.schema.json`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [schedule.schema.json](schedule.schema.json.md) (1 shared connections)
 
 ## Source Files
 
-- `e2e-tests/scenarios/scenario-07-who-command.md`
+- `schemas/calendar/schedule.schema.json`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (100%)
+- EXTRACTED: 45 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

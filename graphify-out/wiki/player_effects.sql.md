@@ -1,13 +1,17 @@
 # player_effects.sql
 
-> 4 nodes · cohesion 0.50
+> 8 nodes
 
 ## Key Concepts
 
-- **Historical DDL Final Status** (2 connections) — `db/verification/ddl_final_status.md`
-- **Historical DDL Verification Summary** (2 connections) — `db/verification/ddl_verification_summary.md`
-- **Historical DDL Partial Status** (1 connections) — `db/verification/ddl_status.md`
-- **mythos_dev players UUID Schema Variation** (1 connections) — `db/verification/ddl_verification_summary.md`
+- **player_effects.sql** (7 connections) — `db/procedures/player_effects.sql`
+- **schema_name.add_player_effect()** (1 connections) — `db/procedures/player_effects.sql`
+- **schema_name.advance_player_effects()** (1 connections) — `db/procedures/player_effects.sql`
+- **schema_name.delete_instance_scoped_effects()** (1 connections) — `db/procedures/player_effects.sql`
+- **schema_name.delete_player_effect()** (1 connections) — `db/procedures/player_effects.sql`
+- **schema_name.delete_player_effects_by_type()** (1 connections) — `db/procedures/player_effects.sql`
+- **schema_name.get_player_ids_with_active_effects()** (1 connections) — `db/procedures/player_effects.sql`
+- **schema_name.update_player_effect_payload()** (1 connections) — `db/procedures/player_effects.sql`
 
 ## Relationships
 
@@ -15,14 +19,12 @@
 
 ## Source Files
 
-- `db/verification/ddl_final_status.md`
-- `db/verification/ddl_status.md`
-- `db/verification/ddl_verification_summary.md`
+- `db/procedures/player_effects.sql`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (33%)
-- INFERRED: 2 (67%)
+- EXTRACTED: 7 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,10 +1,10 @@
 # validate_prototypes.ps1
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **unit/game/__init__.py** (0 connections) — `server/tests/unit/game/__init__.py`
+- **validate_prototypes.ps1** (0 connections) — `scripts/items/validate_prototypes.ps1`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `server/tests/unit/game/__init__.py`
+- `scripts/items/validate_prototypes.ps1`
 
 ## Audit Trail
 

@@ -1,49 +1,67 @@
 # game_tick_status_effects.py
 
-> 35 nodes · cohesion 0.09
+> 172 nodes
 
 ## Key Concepts
 
-- **validate.py** (17 connections) — `scripts/hads/validate.py`
-- **validate()** (10 connections) — `scripts/hads/validate.py`
-- **_check_required_structure()** (7 connections) — `scripts/hads/validate.py`
-- **check_relative_links()** (6 connections) — `scripts/hads/validate.py`
-- **_check_bugs()** (5 connections) — `scripts/hads/validate.py`
-- **Path** (5 connections)
-- **BugBlock** (4 connections) — `scripts/hads/validate.py`
-- **check_bug_content()** (4 connections) — `scripts/hads/validate.py`
-- **find_bug_blocks()** (4 connections) — `scripts/hads/validate.py`
-- **parse_manifest()** (4 connections) — `scripts/hads/validate.py`
-- **validate_manifest()** (4 connections) — `scripts/hads/validate.py`
-- **check_loose_tags()** (3 connections) — `scripts/hads/validate.py`
-- **_exit_code_for_errors()** (3 connections) — `scripts/hads/validate.py`
-- **find_first_content_section()** (3 connections) — `scripts/hads/validate.py`
-- **find_h1()** (3 connections) — `scripts/hads/validate.py`
-- **find_manifest()** (3 connections) — `scripts/hads/validate.py`
-- **find_version()** (3 connections) — `scripts/hads/validate.py`
-- **load()** (3 connections) — `scripts/hads/validate.py`
-- **_print_validation_report()** (3 connections) — `scripts/hads/validate.py`
-- **test_validate.py** (2 connections) — `scripts/hads/test_validate.py`
-- **demo()** (2 connections) — `scripts/hads/test_validate.py`
-- **TypedDict** (1 connections)
-- **Return list of BUG blocks with their content.** (1 connections) — `scripts/hads/validate.py`
-- **Find tag-like patterns that are not properly formatted.** (1 connections) — `scripts/hads/validate.py`
-- **Find markdown links whose relative target does not resolve to a file on disk.…** (1 connections) — `scripts/hads/validate.py`
-- *... and 10 more nodes in this community*
+- **game_tick_status_effects.py** (50 connections) — `server/app/game_tick_status_effects.py`
+- **game_tick_processing.py** (49 connections) — `server/app/game_tick_processing.py`
+- **game_tick_death.py** (45 connections) — `server/app/game_tick_death.py`
+- **test_game_tick_death.py** (41 connections) — `server/tests/unit/app/test_game_tick_death.py`
+- **game_tick_protocols.py** (37 connections) — `server/app/game_tick_protocols.py`
+- **_TickContainer** (25 connections) — `server/app/game_tick_protocols.py`
+- **asyncio** (23 connections)
+- **game_tick_loop()** (21 connections) — `server/app/game_tick_processing.py`
+- **_app_container()** (17 connections) — `server/app/game_tick_protocols.py`
+- **game_tick_catatonia.py** (16 connections) — `server/app/game_tick_catatonia.py`
+- **_process_mortally_wounded_player()** (13 connections) — `server/app/game_tick_death.py`
+- **_process_session_dp_decay_and_death()** (13 connections) — `server/app/game_tick_death.py`
+- **_run_effect_second()** (12 connections) — `server/app/game_tick_status_effects.py`
+- **Protocol** (12 connections)
+- **EffectSecond** (11 connections) — `server/app/game_tick_protocols.py`
+- **process_catatonia_decay()** (11 connections) — `server/app/game_tick_catatonia.py`
+- **_process_mp_regeneration()** (11 connections) — `server/app/game_tick_death.py`
+- **_process_passive_corruption_flux()** (11 connections) — `server/app/game_tick_death.py`
+- **drain_second()** (11 connections) — `server/app/game_tick_lucidity_drain.py`
+- **broadcast_tick_event()** (11 connections) — `server/app/game_tick_processing.py`
+- **_process_player_status_effects()** (11 connections) — `server/app/game_tick_status_effects.py`
+- **process_dp_decay_and_death()** (10 connections) — `server/app/game_tick_death.py`
+- **process_combat_tick()** (10 connections) — `server/app/game_tick_processing.py`
+- **_process_damage_over_time_effect()** (10 connections) — `server/app/game_tick_status_effects.py`
+- **UUID** (10 connections)
+- *... and 147 more nodes in this community*
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [test_game_tick_processing.py](test_game_tick_processing.py.md) (31 shared connections)
+- [player_snapshot.py](player_snapshot.py.md) (22 shared connections)
+- [PlayerAggregate](PlayerAggregate.md) (10 shared connections)
+- [is_player_in_login_grace_period](is_player_in_login_grace_period.md) (10 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (9 shared connections)
+- [test_game_tick_lucidity_drain.py](test_game_tick_lucidity_drain.py.md) (8 shared connections)
+- [test_game_tick_status_effects.py](test_game_tick_status_effects.py.md) (8 shared connections)
+- [LucidityService](LucidityService.md) (7 shared connections)
+- [PlayerSnapshot](PlayerSnapshot.md) (7 shared connections)
+- [PlayerEffectsPart](PlayerEffectsPart.md) (7 shared connections)
+- [test_game_tick_catatonia.py](test_game_tick_catatonia.py.md) (6 shared connections)
+- [PlayerRegistry](PlayerRegistry.md) (6 shared connections)
 
 ## Source Files
 
-- `scripts/hads/test_validate.py`
-- `scripts/hads/validate.py`
+- `server/app/game_tick_catatonia.py`
+- `server/app/game_tick_death.py`
+- `server/app/game_tick_lucidity_drain.py`
+- `server/app/game_tick_processing.py`
+- `server/app/game_tick_protocols.py`
+- `server/app/game_tick_status_effects.py`
+- `server/tests/unit/app/test_game_tick_death.py`
+- `server/tests/unit/app/test_game_tick_processing.py`
+- `server/tests/unit/app/test_game_tick_processing_async.py`
 
 ## Audit Trail
 
-- EXTRACTED: 56 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 527 (98%)
+- INFERRED: 12 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

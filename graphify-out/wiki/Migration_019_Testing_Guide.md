@@ -1,10 +1,10 @@
 # Migration 019 Testing Guide
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **gh-stack Skill** (0 connections) — `.cursor/skills/gh-stack/SKILL.md`
+- **Migration 019 Testing Guide** (0 connections) — `docs/archive/MIGRATION_019_TESTING_GUIDE.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `.cursor/skills/gh-stack/SKILL.md`
+- `docs/archive/MIGRATION_019_TESTING_GUIDE.md`
 
 ## Audit Trail
 

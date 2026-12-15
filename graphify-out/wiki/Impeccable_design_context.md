@@ -1,11 +1,12 @@
 # Impeccable design context
 
-> 2 nodes · cohesion 1.00
+> 3 nodes
 
 ## Key Concepts
 
-- **check_invites_schema.py** (1 connections) — `server/scripts/check_invites_schema.py`
-- **main()** (1 connections) — `server/scripts/check_invites_schema.py`
+- **Impeccable design context** (2 connections) — `.impeccable.md`
+- **Legibility under pressure** (1 connections) — `.impeccable.md`
+- **Dark terminal-first aesthetic** (1 connections) — `.impeccable.md`
 
 ## Relationships
 
@@ -13,11 +14,11 @@
 
 ## Source Files
 
-- `server/scripts/check_invites_schema.py`
+- `.impeccable.md`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

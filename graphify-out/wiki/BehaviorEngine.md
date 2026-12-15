@@ -1,45 +1,54 @@
 # BehaviorEngine
 
-> 23 nodes · cohesion 0.09
+> 19 nodes
 
 ## Key Concepts
 
-- **Documentation Updates - ConnectionManager Refactoring** (9 connections) — `docs/archive/DOCUMENTATION_UPDATES.md`
-- **Documents Updated** (7 connections) — `docs/archive/DOCUMENTATION_UPDATES.md`
-- **Benefits of Documentation Updates** (5 connections) — `docs/archive/DOCUMENTATION_UPDATES.md`
-- **Files NOT Requiring Updates** (4 connections) — `docs/archive/DOCUMENTATION_UPDATES.md`
-- **Next Steps** (2 connections) — `docs/archive/DOCUMENTATION_UPDATES.md`
-- **1. **Accurate Reference Material**** (1 connections) — `docs/archive/DOCUMENTATION_UPDATES.md`
-- **✅ 1. `REAL_TIME_ARCHITECTURE.md`** (1 connections) — `docs/archive/DOCUMENTATION_UPDATES.md`
-- **✅ 2. `CONNECTION_MANAGER_ARCHITECTURE.md` (NEW)** (1 connections) — `docs/archive/DOCUMENTATION_UPDATES.md`
-- **2. **Reduced Confusion**** (1 connections) — `docs/archive/DOCUMENTATION_UPDATES.md`
-- **3. **Better Onboarding**** (1 connections) — `docs/archive/DOCUMENTATION_UPDATES.md`
-- **✅ 3. `WEBSOCKET_CODE_REVIEW.md`** (1 connections) — `docs/archive/DOCUMENTATION_UPDATES.md`
-- **✅ 4. `DEVELOPMENT_AI.md`** (1 connections) — `docs/archive/DOCUMENTATION_UPDATES.md`
-- **4. **Historical Record**** (1 connections) — `docs/archive/DOCUMENTATION_UPDATES.md`
-- **✅ 5. `REFACTORING_SUMMARY.md` (Created Earlier)** (1 connections) — `docs/archive/DOCUMENTATION_UPDATES.md`
-- **✅ 6. `.cursor/plans/connection-manager-refactor_b94299a2.plan.md`** (1 connections) — `docs/archive/DOCUMENTATION_UPDATES.md`
-- **Documentation Structure** (1 connections) — `docs/archive/DOCUMENTATION_UPDATES.md`
-- **ℹ️ Archive Documents** (1 connections) — `docs/archive/DOCUMENTATION_UPDATES.md`
-- **ℹ️ Other Architecture Docs** (1 connections) — `docs/archive/DOCUMENTATION_UPDATES.md`
-- **ℹ️ Test Documentation** (1 connections) — `docs/archive/DOCUMENTATION_UPDATES.md`
-- **Optional Future Documentation Work** (1 connections) — `docs/archive/DOCUMENTATION_UPDATES.md`
-- **References** (1 connections) — `docs/archive/DOCUMENTATION_UPDATES.md`
-- **Summary** (1 connections) — `docs/archive/DOCUMENTATION_UPDATES.md`
-- **Validation** (1 connections) — `docs/archive/DOCUMENTATION_UPDATES.md`
+- **BehaviorEngine** (73 connections) — `server/npc/behavior_engine.py`
+- **Test evaluate_condition() handles > operator.** (4 connections) — `server/tests/unit/npc/test_behavior_engine.py`
+- **.get_behavior_engine()** (3 connections) — `server/npc/npc_base.py`
+- **test_evaluate_condition_greater_equal()** (3 connections) — `server/tests/unit/npc/test_behavior_engine.py`
+- **test_evaluate_condition_greater_than()** (3 connections) — `server/tests/unit/npc/test_behavior_engine.py`
+- **test_evaluate_condition_less_equal()** (3 connections) — `server/tests/unit/npc/test_behavior_engine.py`
+- **test_evaluate_condition_less_than()** (3 connections) — `server/tests/unit/npc/test_behavior_engine.py`
+- **test_evaluate_equality_true()** (3 connections) — `server/tests/unit/npc/test_behavior_engine.py`
+- **test_evaluate_numeric_comparison_false()** (3 connections) — `server/tests/unit/npc/test_behavior_engine.py`
+- **test_register_action_handler()** (3 connections) — `server/tests/unit/npc/test_behavior_engine.py`
+- **.__init__()** (2 connections) — `server/npc/behavior_engine.py`
+- **.remove_rule()** (2 connections) — `server/npc/behavior_engine.py`
+- **Deterministic behavior engine for NPCs. This engine evaluates rules based on…** (1 connections) — `server/npc/behavior_engine.py`
+- **Initialize the behavior engine.** (1 connections) — `server/npc/behavior_engine.py`
+- **Remove a behavior rule from the engine. Args: rule_name: Name of the rule to…** (1 connections) — `server/npc/behavior_engine.py`
+- **Get the behavior engine for this NPC.** (1 connections) — `server/npc/npc_base.py`
+- **Test _evaluate_equality() returns True for matching condition.** (1 connections) — `server/tests/unit/npc/test_behavior_engine.py`
+- **Test _evaluate_numeric_comparison() returns False when condition not met.** (1 connections) — `server/tests/unit/npc/test_behavior_engine.py`
+- **Test register_action_handler() registers handler.** (1 connections) — `server/tests/unit/npc/test_behavior_engine.py`
 
 ## Relationships
 
-- [._attack_target_impl](_attack_target_impl.md) (1 shared connections)
+- [test_behavior_engine.py](test_behavior_engine.py.md) (21 shared connections)
+- [Any](Any.md) (12 shared connections)
+- [NPCBase](NPCBase.md) (5 shared connections)
+- [test_add_rule_handles_exception](test_add_rule_handles_exception.md) (1 shared connections)
+- [test_add_rule_success](test_add_rule_success.md) (1 shared connections)
+- [test_evaluate_boolean_condition_false](test_evaluate_boolean_condition_false.md) (1 shared connections)
+- [test_evaluate_boolean_condition_true](test_evaluate_boolean_condition_true.md) (1 shared connections)
+- [test_evaluate_boolean_condition_variable](test_evaluate_boolean_condition_variable.md) (1 shared connections)
+- [test_evaluate_boolean_condition_variable_false](test_evaluate_boolean_condition_variable_false.md) (1 shared connections)
+- [test_evaluate_condition_unknown](test_evaluate_condition_unknown.md) (1 shared connections)
+- [test_evaluate_equality_boolean_false](test_evaluate_equality_boolean_false.md) (1 shared connections)
+- [test_evaluate_equality_boolean_true](test_evaluate_equality_boolean_true.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/DOCUMENTATION_UPDATES.md`
+- `server/npc/behavior_engine.py`
+- `server/npc/npc_base.py`
+- `server/tests/unit/npc/test_behavior_engine.py`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 90 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

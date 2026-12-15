@@ -1,11 +1,12 @@
 # Dead Code Cleanup Completion
 
-> 2 nodes · cohesion 1.00
+> 3 nodes
 
 ## Key Concepts
 
-- **Incremental Upgrade Strategy (Report)** (1 connections) — `scripts/dependency_upgrade_report.md`
-- **Upgrade Rollback Plan** (1 connections) — `scripts/dependency_upgrade_report.md`
+- **Dead Code Cleanup Completion** (2 connections) — `docs/archive/DEAD_CODE_CLEANUP_COMPLETION.md`
+- **Legacy Files Cleanup Summary** (1 connections) — `docs/archive/CLEANUP_SUMMARY.md`
+- **Dead Code Cleanup Planning** (1 connections) — `docs/archive/DEAD_CODE_CLEANUP_PLANNING.md`
 
 ## Relationships
 
@@ -13,12 +14,14 @@
 
 ## Source Files
 
-- `scripts/dependency_upgrade_report.md`
+- `docs/archive/CLEANUP_SUMMARY.md`
+- `docs/archive/DEAD_CODE_CLEANUP_COMPLETION.md`
+- `docs/archive/DEAD_CODE_CLEANUP_PLANNING.md`
 
 ## Audit Trail
 
 - EXTRACTED: 0 (0%)
-- INFERRED: 1 (100%)
+- INFERRED: 2 (100%)
 - AMBIGUOUS: 0 (0%)
 
 ---

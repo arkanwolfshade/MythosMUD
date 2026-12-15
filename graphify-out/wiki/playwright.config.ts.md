@@ -1,10 +1,10 @@
 # playwright.config.ts
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **ADR-019-player-effects-system.md** (0 connections) — `docs/architecture/decisions/ADR-019-player-effects-system.md`
+- **playwright.config.ts** (0 connections) — `client/playwright.config.ts`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/architecture/decisions/ADR-019-player-effects-system.md`
+- `client/playwright.config.ts`
 
 ## Audit Trail
 

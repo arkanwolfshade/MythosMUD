@@ -1,64 +1,51 @@
 # _find_item_in_inventory
 
-> 78 nodes · cohesion 0.05
+> 23 nodes
 
 ## Key Concepts
 
-- **ConnectionErrorHandler** (28 connections) — `server/realtime/errors/error_handler.py`
-- **test_connection_initialization.py** (18 connections) — `server/tests/unit/realtime/test_connection_initialization.py`
-- **test_connection_error_handler.py** (15 connections) — `server/tests/unit/realtime/test_connection_error_handler.py`
-- **error_handler.py** (13 connections) — `server/realtime/errors/error_handler.py`
-- **.__init__()** (12 connections) — `server/realtime/connection_manager.py`
-- **initialize_connection_state()** (9 connections) — `server/realtime/connection_initialization.py`
-- **initialize_error_handler()** (9 connections) — `server/realtime/connection_initialization.py`
-- **initialize_messaging()** (9 connections) — `server/realtime/connection_initialization.py`
-- **.detect_and_handle_error_state()** (9 connections) — `server/realtime/errors/error_handler.py`
-- **UUID** (9 connections)
-- **asyncio** (9 connections)
-- **initialize_connection_cleaner()** (8 connections) — `server/realtime/connection_initialization.py`
-- **initialize_game_state_provider()** (8 connections) — `server/realtime/connection_initialization.py`
-- **initialize_health_monitor()** (8 connections) — `server/realtime/connection_initialization.py`
-- **initialize_room_event_handler()** (8 connections) — `server/realtime/connection_initialization.py`
+- **_find_item_in_inventory()** (18 connections) — `server/commands/look_item.py`
+- **_handle_item_look()** (15 connections) — `server/commands/look_item.py`
+- **look_item.py** (14 connections) — `server/commands/look_item.py`
+- **_check_item_in_location()** (13 connections) — `server/commands/look_item.py`
+- **_try_lookup_item_implicit()** (13 connections) — `server/commands/look_item.py`
+- **_check_equipped_item()** (10 connections) — `server/commands/look_item.py`
 - **Any** (8 connections)
-- **ConnectionErrorHandlerCallbacks** (7 connections) — `server/realtime/errors/error_handler.py`
-- **Any** (7 connections)
-- **.get_error_statistics()** (5 connections) — `server/realtime/errors/error_handler.py`
-- **.handle_authentication_error()** (5 connections) — `server/realtime/errors/error_handler.py`
-- **.handle_security_violation()** (5 connections) — `server/realtime/errors/error_handler.py`
-- **.handle_websocket_error()** (5 connections) — `server/realtime/errors/error_handler.py`
-- **._terminate_connections_for_error()** (5 connections) — `server/realtime/errors/error_handler.py`
-- **._write_error_log_entry()** (5 connections) — `server/realtime/errors/error_handler.py`
-- **.recover_from_error()** (4 connections) — `server/realtime/errors/error_handler.py`
-- *... and 53 more nodes in this community*
+- **test_find_item_in_inventory_found()** (3 connections) — `server/tests/unit/commands/test_look_item_helpers.py`
+- **test_find_item_in_inventory_instance_number_out_of_range()** (3 connections) — `server/tests/unit/commands/test_look_item_helpers.py`
+- **test_find_item_in_inventory_multiple_matches()** (3 connections) — `server/tests/unit/commands/test_look_item_helpers.py`
+- **test_find_item_in_inventory_no_match()** (3 connections) — `server/tests/unit/commands/test_look_item_helpers.py`
+- **test_find_item_in_inventory_with_instance_number()** (3 connections) — `server/tests/unit/commands/test_look_item_helpers.py`
+- **Item look functionality for MythosMUD. This module handles looking at items,…** (1 connections) — `server/commands/look_item.py`
+- **Check if item found in a location and return formatted result.** (1 connections) — `server/commands/look_item.py`
+- **Check if item is equipped and return formatted result.** (1 connections) — `server/commands/look_item.py`
+- **Handle looking at a specific item.** (1 connections) — `server/commands/look_item.py`
+- **Try to find and display an item in implicit lookup.** (1 connections) — `server/commands/look_item.py`
+- **Find an item in player inventory by name or prototype_id. Args: inventory: List…** (1 connections) — `server/commands/look_item.py`
+- **Test _find_item_in_inventory() with no matching items.** (1 connections) — `server/tests/unit/commands/test_look_item_helpers.py`
+- **Test _find_item_in_inventory() with multiple matches (ambiguous).** (1 connections) — `server/tests/unit/commands/test_look_item_helpers.py`
+- **Test _find_item_in_inventory() with instance number.** (1 connections) — `server/tests/unit/commands/test_look_item_helpers.py`
+- **Test _find_item_in_inventory() with instance number out of range.** (1 connections) — `server/tests/unit/commands/test_look_item_helpers.py`
+- **Test _find_item_in_inventory() finds item by name.** (1 connections) — `server/tests/unit/commands/test_look_item_helpers.py`
 
 ## Relationships
 
-- [test_container_persistence_async_helpers.py](test_container_persistence_async_helpers.py.md) (15 shared connections)
-- [connection_initialization.py](connection_initialization.py.md) (9 shared connections)
-- [test_player_combat_service.py](test_player_combat_service.py.md) (3 shared connections)
-- [test_quest_service.py](test_quest_service.py.md) (2 shared connections)
-- [Room](Room.md) (2 shared connections)
-- [PlayerEnteredRoom](PlayerEnteredRoom.md) (2 shared connections)
-- [test_combat_validator.py](test_combat_validator.py.md) (1 shared connections)
-- [Domain Model Anemic Anti-Pattern Audit](Domain_Model_Anemic_Anti-Pattern_Audit.md) (1 shared connections)
-- [test_container_helpers_inventory_find.py](test_container_helpers_inventory_find.py.md) (1 shared connections)
-- [GameStateProvider](GameStateProvider.md) (1 shared connections)
-- [coerce_int](coerce_int.md) (1 shared connections)
-- [authenticated.ts](authenticated.ts.md) (1 shared connections)
+- [test_look_item.py](test_look_item.py.md) (21 shared connections)
+- [test_look_item_helpers.py](test_look_item_helpers.py.md) (13 shared connections)
+- [asyncio](asyncio.md) (12 shared connections)
+- [_find_item_in_equipped](_find_item_in_equipped.md) (4 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (2 shared connections)
+- [look_command.py](look_command.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/realtime/connection_initialization.py`
-- `server/realtime/connection_manager.py`
-- `server/realtime/errors/__init__.py`
-- `server/realtime/errors/error_handler.py`
-- `server/tests/unit/realtime/test_connection_error_handler.py`
-- `server/tests/unit/realtime/test_connection_initialization.py`
+- `server/commands/look_item.py`
+- `server/tests/unit/commands/test_look_item_helpers.py`
 
 ## Audit Trail
 
-- EXTRACTED: 169 (92%)
-- INFERRED: 14 (8%)
+- EXTRACTED: 85 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

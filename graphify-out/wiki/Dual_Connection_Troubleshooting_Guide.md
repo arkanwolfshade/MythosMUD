@@ -1,10 +1,10 @@
 # Dual Connection Troubleshooting Guide
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Whisper System Investigation Report** (0 connections) — `e2e-tests/WHISPER_SYSTEM_INVESTIGATION_REPORT.md`
+- **Dual Connection Troubleshooting Guide** (0 connections) — `docs/archive/DUAL_CONNECTION_TROUBLESHOOTING_GUIDE.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `e2e-tests/WHISPER_SYSTEM_INVESTIGATION_REPORT.md`
+- `docs/archive/DUAL_CONNECTION_TROUBLESHOOTING_GUIDE.md`
 
 ## Audit Trail
 

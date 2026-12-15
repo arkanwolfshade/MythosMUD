@@ -1,10 +1,10 @@
 # 20261005120000_folk_tonic_consumable.sql
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Phantom Hostile Implementation Requirements** (0 connections) — `docs/archive/phantom-hostile-requirements.md`
+- **db/migrations/20261005120000_folk_tonic_consumable.sql** (0 connections) — `db/migrations/20261005120000_folk_tonic_consumable.sql`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/archive/phantom-hostile-requirements.md`
+- `db/migrations/20261005120000_folk_tonic_consumable.sql`
 
 ## Audit Trail
 

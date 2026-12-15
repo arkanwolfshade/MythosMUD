@@ -1,41 +1,45 @@
 # test_security_utils.py
 
-> 20 nodes · cohesion 0.12
+> 22 nodes
 
 ## Key Concepts
 
-- **LoggingPatternLinter** (8 connections) — `scripts/lint_logging_patterns.py`
-- **lint_file()** (5 connections) — `scripts/lint_logging_patterns.py`
-- **main()** (4 connections) — `scripts/lint_logging_patterns.py`
-- **lint_logging_patterns.py** (3 connections) — `scripts/lint_logging_patterns.py`
-- **.visit_Call()** (3 connections) — `scripts/lint_logging_patterns.py`
-- **.visit_FormattedValue()** (3 connections) — `scripts/lint_logging_patterns.py`
-- **.visit_Import()** (3 connections) — `scripts/lint_logging_patterns.py`
-- **.visit_ImportFrom()** (3 connections) — `scripts/lint_logging_patterns.py`
-- **Path** (2 connections)
-- **FormattedValue** (1 connections)
-- **.__init__()** (1 connections) — `scripts/lint_logging_patterns.py`
-- **Call** (1 connections)
-- **Import** (1 connections)
-- **ImportFrom** (1 connections)
-- **Main entry point for the logging pattern linter.** (1 connections) — `scripts/lint_logging_patterns.py`
-- **AST visitor to detect deprecated logging patterns.** (1 connections) — `scripts/lint_logging_patterns.py`
-- **Check for deprecated logging imports.** (1 connections) — `scripts/lint_logging_patterns.py`
-- **Check for deprecated logging patterns in function calls.** (1 connections) — `scripts/lint_logging_patterns.py`
-- **Check for f-string usage in logging contexts.** (1 connections) — `scripts/lint_logging_patterns.py`
-- **Lint a single Python file for logging patterns.** (1 connections) — `scripts/lint_logging_patterns.py`
+- **get_secure_file_path()** (13 connections) — `server/security_utils.py`
+- **test_get_secure_file_path_creates_directory()** (3 connections) — `server/tests/unit/infrastructure/test_security_utils.py`
+- **test_get_secure_file_path_invalid_characters()** (3 connections) — `server/tests/unit/infrastructure/test_security_utils.py`
+- **test_get_secure_file_path_mixed_case()** (3 connections) — `server/tests/unit/infrastructure/test_security_utils.py`
+- **test_get_secure_file_path_numeric_filename()** (3 connections) — `server/tests/unit/infrastructure/test_security_utils.py`
+- **test_get_secure_file_path_valid()** (3 connections) — `server/tests/unit/infrastructure/test_security_utils.py`
+- **test_get_secure_file_path_with_dots()** (3 connections) — `server/tests/unit/infrastructure/test_security_utils.py`
+- **test_get_secure_file_path_with_hyphens()** (3 connections) — `server/tests/unit/infrastructure/test_security_utils.py`
+- **test_get_secure_file_path_with_slash()** (3 connections) — `server/tests/unit/infrastructure/test_security_utils.py`
+- **test_get_secure_file_path_with_spaces()** (3 connections) — `server/tests/unit/infrastructure/test_security_utils.py`
+- **test_get_secure_file_path_with_underscores()** (3 connections) — `server/tests/unit/infrastructure/test_security_utils.py`
+- **Get a secure file path within a base directory. Args: filename: The filename…** (1 connections) — `server/security_utils.py`
+- **Test get_secure_file_path with valid filename.** (1 connections) — `server/tests/unit/infrastructure/test_security_utils.py`
+- **Test get_secure_file_path rejects invalid characters.** (1 connections) — `server/tests/unit/infrastructure/test_security_utils.py`
+- **Test get_secure_file_path rejects filenames with slashes.** (1 connections) — `server/tests/unit/infrastructure/test_security_utils.py`
+- **Test get_secure_file_path creates base directory if it doesn't exist.** (1 connections) — `server/tests/unit/infrastructure/test_security_utils.py`
+- **Test get_secure_file_path accepts filenames with underscores.** (1 connections) — `server/tests/unit/infrastructure/test_security_utils.py`
+- **Test get_secure_file_path accepts filenames with dots.** (1 connections) — `server/tests/unit/infrastructure/test_security_utils.py`
+- **Test get_secure_file_path accepts filenames with hyphens.** (1 connections) — `server/tests/unit/infrastructure/test_security_utils.py`
+- **Test get_secure_file_path with numeric filename.** (1 connections) — `server/tests/unit/infrastructure/test_security_utils.py`
+- **Test get_secure_file_path with mixed case filename.** (1 connections) — `server/tests/unit/infrastructure/test_security_utils.py`
+- **Test get_secure_file_path rejects filenames with spaces.** (1 connections) — `server/tests/unit/infrastructure/test_security_utils.py`
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [validate_secure_path](validate_secure_path.md) (11 shared connections)
+- [ensure_directory_exists](ensure_directory_exists.md) (1 shared connections)
 
 ## Source Files
 
-- `scripts/lint_logging_patterns.py`
+- `server/security_utils.py`
+- `server/tests/unit/infrastructure/test_security_utils.py`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
+- EXTRACTED: 33 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,11 +1,12 @@
 # Chaosium graphify snapshot - character_sheets
 
-> 2 nodes · cohesion 1.00
+> 3 nodes
 
 ## Key Concepts
 
-- **Missing Delirium Respawn Feature** (1 connections) — `investigations/sessions/2025-12-07_session-001_delirium-respawn-bug.md`
-- **Lucidity -10 Delirium Threshold** (1 connections) — `investigations/sessions/2025-12-07_session-001_delirium-respawn-bug.md`
+- **Chaosium graphify snapshot - character_sheets** (2 connections) — `data/MythosMUD-Obsidian/raw/chaosium/character-sheets/MANIFEST.md`
+- **character-sheets/MANIFEST.md** (1 connections) — `data/MythosMUD-Obsidian/raw/chaosium/character-sheets/MANIFEST.md`
+- **Honesty notes** (1 connections) — `data/MythosMUD-Obsidian/raw/chaosium/character-sheets/MANIFEST.md`
 
 ## Relationships
 
@@ -13,11 +14,11 @@
 
 ## Source Files
 
-- `investigations/sessions/2025-12-07_session-001_delirium-respawn-bug.md`
+- `data/MythosMUD-Obsidian/raw/chaosium/character-sheets/MANIFEST.md`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,27 +1,30 @@
 # usePerformanceMonitor.ts
 
-> 6 nodes · cohesion 0.33
+> 8 nodes
 
 ## Key Concepts
 
-- **2. Primitive Anti-Patterns: Direct `asyncio` Primitive Usage** (6 connections) — `docs/archive/anyio_code_review.md`
-- **2.1 `asyncio.sleep()` Usage** (1 connections) — `docs/archive/anyio_code_review.md`
-- **2.2 `asyncio.Lock()` Usage** (1 connections) — `docs/archive/anyio_code_review.md`
-- **2.3 `asyncio.Event()` Usage** (1 connections) — `docs/archive/anyio_code_review.md`
-- **2.4 `asyncio.Queue()` Usage** (1 connections) — `docs/archive/anyio_code_review.md`
-- **2.5 `asyncio.wait_for()` Usage** (1 connections) — `docs/archive/anyio_code_review.md`
+- **usePerformanceMonitor.ts** (6 connections) — `client/src/hooks/usePerformanceMonitor.ts`
+- **usePerformanceMonitor.test.ts** (3 connections) — `client/src/hooks/__tests__/usePerformanceMonitor.test.ts`
+- **usePerformanceMonitor()** (2 connections) — `client/src/hooks/usePerformanceMonitor.ts`
+- **ExtendedPerformance** (1 connections) — `client/src/hooks/__tests__/usePerformanceMonitor.test.ts`
+- **ExtendedPerformance** (1 connections) — `client/src/hooks/usePerformanceMonitor.ts`
+- **PerformanceMemory** (1 connections) — `client/src/hooks/usePerformanceMonitor.ts`
+- **PerformanceMetrics** (1 connections) — `client/src/hooks/usePerformanceMonitor.ts`
+- **UsePerformanceMonitorOptions** (1 connections) — `client/src/hooks/usePerformanceMonitor.ts`
 
 ## Relationships
 
-- [.connection_manager](connection_manager.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `docs/archive/anyio_code_review.md`
+- `client/src/hooks/__tests__/usePerformanceMonitor.test.ts`
+- `client/src/hooks/usePerformanceMonitor.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

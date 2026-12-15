@@ -1,10 +1,10 @@
 # apply_player_skills_migration.py
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **MythosMudProcessScope.Tests.ps1** (0 connections) — `scripts/tests/MythosMudProcessScope.Tests.ps1`
+- **apply_player_skills_migration.py** (0 connections) — `scripts/apply_player_skills_migration.py`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/tests/MythosMudProcessScope.Tests.ps1`
+- `scripts/apply_player_skills_migration.py`
 
 ## Audit Trail
 

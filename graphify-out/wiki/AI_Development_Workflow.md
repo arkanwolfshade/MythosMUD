@@ -1,10 +1,10 @@
 # AI Development Workflow
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Async Anti-Patterns Quick Reference** (0 connections) — `docs/ASYNC_ANTI_PATTERNS_QUICK_REF.md`
+- **AI Development Workflow** (0 connections) — `docs/AI_DEVELOPMENT_WORKFLOW.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/ASYNC_ANTI_PATTERNS_QUICK_REF.md`
+- `docs/AI_DEVELOPMENT_WORKFLOW.md`
 
 ## Audit Trail
 

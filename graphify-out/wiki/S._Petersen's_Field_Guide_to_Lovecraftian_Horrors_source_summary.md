@@ -1,21 +1,22 @@
 # S. Petersen's Field Guide to Lovecraftian Horrors (source summary)
 
-> 4 nodes · cohesion 0.50
+> 5 nodes
 
 ## Key Concepts
 
-- **setup_jwt_secret()** (4 connections) — `server/tests/unit/auth/test_auth_utils.py`
-- **fixture** (1 connections)
-- **MonkeyPatch** (1 connections)
-- **Set JWT secret for tests.** (1 connections) — `server/tests/unit/auth/test_auth_utils.py`
+- **S. Petersen's Field Guide to Lovecraftian Horrors (source summary)** (4 connections) — `data/MythosMUD-Obsidian/wiki/sources/S. Petersen's Field Guide to Lovecraftian Horrors.md`
+- **S. Petersen's Field Guide to Lovecraftian Horrors.md** (1 connections) — `data/MythosMUD-Obsidian/wiki/sources/S. Petersen's Field Guide to Lovecraftian Horrors.md`
+- **External live graph** (1 connections) — `data/MythosMUD-Obsidian/wiki/sources/S. Petersen's Field Guide to Lovecraftian Horrors.md`
+- **For MythosMUD design** (1 connections) — `data/MythosMUD-Obsidian/wiki/sources/S. Petersen's Field Guide to Lovecraftian Horrors.md`
+- **Key extrated pages** (1 connections) — `data/MythosMUD-Obsidian/wiki/sources/S. Petersen's Field Guide to Lovecraftian Horrors.md`
 
 ## Relationships
 
-- [test_look_container.py](test_look_container.py.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `server/tests/unit/auth/test_auth_utils.py`
+- `data/MythosMUD-Obsidian/wiki/sources/S. Petersen's Field Guide to Lovecraftian Horrors.md`
 
 ## Audit Trail
 

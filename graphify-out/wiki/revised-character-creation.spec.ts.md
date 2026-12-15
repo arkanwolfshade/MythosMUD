@@ -1,48 +1,55 @@
 # revised-character-creation.spec.ts
 
-> 54 nodes · cohesion 0.04
+> 49 nodes
 
 ## Key Concepts
 
-- **test_room_subscription_manager.py** (28 connections) — `server/tests/unit/realtime/test_room_subscription_manager.py`
-- **asyncio** (6 connections)
-- **subscription_manager()** (4 connections) — `server/tests/unit/realtime/test_room_subscription_manager.py`
-- **test_get_room_occupants()** (3 connections) — `server/tests/unit/realtime/test_room_subscription_manager.py`
-- **test_get_room_occupants_empty()** (3 connections) — `server/tests/unit/realtime/test_room_subscription_manager.py`
-- **test_get_room_occupants_error()** (3 connections) — `server/tests/unit/realtime/test_room_subscription_manager.py`
-- **test_get_room_subscribers()** (3 connections) — `server/tests/unit/realtime/test_room_subscription_manager.py`
-- **test_get_room_subscribers_empty()** (3 connections) — `server/tests/unit/realtime/test_room_subscription_manager.py`
-- **test_get_room_subscribers_error()** (3 connections) — `server/tests/unit/realtime/test_room_subscription_manager.py`
-- **test_add_room_occupant()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager.py`
-- **test_add_room_occupant_error_handling()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager.py`
-- **test_add_room_occupant_existing_room()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager.py`
-- **test_add_room_occupant_multiple()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager.py`
-- **test_add_room_occupant_new_room()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager.py`
-- **test_remove_room_occupant()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager.py`
-- **test_remove_room_occupant_error_handling()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager.py`
-- **test_remove_room_occupant_not_occupant()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager.py`
-- **test_remove_room_occupant_removes_empty_room()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager.py`
-- **test_room_subscription_manager_init()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager.py`
-- **test_set_async_persistence()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager.py`
-- **test_subscribe_to_room()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager.py`
-- **test_subscribe_to_room_error()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager.py`
-- **test_subscribe_to_room_multiple_players()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager.py`
-- **test_unsubscribe_from_room()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager.py`
-- **test_unsubscribe_from_room_error()** (2 connections) — `server/tests/unit/realtime/test_room_subscription_manager.py`
-- *... and 29 more nodes in this community*
+- **revised-character-creation.spec.ts** (22 connections) — `client/tests/e2e/runtime/character/revised-character-creation.spec.ts`
+- **character-cleanup.ts** (19 connections) — `client/tests/e2e/runtime/fixtures/character-cleanup.ts`
+- **pages/index.ts** (10 connections) — `client/tests/e2e/runtime/pages/index.ts`
+- **CharacterSelectionPage** (7 connections) — `client/tests/e2e/runtime/pages/CharacterSelectionPage.ts`
+- **LoginPage** (7 connections) — `client/tests/e2e/runtime/pages/LoginPage.ts`
+- **MotdPage** (6 connections) — `client/tests/e2e/runtime/pages/MotdPage.ts`
+- **CharacterSelectionPage.ts** (6 connections) — `client/tests/e2e/runtime/pages/CharacterSelectionPage.ts`
+- **tryDeleteOneTestCharacter()** (5 connections) — `client/tests/e2e/runtime/fixtures/character-cleanup.ts`
+- **.selectCharacterByName()** (5 connections) — `client/tests/e2e/runtime/pages/CharacterSelectionPage.ts`
+- **pollUntilCharacterListed()** (4 connections) — `client/tests/e2e/runtime/character/revised-character-creation.spec.ts`
+- **cleanupE2ECharacters()** (4 connections) — `client/tests/e2e/runtime/fixtures/character-cleanup.ts`
+- **confirmCharacterDeletion()** (4 connections) — `client/tests/e2e/runtime/fixtures/character-cleanup.ts`
+- **deleteCharacterFromCard()** (4 connections) — `client/tests/e2e/runtime/fixtures/character-cleanup.ts`
+- **isDeletableTestCharacter()** (4 connections) — `client/tests/e2e/runtime/fixtures/character-cleanup.ts`
+- **loginToCharacterSelection()** (4 connections) — `client/tests/e2e/runtime/fixtures/character-cleanup.ts`
+- **.login()** (4 connections) — `client/tests/e2e/runtime/pages/LoginPage.ts`
+- **assertCharacterVisibleOnList()** (3 connections) — `client/tests/e2e/runtime/character/revised-character-creation.spec.ts`
+- **recoverCharacterSelectionAfterCreation()** (3 connections) — `client/tests/e2e/runtime/character/revised-character-creation.spec.ts`
+- **domClick()** (3 connections) — `client/tests/e2e/runtime/fixtures/character-cleanup.ts`
+- **.navigate()** (3 connections) — `client/tests/e2e/runtime/pages/LoginPage.ts`
+- **LoginPage.ts** (3 connections) — `client/tests/e2e/runtime/pages/LoginPage.ts`
+- **deleteRevisedTestCharacterToMakeRoom()** (2 connections) — `client/tests/e2e/runtime/character/revised-character-creation.spec.ts`
+- **needsRecoveryFromWrongCreationScreen()** (2 connections) — `client/tests/e2e/runtime/character/revised-character-creation.spec.ts`
+- **openStatsRollingFromLogin()** (2 connections) — `client/tests/e2e/runtime/character/revised-character-creation.spec.ts`
+- **readSkillsMessageText()** (2 connections) — `client/tests/e2e/runtime/character/revised-character-creation.spec.ts`
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [test_container_persistence_async_helpers.py](test_container_persistence_async_helpers.py.md) (3 shared connections)
+- [fixtures/auth.ts](fixtures-auth.ts.md) (19 shared connections)
+- [tutorial.ts](tutorial.ts.md) (2 shared connections)
+- [multiplayer-colocated.ts](multiplayer-colocated.ts.md) (1 shared connections)
 
 ## Source Files
 
-- `server/tests/unit/realtime/test_room_subscription_manager.py`
+- `client/tests/e2e/runtime/character/revised-character-creation.spec.ts`
+- `client/tests/e2e/runtime/fixtures/character-cleanup.ts`
+- `client/tests/e2e/runtime/pages/CharacterSelectionPage.ts`
+- `client/tests/e2e/runtime/pages/LoginPage.ts`
+- `client/tests/e2e/runtime/pages/MotdPage.ts`
+- `client/tests/e2e/runtime/pages/index.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 60 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 90 (92%)
+- INFERRED: 8 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

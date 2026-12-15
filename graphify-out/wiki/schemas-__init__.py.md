@@ -1,25 +1,24 @@
 # schemas/__init__.py
 
-> 2 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **test_get_player_room_from_online_players_uuid_lookup()** (3 connections) — `server/tests/unit/realtime/test_message_filtering.py`
-- **UUID-keyed cache entries (the common case) resolve via…** (1 connections) — `server/tests/unit/realtime/test_message_filtering.py`
+- **schemas/__init__.py** (1 connections) — `schemas/__init__.py`
+- **Shared JSON schemas for MythosMUD room validation. This package contains JSON…** (1 connections) — `schemas/__init__.py`
 
 ## Relationships
 
-- [Chaosium CoC Catalog](Chaosium_CoC_Catalog.md) (1 shared connections)
-- [WebSocketManager](WebSocketManager.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `server/tests/unit/realtime/test_message_filtering.py`
+- `schemas/__init__.py`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (67%)
-- INFERRED: 1 (33%)
+- EXTRACTED: 1 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

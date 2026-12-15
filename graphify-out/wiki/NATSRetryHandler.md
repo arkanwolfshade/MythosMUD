@@ -1,50 +1,58 @@
 # NATSRetryHandler
 
-> 45 nodes · cohesion 0.08
+> 61 nodes
 
 ## Key Concepts
 
-- **test_map_helpers.py** (15 connections) — `server/tests/unit/api/test_map_helpers.py`
-- **map_helpers.py** (14 connections) — `server/api/map_helpers.py`
-- **load_rooms_with_coordinates()** (14 connections) — `server/api/map_helpers.py`
-- **load_single_room_with_coordinates()** (11 connections) — `server/api/map_helpers.py`
-- **load_room_exits()** (9 connections) — `server/api/map_helpers.py`
-- **build_room_dict()** (8 connections) — `server/api/map_helpers.py`
-- **build_zone_pattern()** (7 connections) — `server/api/map_helpers.py`
-- **_MockResultRows** (7 connections) — `server/tests/unit/api/test_map_helpers.py`
-- **asyncio** (5 connections)
-- **test_load_room_exits_attaches_exits_by_stable_id()** (5 connections) — `server/tests/unit/api/test_map_helpers.py`
-- **test_load_rooms_with_coordinates_executes_zone_query_and_exits()** (5 connections) — `server/tests/unit/api/test_map_helpers.py`
-- **test_load_single_room_with_coordinates_loads_exits()** (5 connections) — `server/tests/unit/api/test_map_helpers.py`
-- **TestBuildZonePattern** (5 connections) — `server/tests/unit/api/test_map_helpers.py`
-- **Any** (4 connections)
-- **test_load_room_exits_no_rooms_no_query()** (4 connections) — `server/tests/unit/api/test_map_helpers.py`
-- **test_load_single_room_with_coordinates_none_when_missing()** (4 connections) — `server/tests/unit/api/test_map_helpers.py`
-- **TestBuildRoomDict** (4 connections) — `server/tests/unit/api/test_map_helpers.py`
-- **AsyncSession** (3 connections)
-- **.test_full_row()** (3 connections) — `server/tests/unit/api/test_map_helpers.py`
-- **.test_null_map_coords()** (3 connections) — `server/tests/unit/api/test_map_helpers.py`
-- **.test_empty_sub_zone_treated_as_none()** (3 connections) — `server/tests/unit/api/test_map_helpers.py`
-- **.test_plane_zone_only()** (3 connections) — `server/tests/unit/api/test_map_helpers.py`
-- **.test_plane_zone_sub_zone()** (3 connections) — `server/tests/unit/api/test_map_helpers.py`
-- **Map API helpers: room loading and zone pattern utilities. Extracted from…** (1 connections) — `server/api/map_helpers.py`
-- **Load rooms with their coordinates and exits. Args: session: Database session…** (1 connections) — `server/api/map_helpers.py`
-- *... and 20 more nodes in this community*
+- **NATSRetryHandler** (42 connections) — `server/realtime/nats_retry_handler.py`
+- **test_nats_retry_handler.py** (34 connections) — `server/tests/unit/realtime/test_nats_retry_handler.py`
+- **RetryableMessage** (13 connections) — `server/realtime/nats_retry_handler.py`
+- **asyncio** (13 connections)
+- **test_retry_async_calls_function()** (5 connections) — `server/tests/unit/realtime/test_nats_retry_handler.py`
+- **test_retry_async_increments_attempt()** (5 connections) — `server/tests/unit/realtime/test_nats_retry_handler.py`
+- **test_retry_async_waits_for_backoff()** (5 connections) — `server/tests/unit/realtime/test_nats_retry_handler.py`
+- **test_retry_async_zero_delay()** (5 connections) — `server/tests/unit/realtime/test_nats_retry_handler.py`
+- **test_retry_with_backoff_all_retries_fail()** (5 connections) — `server/tests/unit/realtime/test_nats_retry_handler.py`
+- **test_retry_with_backoff_different_errors()** (5 connections) — `server/tests/unit/realtime/test_nats_retry_handler.py`
+- **test_retry_with_backoff_preserves_exception_type()** (5 connections) — `server/tests/unit/realtime/test_nats_retry_handler.py`
+- **test_should_retry_at_max()** (5 connections) — `server/tests/unit/realtime/test_nats_retry_handler.py`
+- **test_should_retry_over_max()** (5 connections) — `server/tests/unit/realtime/test_nats_retry_handler.py`
+- **test_should_retry_under_max()** (5 connections) — `server/tests/unit/realtime/test_nats_retry_handler.py`
+- **.should_retry()** (4 connections) — `server/realtime/nats_retry_handler.py`
+- **test_get_config()** (4 connections) — `server/tests/unit/realtime/test_nats_retry_handler.py`
+- **test_retry_with_backoff_no_sleep_after_last_attempt()** (4 connections) — `server/tests/unit/realtime/test_nats_retry_handler.py`
+- **test_retry_with_backoff_success_after_retries()** (4 connections) — `server/tests/unit/realtime/test_nats_retry_handler.py`
+- **test_retry_with_backoff_success_first_attempt()** (4 connections) — `server/tests/unit/realtime/test_nats_retry_handler.py`
+- **test_nats_message_handler_init()** (3 connections) — `server/tests/unit/realtime/test_nats_message_handler.py`
+- **test_calculate_backoff_base()** (3 connections) — `server/tests/unit/realtime/test_nats_retry_handler.py`
+- **test_calculate_backoff_capped()** (3 connections) — `server/tests/unit/realtime/test_nats_retry_handler.py`
+- **test_calculate_backoff_exponential()** (3 connections) — `server/tests/unit/realtime/test_nats_retry_handler.py`
+- **test_calculate_backoff_non_negative()** (3 connections) — `server/tests/unit/realtime/test_nats_retry_handler.py`
+- **test_get_retry_stats()** (3 connections) — `server/tests/unit/realtime/test_nats_retry_handler.py`
+- *... and 36 more nodes in this community*
 
 ## Relationships
 
-- [active_lucidity_service.py](active_lucidity_service.py.md) (12 shared connections)
-- [Room](Room.md) (2 shared connections)
+- [RetryConfig](RetryConfig.md) (7 shared connections)
+- [.retry_async](retry_async.md) (6 shared connections)
+- [NpcDisposition](NpcDisposition.md) (5 shared connections)
+- [ValueError](ValueError.md) (3 shared connections)
+- [test_nats_message_handler.py](test_nats_message_handler.py.md) (2 shared connections)
+- [MessageFilteringHelper](MessageFilteringHelper.md) (1 shared connections)
+- [NATSMessageSubscriptionMixin](NATSMessageSubscriptionMixin.md) (1 shared connections)
+- [NATSMessageHandler](NATSMessageHandler.md) (1 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/api/map_helpers.py`
-- `server/tests/unit/api/test_map_helpers.py`
+- `server/realtime/nats_retry_handler.py`
+- `server/tests/unit/realtime/test_nats_message_handler.py`
+- `server/tests/unit/realtime/test_nats_retry_handler.py`
 
 ## Audit Trail
 
-- EXTRACTED: 90 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 106 (80%)
+- INFERRED: 27 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

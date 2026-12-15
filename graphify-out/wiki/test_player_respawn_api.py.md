@@ -1,56 +1,61 @@
 # test_player_respawn_api.py
 
-> 42 nodes · cohesion 0.08
+> 36 nodes
 
 ## Key Concepts
 
-- **cleanse_command.py** (23 connections) — `server/commands/cleanse_command.py`
-- **handle_cleanse_command()** (14 connections) — `server/commands/cleanse_command.py`
-- **test_cleanse_command.py** (13 connections) — `server/tests/unit/commands/test_cleanse_command.py`
-- **CorruptionActionOnCooldownError** (10 connections) — `server/services/corruption_service.py`
-- **CleansePersistence** (8 connections) — `server/commands/cleanse_command.py`
-- **Protocol** (6 connections)
-- **CleanseTargetPlayer** (5 connections) — `server/commands/cleanse_command.py`
-- **asyncio** (5 connections)
-- **CleanseApp** (4 connections) — `server/commands/cleanse_command.py`
-- **CleanseContainer** (4 connections) — `server/commands/cleanse_command.py`
-- **CleanseRequest** (4 connections) — `server/commands/cleanse_command.py`
-- **_format_cooldown_message()** (4 connections) — `server/commands/cleanse_command.py`
-- **_resolve_persistence()** (4 connections) — `server/commands/cleanse_command.py`
-- **test_handle_cleanse_command_cooldown()** (4 connections) — `server/tests/unit/commands/test_cleanse_command.py`
-- **test_handle_cleanse_command_cooldown_no_expiry()** (4 connections) — `server/tests/unit/commands/test_cleanse_command.py`
-- **CleanseAppState** (3 connections) — `server/commands/cleanse_command.py`
-- **.get_player_by_id()** (3 connections) — `server/commands/cleanse_command.py`
-- **mock_request()** (3 connections) — `server/tests/unit/commands/test_cleanse_command.py`
-- **fixture** (3 connections)
-- **test_handle_cleanse_command_no_persistence()** (3 connections) — `server/tests/unit/commands/test_cleanse_command.py`
-- **test_handle_cleanse_command_player_not_found()** (3 connections) — `server/tests/unit/commands/test_cleanse_command.py`
-- **test_handle_cleanse_command_success()** (3 connections) — `server/tests/unit/commands/test_cleanse_command.py`
-- **.get_player_by_name()** (2 connections) — `server/commands/cleanse_command.py`
-- **.save_player()** (2 connections) — `server/commands/cleanse_command.py`
-- **.app()** (2 connections) — `server/commands/cleanse_command.py`
-- *... and 17 more nodes in this community*
+- **api/player_respawn.py** (24 connections) — `server/api/player_respawn.py`
+- **test_player_respawn_api.py** (16 connections) — `server/tests/unit/api/test_player_respawn_api.py`
+- **respawn_player()** (14 connections) — `server/api/player_respawn.py`
+- **test_player_respawn_handlers.py** (14 connections) — `server/tests/unit/api/test_player_respawn_handlers.py`
+- **_handle_delirium_respawn_validation_error()** (13 connections) — `server/api/player_respawn.py`
+- **respawn_player_from_delirium()** (13 connections) — `server/api/player_respawn.py`
+- **_handle_respawn_validation_error()** (12 connections) — `server/api/player_respawn.py`
+- **_run_player_respawn()** (10 connections) — `server/api/player_respawn.py`
+- **_user()** (8 connections) — `server/tests/unit/api/test_player_respawn_api.py`
+- **_user()** (8 connections) — `server/tests/unit/api/test_player_respawn_handlers.py`
+- **asyncio** (7 connections)
+- **test_respawn_player_from_delirium_not_found()** (6 connections) — `server/tests/unit/api/test_player_respawn_api.py`
+- **test_respawn_player_not_found()** (6 connections) — `server/tests/unit/api/test_player_respawn_api.py`
+- **test_respawn_player_validation_error()** (6 connections) — `server/tests/unit/api/test_player_respawn_api.py`
+- **test_respawn_delirium_unexpected_error()** (5 connections) — `server/tests/unit/api/test_player_respawn_api.py`
+- **test_respawn_player_from_delirium_success()** (5 connections) — `server/tests/unit/api/test_player_respawn_api.py`
+- **test_respawn_player_success()** (5 connections) — `server/tests/unit/api/test_player_respawn_api.py`
+- **test_respawn_player_unexpected_error()** (5 connections) — `server/tests/unit/api/test_player_respawn_api.py`
+- **test_handle_delirium_validation_generic_500()** (5 connections) — `server/tests/unit/api/test_player_respawn_handlers.py`
+- **test_handle_delirium_validation_lucidity_keyword()** (5 connections) — `server/tests/unit/api/test_player_respawn_handlers.py`
+- **test_handle_delirium_validation_must_be_delirious()** (5 connections) — `server/tests/unit/api/test_player_respawn_handlers.py`
+- **test_handle_delirium_validation_not_found()** (5 connections) — `server/tests/unit/api/test_player_respawn_handlers.py`
+- **test_handle_respawn_validation_generic_500()** (5 connections) — `server/tests/unit/api/test_player_respawn_handlers.py`
+- **test_handle_respawn_validation_must_be_dead()** (5 connections) — `server/tests/unit/api/test_player_respawn_handlers.py`
+- **test_handle_respawn_validation_not_found()** (5 connections) — `server/tests/unit/api/test_player_respawn_handlers.py`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [reset_database](reset_database.md) (10 shared connections)
-- [command_parser.py](command_parser.py.md) (5 shared connections)
-- [test_active_lucidity_service.py](test_active_lucidity_service.py.md) (3 shared connections)
-- [Room](Room.md) (2 shared connections)
-- [NPCCombatLucidity](NPCCombatLucidity.md) (2 shared connections)
-- [CommandFactory](CommandFactory.md) (1 shared connections)
-- [.load_room_data](load_room_data.md) (1 shared connections)
+- [LoggedHTTPException](LoggedHTTPException.md) (27 shared connections)
+- [ValidationError](ValidationError.md) (16 shared connections)
+- [DatabaseError](DatabaseError.md) (3 shared connections)
+- [server/dependencies.py](server-dependencies.py.md) (2 shared connections)
+- [AsyncPersistenceLayer](AsyncPersistenceLayer.md) (1 shared connections)
+- [PlayerRespawnService](PlayerRespawnService.md) (1 shared connections)
+- [User](User.md) (1 shared connections)
+- [player_service.py](player_service.py.md) (1 shared connections)
+- [models/user.py](models-user.py.md) (1 shared connections)
+- [players/__init__.py](players-__init__.py.md) (1 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (1 shared connections)
+- [ApplicationContainer](ApplicationContainer.md) (1 shared connections)
 
 ## Source Files
 
-- `server/commands/cleanse_command.py`
-- `server/services/corruption_service.py`
-- `server/tests/unit/commands/test_cleanse_command.py`
+- `server/api/player_respawn.py`
+- `server/tests/unit/api/test_player_respawn_api.py`
+- `server/tests/unit/api/test_player_respawn_handlers.py`
 
 ## Audit Trail
 
-- EXTRACTED: 87 (95%)
-- INFERRED: 5 (5%)
+- EXTRACTED: 129 (88%)
+- INFERRED: 17 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

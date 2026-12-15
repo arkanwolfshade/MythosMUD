@@ -1,10 +1,10 @@
 # users_players.sql
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Test Migration Validation** (0 connections) — `docs/archive/TEST_REFACTORING_STATUS.md`
+- **users_players.sql** (0 connections) — `db/verification/users_players.sql`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/archive/TEST_REFACTORING_STATUS.md`
+- `db/verification/users_players.sql`
 
 ## Audit Trail
 

@@ -1,39 +1,44 @@
 # compilerOptions
 
-> 16 nodes · cohesion 0.12
+> 23 nodes
 
 ## Key Concepts
 
-- **compilerOptions** (11 connections) — `client/tsconfig.app.json`
-- **types** (5 connections) — `client/tsconfig.test.json`
-- **types** (3 connections) — `client/tsconfig.app.json`
-- **composite** (1 connections) — `client/tsconfig.app.json`
-- **declarationDir** (1 connections) — `client/tsconfig.app.json`
-- **emitDeclarationOnly** (1 connections) — `client/tsconfig.app.json`
-- **erasableSyntaxOnly** (1 connections) — `client/tsconfig.app.json`
-- **moduleDetection** (1 connections) — `client/tsconfig.app.json`
-- **noEmit** (1 connections) — `client/tsconfig.app.json`
-- **noUncheckedSideEffectImports** (1 connections) — `client/tsconfig.app.json`
-- **tsBuildInfoFile** (1 connections) — `client/tsconfig.app.json`
-- **verbatimModuleSyntax** (1 connections) — `client/tsconfig.app.json`
-- **node** (1 connections) — `client/tsconfig.app.json`
-- **vite/client** (1 connections) — `client/tsconfig.app.json`
-- **node** (1 connections) — `client/tsconfig.test.json`
-- **vitest/globals** (1 connections) — `client/tsconfig.test.json`
+- **compilerOptions** (15 connections) — `e2e-tests/load-tests/tsconfig.json`
+- **load-tests/tsconfig.json** (2 connections) — `e2e-tests/load-tests/tsconfig.json`
+- **lib** (2 connections) — `e2e-tests/load-tests/tsconfig.json`
+- **paths** (2 connections) — `e2e-tests/load-tests/tsconfig.json`
+- **typeRoots** (2 connections) — `e2e-tests/load-tests/tsconfig.json`
+- **types** (2 connections) — `e2e-tests/load-tests/tsconfig.json`
+- **include** (2 connections) — `e2e-tests/load-tests/tsconfig.json`
+- **@playwright/test** (2 connections) — `e2e-tests/load-tests/tsconfig.json`
+- **baseUrl** (1 connections) — `e2e-tests/load-tests/tsconfig.json`
+- **module** (1 connections) — `e2e-tests/load-tests/tsconfig.json`
+- **moduleResolution** (1 connections) — `e2e-tests/load-tests/tsconfig.json`
+- **noEmit** (1 connections) — `e2e-tests/load-tests/tsconfig.json`
+- **noFallthroughCasesInSwitch** (1 connections) — `e2e-tests/load-tests/tsconfig.json`
+- **noUnusedLocals** (1 connections) — `e2e-tests/load-tests/tsconfig.json`
+- **noUnusedParameters** (1 connections) — `e2e-tests/load-tests/tsconfig.json`
+- **skipLibCheck** (1 connections) — `e2e-tests/load-tests/tsconfig.json`
+- **strict** (1 connections) — `e2e-tests/load-tests/tsconfig.json`
+- **target** (1 connections) — `e2e-tests/load-tests/tsconfig.json`
+- **ES2020** (1 connections) — `e2e-tests/load-tests/tsconfig.json`
+- **node** (1 connections) — `e2e-tests/load-tests/tsconfig.json`
+- **../../client/node_modules/@playwright/test** (1 connections) — `e2e-tests/load-tests/tsconfig.json`
+- **../../client/node_modules/@types** (1 connections) — `e2e-tests/load-tests/tsconfig.json`
+- ***.spec.ts** (1 connections) — `e2e-tests/load-tests/tsconfig.json`
 
 ## Relationships
 
-- [test_email_utils.py](test_email_utils.py.md) (2 shared connections)
-- [WebSocketMessageValidator](WebSocketMessageValidator.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `client/tsconfig.app.json`
-- `client/tsconfig.test.json`
+- `e2e-tests/load-tests/tsconfig.json`
 
 ## Audit Trail
 
-- EXTRACTED: 18 (100%)
+- EXTRACTED: 22 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

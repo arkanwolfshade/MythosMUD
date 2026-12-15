@@ -1,10 +1,11 @@
 # unit/validators/__init__.py
 
-> 1 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **MythosMUD Local Data Directory** (0 connections) — `data/local/README.md`
+- **unit/validators/__init__.py** (1 connections) — `server/tests/unit/validators/__init__.py`
+- **Validators unit tests.** (1 connections) — `server/tests/unit/validators/__init__.py`
 
 ## Relationships
 
@@ -12,11 +13,11 @@
 
 ## Source Files
 
-- `data/local/README.md`
+- `server/tests/unit/validators/__init__.py`
 
 ## Audit Trail
 
-- EXTRACTED: 0 (0%)
+- EXTRACTED: 1 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

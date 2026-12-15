@@ -1,34 +1,47 @@
 # CatatoniaRegistry
 
-> 12 nodes · cohesion 0.17
+> 14 nodes
 
 ## Key Concepts
 
-- **What They Measure** (6 connections) — `docs/archive/LINTING_COMPLEXITY_ALIGNMENT.md`
-- **Ruff C901: McCabe Cyclomatic Complexity** (5 connections) — `docs/archive/LINTING_COMPLEXITY_ALIGNMENT.md`
-- **Pylint Complexity Metrics (R0911-R0915)** (3 connections) — `docs/archive/LINTING_COMPLEXITY_ALIGNMENT.md`
-- **Configuration** (2 connections) — `docs/archive/LINTING_COMPLEXITY_ALIGNMENT.md`
-- **Example** (1 connections) — `docs/archive/LINTING_COMPLEXITY_ALIGNMENT.md`
-- **R0911: Too Many Return Statements** (1 connections) — `docs/archive/LINTING_COMPLEXITY_ALIGNMENT.md`
-- **R0912: Too Many Branches** (1 connections) — `docs/archive/LINTING_COMPLEXITY_ALIGNMENT.md`
-- **R0913: Too Many Arguments** (1 connections) — `docs/archive/LINTING_COMPLEXITY_ALIGNMENT.md`
-- **R0914: Too Many Local Variables** (1 connections) — `docs/archive/LINTING_COMPLEXITY_ALIGNMENT.md`
-- **R0915: Too Many Statements** (1 connections) — `docs/archive/LINTING_COMPLEXITY_ALIGNMENT.md`
-- **What It Measures** (1 connections) — `docs/archive/LINTING_COMPLEXITY_ALIGNMENT.md`
-- **Why It's Useful** (1 connections) — `docs/archive/LINTING_COMPLEXITY_ALIGNMENT.md`
+- **CatatoniaRegistry** (36 connections) — `server/services/catatonia_registry.py`
+- **UUID** (6 connections)
+- **datetime** (4 connections)
+- **.get_snapshot()** (3 connections) — `server/services/catatonia_registry.py`
+- **.is_catatonic()** (3 connections) — `server/services/catatonia_registry.py`
+- **.on_catatonia_cleared()** (3 connections) — `server/services/catatonia_registry.py`
+- **.on_catatonia_entered()** (3 connections) — `server/services/catatonia_registry.py`
+- **.should_trigger_sanitarium_failover()** (3 connections) — `server/services/catatonia_registry.py`
+- **.on_sanitarium_failover()** (2 connections) — `server/services/catatonia_registry.py`
+- **.__init__()** (1 connections) — `server/services/catatonia_registry.py`
+- **Return True if the player is currently registered as catatonic.** (1 connections) — `server/services/catatonia_registry.py`
+- **Return a shallow copy of the current registry for diagnostics.** (1 connections) — `server/services/catatonia_registry.py`
+- **Track players who have entered catatonia and coordinate failover hooks.** (1 connections) — `server/services/catatonia_registry.py`
+- **Return True if we should trigger sanitarium failover for this player (not…** (1 connections) — `server/services/catatonia_registry.py`
 
 ## Relationships
 
-- [safe_close_websocket_impl](safe_close_websocket_impl.md) (2 shared connections)
+- [TestCatatoniaRegistry](TestCatatoniaRegistry.md) (7 shared connections)
+- [test_catatonia_registry.py](test_catatonia_registry.py.md) (3 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (3 shared connections)
+- [.test_get_snapshot_empty](test_get_snapshot_empty.md) (1 shared connections)
+- [.test_get_snapshot_with_players](test_get_snapshot_with_players.md) (1 shared connections)
+- [.test_init](test_init.md) (1 shared connections)
+- [.test_init_with_failover_callback](test_init_with_failover_callback.md) (1 shared connections)
+- [.test_is_catatonic_after_cleared](test_is_catatonic_after_cleared.md) (1 shared connections)
+- [.test_is_catatonic_with_string](test_is_catatonic_with_string.md) (1 shared connections)
+- [.test_is_catatonic_with_uuid](test_is_catatonic_with_uuid.md) (1 shared connections)
+- [.test_multiple_players_catatonic](test_multiple_players_catatonic.md) (1 shared connections)
+- [.test_on_catatonia_cleared_with_string](test_on_catatonia_cleared_with_string.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/archive/LINTING_COMPLEXITY_ALIGNMENT.md`
+- `server/services/catatonia_registry.py`
 
 ## Audit Trail
 
-- EXTRACTED: 13 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 48 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

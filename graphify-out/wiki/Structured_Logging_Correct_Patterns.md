@@ -1,10 +1,10 @@
 # Structured Logging Correct Patterns
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **load_seed_direct.py** (0 connections) — `scripts/load_seed_direct.py`
+- **Structured Logging Correct Patterns** (0 connections) — `docs/examples/logging/README.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/load_seed_direct.py`
+- `docs/examples/logging/README.md`
 
 ## Audit Trail
 

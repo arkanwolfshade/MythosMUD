@@ -1,10 +1,10 @@
 # GitHub Actions Remediation
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **temp_init_e2e_npc.py** (0 connections) — `scripts/temp_init_e2e_npc.py`
+- **GitHub Actions Remediation** (0 connections) — `.cursor/plans/github-actions-remediation.plan.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/temp_init_e2e_npc.py`
+- `.cursor/plans/github-actions-remediation.plan.md`
 
 ## Audit Trail
 

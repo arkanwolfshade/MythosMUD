@@ -1,23 +1,23 @@
 # infrastructure/__init__.py
 
-> 2 nodes · cohesion 1.00
+> 2 nodes
 
 ## Key Concepts
 
-- **test_record_message_error_handling()** (2 connections) — `server/tests/unit/services/test_rate_limiter.py`
-- **Test record_message handles errors gracefully.** (1 connections) — `server/tests/unit/services/test_rate_limiter.py`
+- **infrastructure/__init__.py** (1 connections) — `server/tests/unit/infrastructure/__init__.py`
+- **Infrastructure unit tests.** (1 connections) — `server/tests/unit/infrastructure/__init__.py`
 
 ## Relationships
 
-- [debugLogger](debugLogger.md) (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- `server/tests/unit/services/test_rate_limiter.py`
+- `server/tests/unit/infrastructure/__init__.py`
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 1 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

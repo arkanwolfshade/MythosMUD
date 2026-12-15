@@ -1,56 +1,46 @@
 # RoomDataCache
 
-> 51 nodes · cohesion 0.07
+> 12 nodes
 
 ## Key Concepts
 
-- **PlayerPositionService** (50 connections) — `server/services/player_position_service.py`
-- **test_player_position_service.py** (27 connections) — `server/tests/unit/services/test_player_position_service.py`
-- **asyncio** (17 connections)
-- **test_change_position_database_error()** (5 connections) — `server/tests/unit/services/test_player_position_service.py`
-- **test_change_position_save_error()** (5 connections) — `server/tests/unit/services/test_player_position_service.py`
-- **test_change_position_all_positions()** (4 connections) — `server/tests/unit/services/test_player_position_service.py`
-- **test_change_position_already_in_position()** (4 connections) — `server/tests/unit/services/test_player_position_service.py`
-- **test_change_position_get_stats_error()** (4 connections) — `server/tests/unit/services/test_player_position_service.py`
-- **test_change_position_invalid_position()** (4 connections) — `server/tests/unit/services/test_player_position_service.py`
-- **test_change_position_no_get_stats()** (4 connections) — `server/tests/unit/services/test_player_position_service.py`
-- **test_change_position_no_persistence()** (4 connections) — `server/tests/unit/services/test_player_position_service.py`
-- **test_change_position_player_not_found()** (4 connections) — `server/tests/unit/services/test_player_position_service.py`
-- **test_change_position_success()** (4 connections) — `server/tests/unit/services/test_player_position_service.py`
-- **test_change_position_updates_connection_manager()** (4 connections) — `server/tests/unit/services/test_player_position_service.py`
-- **test_change_position_updates_existing_connection_info()** (4 connections) — `server/tests/unit/services/test_player_position_service.py`
-- **test_ensure_default_aliases_creates_missing()** (4 connections) — `server/tests/unit/services/test_player_position_service.py`
-- **test_ensure_default_aliases_handles_errors()** (4 connections) — `server/tests/unit/services/test_player_position_service.py`
-- **test_ensure_default_aliases_keeps_correct()** (4 connections) — `server/tests/unit/services/test_player_position_service.py`
-- **test_ensure_default_aliases_no_storage()** (4 connections) — `server/tests/unit/services/test_player_position_service.py`
-- **test_ensure_default_aliases_updates_incorrect()** (4 connections) — `server/tests/unit/services/test_player_position_service.py`
-- **test_player_position_service_init()** (3 connections) — `server/tests/unit/services/test_player_position_service.py`
-- **test_player_position_service_init_none_values()** (3 connections) — `server/tests/unit/services/test_player_position_service.py`
-- **test_update_connection_manager_handles_errors()** (3 connections) — `server/tests/unit/services/test_player_position_service.py`
-- **test_update_connection_manager_no_manager()** (3 connections) — `server/tests/unit/services/test_player_position_service.py`
-- **test_update_connection_manager_no_online_players()** (3 connections) — `server/tests/unit/services/test_player_position_service.py`
-- *... and 26 more nodes in this community*
+- **RoomDataCache** (40 connections) — `server/services/room_data_cache.py`
+- **test_room_data_cache.py** (4 connections) — `server/tests/unit/services/test_room_data_cache.py`
+- **.test_is_newer_data_old_newer_than_new()** (3 connections) — `server/tests/unit/services/test_room_data_cache.py`
+- **.test_is_room_data_fresh_custom_threshold()** (3 connections) — `server/tests/unit/services/test_room_data_cache.py`
+- **.clear_cache()** (2 connections) — `server/services/room_data_cache.py`
+- **.__init__()** (2 connections) — `server/services/room_data_cache.py`
+- **Manages room data caching and freshness validation.** (1 connections) — `server/services/room_data_cache.py`
+- **Initialize the room data cache. Args: freshness_threshold_seconds: Threshold in…** (1 connections) — `server/services/room_data_cache.py`
+- **Clear room data cache. Args: room_id: Specific room ID to clear, or None to…** (1 connections) — `server/services/room_data_cache.py`
+- **Unit tests for room data cache. Tests the RoomDataCache class for caching and…** (1 connections) — `server/tests/unit/services/test_room_data_cache.py`
+- **Test _is_newer_data when old is newer than new.** (1 connections) — `server/tests/unit/services/test_room_data_cache.py`
+- **Test is_room_data_fresh with custom threshold parameter.** (1 connections) — `server/tests/unit/services/test_room_data_cache.py`
 
 ## Relationships
 
-- [LoggingConfig](LoggingConfig.md) (12 shared connections)
-- [PlayerCombatState](PlayerCombatState.md) (3 shared connections)
-- [test_follow_commands.py](test_follow_commands.py.md) (3 shared connections)
-- [test_message_handlers.py](test_message_handlers.py.md) (3 shared connections)
-- [LoggingPatternLinter](LoggingPatternLinter.md) (3 shared connections)
-- [.initialize](initialize.md) (2 shared connections)
-- [_CombatServiceDeps](_CombatServiceDeps.md) (2 shared connections)
-- [SchemaValidator](SchemaValidator.md) (1 shared connections)
+- [TestRoomDataCache](TestRoomDataCache.md) (11 shared connections)
+- [Any](Any.md) (6 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (3 shared connections)
+- [test_room_sync_service.py](test_room_sync_service.py.md) (2 shared connections)
+- [.test_clear_cache_all](test_clear_cache_all.md) (1 shared connections)
+- [.test_clear_cache_specific_room](test_clear_cache_specific_room.md) (1 shared connections)
+- [.test_get_cache_not_found](test_get_cache_not_found.md) (1 shared connections)
+- [.test_get_cache_stats_empty](test_get_cache_stats_empty.md) (1 shared connections)
+- [.test_init_custom_threshold](test_init_custom_threshold.md) (1 shared connections)
+- [.test_init_default_threshold](test_init_default_threshold.md) (1 shared connections)
+- [.test_is_newer_data_both_have_timestamps](test_is_newer_data_both_have_timestamps.md) (1 shared connections)
+- [.test_is_newer_data_new_has_timestamp_old_doesnt](test_is_newer_data_new_has_timestamp_old_doesnt.md) (1 shared connections)
 
 ## Source Files
 
-- `server/services/player_position_service.py`
-- `server/tests/unit/services/test_player_position_service.py`
+- `server/services/room_data_cache.py`
+- `server/tests/unit/services/test_room_data_cache.py`
 
 ## Audit Trail
 
-- EXTRACTED: 96 (81%)
-- INFERRED: 22 (19%)
+- EXTRACTED: 47 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,10 +1,10 @@
 # apply-patches.js
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **6. Related ADRs** (0 connections) — `docs/architecture/decisions/ADR-019-player-effects-system.md`
+- **apply-patches.js** (0 connections) — `client/scripts/apply-patches.js`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/architecture/decisions/ADR-019-player-effects-system.md`
+- `client/scripts/apply-patches.js`
 
 ## Audit Trail
 

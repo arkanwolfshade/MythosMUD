@@ -1,10 +1,10 @@
 # sync_obsidian_graphify.ps1
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **MythosMUD Commit Messages Skill** (0 connections) — `.cursor/skills/mythosmud-commit-messages/SKILL.md`
+- **sync_obsidian_graphify.ps1** (0 connections) — `scripts/sync_obsidian_graphify.ps1`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `.cursor/skills/mythosmud-commit-messages/SKILL.md`
+- `scripts/sync_obsidian_graphify.ps1`
 
 ## Audit Trail
 

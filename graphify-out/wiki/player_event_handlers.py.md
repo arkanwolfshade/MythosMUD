@@ -1,60 +1,65 @@
 # player_event_handlers.py
 
-> 66 nodes · cohesion 0.09
+> 174 nodes
 
 ## Key Concepts
 
-- **test_admin_teleport_commands.py** (42 connections) — `server/tests/unit/commands/test_admin_teleport_commands.py`
-- **patch** (32 connections)
-- **admin_confirm_teleport_commands.py** (28 connections) — `server/commands/admin_confirm_teleport_commands.py`
-- **asyncio** (28 connections)
-- **handle_teleport_command()** (25 connections) — `server/commands/admin_teleport_commands.py`
-- **handle_goto_command()** (21 connections) — `server/commands/admin_teleport_commands.py`
-- **handle_confirm_goto_command()** (17 connections) — `server/commands/admin_confirm_teleport_commands.py`
-- **handle_confirm_teleport_command()** (17 connections) — `server/commands/admin_confirm_teleport_commands.py`
-- **_request_with_services()** (17 connections) — `server/tests/unit/commands/test_admin_teleport_commands.py`
-- **log_failed_admin_move()** (13 connections) — `server/commands/admin_teleport_utils.py`
-- **Any** (8 connections)
-- **_execute_confirm_goto_move()** (7 connections) — `server/commands/admin_confirm_teleport_commands.py`
-- **_execute_confirm_teleport_move()** (7 connections) — `server/commands/admin_confirm_teleport_commands.py`
-- **_resolve_connection_manager()** (7 connections) — `server/commands/admin_confirm_teleport_commands.py`
-- **_resolve_confirm_goto_target()** (6 connections) — `server/commands/admin_confirm_teleport_commands.py`
-- **_resolve_confirm_teleport_targets()** (6 connections) — `server/commands/admin_confirm_teleport_commands.py`
-- **test_handle_confirm_goto_exception()** (6 connections) — `server/tests/unit/commands/test_admin_teleport_commands.py`
-- **test_handle_confirm_teleport_exception()** (6 connections) — `server/tests/unit/commands/test_admin_teleport_commands.py`
-- **test_handle_goto_exception_logs_failure()** (6 connections) — `server/tests/unit/commands/test_admin_teleport_commands.py`
-- **_resolve_request_app_service()** (5 connections) — `server/commands/admin_confirm_teleport_commands.py`
-- **test_handle_confirm_goto_context_error()** (5 connections) — `server/tests/unit/commands/test_admin_teleport_commands.py`
-- **test_handle_confirm_goto_missing_target()** (5 connections) — `server/tests/unit/commands/test_admin_teleport_commands.py`
-- **test_handle_confirm_goto_same_room()** (5 connections) — `server/tests/unit/commands/test_admin_teleport_commands.py`
-- **test_handle_confirm_goto_success()** (5 connections) — `server/tests/unit/commands/test_admin_teleport_commands.py`
-- **test_handle_confirm_teleport_context_error()** (5 connections) — `server/tests/unit/commands/test_admin_teleport_commands.py`
-- *... and 41 more nodes in this community*
+- **player_event_handlers.py** (41 connections) — `server/realtime/player_event_handlers.py`
+- **PlayerEventHandlerUtils** (40 connections) — `server/realtime/player_event_handlers_utils.py`
+- **PlayerRoomEventHandler** (34 connections) — `server/realtime/player_event_handlers_room.py`
+- **PlayerEventHandler** (32 connections) — `server/realtime/player_event_handlers.py`
+- **player_event_handlers_room.py** (31 connections) — `server/realtime/player_event_handlers_room.py`
+- **RoomOccupantManager** (25 connections) — `server/realtime/room_occupant_manager.py`
+- **realtime/conftest.py** (23 connections) — `server/tests/unit/realtime/conftest.py`
+- **room_occupant_manager.py** (22 connections) — `server/realtime/room_occupant_manager.py`
+- **player_event_handlers_utils.py** (21 connections) — `server/realtime/player_event_handlers_utils.py`
+- **UUID** (17 connections)
+- **fixture** (15 connections)
+- **player_name_utils.py** (13 connections) — `server/realtime/player_name_utils.py`
+- **PlayerRoomEventHandlerDeps** (12 connections) — `server/realtime/player_event_handlers_room.py`
+- **RoomConnectionManager** (10 connections) — `server/realtime/player_event_handlers_room.py`
+- **.__init__()** (10 connections) — `server/realtime/player_event_handlers.py`
+- **_as_map()** (10 connections) — `server/realtime/player_event_handlers_room.py`
+- **.handle_player_entered()** (10 connections) — `server/realtime/player_event_handlers_room.py`
+- **_snapshot_payload()** (10 connections) — `server/realtime/player_event_handlers_room.py`
+- **JsonMap** (10 connections)
+- **OccupantsUpdateFn** (9 connections) — `server/realtime/player_event_handlers_room.py`
+- **test_player_event_handlers_utils_grace_period.py** (9 connections) — `server/tests/unit/realtime/test_player_event_handlers_utils_grace_period.py`
+- **._initialize_handlers()** (8 connections) — `server/realtime/player_event_handlers.py`
+- **._build_room_update_data()** (8 connections) — `server/realtime/player_event_handlers_room.py`
+- **.handle_player_left()** (8 connections) — `server/realtime/player_event_handlers_room.py`
+- **._prepare_room_data()** (8 connections) — `server/realtime/player_event_handlers_room.py`
+- *... and 149 more nodes in this community*
 
 ## Relationships
 
-- [command_parser.py](command_parser.py.md) (21 shared connections)
-- [ErrorContext](ErrorContext.md) (20 shared connections)
-- [Async Code Review - Post Phase 2 Migration](Async_Code_Review_-_Post_Phase_2_Migration.md) (11 shared connections)
-- [test_lucidity_recovery_commands.py](test_lucidity_recovery_commands.py.md) (8 shared connections)
-- [MagicCommandHandler](MagicCommandHandler.md) (6 shared connections)
-- [Room](Room.md) (2 shared connections)
-- [LoggingPatternLinter](LoggingPatternLinter.md) (1 shared connections)
-- [AttributeError](AttributeError.md) (1 shared connections)
-- [asyncio](asyncio.md) (1 shared connections)
-- [test_shopkeeper_npc.py](test_shopkeeper_npc.py.md) (1 shared connections)
+- [event_handler.py](event_handler.py.md) (21 shared connections)
+- [PlayerNameExtractor](PlayerNameExtractor.md) (13 shared connections)
+- [PlayerStateEventHandler](PlayerStateEventHandler.md) (12 shared connections)
+- [event_types.py](event_types.py.md) (12 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (11 shared connections)
+- [player_event_handlers_state.py](player_event_handlers_state.py.md) (8 shared connections)
+- [.process_dict_occupant](process_dict_occupant.md) (8 shared connections)
+- [NPCOccupantProcessor](NPCOccupantProcessor.md) (8 shared connections)
+- [NpcDisposition](NpcDisposition.md) (6 shared connections)
+- [NATSMessageHandler](NATSMessageHandler.md) (5 shared connections)
+- [test_room_occupant_manager.py](test_room_occupant_manager.py.md) (5 shared connections)
+- [OccupantFormatter](OccupantFormatter.md) (5 shared connections)
 
 ## Source Files
 
-- `server/commands/admin_confirm_teleport_commands.py`
-- `server/commands/admin_teleport_commands.py`
-- `server/commands/admin_teleport_utils.py`
-- `server/tests/unit/commands/test_admin_teleport_commands.py`
+- `server/realtime/player_event_handlers.py`
+- `server/realtime/player_event_handlers_room.py`
+- `server/realtime/player_event_handlers_utils.py`
+- `server/realtime/player_name_utils.py`
+- `server/realtime/room_occupant_manager.py`
+- `server/tests/unit/realtime/conftest.py`
+- `server/tests/unit/realtime/test_player_event_handlers_utils_grace_period.py`
 
 ## Audit Trail
 
-- EXTRACTED: 252 (96%)
-- INFERRED: 11 (4%)
+- EXTRACTED: 423 (91%)
+- INFERRED: 44 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

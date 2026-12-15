@@ -1,10 +1,10 @@
 # Database Roles
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Semgrep Windows UTF-8 Fix** (0 connections) — `docs/archive/SEMGREP_UNICODE_FIX.md`
+- **Database Roles** (0 connections) — `db/roles/README.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/archive/SEMGREP_UNICODE_FIX.md`
+- `db/roles/README.md`
 
 ## Audit Trail
 

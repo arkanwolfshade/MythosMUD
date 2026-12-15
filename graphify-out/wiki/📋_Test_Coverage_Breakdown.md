@@ -1,32 +1,31 @@
 # 📋 Test Coverage Breakdown
 
-> 8 nodes · cohesion 0.25
+> 10 nodes
 
 ## Key Concepts
 
-- **users** (6 connections)
-- **invites** (4 connections) — `db/schema.sql`
-- **account_sanctions** (3 connections) — `db/schema.sql`
-- **schema_name.reserve_invite()** (2 connections) — `db/procedures/players.sql`
-- **get_user_id_by_username_ci()** (2 connections) — `db/schema.sql`
-- **id_map_players** (2 connections) — `db/schema.sql`
-- **muting_rules** (2 connections) — `db/schema.sql`
-- **reserve_invite()** (2 connections) — `db/schema.sql`
+- **📋 Test Coverage Breakdown** (10 connections) — `docs/archive/COVERAGE_IMPROVEMENT_SUMMARY.md`
+- **API Endpoints (Tests Created, Pending Fresh Session)** (1 connections) — `docs/archive/COVERAGE_IMPROVEMENT_SUMMARY.md`
+- **Auth (Tests Created, Pending Fresh Session)** (1 connections) — `docs/archive/COVERAGE_IMPROVEMENT_SUMMARY.md`
+- **Caching (100% Complete)** (1 connections) — `docs/archive/COVERAGE_IMPROVEMENT_SUMMARY.md`
+- **Commands (Tests Created, Pending Fresh Session)** (1 connections) — `docs/archive/COVERAGE_IMPROVEMENT_SUMMARY.md`
+- **Infrastructure (100% Complete)** (1 connections) — `docs/archive/COVERAGE_IMPROVEMENT_SUMMARY.md`
+- **NPC System (Tests Created, Pending Fresh Session)** (1 connections) — `docs/archive/COVERAGE_IMPROVEMENT_SUMMARY.md`
+- **Real-Time (100% Complete)** (1 connections) — `docs/archive/COVERAGE_IMPROVEMENT_SUMMARY.md`
+- **Utilities (100% Complete)** (1 connections) — `docs/archive/COVERAGE_IMPROVEMENT_SUMMARY.md`
+- **World Management (100% Complete)** (1 connections) — `docs/archive/COVERAGE_IMPROVEMENT_SUMMARY.md`
 
 ## Relationships
 
-- [test_connection_delegates.py](test_connection_delegates.py.md) (6 shared connections)
-- [packages/README.md](packages-README.md.md) (2 shared connections)
-- [test_ascii_map_exits.py](test_ascii_map_exits.py.md) (1 shared connections)
+- [Coverage Improvement Summary - Plan 2 Execution](Coverage_Improvement_Summary_-_Plan_2_Execution.md) (1 shared connections)
 
 ## Source Files
 
-- `db/procedures/players.sql`
-- `db/schema.sql`
+- `docs/archive/COVERAGE_IMPROVEMENT_SUMMARY.md`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

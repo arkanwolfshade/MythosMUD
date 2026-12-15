@@ -1,10 +1,10 @@
 # Simultaneous WebSocket and SSE
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Scenario 22 Administrative Summon** (0 connections) — `e2e-tests/scenarios/scenario-22-summon-command.md`
+- **Simultaneous WebSocket and SSE** (0 connections) — `docs/archive/DUAL_CONNECTION_SYSTEM_SPEC.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `e2e-tests/scenarios/scenario-22-summon-command.md`
+- `docs/archive/DUAL_CONNECTION_SYSTEM_SPEC.md`
 
 ## Audit Trail
 

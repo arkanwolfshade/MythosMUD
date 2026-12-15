@@ -1,53 +1,65 @@
 # quest_service.py
 
-> 49 nodes · cohesion 0.06
+> 174 nodes
 
 ## Key Concepts
 
-- **retry.py** (18 connections) — `server/utils/retry.py`
-- **retry_with_backoff()** (14 connections) — `server/utils/retry.py`
-- **test_retry.py** (13 connections) — `server/tests/unit/utils/test_retry.py`
-- **is_transient_error()** (13 connections) — `server/utils/retry.py`
-- **Exception** (9 connections)
-- **test_is_transient_error_cause_chain_connection_closed()** (4 connections) — `server/tests/unit/utils/test_retry.py`
-- **test_is_transient_error_non_transient()** (4 connections) — `server/tests/unit/utils/test_retry.py`
-- **test_is_transient_error_wrapped_connection_closed()** (4 connections) — `server/tests/unit/utils/test_retry.py`
-- **test_retry_retries_wrapped_connection_closed_then_succeeds()** (4 connections) — `server/tests/unit/utils/test_retry.py`
-- **test_retry_with_backoff_async_failure_then_success()** (4 connections) — `server/tests/unit/utils/test_retry.py`
-- **test_retry_with_backoff_async_success()** (4 connections) — `server/tests/unit/utils/test_retry.py`
-- **_create_async_wrapper()** (4 connections) — `server/utils/retry.py`
-- **_create_sync_wrapper()** (4 connections) — `server/utils/retry.py`
-- **_is_psycopg2_transient()** (4 connections) — `server/utils/retry.py`
-- **_is_wrapped_transient_message()** (4 connections) — `server/utils/retry.py`
-- **_iter_exception_chain()** (4 connections) — `server/utils/retry.py`
-- **_should_retry_error()** (4 connections) — `server/utils/retry.py`
-- **asyncio** (3 connections)
-- **test_is_transient_error_transient()** (3 connections) — `server/tests/unit/utils/test_retry.py`
-- **test_retry_with_backoff_failure_then_success()** (3 connections) — `server/tests/unit/utils/test_retry.py`
-- **test_retry_with_backoff_success()** (3 connections) — `server/tests/unit/utils/test_retry.py`
-- **_is_asyncpg_transient()** (3 connections) — `server/utils/retry.py`
-- **_calculate_retry_delay()** (2 connections) — `server/utils/retry.py`
-- **_log_retry_attempt()** (2 connections) — `server/utils/retry.py`
-- **_log_retry_failure()** (2 connections) — `server/utils/retry.py`
-- *... and 24 more nodes in this community*
+- **quest_service.py** (33 connections) — `server/game/quest/quest_service.py`
+- **QuestDefinitionSchema** (21 connections) — `server/schemas/quest/quest.py`
+- **test_quest_rewards.py** (21 connections) — `server/tests/unit/game/test_quest_rewards.py`
+- **ItemGiver** (19 connections) — `server/game/items/item_giver.py`
+- **QuestRewardsMixin** (16 connections) — `server/game/quest/quest_rewards.py`
+- **Any** (16 connections)
+- **quest_rewards.py** (15 connections) — `server/game/quest/quest_rewards.py`
+- **_Host** (13 connections) — `server/tests/unit/game/test_quest_rewards.py`
+- **UUID** (13 connections)
+- **._definition()** (12 connections) — `server/game/quest/quest_service.py`
+- **._sync_collect_for_instance()** (12 connections) — `server/game/quest/quest_service.py`
+- **._apply_activity_progress()** (11 connections) — `server/game/quest/quest_service.py`
+- **.turn_in()** (11 connections) — `server/game/quest/quest_service.py`
+- **QuestRewardSchema** (10 connections) — `server/schemas/quest/quest.py`
+- **.start_quest()** (10 connections) — `server/game/quest/quest_service.py`
+- **any_player_registry()** (10 connections) — `server/tests/fixtures/shared/player_registry.py`
+- **schemas/quest/__init__.py** (10 connections) — `server/schemas/quest/__init__.py`
+- **_LiveHoldings** (9 connections) — `server/game/quest/quest_service.py`
+- **._complete_instance()** (9 connections) — `server/game/quest/quest_service.py`
+- **._log_changed()** (9 connections) — `server/game/quest/quest_service.py`
+- **item_giver.py** (9 connections) — `server/game/items/item_giver.py`
+- **UUID** (9 connections)
+- **_Inventory** (8 connections) — `server/tests/unit/game/test_quest_rewards.py`
+- **._apply_rewards()** (8 connections) — `server/game/quest/quest_rewards.py`
+- **._sync_collect()** (8 connections) — `server/game/quest/quest_service.py`
+- *... and 149 more nodes in this community*
 
 ## Relationships
 
-- [endpoints.py](endpoints.py.md) (5 shared connections)
-- [LoggingPatternLinter](LoggingPatternLinter.md) (2 shared connections)
-- [Room](Room.md) (2 shared connections)
-- [test_lucidity_recovery_commands.py](test_lucidity_recovery_commands.py.md) (1 shared connections)
-- [test_container_persistence_async_helpers.py](test_container_persistence_async_helpers.py.md) (1 shared connections)
+- [QuestService](QuestService.md) (30 shared connections)
+- [PlayerQuestsPart](PlayerQuestsPart.md) (10 shared connections)
+- [PlayerAggregate](PlayerAggregate.md) (9 shared connections)
+- [FakeDatabase](FakeDatabase.md) (6 shared connections)
+- [test_first_exposure_migration.py](test_first_exposure_migration.py.md) (5 shared connections)
+- [PlayerRegistry](PlayerRegistry.md) (4 shared connections)
+- [lucidity_registry](lucidity_registry.md) (3 shared connections)
+- [DatabaseError](DatabaseError.md) (3 shared connections)
+- [models/user.py](models-user.py.md) (3 shared connections)
+- [LoggedHTTPException](LoggedHTTPException.md) (3 shared connections)
+- [MovementService](MovementService.md) (3 shared connections)
+- [ApplicationContainer](ApplicationContainer.md) (2 shared connections)
 
 ## Source Files
 
-- `server/tests/unit/utils/test_retry.py`
-- `server/utils/retry.py`
+- `server/game/items/item_giver.py`
+- `server/game/quest/quest_rewards.py`
+- `server/game/quest/quest_service.py`
+- `server/schemas/quest/__init__.py`
+- `server/schemas/quest/quest.py`
+- `server/tests/fixtures/shared/player_registry.py`
+- `server/tests/unit/game/test_quest_rewards.py`
 
 ## Audit Trail
 
-- EXTRACTED: 83 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 390 (95%)
+- INFERRED: 22 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

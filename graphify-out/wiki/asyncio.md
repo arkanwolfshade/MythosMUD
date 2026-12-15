@@ -1,59 +1,52 @@
 # asyncio
 
-> 111 nodes · cohesion 0.04
+> 55 nodes
 
 ## Key Concepts
 
-- **PlayerRespawnEventHandler** (57 connections) — `server/realtime/player_event_handlers_respawn.py`
-- **test_player_event_handlers_respawn.py** (39 connections) — `server/tests/unit/realtime/test_player_event_handlers_respawn.py`
-- **asyncio** (23 connections)
-- **RespawnPlayerEventPayload** (13 connections) — `server/realtime/player_event_handlers_respawn_types.py`
-- **_async_persistence()** (11 connections) — `server/tests/unit/realtime/test_player_event_handlers_respawn.py`
-- **._fetch_delirium_respawn_player_snapshot()** (9 connections) — `server/realtime/player_event_handlers_respawn.py`
-- **.handle_player_respawned()** (9 connections) — `server/realtime/player_event_handlers_respawn.py`
-- **.get_player_data_for_respawn()** (8 connections) — `server/realtime/player_event_handlers_respawn.py`
-- **.handle_player_delirium_respawned()** (8 connections) — `server/realtime/player_event_handlers_respawn.py`
-- **._resolve_player_data_for_respawn_event()** (8 connections) — `server/realtime/player_event_handlers_respawn.py`
-- **._build_player_respawned_event()** (7 connections) — `server/realtime/player_event_handlers_respawn.py`
-- **._build_respawn_player_payload()** (7 connections) — `server/realtime/player_event_handlers_respawn.py`
-- **._fetch_fallback_player_data_for_respawn()** (7 connections) — `server/realtime/player_event_handlers_respawn.py`
-- **.send_respawn_event_with_retry()** (7 connections) — `server/realtime/player_event_handlers_respawn.py`
-- **UUID** (7 connections)
-- **_logger_method()** (7 connections) — `server/tests/unit/realtime/test_player_event_handlers_respawn.py`
-- **_send_personal_message()** (7 connections) — `server/tests/unit/realtime/test_player_event_handlers_respawn.py`
-- **test_get_player_data_for_delirium_respawn_error_handling()** (7 connections) — `server/tests/unit/realtime/test_player_event_handlers_respawn.py`
-- **._build_fallback_respawn_player_payload()** (6 connections) — `server/realtime/player_event_handlers_respawn.py`
-- **._emit_respawn_room_posture()** (6 connections) — `server/realtime/player_event_handlers_respawn.py`
-- **._send_room_occupants_after_respawn()** (6 connections) — `server/realtime/player_event_handlers_respawn.py`
-- **test_get_player_data_for_respawn_error_handling()** (6 connections) — `server/tests/unit/realtime/test_player_event_handlers_respawn.py`
-- **test_get_player_data_for_respawn_no_get_stats()** (6 connections) — `server/tests/unit/realtime/test_player_event_handlers_respawn.py`
-- **test_handle_player_delirium_respawned_includes_room_data()** (6 connections) — `server/tests/unit/realtime/test_player_event_handlers_respawn.py`
-- **test_handle_player_delirium_respawned_success()** (6 connections) — `server/tests/unit/realtime/test_player_event_handlers_respawn.py`
-- *... and 86 more nodes in this community*
+- **asyncio** (25 connections)
+- **TestCatatoniaChecks** (22 connections) — `server/tests/unit/commands/test_command_validation.py`
+- **TestCheckGracePeriodBlock** (7 connections) — `server/tests/unit/commands/test_command_validation.py`
+- **.test_check_catatonia_block_lets_use_through_for_the_item_to_judge()** (5 connections) — `server/tests/unit/commands/test_command_validation.py`
+- **.test_check_catatonia_block_uses_string_registry_key_when_player_id_not_uuid_or_str()** (5 connections) — `server/tests/unit/commands/test_command_validation.py`
+- **.test_query_lucidity_record_reads_the_player_registry()** (5 connections) — `server/tests/unit/commands/test_command_validation.py`
+- **.test_check_catatonia_block_allowed_command()** (4 connections) — `server/tests/unit/commands/test_command_validation.py`
+- **.test_check_catatonia_block_no_app_state()** (4 connections) — `server/tests/unit/commands/test_command_validation.py`
+- **.test_check_catatonia_database_catatonic()** (4 connections) — `server/tests/unit/commands/test_command_validation.py`
+- **.test_check_catatonia_database_not_catatonic()** (4 connections) — `server/tests/unit/commands/test_command_validation.py`
+- **.test_check_catatonia_registry_catatonic()** (4 connections) — `server/tests/unit/commands/test_command_validation.py`
+- **.test_check_catatonia_registry_not_catatonic()** (4 connections) — `server/tests/unit/commands/test_command_validation.py`
+- **.test_load_player_for_catatonia_check_from_cache()** (4 connections) — `server/tests/unit/commands/test_command_validation.py`
+- **.test_load_player_for_catatonia_check_from_persistence()** (4 connections) — `server/tests/unit/commands/test_command_validation.py`
+- **.test_query_lucidity_record_without_a_registry_answers_none()** (4 connections) — `server/tests/unit/commands/test_command_validation.py`
+- **.test_check_catatonia_registry_slotted_state_object()** (3 connections) — `server/tests/unit/commands/test_command_validation.py`
+- **.test_is_catatonic_none()** (3 connections) — `server/tests/unit/commands/test_command_validation.py`
+- **.test_is_catatonic_not_catatonic()** (3 connections) — `server/tests/unit/commands/test_command_validation.py`
+- **.test_is_catatonic_with_negative_lcd()** (3 connections) — `server/tests/unit/commands/test_command_validation.py`
+- **.test_is_catatonic_with_tier()** (3 connections) — `server/tests/unit/commands/test_command_validation.py`
+- **.test_is_catatonic_with_zero_lcd()** (3 connections) — `server/tests/unit/commands/test_command_validation.py`
+- **.test_registry_player_id_value_preserves_uuid_and_str()** (3 connections) — `server/tests/unit/commands/test_command_validation.py`
+- **.test_registry_player_id_value_stringifies_non_string_ids()** (3 connections) — `server/tests/unit/commands/test_command_validation.py`
+- **.testcheck_grace_period_block_handles_error()** (3 connections) — `server/tests/unit/commands/test_command_validation.py`
+- **.testcheck_grace_period_block_no_connection_manager()** (3 connections) — `server/tests/unit/commands/test_command_validation.py`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [ConnectionManager](ConnectionManager.md) (8 shared connections)
-- [look_container.py](look_container.py.md) (7 shared connections)
-- [test_command_admin.py](test_command_admin.py.md) (6 shared connections)
-- [FollowService](FollowService.md) (4 shared connections)
-- [ZoneConfiguration](ZoneConfiguration.md) (3 shared connections)
-- [.publish_with_pool](publish_with_pool.md) (3 shared connections)
-- [test_lucidity_recovery_commands.py](test_lucidity_recovery_commands.py.md) (2 shared connections)
-- [test_room_system_message_categories.py](test_room_system_message_categories.py.md) (2 shared connections)
-- [WearableContainerServiceError](WearableContainerServiceError.md) (1 shared connections)
-- [ItemFactory](ItemFactory.md) (1 shared connections)
+- [test_command_validation.py](test_command_validation.py.md) (22 shared connections)
+- [_check_all_command_blocks](_check_all_command_blocks.md) (4 shared connections)
+- [TestCheckCastingState](TestCheckCastingState.md) (4 shared connections)
+- [test_quest_service_collect.py](test_quest_service_collect.py.md) (1 shared connections)
+- [PlayerAggregate](PlayerAggregate.md) (1 shared connections)
 
 ## Source Files
 
-- `server/realtime/player_event_handlers_respawn.py`
-- `server/realtime/player_event_handlers_respawn_types.py`
-- `server/tests/unit/realtime/test_player_event_handlers_respawn.py`
+- `server/tests/unit/commands/test_command_validation.py`
 
 ## Audit Trail
 
-- EXTRACTED: 229 (87%)
-- INFERRED: 33 (13%)
+- EXTRACTED: 101 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

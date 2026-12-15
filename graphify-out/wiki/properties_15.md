@@ -1,41 +1,47 @@
 # properties
 
-> 20 nodes · cohesion 0.10
+> 26 nodes
 
 ## Key Concepts
 
-- **compilerOptions** (18 connections) — `client/tsconfig.node.json`
-- **lib** (2 connections) — `client/tsconfig.node.json`
-- **types** (2 connections) — `client/tsconfig.node.json`
-- **allowImportingTsExtensions** (1 connections) — `client/tsconfig.node.json`
-- **composite** (1 connections) — `client/tsconfig.node.json`
-- **declarationDir** (1 connections) — `client/tsconfig.node.json`
-- **emitDeclarationOnly** (1 connections) — `client/tsconfig.node.json`
-- **module** (1 connections) — `client/tsconfig.node.json`
-- **moduleDetection** (1 connections) — `client/tsconfig.node.json`
-- **moduleResolution** (1 connections) — `client/tsconfig.node.json`
-- **noFallthroughCasesInSwitch** (1 connections) — `client/tsconfig.node.json`
-- **noUnusedLocals** (1 connections) — `client/tsconfig.node.json`
-- **noUnusedParameters** (1 connections) — `client/tsconfig.node.json`
-- **skipLibCheck** (1 connections) — `client/tsconfig.node.json`
-- **strict** (1 connections) — `client/tsconfig.node.json`
-- **target** (1 connections) — `client/tsconfig.node.json`
-- **tsBuildInfoFile** (1 connections) — `client/tsconfig.node.json`
-- **verbatimModuleSyntax** (1 connections) — `client/tsconfig.node.json`
-- **ES2020** (1 connections) — `client/tsconfig.node.json`
-- **node** (1 connections) — `client/tsconfig.node.json`
+- **properties** (6 connections) — `schemas/items/item_prototype.schema.json`
+- **catalogMetadata** (5 connections) — `schemas/items/item_prototype.schema.json`
+- **namespace** (5 connections) — `schemas/items/item_prototype.schema.json`
+- **source_key** (5 connections) — `schemas/items/item_prototype.schema.json`
+- **canonical_id** (4 connections) — `schemas/items/item_prototype.schema.json`
+- **era** (4 connections) — `schemas/items/item_prototype.schema.json`
+- **variant_of** (4 connections) — `schemas/items/item_prototype.schema.json`
+- **maxLength** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **minLength** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **type** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **additionalProperties** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **type** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **maxLength** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **minLength** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **type** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **description** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **maxLength** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **minLength** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **type** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **description** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **maxLength** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **minLength** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **type** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **maxLength** (1 connections) — `schemas/items/item_prototype.schema.json`
+- **minLength** (1 connections) — `schemas/items/item_prototype.schema.json`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [fixture](fixture.md) (1 shared connections)
+- [properties](properties.md) (2 shared connections)
 
 ## Source Files
 
-- `client/tsconfig.node.json`
+- `schemas/items/item_prototype.schema.json`
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
+- EXTRACTED: 27 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

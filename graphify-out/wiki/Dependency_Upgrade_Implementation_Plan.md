@@ -1,10 +1,10 @@
 # Dependency Upgrade Implementation Plan
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Whisper Location Independence** (0 connections) — `e2e-tests/SCENARIO_16_WHISPER_MOVEMENT_RESULTS.md`
+- **Dependency Upgrade Implementation Plan** (0 connections) — `docs/archive/DEPENDENCY_UPGRADE_SPEC/upgrade_implementation_plan.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `e2e-tests/SCENARIO_16_WHISPER_MOVEMENT_RESULTS.md`
+- `docs/archive/DEPENDENCY_UPGRADE_SPEC/upgrade_implementation_plan.md`
 
 ## Audit Trail
 

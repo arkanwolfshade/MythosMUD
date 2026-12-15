@@ -1,31 +1,26 @@
 # items
 
-> 10 nodes · cohesion 0.20
+> 5 nodes
 
 ## Key Concepts
 
-- **skills.sql** (9 connections) — `db/procedures/skills.sql`
-- **schema_name.delete_player_skills_for_player()** (1 connections) — `db/procedures/skills.sql`
-- **schema_name.get_all_skills()** (1 connections) — `db/procedures/skills.sql`
-- **schema_name.get_player_skills_with_skill()** (1 connections) — `db/procedures/skills.sql`
-- **schema_name.get_skill_by_id()** (1 connections) — `db/procedures/skills.sql`
-- **schema_name.get_skill_by_key()** (1 connections) — `db/procedures/skills.sql`
-- **schema_name.get_skill_ids_used_at_level()** (1 connections) — `db/procedures/skills.sql`
-- **schema_name.insert_player_skills_many()** (1 connections) — `db/procedures/skills.sql`
-- **schema_name.record_skill_use()** (1 connections) — `db/procedures/skills.sql`
-- **schema_name.update_player_skill_value()** (1 connections) — `db/procedures/skills.sql`
+- **items** (3 connections) — `schemas/calendar/holiday.schema.json`
+- **bonus_tags** (3 connections) — `schemas/calendar/holiday.schema.json`
+- **type** (1 connections) — `schemas/calendar/holiday.schema.json`
+- **pattern** (1 connections) — `schemas/calendar/holiday.schema.json`
+- **type** (1 connections) — `schemas/calendar/holiday.schema.json`
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [properties](properties.md) (1 shared connections)
 
 ## Source Files
 
-- `db/procedures/skills.sql`
+- `schemas/calendar/holiday.schema.json`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 5 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

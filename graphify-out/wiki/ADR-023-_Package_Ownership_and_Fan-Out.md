@@ -1,10 +1,10 @@
 # ADR-023: Package Ownership and Fan-Out
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **20261002150000_tutorial_bedroom_fixtures.sql** (0 connections) — `db/migrations/20261002150000_tutorial_bedroom_fixtures.sql`
+- **ADR-023: Package Ownership and Fan-Out** (0 connections) — `docs/architecture/decisions/ADR-023-package-ownership-and-fan-out.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `db/migrations/20261002150000_tutorial_bedroom_fixtures.sql`
+- `docs/architecture/decisions/ADR-023-package-ownership-and-fan-out.md`
 
 ## Audit Trail
 

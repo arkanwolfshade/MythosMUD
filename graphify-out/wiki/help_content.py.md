@@ -1,53 +1,68 @@
 # help_content.py
 
-> 52 nodes · cohesion 0.06
+> 90 nodes
 
 ## Key Concepts
 
-- **test_connection_statistics.py** (24 connections) — `server/tests/unit/realtime/test_connection_statistics.py`
-- **connection_statistics.py** (11 connections) — `server/realtime/connection_statistics.py`
-- **validate_player_presence_impl()** (11 connections) — `server/realtime/connection_statistics.py`
-- **get_online_player_by_display_name_impl()** (10 connections) — `server/realtime/connection_statistics.py`
-- **get_player_presence_info_impl()** (9 connections) — `server/realtime/connection_statistics.py`
-- **get_session_stats_impl()** (9 connections) — `server/realtime/connection_statistics.py`
-- **get_presence_statistics_impl()** (8 connections) — `server/realtime/connection_statistics.py`
-- **Any** (5 connections)
-- **.get_presence_statistics()** (3 connections) — `server/realtime/connection_manager.py`
-- **.get_session_stats()** (3 connections) — `server/realtime/connection_manager.py`
-- **test_get_online_player_by_display_name_impl_case_insensitive()** (3 connections) — `server/tests/unit/realtime/test_connection_statistics.py`
-- **test_get_online_player_by_display_name_impl_found()** (3 connections) — `server/tests/unit/realtime/test_connection_statistics.py`
-- **test_get_online_player_by_display_name_impl_no_name()** (3 connections) — `server/tests/unit/realtime/test_connection_statistics.py`
-- **test_get_online_player_by_display_name_impl_not_found()** (3 connections) — `server/tests/unit/realtime/test_connection_statistics.py`
-- **test_get_player_presence_info_impl_no_websockets()** (3 connections) — `server/tests/unit/realtime/test_connection_statistics.py`
-- **test_get_player_presence_info_impl_not_online()** (3 connections) — `server/tests/unit/realtime/test_connection_statistics.py`
-- **test_get_player_presence_info_impl_online()** (3 connections) — `server/tests/unit/realtime/test_connection_statistics.py`
-- **test_get_presence_statistics_impl()** (3 connections) — `server/tests/unit/realtime/test_connection_statistics.py`
-- **test_get_presence_statistics_impl_no_players()** (3 connections) — `server/tests/unit/realtime/test_connection_statistics.py`
-- **test_get_session_stats_impl()** (3 connections) — `server/tests/unit/realtime/test_connection_statistics.py`
-- **test_get_session_stats_impl_empty()** (3 connections) — `server/tests/unit/realtime/test_connection_statistics.py`
-- **test_get_session_stats_impl_empty_sessions()** (3 connections) — `server/tests/unit/realtime/test_connection_statistics.py`
-- **test_validate_player_presence_impl_connection_count_mismatch()** (3 connections) — `server/tests/unit/realtime/test_connection_statistics.py`
-- **test_validate_player_presence_impl_connections_but_not_online()** (3 connections) — `server/tests/unit/realtime/test_connection_statistics.py`
-- **test_validate_player_presence_impl_consistent()** (3 connections) — `server/tests/unit/realtime/test_connection_statistics.py`
-- *... and 27 more nodes in this community*
+- **get_help_content()** (38 connections) — `server/help/help_content.py`
+- **help_content.py** (38 connections) — `server/help/help_content.py`
+- **test_help_docs.py** (29 connections) — `server/tests/unit/help/test_help_docs.py`
+- **load_help_docs()** (22 connections) — `server/help/help_content.py`
+- **test_bank_wiring.py** (19 connections) — `server/tests/unit/commands/test_bank_wiring.py`
+- **get_manual()** (15 connections) — `server/help/help_content.py`
+- **CommandDoc** (12 connections) — `server/help/help_content.py`
+- **HelpDocs** (12 connections) — `server/help/help_content.py`
+- **help.py** (12 connections) — `server/api/help.py`
+- **GuideDoc** (9 connections) — `server/help/help_content.py`
+- **_e()** (9 connections) — `server/help/help_content.py`
+- **_format_command()** (9 connections) — `server/help/help_content.py`
+- **_format_index()** (7 connections) — `server/help/help_content.py`
+- **TypedDict** (7 connections)
+- **_all_topics()** (6 connections) — `server/tests/unit/help/test_help_docs.py`
+- **test_hidden_admin_commands_are_not_offered_as_suggestions_or_see_also()** (6 connections) — `server/tests/unit/help/test_help_docs.py`
+- **test_websocket_handler_help.py** (6 connections) — `server/tests/unit/realtime/test_websocket_handler_help.py`
+- **_format_guide()** (5 connections) — `server/help/help_content.py`
+- **_see_also_html()** (5 connections) — `server/help/help_content.py`
+- **_subhead()** (5 connections) — `server/help/help_content.py`
+- **test_see_also_only_points_at_documented_topics()** (5 connections) — `server/tests/unit/help/test_help_docs.py`
+- **test_the_docs_do_not_describe_diagonal_movement()** (5 connections) — `server/tests/unit/help/test_help_docs.py`
+- **server/help/__init__.py** (5 connections) — `server/help/__init__.py`
+- **HelpArgument** (4 connections) — `server/help/help_content.py`
+- **HelpExample** (4 connections) — `server/help/help_content.py`
+- *... and 65 more nodes in this community*
 
 ## Relationships
 
-- [PlayerEnteredRoom](PlayerEnteredRoom.md) (7 shared connections)
-- [connection_initialization.py](connection_initialization.py.md) (3 shared connections)
-- [ChatService](ChatService.md) (2 shared connections)
-- [Room](Room.md) (2 shared connections)
+- [test_help_api.py](test_help_api.py.md) (9 shared connections)
+- [command_parser.py](command_parser.py.md) (6 shared connections)
+- [_AllowlistChecker](_AllowlistChecker.md) (5 shared connections)
+- [test_websocket_handler_core.py](test_websocket_handler_core.py.md) (4 shared connections)
+- [bank_commands.py](bank_commands.py.md) (4 shared connections)
+- [command_error](command_error.md) (3 shared connections)
+- [test_command_use.py](test_command_use.py.md) (3 shared connections)
+- [_prepare_command_for_processing](_prepare_command_for_processing.md) (3 shared connections)
+- [User](User.md) (2 shared connections)
+- [test_alias_commands.py](test_alias_commands.py.md) (2 shared connections)
+- [generate_arkham_grid.py](generate_arkham_grid.py.md) (1 shared connections)
+- [TestCombatConfiguration](TestCombatConfiguration.md) (1 shared connections)
 
 ## Source Files
 
-- `server/realtime/connection_manager.py`
-- `server/realtime/connection_statistics.py`
-- `server/tests/unit/realtime/test_connection_statistics.py`
+- `server/api/help.py`
+- `server/help/__init__.py`
+- `server/help/help_content.py`
+- `server/tests/unit/api/test_help_api.py`
+- `server/tests/unit/commands/test_assist_wiring.py`
+- `server/tests/unit/commands/test_bank_wiring.py`
+- `server/tests/unit/commands/test_protect_wiring.py`
+- `server/tests/unit/help/test_help_docs.py`
+- `server/tests/unit/realtime/test_websocket_handler_core.py`
+- `server/tests/unit/realtime/test_websocket_handler_help.py`
 
 ## Audit Trail
 
-- EXTRACTED: 92 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 229 (95%)
+- INFERRED: 11 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

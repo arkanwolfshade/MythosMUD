@@ -1,62 +1,49 @@
 # test_item.py
 
-> 77 nodes · cohesion 0.06
+> 39 nodes
 
 ## Key Concepts
 
-- **magic_service.py** (48 connections) — `server/game/magic/magic_service.py`
-- **test_magic_service.py** (47 connections) — `server/tests/unit/game/magic/test_magic_service.py`
-- **MagicService** (41 connections) — `server/game/magic/magic_service.py`
-- **UUID** (26 connections)
-- **CastingStateManager** (25 connections) — `server/game/magic/casting_state_manager.py`
-- **asyncio** (19 connections)
-- **casting_state_manager.py** (11 connections) — `server/game/magic/casting_state_manager.py`
-- **test_casting_state_manager.py** (11 connections) — `server/tests/unit/game/magic/test_casting_state_manager.py`
-- **CastingState** (8 connections) — `server/game/magic/casting_state_manager.py`
-- **UUID** (8 connections)
-- **StartCastingTarget** (8 connections) — `server/game/magic/casting_state_manager.py`
-- **_spell()** (8 connections) — `server/tests/unit/game/magic/test_casting_state_manager.py`
-- **.start_casting()** (7 connections) — `server/game/magic/casting_state_manager.py`
-- **test_start_delayed_cast_value_error()** (7 connections) — `server/tests/unit/game/magic/test_magic_service.py`
-- **test_can_cast_spell_unknown_and_materials()** (6 connections) — `server/tests/unit/game/magic/test_magic_service.py`
-- **test_cast_spell_material_consume_failure()** (6 connections) — `server/tests/unit/game/magic/test_magic_service.py`
-- **test_check_casting_progress_completes()** (6 connections) — `server/tests/unit/game/magic/test_magic_service.py`
-- **test_start_delayed_cast_in_combat()** (6 connections) — `server/tests/unit/game/magic/test_magic_service.py`
-- **fixture** (5 connections)
-- **test_can_cast_spell_paths()** (5 connections) — `server/tests/unit/game/magic/test_magic_service.py`
-- **test_cast_spell_delayed()** (5 connections) — `server/tests/unit/game/magic/test_magic_service.py`
-- **test_complete_casting_via_combat_queue()** (5 connections) — `server/tests/unit/game/magic/test_magic_service.py`
-- **test_interrupt_casting_luck_fail()** (5 connections) — `server/tests/unit/game/magic/test_magic_service.py`
-- **test_interrupt_casting_luck_pass()** (5 connections) — `server/tests/unit/game/magic/test_magic_service.py`
-- **.complete_casting()** (4 connections) — `server/game/magic/casting_state_manager.py`
-- *... and 52 more nodes in this community*
+- **test_item.py** (19 connections) — `server/tests/unit/models/test_item.py`
+- **ItemComponentState** (13 connections) — `server/models/item.py`
+- **ItemInstance** (11 connections) — `server/models/item.py`
+- **.unique_key()** (8 connections) — `server/models/item.py`
+- **test_item_component_state_unique_key()** (4 connections) — `server/tests/unit/models/test_item.py`
+- **test_item_component_state_unique_key_different_instance_same_component()** (4 connections) — `server/tests/unit/models/test_item.py`
+- **test_item_component_state_unique_key_different_values()** (4 connections) — `server/tests/unit/models/test_item.py`
+- **test_item_component_state_unique_key_empty_strings()** (4 connections) — `server/tests/unit/models/test_item.py`
+- **test_item_component_state_unique_key_same_instance_different_component()** (4 connections) — `server/tests/unit/models/test_item.py`
+- **test_item_component_state_unique_key_static_method()** (4 connections) — `server/tests/unit/models/test_item.py`
+- **test_item_instance_apply_flag_existing_flag()** (3 connections) — `server/tests/unit/models/test_item.py`
+- **test_item_instance_apply_flag_multiple_flags()** (3 connections) — `server/tests/unit/models/test_item.py`
+- **test_item_instance_apply_flag_new_flag()** (3 connections) — `server/tests/unit/models/test_item.py`
+- **test_item_instance_apply_flag_preserves_order()** (3 connections) — `server/tests/unit/models/test_item.py`
+- **test_item_prototype_primary_slot_empty()** (3 connections) — `server/tests/unit/models/test_item.py`
+- **test_item_prototype_primary_slot_none()** (3 connections) — `server/tests/unit/models/test_item.py`
+- **test_item_prototype_primary_slot_single_slot()** (3 connections) — `server/tests/unit/models/test_item.py`
+- **test_item_prototype_primary_slot_with_slots()** (3 connections) — `server/tests/unit/models/test_item.py`
+- **Base** (3 connections)
+- **.apply_flag()** (2 connections) — `server/models/item.py`
+- **Idempotently apply a runtime-only flag override.** (1 connections) — `server/models/item.py`
+- **Per-instance persisted state for modular item components.** (1 connections) — `server/models/item.py`
+- **Convenience helper for composing uniqueness checks in higher layers.** (1 connections) — `server/models/item.py`
+- **Runtime representation of an item spawned from a prototype.** (1 connections) — `server/models/item.py`
+- **Unit tests for item models. Tests the ItemPrototype, ItemInstance, and…** (1 connections) — `server/tests/unit/models/test_item.py`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [test_nats_message_handler.py](test_nats_message_handler.py.md) (27 shared connections)
-- [handle_whisper_command](handle_whisper_command.md) (10 shared connections)
-- [CORSConfig](CORSConfig.md) (9 shared connections)
-- [test_event_bus_lifecycle.py](test_event_bus_lifecycle.py.md) (6 shared connections)
-- [RoomService](RoomService.md) (6 shared connections)
-- [_str_id](_str_id.md) (5 shared connections)
-- [GameClientV2ContainerView.tsx](GameClientV2ContainerView.tsx.md) (5 shared connections)
-- [Room](Room.md) (4 shared connections)
-- [InventorySchemaValidationError](InventorySchemaValidationError.md) (4 shared connections)
-- [test_e2e_reset_players.py](test_e2e_reset_players.py.md) (4 shared connections)
-- [container_endpoints_basic.py](container_endpoints_basic.py.md) (3 shared connections)
-- [test_lucidity_recovery_commands.py](test_lucidity_recovery_commands.py.md) (2 shared connections)
+- [server/models/__init__.py](server-models-__init__.py.md) (13 shared connections)
 
 ## Source Files
 
-- `server/game/magic/casting_state_manager.py`
-- `server/game/magic/magic_service.py`
-- `server/tests/unit/game/magic/test_casting_state_manager.py`
-- `server/tests/unit/game/magic/test_magic_service.py`
+- `server/models/item.py`
+- `server/tests/unit/models/test_item.py`
 
 ## Audit Trail
 
-- EXTRACTED: 230 (83%)
-- INFERRED: 48 (17%)
+- EXTRACTED: 60 (88%)
+- INFERRED: 8 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

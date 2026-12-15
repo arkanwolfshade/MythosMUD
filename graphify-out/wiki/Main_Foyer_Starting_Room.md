@@ -1,11 +1,13 @@
 # Main Foyer Starting Room
 
-> 2 nodes · cohesion 1.00
+> 4 nodes
 
 ## Key Concepts
 
-- **lucidity.sql** (1 connections) — `db/procedures/lucidity.sql`
-- **schema_name.get_lucidity_rate_overrides()** (1 connections) — `db/procedures/lucidity.sql`
+- **Main Foyer Starting Room** (2 connections) — `e2e-tests/scenarios/scenario-01-basic-connection.md`
+- **Wrong Starting Room Bug** (2 connections) — `e2e-tests/TEST_RESULTS_scenario-01-rerun.md`
+- **Scenario 2 Clean Game State** (1 connections) — `e2e-tests/scenarios/scenario-02-clean-game-state.md`
+- **Players Start in Different Rooms** (1 connections) — `e2e-tests/TEST_RESULTS_scenario-01.md`
 
 ## Relationships
 
@@ -13,12 +15,15 @@
 
 ## Source Files
 
-- `db/procedures/lucidity.sql`
+- `e2e-tests/TEST_RESULTS_scenario-01-rerun.md`
+- `e2e-tests/TEST_RESULTS_scenario-01.md`
+- `e2e-tests/scenarios/scenario-01-basic-connection.md`
+- `e2e-tests/scenarios/scenario-02-clean-game-state.md`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 2 (67%)
+- INFERRED: 1 (33%)
 - AMBIGUOUS: 0 (0%)
 
 ---

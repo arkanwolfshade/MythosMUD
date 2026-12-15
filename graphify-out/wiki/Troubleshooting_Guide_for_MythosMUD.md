@@ -1,10 +1,10 @@
 # Troubleshooting Guide for MythosMUD
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **get_project_root.py** (0 connections) — `scripts/get_project_root.py`
+- **Troubleshooting Guide for MythosMUD** (0 connections) — `docs/TROUBLESHOOTING_GUIDE.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/get_project_root.py`
+- `docs/TROUBLESHOOTING_GUIDE.md`
 
 ## Audit Trail
 

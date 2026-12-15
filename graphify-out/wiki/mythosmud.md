@@ -1,10 +1,10 @@
 # mythosmud
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **stylelint.py** (0 connections) — `scripts/stylelint.py`
+- **mythosmud** (0 connections) — `pyproject.toml`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `scripts/stylelint.py`
+- `pyproject.toml`
 
 ## Audit Trail
 

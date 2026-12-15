@@ -1,13 +1,14 @@
 # MythosLoginForm.tsx
 
-> 4 nodes · cohesion 0.83
+> 5 nodes
 
 ## Key Concepts
 
-- **verify_schema_match.sh script** (3 connections) — `scripts/verify_schema_match.sh`
-- **verify_schema_match.sh** (3 connections) — `scripts/verify_schema_match.sh`
-- **find_pg_dump()** (2 connections) — `scripts/verify_schema_match.sh`
-- **find_pg_isready()** (2 connections) — `scripts/verify_schema_match.sh`
+- **MythosLoginForm.tsx** (4 connections) — `client/src/mythosApp/MythosLoginForm.tsx`
+- **MythosLoginFormProps** (1 connections) — `client/src/mythosApp/MythosLoginForm.tsx`
+- **LoginActions()** (1 connections) — `client/src/mythosApp/MythosLoginForm.tsx`
+- **LoginInputs()** (1 connections) — `client/src/mythosApp/MythosLoginForm.tsx`
+- **MythosLoginForm()** (1 connections) — `client/src/mythosApp/MythosLoginForm.tsx`
 
 ## Relationships
 
@@ -15,11 +16,11 @@
 
 ## Source Files
 
-- `scripts/verify_schema_match.sh`
+- `client/src/mythosApp/MythosLoginForm.tsx`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

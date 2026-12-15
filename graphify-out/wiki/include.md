@@ -1,36 +1,36 @@
 # include
 
-> 12 nodes · cohesion 0.33
+> 13 nodes
 
 ## Key Concepts
 
-- **lucidityEventUtils.ts** (14 connections) — `client/src/utils/lucidityEventUtils.ts`
-- **buildLucidityStatus()** (10 connections) — `client/src/utils/lucidityEventUtils.ts`
-- **parseNumber()** (4 connections) — `client/src/utils/lucidityEventUtils.ts`
-- **resolveCurrentLucidity()** (4 connections) — `client/src/utils/lucidityEventUtils.ts`
-- **resolveMaxLucidity()** (3 connections) — `client/src/utils/lucidityEventUtils.ts`
-- **lucidityEventUtils.test.ts** (3 connections) — `client/src/utils/__tests__/lucidityEventUtils.test.ts`
-- **deriveLucidityStatus()** (2 connections) — `client/src/components/ui-v2/eventLog/projectorHandlersState.ts`
-- **buildLucidityChangeMessage()** (2 connections) — `client/src/utils/lucidityEventUtils.ts`
-- **resolveCurrentRawValue()** (2 connections) — `client/src/utils/lucidityEventUtils.ts`
-- **resolveLiabilities()** (2 connections) — `client/src/utils/lucidityEventUtils.ts`
-- **resolveOptionalText()** (2 connections) — `client/src/utils/lucidityEventUtils.ts`
-- **sanitizeTier()** (2 connections) — `client/src/utils/lucidityEventUtils.ts`
+- **include** (8 connections) — `client/tsconfig.node.json`
+- **entry** (4 connections) — `client/knip.json`
+- **tsconfig.node.json** (3 connections) — `client/tsconfig.node.json`
+- **vite.userConfig.ts** (2 connections) — `client/knip.json`
+- **exclude** (1 connections) — `client/tsconfig.node.json`
+- **playwright.config.ts** (1 connections) — `client/tsconfig.node.json`
+- **tests/e2e/playwright.runtime.config.ts** (1 connections) — `client/tsconfig.node.json`
+- **tests/e2e/runtime/global-setup.ts** (1 connections) — `client/knip.json`
+- **tests/e2e/runtime/global-teardown.ts** (1 connections) — `client/knip.json`
+- **vite.config.ts** (1 connections) — `client/tsconfig.node.json`
+- **vite.proxyAuthorization.ts** (1 connections) — `client/tsconfig.node.json`
+- **vite.vitestOptions.ts** (1 connections) — `client/tsconfig.node.json`
+- **vitest.config.ts** (1 connections) — `client/tsconfig.node.json`
 
 ## Relationships
 
-- [test_n_player_combat.py](test_n_player_combat.py.md) (3 shared connections)
-- [test_combat_event_publisher.py](test_combat_event_publisher.py.md) (3 shared connections)
+- [knip.json](knip.json.md) (1 shared connections)
+- [compilerOptions](compilerOptions.md) (1 shared connections)
 
 ## Source Files
 
-- `client/src/components/ui-v2/eventLog/projectorHandlersState.ts`
-- `client/src/utils/__tests__/lucidityEventUtils.test.ts`
-- `client/src/utils/lucidityEventUtils.ts`
+- `client/knip.json`
+- `client/tsconfig.node.json`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (100%)
+- EXTRACTED: 14 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,65 +1,57 @@
 # test_room_sync_service.py
 
-> 88 nodes · cohesion 0.04
+> 96 nodes
 
 ## Key Concepts
 
-- **PrototypeRegistry** (63 connections) — `server/game/items/prototype_registry.py`
-- **prototype_registry.py** (27 connections) — `server/game/items/prototype_registry.py`
-- **resolve_weapon_attack_from_equipped()** (25 connections) — `server/game/weapons.py`
-- **test_weapons.py** (18 connections) — `server/tests/unit/game/test_weapons.py`
-- **weapons.py** (17 connections) — `server/game/weapons.py`
-- **test_prototype_registry.py** (17 connections) — `server/tests/unit/game/items/test_prototype_registry.py`
-- **test_room_furniture_persistence.py** (13 connections) — `server/tests/integration/test_room_furniture_persistence.py`
-- **test_combat_weapon_resolution.py** (12 connections) — `server/tests/integration/test_combat_weapon_resolution.py`
-- **test_furniture_container_created_once_then_refreshed_in_place()** (10 connections) — `server/tests/integration/test_room_furniture_persistence.py`
-- **WeaponAttackInfo** (9 connections) — `server/game/weapons.py`
-- **validate_prototypes.py** (8 connections) — `server/scripts/validate_prototypes.py`
-- **.load_from_path()** (6 connections) — `server/game/items/prototype_registry.py`
-- **._load_one_prototype()** (6 connections) — `server/game/items/prototype_registry.py`
-- **_prototype_from_equipped_stack()** (6 connections) — `server/game/weapons.py`
-- **test_resolve_weapon_attack_from_equipped_weapon_returns_info_in_range()** (6 connections) — `server/tests/unit/game/test_weapons.py`
-- **._record_validation_failure()** (5 connections) — `server/game/items/prototype_registry.py`
-- **_registry()** (5 connections) — `server/tests/integration/test_room_furniture_persistence.py`
-- **_make_prototype()** (5 connections) — `server/tests/unit/game/items/test_prototype_registry.py`
-- **Path** (5 connections)
-- **test_resolve_weapon_attack_from_equipped_empty_damage_types_uses_physical()** (5 connections) — `server/tests/unit/game/test_weapons.py`
-- **test_resolve_weapon_attack_from_equipped_no_weapon_metadata_returns_none()** (5 connections) — `server/tests/unit/game/test_weapons.py`
-- **test_resolve_weapon_attack_from_equipped_registry_error_returns_none()** (5 connections) — `server/tests/unit/game/test_weapons.py`
-- **test_resolve_weapon_attack_from_equipped_weapon_missing_min_max_returns_none()** (5 connections) — `server/tests/unit/game/test_weapons.py`
-- **test_resolve_weapon_attack_from_equipped_weapon_with_modifier()** (5 connections) — `server/tests/unit/game/test_weapons.py`
-- **Any** (4 connections)
-- *... and 63 more nodes in this community*
+- **test_room_sync_service.py** (40 connections) — `server/tests/unit/services/test_room_sync_service.py`
+- **RoomSyncService** (22 connections) — `server/services/room_sync_service.py`
+- **asyncio** (14 connections)
+- **get_room_sync_service()** (8 connections) — `server/services/room_sync_service.py`
+- **Any** (7 connections)
+- **._handle_stale_room_data()** (6 connections) — `server/services/room_sync_service.py`
+- **.__init__()** (6 connections) — `server/services/room_sync_service.py`
+- **room_sync_service()** (5 connections) — `server/tests/unit/services/test_room_sync_service.py`
+- **._fetch_fresh_room_data()** (4 connections) — `server/services/room_sync_service.py`
+- **._process_room_update_with_validation()** (4 connections) — `server/services/room_sync_service.py`
+- **room_sync_service_with_room_service()** (4 connections) — `server/tests/unit/services/test_room_sync_service.py`
+- **sample_event()** (4 connections) — `server/tests/unit/services/test_room_sync_service.py`
+- **test_fetch_fresh_room_data_handles_error()** (4 connections) — `server/tests/unit/services/test_room_sync_service.py`
+- **test_process_room_update_with_validation_handles_error()** (4 connections) — `server/tests/unit/services/test_room_sync_service.py`
+- **fixture** (4 connections)
+- **.get_room_data_cache_stats()** (3 connections) — `server/services/room_sync_service.py`
+- **._invalidate_stale_cache()** (3 connections) — `server/services/room_sync_service.py`
+- **.process_event_with_ordering()** (3 connections) — `server/services/room_sync_service.py`
+- **._process_room_transition()** (3 connections) — `server/services/room_sync_service.py`
+- **.set_room_service()** (3 connections) — `server/services/room_sync_service.py`
+- **mock_room_service()** (3 connections) — `server/tests/unit/services/test_room_sync_service.py`
+- **test_fetch_fresh_room_data_no_room_service()** (3 connections) — `server/tests/unit/services/test_room_sync_service.py`
+- **test_fetch_fresh_room_data_not_found()** (3 connections) — `server/tests/unit/services/test_room_sync_service.py`
+- **test_fetch_fresh_room_data_success()** (3 connections) — `server/tests/unit/services/test_room_sync_service.py`
+- **test_get_room_sync_service_returns_singleton()** (3 connections) — `server/tests/unit/services/test_room_sync_service.py`
+- *... and 71 more nodes in this community*
 
 ## Relationships
 
-- [items/catalog_dml.py](items-catalog_dml.py.md) (26 shared connections)
-- [test_metrics.py](test_metrics.py.md) (17 shared connections)
-- [useGameClientV2ContainerNetworkPhase.ts](useGameClientV2ContainerNetworkPhase.ts.md) (15 shared connections)
-- [Room](Room.md) (8 shared connections)
-- [test_player_combat_service.py](test_player_combat_service.py.md) (7 shared connections)
-- [run_flee_effect](run_flee_effect.md) (3 shared connections)
-- [TestMonitoringEndpoints](TestMonitoringEndpoints.md) (3 shared connections)
-- [PlayerDeathService](PlayerDeathService.md) (3 shared connections)
-- [test_message_handlers.py](test_message_handlers.py.md) (3 shared connections)
-- [InventorySchemaValidationError](InventorySchemaValidationError.md) (3 shared connections)
-- [ValueError](ValueError.md) (2 shared connections)
-- [test_party_service.py](test_party_service.py.md) (2 shared connections)
+- [enhanced_logging_config.py](enhanced_logging_config.py.md) (4 shared connections)
+- [event_handler.py](event_handler.py.md) (3 shared connections)
+- [AttributeError](AttributeError.md) (3 shared connections)
+- [player_event_handlers.py](player_event_handlers.py.md) (2 shared connections)
+- [RoomDataCache](RoomDataCache.md) (2 shared connections)
+- [RoomDataValidator](RoomDataValidator.md) (2 shared connections)
+- [TestRoomDataFixer](TestRoomDataFixer.md) (2 shared connections)
+- [EventBus](EventBus.md) (2 shared connections)
+- [event_types.py](event_types.py.md) (1 shared connections)
 
 ## Source Files
 
-- `server/game/items/prototype_registry.py`
-- `server/game/weapons.py`
-- `server/scripts/validate_prototypes.py`
-- `server/tests/integration/test_combat_weapon_resolution.py`
-- `server/tests/integration/test_room_furniture_persistence.py`
-- `server/tests/unit/game/items/test_prototype_registry.py`
-- `server/tests/unit/game/test_weapons.py`
+- `server/services/room_sync_service.py`
+- `server/tests/unit/services/test_room_sync_service.py`
 
 ## Audit Trail
 
-- EXTRACTED: 206 (80%)
-- INFERRED: 50 (20%)
+- EXTRACTED: 136 (93%)
+- INFERRED: 10 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

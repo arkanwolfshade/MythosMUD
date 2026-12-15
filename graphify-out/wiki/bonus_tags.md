@@ -1,35 +1,35 @@
 # bonus_tags
 
-> 10 nodes · cohesion 0.20
+> 12 nodes
 
 ## Key Concepts
 
-- **client/package.json** (10 connections) — `client/package.json`
-- **argon2** (2 connections) — `client/package.json`
-- **engines** (2 connections) — `client/package.json`
-- **optionalDependencies** (2 connections) — `client/package.json`
-- **argon2** (2 connections) — `client/package.json`
-- **node** (1 connections) — `client/package.json`
-- **name** (1 connections) — `client/package.json`
-- **private** (1 connections) — `client/package.json`
-- **type** (1 connections) — `client/package.json`
-- **version** (1 connections) — `client/package.json`
+- **items** (5 connections) — `db/static/schemas/holidays.schema.json`
+- **bonus_tags** (4 connections) — `db/static/schemas/holidays.schema.json`
+- **holidays** (4 connections) — `db/static/schemas/holidays.schema.json`
+- **items** (3 connections) — `db/static/schemas/holidays.schema.json`
+- **type** (2 connections) — `db/static/schemas/holidays.schema.json`
+- **properties** (2 connections) — `db/static/schemas/holidays.schema.json`
+- **type** (1 connections) — `db/static/schemas/holidays.schema.json`
+- **uniqueItems** (1 connections) — `db/static/schemas/holidays.schema.json`
+- **minItems** (1 connections) — `db/static/schemas/holidays.schema.json`
+- **type** (1 connections) — `db/static/schemas/holidays.schema.json`
+- **additionalProperties** (1 connections) — `db/static/schemas/holidays.schema.json`
+- **minLength** (1 connections) — `db/static/schemas/holidays.schema.json`
 
 ## Relationships
 
-- [test_connection_session_management.py](test_connection_session_management.py.md) (1 shared connections)
-- [Persistence Layer Refactoring Summary](Persistence_Layer_Refactoring_Summary.md) (1 shared connections)
-- [NPCStartupService](NPCStartupService.md) (1 shared connections)
-- [Phase 2 Async Persistence Migration - Status Update](Phase_2_Async_Persistence_Migration_-_Status_Update.md) (1 shared connections)
-- [Animate Skill](Animate_Skill.md) (1 shared connections)
+- [properties](properties.md) (2 shared connections)
+- [required](required.md) (1 shared connections)
+- [holidays.schema.json](holidays.schema.json.md) (1 shared connections)
 
 ## Source Files
 
-- `client/package.json`
+- `db/static/schemas/holidays.schema.json`
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

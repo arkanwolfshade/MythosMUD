@@ -1,10 +1,10 @@
 # Cursor Hooks
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Click Best-Practices Remediation** (0 connections) — `.cursor/plans/click_best-practices_remediation_ff0b0a95.plan.md`
+- **Cursor Hooks** (0 connections) — `docs/CURSOR_HOOKS.md`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `.cursor/plans/click_best-practices_remediation_ff0b0a95.plan.md`
+- `docs/CURSOR_HOOKS.md`
 
 ## Audit Trail
 

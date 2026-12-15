@@ -1,10 +1,10 @@
 # verify_ddl.sql
 
-> 1 nodes · cohesion 1.00
+> 1 nodes
 
 ## Key Concepts
 
-- **Test Refactoring Executive Summary** (0 connections) — `docs/archive/TEST_REFACTORING_SUMMARY.md`
+- **verify_ddl.sql** (0 connections) — `db/verification/verify_ddl.sql`
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- `docs/archive/TEST_REFACTORING_SUMMARY.md`
+- `db/verification/verify_ddl.sql`
 
 ## Audit Trail
 

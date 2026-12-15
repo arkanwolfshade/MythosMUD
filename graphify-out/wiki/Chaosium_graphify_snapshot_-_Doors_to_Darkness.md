@@ -1,11 +1,12 @@
 # Chaosium graphify snapshot - Doors to Darkness
 
-> 2 nodes · cohesion 1.00
+> 3 nodes
 
 ## Key Concepts
 
-- **Deprecated get_async_persistence Global** (1 connections) — `.cursor/plans/architecture_review_remediation_9704434e.plan.md`
-- **Architecture Review Remediation** (1 connections) — `.cursor/plans/architecture_review_remediation_9704434e.plan.md`
+- **Chaosium graphify snapshot - Doors to Darkness** (2 connections) — `data/MythosMUD-Obsidian/raw/chaosium/doors-to-darkness/MANIFEST.md`
+- **doors-to-darkness/MANIFEST.md** (1 connections) — `data/MythosMUD-Obsidian/raw/chaosium/doors-to-darkness/MANIFEST.md`
+- **Honesty notes** (1 connections) — `data/MythosMUD-Obsidian/raw/chaosium/doors-to-darkness/MANIFEST.md`
 
 ## Relationships
 
@@ -13,11 +14,11 @@
 
 ## Source Files
 
-- `.cursor/plans/architecture_review_remediation_9704434e.plan.md`
+- `data/MythosMUD-Obsidian/raw/chaosium/doors-to-darkness/MANIFEST.md`
 
 ## Audit Trail
 
-- EXTRACTED: 1 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
