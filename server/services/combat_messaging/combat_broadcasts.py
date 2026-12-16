@@ -269,6 +269,18 @@ class CombatBroadcastMixin(HasConnectionManager):
             exclude_player=player_id,
         )
 
+    async def broadcast_swing_result(
+        self, event_type: str, room_id: str, combat_id: str, message: str
+    ) -> dict[str, object]:
+        """Broadcast the room line for a swing that did not land: ``combat_miss`` or ``combat_defended`` (#992)."""
+        return await self._broadcast_combat_event(
+            event_type,
+            room_id,
+            {"combat_id": combat_id, "message": message},
+            "Combat swing broadcast",
+            MessageCategory.COMBAT_STATUS,
+        )
+
     async def broadcast_taunt_result(
         self, room_id: str, combat_id: str, line: str | list[SegmentPart]
     ) -> dict[str, object]:

@@ -103,3 +103,22 @@ This addendum adds the draw-fire maneuver and the per-player damage-threat multi
 | 1.1.0 | 2026-08-28 | Record provenance (post-hoc authorship); fix broken implementation-plan link, now in `docs/archive/` (#721) |
 | 1.2.0 | 2026-10-06 | Addendum: N-player combat, graded taunt, utility threat, assist (#833) |
 | 1.3.0 | 2026-10-07 | Addendum: Protect and the guarding tank multiplier (#991) |
+
+## Addendum: hit resolution and defence threat (#992)
+
+Every melee swing is a Call of Cthulhu 7e opposed roll (`server/services/combat_hit_resolution.py`).
+
+| Rule | Decision |
+| ---- | -------- |
+| Outcome | A failed attack roll misses. Otherwise the higher grade wins; a tie goes to a dodger, against a fighter-back. |
+| Player defence | Dodge, or Fight Back when `autofightback yes` (off by default). |
+| NPC defence | The higher of Dodge (DEX / 2, 0 without DEX) and its attack skill; a tie dodges. |
+| Firearms | Can only be dodged. |
+| Attack skill | Player: `firearms` for a firearm, else `fighting`. NPC: `skill_pct`, else `npc_default_attack_skill` (50). |
+| Player Dodge base | DEX / 2, replacing the catalog's 0. Existing characters are raised by a data migration. |
+| Counter-blow | A won Fight Back hits through the normal attack pipeline and can kill. A player deals full damage; an NPC's counter on a player is capped at 1. |
+| Defence threat | A player who dodges or fights back an NPC gains `aggro_defense_threat` (5.0), scaled like utility threat. A counter also earns damage threat. |
+| Not rolled | Phantoms, and any server with `combat_hit_rolls_enabled` off (e2e). |
+
+Open for a playtest balance pass: the NPC counter cap, the default NPC attack skill, the defence threat value, and
+the Firearms catalog base (0 here, 20-25 in 7e).

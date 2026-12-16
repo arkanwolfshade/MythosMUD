@@ -10,6 +10,7 @@ import {
   renderOccupationSlots,
   renderPersonalInterestSlots,
   renderSkillInstructions,
+  withDodgeBase,
   type SkillAssignmentScreenProps,
   type SkillCatalogEntry,
 } from './SkillAssignmentScreen.helpers.tsx';
@@ -112,11 +113,19 @@ function useSkillSlotPickers() {
 function useSkillAssignmentForm({
   baseUrl,
   authToken,
+  dexterity,
   onError,
-}: Pick<SkillAssignmentScreenProps, 'baseUrl' | 'authToken' | 'onError'>) {
+}: Pick<SkillAssignmentScreenProps, 'baseUrl' | 'authToken' | 'dexterity' | 'onError'>) {
   const catalog = useSkillCatalog(baseUrl, authToken, onError);
   const slots = useSkillSlotPickers();
-  const selectableSkills = useMemo(() => catalog.skills.filter(s => s.allow_at_creation), [catalog.skills]);
+  const selectableSkills = useMemo(
+    () =>
+      withDodgeBase(
+        catalog.skills.filter(s => s.allow_at_creation),
+        dexterity
+      ),
+    [catalog.skills, dexterity]
+  );
 
   const loadCatalog = useCallback(async () => {
     const loaded = await catalog.loadCatalog();
@@ -129,11 +138,12 @@ function useSkillAssignmentForm({
 export function SkillAssignmentScreen({
   baseUrl,
   authToken,
+  dexterity,
   onSkillsConfirmed,
   onBack,
   onError,
 }: SkillAssignmentScreenProps) {
-  const form = useSkillAssignmentForm({ baseUrl, authToken, onError });
+  const form = useSkillAssignmentForm({ baseUrl, authToken, dexterity, onError });
   const {
     loading,
     error,
@@ -165,6 +175,7 @@ export function SkillAssignmentScreen({
 
   return (
     <SkillAssignmentForm
+      dodgeBase={dexterity === undefined ? undefined : Math.floor(dexterity / 2)}
       selectableSkills={selectableSkills}
       occupationSlots={occupationSlots}
       personalInterest={personalInterest}
@@ -182,6 +193,7 @@ export function SkillAssignmentScreen({
 }
 
 type SkillAssignmentFormProps = {
+  dodgeBase: number | undefined;
   selectableSkills: SkillCatalogEntry[];
   occupationSlots: (number | null)[];
   personalInterest: (number | null)[];
@@ -207,12 +219,13 @@ function SkillAssignmentForm(props: SkillAssignmentFormProps) {
     onBack,
     onConfirm,
     canConfirm,
+    dodgeBase,
   } = props;
 
   return (
     <div className="skill-assignment-screen" data-testid="skill-assignment-screen">
       <h2>Skill Allocation</h2>
-      {renderSkillInstructions()}
+      {renderSkillInstructions(dodgeBase)}
 
       <section className="occupation-slots">
         <h3>Occupation skills</h3>

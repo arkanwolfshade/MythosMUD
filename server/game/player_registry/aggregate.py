@@ -80,6 +80,11 @@ class PlayerRowView(Protocol):
         ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
 
     @property
+    def player_flags(self) -> int:
+        """On/off settings, as PlayerFlag bits."""
+        ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type
+
+    @property
     def is_deleted(self) -> bool:
         """True for a soft-deleted character."""
         ...  # pylint: disable=unnecessary-ellipsis  # Reason: basedpyright requires an explicit stub body for a non-None Protocol return type

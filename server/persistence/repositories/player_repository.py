@@ -97,7 +97,7 @@ class PlayerRepository:
                         "player_id, user_id, name, inventory, current_room_id, "
                         "respawn_room_id, experience_points, level, is_admin, profession_id, "
                         "created_at, last_active, stats, is_deleted, deleted_at, "
-                        "tutorial_instance_id, inventory_json, equipped_json "
+                        "tutorial_instance_id, player_flags, inventory_json, equipped_json "
                         "FROM get_player_by_name(:name)"
                     ),
                     {"name": name},
@@ -141,7 +141,7 @@ class PlayerRepository:
                         "player_id, user_id, name, inventory, current_room_id, "
                         "respawn_room_id, experience_points, level, is_admin, profession_id, "
                         "created_at, last_active, stats, is_deleted, deleted_at, "
-                        "tutorial_instance_id, inventory_json, equipped_json "
+                        "tutorial_instance_id, player_flags, inventory_json, equipped_json "
                         "FROM get_player_by_id(:id)"
                     ),
                     {"id": str(player_id)},
@@ -189,7 +189,7 @@ class PlayerRepository:
                         "player_id, user_id, name, inventory, current_room_id, "
                         "respawn_room_id, experience_points, level, is_admin, profession_id, "
                         "created_at, last_active, stats, is_deleted, deleted_at, "
-                        "tutorial_instance_id, inventory_json, equipped_json "
+                        "tutorial_instance_id, player_flags, inventory_json, equipped_json "
                         "FROM get_players_by_user_id(:user_id)"
                     ),
                     {"user_id": str(user_id)},
@@ -235,7 +235,7 @@ class PlayerRepository:
                         "player_id, user_id, name, inventory, current_room_id, "
                         "respawn_room_id, experience_points, level, is_admin, profession_id, "
                         "created_at, last_active, stats, is_deleted, deleted_at, "
-                        "tutorial_instance_id, inventory_json, equipped_json "
+                        "tutorial_instance_id, player_flags, inventory_json, equipped_json "
                         "FROM get_active_players_by_user_id(:user_id)"
                     ),
                     {"user_id": str(user_id)},
@@ -339,7 +339,7 @@ class PlayerRepository:
                         "player_id, user_id, name, inventory, current_room_id, "
                         "respawn_room_id, experience_points, level, is_admin, profession_id, "
                         "created_at, last_active, stats, is_deleted, deleted_at, "
-                        "tutorial_instance_id, inventory_json, equipped_json "
+                        "tutorial_instance_id, player_flags, inventory_json, equipped_json "
                         "FROM list_players()"
                     )
                 )
@@ -383,7 +383,7 @@ class PlayerRepository:
                         "player_id, user_id, name, inventory, current_room_id, "
                         "respawn_room_id, experience_points, level, is_admin, profession_id, "
                         "created_at, last_active, stats, is_deleted, deleted_at, "
-                        "tutorial_instance_id, inventory_json, equipped_json "
+                        "tutorial_instance_id, player_flags, inventory_json, equipped_json "
                         "FROM get_players_in_room(:room_id)"
                     ),
                     {"room_id": room_id},
@@ -503,7 +503,7 @@ class PlayerRepository:
                         "player_id, user_id, name, inventory, current_room_id, "
                         "respawn_room_id, experience_points, level, is_admin, profession_id, "
                         "created_at, last_active, stats, is_deleted, deleted_at, "
-                        "tutorial_instance_id, inventory_json, equipped_json "
+                        "tutorial_instance_id, player_flags, inventory_json, equipped_json "
                         "FROM get_players_batch(:ids)"
                     ),
                     {"ids": [str(pid) for pid in player_ids]},

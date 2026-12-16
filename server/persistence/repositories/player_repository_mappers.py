@@ -5,7 +5,7 @@ Maps procedure result rows to PlayerSnapshot records.
 """
 
 import json
-from typing import Any
+from typing import Any, cast
 
 from server.models.player_snapshot import PlayerSnapshot
 
@@ -79,6 +79,7 @@ def row_to_player(row: Any) -> PlayerSnapshot:
         is_deleted=is_deleted,
         deleted_at=row.deleted_at,
         tutorial_instance_id=row.tutorial_instance_id,
+        player_flags=cast(int, row.player_flags),
     )
     player.set_equipped_items(_parse_equipped_safely(equipped_json))
     return player

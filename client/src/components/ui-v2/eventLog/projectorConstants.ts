@@ -62,6 +62,8 @@ export const PROJECTED_EVENT_TYPES = new Set([
   'combat_participant_joined',
   'combat_taunt',
   'combat_protect',
+  'combat_miss',
+  'combat_defended',
   'lucidity_change',
   'luciditychange',
   'intentional_disconnect',

@@ -46,6 +46,7 @@ function renderSkillsStep(vm: MythosAppViewModel): ReactElement {
     <SkillAssignmentScreen
       baseUrl={API_V1_BASE}
       authToken={vm.authToken}
+      dexterity={vm.pendingStats?.dexterity}
       onSkillsConfirmed={payload => {
         vm.setPendingSkillsPayload(payload);
         vm.setCreationStep('name');

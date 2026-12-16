@@ -75,6 +75,7 @@ _SYSTEM_COMMANDS = {
     "taunt",
     "assist",
     "protect",
+    "autofightback",
     "flee",
     "follow",
     "unfollow",

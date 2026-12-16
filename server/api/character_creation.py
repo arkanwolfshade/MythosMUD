@@ -29,6 +29,7 @@ from ..game.quest import QuestService
 from ..game.skill_service import SkillService
 from ..game.stats_generator import StatsGenerator
 from ..models import Stats
+from ..models.player_snapshot import stats_int
 from ..models.user import User
 from ..schemas.players import (
     CreateCharacterRequest,
@@ -222,14 +223,13 @@ async def _set_player_skills_if_present(
     occ: list[dict[str, int]],
     pers: list[dict[str, int]],
 ) -> None:
-    stats_for_edu_raw = stats_dict.get("education") or 50
-    stats_for_edu = int(stats_for_edu_raw) if isinstance(stats_for_edu_raw, int | float) else 50
     await skill_service.set_player_skills(
         player_id=player.id,
         occupation_slots=occ,
         personal_interest=pers,
         profession_id=request_data.profession_id,
-        stats_for_edu=stats_for_edu,
+        stats_for_edu=stats_int(stats_dict, "education", 50) or 50,
+        stats_for_dex=stats_int(stats_dict, "dexterity", 50) or 50,
     )
 
 

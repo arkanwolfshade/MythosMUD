@@ -17,6 +17,7 @@ from server.services import (
     combat_service_events,
     combat_service_start,
 )
+from server.services.combat_hit_resolution import HitOutcome
 from server.services.combat_types import CombatParticipantData
 from server.services.nats_exceptions import NATSError
 
@@ -483,6 +484,7 @@ async def test_finalize_attack_result_and_process_attack() -> None:
     award_xp_to_player: AsyncMock = AsyncMock()
     handle_combat_completion: AsyncMock = AsyncMock()
     service: MagicMock = MagicMock()
+    service.skill_service = None  # #992: no skill service, so the swing lands without a roll
     service.handle_target_state_changes = handle_target_state_changes
     service.handle_attack_events_and_xp = handle_attack_events_and_xp
     service.award_xp_to_player = award_xp_to_player
@@ -546,3 +548,25 @@ async def test_finalize_attack_result_phantom_dissipation() -> None:
     assert "dissipates" in result.message
     remove_mock.assert_called_once_with(attacker.participant_id, phantom.phantom_id)
     service.handle_attack_events_and_xp.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_process_attack_deals_no_damage_when_the_swing_is_stopped() -> None:
+    """#992: a swing the hit roll stops never reaches the damage step."""
+    attacker = _attack_participant()
+    target = _attack_participant("Mob", CombatParticipantType.NPC)
+    combat = CombatInstance(participants={attacker.participant_id: attacker, target.participant_id: target})
+    service: MagicMock = MagicMock()
+    service.validate_and_get_combat_participants = AsyncMock(return_value=(combat, attacker, target))
+    service.validate_melee_or_end_combat = AsyncMock(return_value=None)
+    apply_damage: AsyncMock = AsyncMock()
+    service.apply_damage_and_check_involuntary_flee = apply_damage
+    service.handle_combat_completion = AsyncMock()
+    no_integration: MagicMock = MagicMock(return_value=None)
+    service.get_npc_combat_integration_service = no_integration
+
+    with patch("server.services.combat_service_attack.resolve_exchange", AsyncMock(return_value=HitOutcome.MISS)):
+        result = await combat_service_attack.process_attack(service, attacker.participant_id, target.participant_id, 4)
+
+    assert (result.success, result.damage) == (True, 0)
+    apply_damage.assert_not_awaited()

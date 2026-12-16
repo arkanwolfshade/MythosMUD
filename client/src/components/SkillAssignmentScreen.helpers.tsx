@@ -15,12 +15,20 @@ export interface SkillCatalogEntry {
 export interface SkillAssignmentScreenProps {
   baseUrl: string;
   authToken: string;
+  /** Rolled Dexterity: Dodge starts at half of it (#992). */
+  dexterity?: number;
   onSkillsConfirmed: (payload: SkillsPayload) => void;
   onBack: () => void;
   onError: (error: string) => void;
 }
 
 export const MIN_TOUCH_TARGET_STYLE = { minHeight: 44 };
+
+/** The catalog with Dodge's base set to half Dexterity, the value the server gives it for free. */
+export function withDodgeBase(skills: SkillCatalogEntry[], dexterity: number | undefined): SkillCatalogEntry[] {
+  if (dexterity === undefined) return skills;
+  return skills.map(s => (s.key === 'dodge' ? { ...s, base_value: Math.floor(dexterity / 2) } : s));
+}
 
 type SkillsLoadResult = { ok: true; skills: SkillCatalogEntry[] } | { ok: false; error: string; notify: boolean };
 
@@ -69,7 +77,7 @@ export function renderErrorState(error: string, onBack: () => void, onRetry?: ()
   );
 }
 
-export function renderSkillInstructions() {
+export function renderSkillInstructions(dodgeBase?: number) {
   return (
     <div className="skill-instructions">
       <p>Complete both groups before continuing:</p>
@@ -77,6 +85,9 @@ export function renderSkillInstructions() {
         <li>Occupation skills: 1x70%, 2x60%, 3x50%, 3x40%</li>
         <li>Personal interest skills: choose 4 skills at base + 20%</li>
         <li>Cthulhu Mythos cannot be selected during creation</li>
+        {dodgeBase !== undefined && (
+          <li>Dodge is free at {dodgeBase}% (half your Dexterity). Only a higher value is worth a slot.</li>
+        )}
       </ul>
     </div>
   );

@@ -23,6 +23,7 @@ from .command_channel import ChannelCommand
 from .command_combat import (
     AssistCommand,
     AttackCommand,
+    AutoFightBackCommand,
     FleeCommand,
     KickCommand,
     ProtectCommand,
@@ -199,6 +200,7 @@ __all__ = [
     "TauntCommand",
     "AssistCommand",
     "ProtectCommand",
+    "AutoFightBackCommand",
     # Magic commands
     "CastCommand",
     "SpellCommand",

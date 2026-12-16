@@ -6,12 +6,13 @@ Uses real CombatInstance and aggro_threat module; no full combat service or NATS
 """
 
 import uuid
-from unittest.mock import MagicMock
+from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
 from server.models.combat import CombatInstance, CombatParticipant, CombatParticipantType
 from server.services import aggro_threat, combat_protect_action
+from server.services.combat_hit_resolution import HitOutcome, resolve_stopped_swing
 
 
 def _make_combat(room_id: str = "room_1") -> CombatInstance:
@@ -294,3 +295,25 @@ async def test_aggro_without_protect_the_same_blows_change_nothing() -> None:
     target_id, did_switch = aggro_threat.update_aggro(combat, npc, "room_1", combat.participants, stability_margin=0.10)
     assert did_switch is False
     assert target_id == healer.participant_id
+
+
+@pytest.mark.asyncio
+async def test_a_won_defence_lets_a_player_take_the_npcs_attention() -> None:
+    """#992: dodging the NPC adds flat threat, enough here to overtake a slightly ahead ally."""
+    combat = _make_combat()
+    npc = _make_participant("Mob", CombatParticipantType.NPC)
+    healer = _make_participant("Healer")
+    tank = _make_participant("Tank")
+    combat.participants = {p.participant_id: p for p in (npc, healer, tank)}
+    aggro_threat.add_damage_threat(combat, npc.participant_id, healer.participant_id, 10.0)
+    aggro_threat.add_damage_threat(combat, npc.participant_id, tank.participant_id, 8.0)
+    combat.npc_current_target[npc.participant_id] = healer.participant_id
+    service = MagicMock()
+    no_integration: MagicMock = MagicMock(return_value=None)
+    service.get_npc_combat_integration_service = no_integration
+    service.handle_combat_completion = AsyncMock()
+
+    _ = await resolve_stopped_swing(service, combat, npc, tank, HitOutcome.DODGED)
+    target_id, did_switch = aggro_threat.update_aggro(combat, npc, "room_1", combat.participants, stability_margin=0.10)
+
+    assert (target_id, did_switch) == (tank.participant_id, True)

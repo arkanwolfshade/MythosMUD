@@ -1806,6 +1806,35 @@
       ]
     },
     {
+      "name": "autofightback",
+      "category": "Combat",
+      "summary": "Choose to strike back, instead of dodging, when attacked.",
+      "usage": [
+        "autofightback",
+        "autofightback yes",
+        "autofightback no"
+      ],
+      "arguments": [
+        {
+          "name": "setting",
+          "required": false,
+          "description": "yes or no. Without it, shows the current setting."
+        }
+      ],
+      "examples": [
+        {
+          "input": "autofightback yes"
+        }
+      ],
+      "see_also": [
+        "protect",
+        "taunt"
+      ],
+      "details_html": [
+        "<p>You dodge by default. With this on you roll Fighting instead: win the exchange and your own blow lands on your attacker. A tie goes to the attacker, where it would have gone to a dodger. Firearms can only be dodged.</p>"
+      ]
+    },
+    {
       "name": "cleanse",
       "category": "Recovery",
       "summary": "Perform a cleansing rite that pares back the corruption clinging to you.",

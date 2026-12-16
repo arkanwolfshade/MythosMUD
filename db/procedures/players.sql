@@ -44,6 +44,7 @@ RETURNS TABLE (
     is_deleted boolean,
     deleted_at timestamp with time zone,
     tutorial_instance_id character varying(255),
+    player_flags integer,
     inventory_json text,
     equipped_json text
 )
@@ -68,6 +69,7 @@ BEGIN
         p.is_deleted,
         p.deleted_at,
         p.tutorial_instance_id,
+        p.player_flags,
         COALESCE(pi.inventory_json, '[]'),
         COALESCE(pi.equipped_json, '{}')
     FROM players p
@@ -110,6 +112,7 @@ RETURNS TABLE (
     is_deleted boolean,
     deleted_at timestamp with time zone,
     tutorial_instance_id character varying(255),
+    player_flags integer,
     inventory_json text,
     equipped_json text
 )
@@ -134,6 +137,7 @@ BEGIN
         p.is_deleted,
         p.deleted_at,
         p.tutorial_instance_id,
+        p.player_flags,
         COALESCE(pi.inventory_json, '[]'),
         COALESCE(pi.equipped_json, '{}')
     FROM players p
@@ -162,6 +166,7 @@ RETURNS TABLE (
     is_deleted boolean,
     deleted_at timestamp with time zone,
     tutorial_instance_id character varying(255),
+    player_flags integer,
     inventory_json text,
     equipped_json text
 )
@@ -186,6 +191,7 @@ BEGIN
         p.is_deleted,
         p.deleted_at,
         p.tutorial_instance_id,
+        p.player_flags,
         COALESCE(pi.inventory_json, '[]'),
         COALESCE(pi.equipped_json, '{}')
     FROM players p
@@ -213,6 +219,7 @@ RETURNS TABLE (
     is_deleted boolean,
     deleted_at timestamp with time zone,
     tutorial_instance_id character varying(255),
+    player_flags integer,
     inventory_json text,
     equipped_json text
 )
@@ -237,6 +244,7 @@ BEGIN
         p.is_deleted,
         p.deleted_at,
         p.tutorial_instance_id,
+        p.player_flags,
         COALESCE(pi.inventory_json, '[]'),
         COALESCE(pi.equipped_json, '{}')
     FROM players p
@@ -265,6 +273,7 @@ RETURNS TABLE (
     is_deleted boolean,
     deleted_at timestamp with time zone,
     tutorial_instance_id character varying(255),
+    player_flags integer,
     inventory_json text,
     equipped_json text
 )
@@ -289,6 +298,7 @@ BEGIN
         p.is_deleted,
         p.deleted_at,
         p.tutorial_instance_id,
+        p.player_flags,
         COALESCE(pi.inventory_json, '[]'),
         COALESCE(pi.equipped_json, '{}')
     FROM players p
@@ -315,6 +325,7 @@ RETURNS TABLE (
     is_deleted boolean,
     deleted_at timestamp with time zone,
     tutorial_instance_id character varying(255),
+    player_flags integer,
     inventory_json text,
     equipped_json text
 )
@@ -339,6 +350,7 @@ BEGIN
         p.is_deleted,
         p.deleted_at,
         p.tutorial_instance_id,
+        p.player_flags,
         COALESCE(pi.inventory_json, '[]'),
         COALESCE(pi.equipped_json, '{}')
     FROM players p
@@ -366,6 +378,7 @@ RETURNS TABLE (
     is_deleted boolean,
     deleted_at timestamp with time zone,
     tutorial_instance_id character varying(255),
+    player_flags integer,
     inventory_json text,
     equipped_json text
 )
@@ -390,6 +403,7 @@ BEGIN
         p.is_deleted,
         p.deleted_at,
         p.tutorial_instance_id,
+        p.player_flags,
         COALESCE(pi.inventory_json, '[]'),
         COALESCE(pi.equipped_json, '{}')
     FROM players p
@@ -422,7 +436,8 @@ RETURNS TABLE (
     stats jsonb,
     is_deleted boolean,
     deleted_at timestamp with time zone,
-    tutorial_instance_id character varying(255)
+    tutorial_instance_id character varying(255),
+    player_flags integer
 )
 LANGUAGE plpgsql
 AS $$
@@ -444,7 +459,8 @@ BEGIN
         p.stats,
         p.is_deleted,
         p.deleted_at,
-        p.tutorial_instance_id
+        p.tutorial_instance_id,
+        p.player_flags
     FROM players p
     -- The CASE guards the numeric cast: Postgres may evaluate AND operands in any order, so a bare
     -- (stats->>'current_dp')::numeric could throw on a row holding a string.
@@ -620,7 +636,7 @@ $$;
 
 -- update_player_row: the player registry's players-row write (ADR-029 step 4). It sets only what a unit changed
 -- (step 6a): p_changes holds the changed columns (current_room_id, respawn_room_id, experience_points, level,
--- is_admin, last_active, tutorial_instance_id) and p_stats_changes the changed stats keys, merged in. Other writers
+-- is_admin, last_active, tutorial_instance_id, player_flags) and p_stats_changes the changed stats keys, merged in. Other writers
 -- still save players outside the registry, so a write must never put back the aggregate's copy of anything it did not
 -- change. The registry only writes players it loaded, so this is an UPDATE, never an insert.
 CREATE OR REPLACE PROCEDURE :schema_name.update_player_row(
@@ -650,6 +666,9 @@ BEGIN
         tutorial_instance_id = CASE
             WHEN p_changes ? 'tutorial_instance_id' THEN p_changes ->> 'tutorial_instance_id'
             ELSE tutorial_instance_id
+        END,
+        player_flags = CASE
+            WHEN p_changes ? 'player_flags' THEN (p_changes ->> 'player_flags')::INT ELSE player_flags
         END,
         -- A changed key sent as JSON null was removed (the respawn clears the death room).
         stats = (stats || COALESCE(p_stats_changes, '{}'::JSONB)) - ARRAY(

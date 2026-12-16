@@ -64,6 +64,7 @@ def raw_row(player_id: uuid.UUID | None = None, **overrides: object) -> dict[str
         "is_deleted": False,
         "deleted_at": None,
         "tutorial_instance_id": None,
+        "player_flags": 0,
         "stats": {"current_dp": 20, "max_dp": 20},
         "inventory": '[{"item_id": "sling", "item_name": "Sling", "slot_type": "backpack", "quantity": 1}]',
         "equipped_json": "{}",

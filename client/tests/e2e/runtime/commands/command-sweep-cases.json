@@ -87,6 +87,7 @@
   { "command": "taunt", "line": "taunt Nobodyxyz" },
   { "command": "assist", "line": "assist Nobodyxyz" },
   { "command": "protect", "line": "protect Nobodyxyz" },
+  { "command": "autofightback", "line": "autofightback" },
   {
     "command": "cleanse",
     "skip": "sets a 6 h cooldown the server keeps in memory, which breaks corruption-cleanse.spec.ts; that spec runs the handler"

@@ -324,6 +324,12 @@ export const messageHandlers: Partial<Record<string, ProjectorHandler>> = {
   combat_protect(prevState, event) {
     return messageHandlers.combat_target_switch!(prevState, event);
   },
+  combat_miss(prevState, event) {
+    return messageHandlers.combat_target_switch!(prevState, event);
+  },
+  combat_defended(prevState, event) {
+    return messageHandlers.combat_target_switch!(prevState, event);
+  },
 
   // Server-wide announcements (#1028): same payload shape as `system`, so reuse its handler.
   shutdown_notification(prevState, event) {

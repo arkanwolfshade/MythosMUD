@@ -12,6 +12,7 @@ from uuid import UUID
 from server.app.game_tick_counter import get_current_tick
 from server.models.combat import CombatInstance, CombatParticipant, CombatParticipantType, CombatResult
 from server.services.aggro_threat import add_damage_threat
+from server.services.combat_hit_resolution import HitOutcome, hit_rolls_apply, resolve_exchange, resolve_stopped_swing
 from server.services.combat_protect_action import intercept_for_guard
 from server.services.nats_exceptions import NATSError
 from server.structured_logging.enhanced_logging_config import get_logger
@@ -315,6 +316,11 @@ async def process_attack(
     # #991: cover redirects an NPC's blow from the protected player to their protector.
     target = await intercept_for_guard(service, combat, current_participant, target, damage)
     target_id = target.participant_id
+    # #992: every swing is an opposed roll; a blow that cover redirected is the protector's to answer.
+    if hit_rolls_apply(service, current_participant, target):
+        outcome = await resolve_exchange(service, current_participant, target)
+        if outcome is not HitOutcome.HIT:
+            return await resolve_stopped_swing(service, combat, current_participant, target, outcome)
     logger.info(
         "Processing attack",
         attacker_name=current_participant.name,

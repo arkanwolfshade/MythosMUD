@@ -83,6 +83,7 @@ def _make_mock_row(
     row.is_deleted = False
     row.deleted_at = None
     row.tutorial_instance_id = None
+    row.player_flags = 0
     row.inventory_json = "[]"
     row.equipped_json = "{}"
     return row

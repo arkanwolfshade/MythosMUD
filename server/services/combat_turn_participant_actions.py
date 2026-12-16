@@ -53,7 +53,7 @@ def _select_npc_target(combat: CombatInstance, npc_participant_id: UUID) -> Comb
     return None
 
 
-def _get_combat_container_services(
+def get_combat_container_services(
     config: AppConfig,
 ) -> tuple[PlayerService | None, PrototypeRegistry | None, AsyncPersistenceLayer | None]:
     """Return (player_service, registry, async_persistence) from app container, or (None, None, None)."""
@@ -157,6 +157,17 @@ async def _weapon_damage_from_equipped_player(
     return max(1, base_damage), damage_type
 
 
+def player_weapon_skill(player: object, config: AppConfig) -> str:
+    """The skill a player's swing rolls (#992): ``firearms`` for a firearm in hand, else ``fighting``."""
+    _, registry, _ = get_combat_container_services(config)
+    get_equipped = cast(object, getattr(player, "get_equipped_items", None))
+    if registry is None or not callable(get_equipped):
+        return "fighting"
+    equipped = cast("dict[str, object]", get_equipped() or {})
+    weapon = resolve_weapon_attack_from_equipped(cast("dict[str, object] | None", equipped.get("main_hand")), registry)
+    return "firearms" if weapon and weapon.skill_key.startswith("firearms") else "fighting"
+
+
 async def resolve_player_attack_damage(
     _combat_service: CombatService,
     player: CombatParticipant,
@@ -174,7 +185,7 @@ async def resolve_player_attack_damage(
     damage = config.game.basic_unarmed_damage
     damage_type = "physical"
 
-    player_service, registry, async_persistence = _get_combat_container_services(config)
+    player_service, registry, async_persistence = get_combat_container_services(config)
     if not player_service or not registry:
         return damage, damage_type
 

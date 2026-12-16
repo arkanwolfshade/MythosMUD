@@ -13,6 +13,7 @@ from __future__ import annotations
 # pylint: disable=too-few-public-methods,too-many-lines  # Reason: SQLAlchemy models are data classes; Player aggregates stats, combat, lucidity, containers - splitting would fragment domain cohesion
 import json
 from datetime import UTC, datetime
+from enum import IntFlag
 from typing import TYPE_CHECKING, override
 
 from sqlalchemy import BigInteger, Boolean, DateTime, ForeignKey, Integer, String, Text, event, func
@@ -34,6 +35,14 @@ if TYPE_CHECKING:
     from .player_skill import PlayerSkill
     from .player_spells import PlayerSpell
     from .user import User
+
+
+class PlayerFlag(IntFlag):
+    """
+    Bits of players.player_flags; each matches a player_flag_types row (bit_index n is 1 << n).
+    """
+
+    AUTO_FIGHT_BACK = 1 << 0
 
 
 class Player(Base):
@@ -102,6 +111,9 @@ class Player(Base):
     tutorial_instance_id: Mapped[str | None] = mapped_column(String(length=255), nullable=True, default=None)
     experience_points: Mapped[int] = mapped_column(Integer(), default=0, nullable=False)
     level: Mapped[int] = mapped_column(Integer(), default=1, nullable=False)
+
+    # On/off settings, as PlayerFlag bits
+    player_flags: Mapped[int] = mapped_column(Integer(), default=0, server_default="0", nullable=False)
 
     # Admin status
     is_admin: Mapped[int] = mapped_column(Integer(), default=0, nullable=False)

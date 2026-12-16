@@ -108,6 +108,7 @@ def _build_command_factory_part2(factory: CommandFactory) -> dict[str, object]:
         CommandType.TAUNT.value: factory.create_taunt_command,
         CommandType.ASSIST.value: factory.create_assist_command,
         CommandType.PROTECT.value: factory.create_protect_command,
+        CommandType.AUTOFIGHTBACK.value: factory.create_auto_fight_back_command,
         CommandType.CAST.value: factory.create_cast_command,
         CommandType.SPELL.value: factory.create_spell_command,
         CommandType.SPELLS.value: factory.create_spells_command,
