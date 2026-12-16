@@ -130,6 +130,7 @@ class PlayerSnapshot:  # pylint: disable=too-many-instance-attributes,too-many-p
     current_room_id: str = DEFAULT_ROOM_ID
     respawn_room_id: str | None = DEFAULT_ROOM_ID
     tutorial_instance_id: str | None = None
+    player_flags: int = 0
     experience_points: int = 0
     level: int = 1
     is_admin: int = 0

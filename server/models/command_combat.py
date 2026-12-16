@@ -118,6 +118,13 @@ class ProtectCommand(BaseCommand):
         return validate_combat_target(v)
 
 
+class AutoFightBackCommand(BaseCommand):
+    """Command for showing or setting the auto fight back flag (#992). No argument shows it."""
+
+    command_type: Literal[CommandType.AUTOFIGHTBACK] = CommandType.AUTOFIGHTBACK
+    action: Literal["yes", "no"] | None = Field(None, description="yes or no")
+
+
 class FleeCommand(BaseCommand):
     """Command for fleeing combat (no target)."""
 

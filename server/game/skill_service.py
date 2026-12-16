@@ -26,6 +26,7 @@ PERSONAL_INTEREST_BONUS = 20
 MAX_SKILL_VALUE = 99
 OWN_LANGUAGE_KEY = "own_language"
 CTHULHU_MYTHOS_KEY = "cthulhu_mythos"
+DODGE_KEY = "dodge"
 
 
 class SuccessLevel(Enum):
@@ -178,13 +179,19 @@ class SkillService:
         occupation_slots: list[dict[str, Any]],
         personal_interest: list[dict[str, Any]],
         stats_for_edu: int,
+        stats_for_dex: int = 50,
     ) -> dict[int, int]:
         """
         Compute final skill_id -> value: base + profession mod, then occupation overlay, personal overlay, Own Language.
         """
         final: dict[int, int] = {}
+
+        def base_of(skill: Skill) -> int:
+            # #992, CoC 7e: Dodge starts at half DEX, not at a catalog value.
+            return stats_for_dex // 2 if skill.key == DODGE_KEY else skill.base_value
+
         for skill in skills:
-            base = skill.base_value
+            base = base_of(skill)
             delta = mod_by_key.get(skill.key, 0)
             final[skill.id] = max(0, min(MAX_SKILL_VALUE, base + delta))
 
@@ -197,7 +204,7 @@ class SkillService:
         for entry in personal_interest:
             sid = entry["skill_id"]
             skill = skills_by_id[sid]
-            base = skill.base_value
+            base = base_of(skill)
             delta = mod_by_key.get(skill.key, 0)
             final[sid] = max(0, min(MAX_SKILL_VALUE, base + PERSONAL_INTEREST_BONUS + delta))
 
@@ -238,6 +245,7 @@ class SkillService:
         personal_interest: list[dict[str, Any]],
         profession_id: int,
         stats_for_edu: int,
+        stats_for_dex: int = 50,
     ) -> None:
         """
         Set all skills for a character at creation.
@@ -269,6 +277,7 @@ class SkillService:
             occupation_slots,
             personal_interest,
             stats_for_edu,
+            stats_for_dex,
         )
 
         await self._player_skill_repo.delete_for_player(player_id)
@@ -400,6 +409,26 @@ class SkillService:
                 character_level_at_use=character_level,
             )
         return success
+
+    async def roll_skill_by_key(self, player_id: uuid.UUID, skill_key: str, fallback: int) -> SuccessLevel:
+        """
+        Roll d100 once against one skill, by key, and grade it (#992).
+
+        ``fallback`` is the value used when the character has no row for the skill. A success records one use of a
+        stored skill for the level-up improvement rolls.
+        """
+        player_skills = await self._player_skill_repo.get_by_player_id(player_id)
+        row = next((ps for ps in player_skills if ps.skill.key == skill_key), None)
+        value = row.value if row else fallback
+        result = grade_d100(random.randint(1, 100), value)  # nosec B311  # game skill check, not crypto
+        if row and result.is_success:
+            player = await self._persistence.get_player_by_id(player_id)
+            await self.record_successful_skill_use(
+                player_id=player_id,
+                skill_id=row.skill_id,
+                character_level_at_use=player.level if player else 1,
+            )
+        return result
 
     async def roll_best_skill_check(
         self,

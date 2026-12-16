@@ -35,7 +35,7 @@ LOAD_PLAYER_SQL = text(
         player_id, user_id, name, inventory, current_room_id,
         respawn_room_id, experience_points, level, is_admin, profession_id,
         created_at, last_active, stats, is_deleted, deleted_at,
-        tutorial_instance_id, inventory_json, equipped_json
+        tutorial_instance_id, player_flags, inventory_json, equipped_json
     FROM get_player_by_id(:id)
     """
 )
@@ -85,6 +85,7 @@ class PlayerRowData:  # pylint: disable=too-many-instance-attributes  # Reason: 
     is_deleted: bool
     deleted_at: datetime | None
     tutorial_instance_id: str | None
+    player_flags: int = 0
     stats: dict[str, object] = field(default_factory=dict)
 
     @classmethod
@@ -106,6 +107,7 @@ class PlayerRowData:  # pylint: disable=too-many-instance-attributes  # Reason: 
             is_deleted=bool(row.get("is_deleted")),
             deleted_at=cast(datetime | None, row.get("deleted_at")),
             tutorial_instance_id=cast(str | None, row.get("tutorial_instance_id")),
+            player_flags=int(cast(int, row.get("player_flags") or 0)),
             stats=as_json_object(row.get("stats")),
         )
 
@@ -211,6 +213,11 @@ class PlayerRowPart(Part):
         return self._data.tutorial_instance_id
 
     @property
+    def player_flags(self) -> int:
+        """On/off settings, as PlayerFlag bits."""
+        return self._data.player_flags
+
+    @property
     def is_deleted(self) -> bool:
         """True for a soft-deleted character."""
         return self._data.is_deleted
@@ -269,6 +276,11 @@ class PlayerRowPart(Part):
     def set_tutorial_instance_id(self, instance_id: str | None) -> None:
         """Enter or leave a tutorial instance (lazy)."""
         self._set_column("tutorial_instance_id", instance_id)
+
+    def set_player_flag(self, mask: int, on: bool) -> None:
+        """Set or clear PlayerFlag bits (sync: a player's choice must not be lost to a crash)."""
+        flags = self._data.player_flags
+        self._set_column("player_flags", flags | mask if on else flags & ~mask, sync=True)
 
     def set_experience(self, experience_points: int, level: int, *, sync: bool = False) -> None:
         """Set XP and level (lazy, unless ``sync``)."""

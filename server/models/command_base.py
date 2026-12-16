@@ -91,6 +91,7 @@ class CommandType(StrEnum):
     TAUNT = "taunt"
     ASSIST = "assist"
     PROTECT = "protect"
+    AUTOFIGHTBACK = "autofightback"
     FLEE = "flee"
     SUMMON = "summon"
     # NPC admin commands (spawn is alias for npc spawn)

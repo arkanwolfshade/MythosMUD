@@ -44,6 +44,7 @@ def player_from_view(view: PlayerView) -> PlayerSnapshot:
         is_deleted=row.is_deleted,
         deleted_at=row.deleted_at,
         tutorial_instance_id=row.tutorial_instance_id,
+        player_flags=row.player_flags,
     )
     player.set_equipped_items(
         {slot: cast(Mapping[str, object], stack) for slot, stack in equipped.items() if isinstance(stack, Mapping)}

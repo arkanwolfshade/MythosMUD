@@ -76,6 +76,17 @@ class GameConfig(BaseSettings):
     # Combat damage configuration
     basic_unarmed_damage: int = Field(default=10, description="Base damage for unarmed melee attacks")
 
+    # Hit resolution (#992, ADR-016 addendum)
+    combat_hit_rolls_enabled: bool = Field(
+        default=True, description="Opposed attack/defence roll on every swing; off means every swing lands (e2e)"
+    )
+    npc_default_attack_skill: int = Field(
+        default=50, ge=0, le=100, description="Attack skill of an NPC whose attack has no skill_pct (#992)"
+    )
+    aggro_defense_threat: float = Field(
+        default=5.0, ge=0.0, description="Flat threat a player earns by dodging or fighting back a swing (#992)"
+    )
+
     # Aggro/threat (ADR-016)
     aggro_stability_margin: float = Field(
         default=0.10, description="Threat must exceed current target by this fraction to switch (0.10 = 10%)"

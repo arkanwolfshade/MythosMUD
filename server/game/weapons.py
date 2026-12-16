@@ -22,10 +22,12 @@ class WeaponAttackInfo(NamedTuple):
 
     base_damage: Rolled weapon damage (min_damage..max_damage + modifier).
     damage_type: Primary damage type from weapon metadata, or "physical" if none.
+    skill_key: The weapon's catalog skill (e.g. "firearms_handgun"), or "" if it names none.
     """
 
     base_damage: int
     damage_type: str
+    skill_key: str = ""
 
 
 def _weapon_damage_bounds(weapon: dict[str, object]) -> tuple[int, int] | None:
@@ -50,7 +52,9 @@ def _roll_weapon_attack(weapon: dict[str, object], min_d: int, max_d: int) -> We
         damage_type = damage_types[0]
     else:
         damage_type = "physical"
-    return WeaponAttackInfo(base_damage=base_damage, damage_type=damage_type)
+    skill_raw = weapon.get("skill")
+    skill_key = skill_raw if isinstance(skill_raw, str) else ""
+    return WeaponAttackInfo(base_damage=base_damage, damage_type=damage_type, skill_key=skill_key)
 
 
 def _prototype_from_equipped_stack(

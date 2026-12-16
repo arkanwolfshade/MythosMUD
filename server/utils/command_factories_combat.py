@@ -8,6 +8,7 @@ attack, punch, kick, strike, flee.
 from ..models.command import (
     AssistCommand,
     AttackCommand,
+    AutoFightBackCommand,
     FleeCommand,
     KickCommand,
     ProtectCommand,
@@ -67,6 +68,12 @@ class CombatCommandFactory:
         """Create AssistCommand from arguments (player name, or none for the party leader)."""
         target = " ".join(args) if args else None
         return AssistCommand(target=target)
+
+    @staticmethod
+    def create_auto_fight_back_command(args: list[str]) -> AutoFightBackCommand:
+        """Create AutoFightBackCommand from arguments ("yes", "no" or nothing)."""
+        setting = " ".join(args).lower() if args else None
+        return AutoFightBackCommand.model_validate({"action": setting})
 
     @staticmethod
     def create_protect_command(args: list[str]) -> ProtectCommand:

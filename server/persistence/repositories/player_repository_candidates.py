@@ -17,6 +17,7 @@ _NOT_CLEARLY_ALIVE_SQL = text(
     """
     SELECT player_id, user_id, name, inventory, current_room_id, respawn_room_id, experience_points, level,
            is_admin, profession_id, created_at, last_active, stats, is_deleted, deleted_at, tutorial_instance_id,
+           player_flags,
            NULL::text AS inventory_json, NULL::text AS equipped_json
     FROM get_players_not_clearly_alive()
     """

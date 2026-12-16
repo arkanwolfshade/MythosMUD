@@ -42,6 +42,8 @@ Event types and their `data` shapes as received over the WebSocket. Used by the 
 | `combat_participant_joined` | Player joined a fight | message, player_name, npc_name     |
 | `combat_taunt`              | Taunt resolved        | message                            |
 | `combat_protect`            | Protect resolved      | message                            |
+| `combat_miss`               | A swing missed        | message                            |
+| `combat_defended`           | Dodged / fought back  | message                            |
 
 Each carries `category` (`combat.hit` / `combat.hurt` / `combat.status` / `combat.death`); `combat_attack` carries a
 per-recipient `categories` map instead (see Message categories below).

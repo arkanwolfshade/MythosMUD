@@ -42,6 +42,7 @@ def _row() -> SimpleNamespace:
         is_deleted=False,
         deleted_at=None,
         tutorial_instance_id=None,
+        player_flags=0,
         inventory_json="[]",
         equipped_json="{}",
     )

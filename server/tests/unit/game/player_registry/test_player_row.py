@@ -175,3 +175,16 @@ def _raw_row(pid: uuid.UUID) -> dict[str, object]:
         "inventory": "[]",
         "equipped_json": "{}",
     }
+
+
+async def test_set_player_flag_sets_and_clears_only_its_bits() -> None:
+    """#992: the flags column is written only when a bit actually changes."""
+    part = PlayerRowPart(row_data())
+    part.set_player_flag(0b10, True)
+    part.set_player_flag(0b01, True)
+    assert part.player_flags == 0b11
+    part.set_player_flag(0b01, False)
+    assert part.player_flags == 0b10
+    assert part.sync_required
+    params = await _written(part)
+    assert json.loads(str(params["changes"])) == {"player_flags": 2}

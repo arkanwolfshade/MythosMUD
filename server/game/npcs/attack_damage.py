@@ -22,7 +22,8 @@ def _legacy_behavior_damage(behavior_config: Mapping[str, object] | None) -> int
     return None
 
 
-def _first_attack(base_stats: Mapping[str, object]) -> Mapping[str, object] | None:
+def first_attack(base_stats: Mapping[str, object]) -> Mapping[str, object] | None:
+    """The first ``attacks`` entry, which an NPC's damage and attack skill both come from."""
     attacks_raw = base_stats.get("attacks")
     if not isinstance(attacks_raw, list) or not attacks_raw:
         return None
@@ -66,7 +67,7 @@ def resolve_npc_attack_damage(
 ) -> int:
     """Roll NPC damage: damage_expr if present, else min/max ints, else behavior, else fallback."""
     stats = base_stats or {}
-    attack = _first_attack(stats)
+    attack = first_attack(stats)
     if attack is not None:
         rolled = _damage_from_attack(attack, rng=rng)
         if rolled is not None:

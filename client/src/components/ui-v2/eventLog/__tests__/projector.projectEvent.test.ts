@@ -416,6 +416,17 @@ describe('projector', () => {
       expect(next.messages.every(m => m.category === 'combat.status')).toBe(true);
     });
 
+    it.each(['combat_miss', 'combat_defended'])('%s appends its line as a combat message (#992)', eventType => {
+      const next = projectEvent(getInitialGameState(), {
+        event_type: eventType,
+        timestamp: new Date().toISOString(),
+        sequence_number: 1,
+        data: { message: "Pickman dodges Ghoul's attack.", category: 'combat.status' },
+      });
+      expect(next.messages[0].text).toBe("Pickman dodges Ghoul's attack.");
+      expect(next.messages[0].category).toBe('combat.status');
+    });
+
     it('player_respawned merges onto previous player (#776: thin RespawnPlayerData must not wipe stats)', () => {
       const prev = getInitialGameState();
       prev.player = {

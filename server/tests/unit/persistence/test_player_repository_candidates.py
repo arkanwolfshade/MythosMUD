@@ -39,6 +39,7 @@ def _row(name: str, stats: dict[str, object]) -> SimpleNamespace:
         is_deleted=False,
         deleted_at=None,
         tutorial_instance_id=None,
+        player_flags=0,
         inventory_json=None,
         equipped_json=None,
     )

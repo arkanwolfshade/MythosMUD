@@ -410,6 +410,8 @@ async def _drive_combat_messaging() -> list[Emitted]:
     _ = await integration.broadcast_player_joined_combat(ROOM_ID, "c1", "Bob", "Ghoul", "bob-id")
     _ = await integration.broadcast_taunt_result(ROOM_ID, "c1", "Bob taunts the Ghoul.")
     _ = await integration.broadcast_protect_result(ROOM_ID, "c1", "Bob shields Alice.")
+    _ = await integration.broadcast_swing_result("combat_miss", ROOM_ID, "c1", "Ghoul attacks Bob and misses.")
+    _ = await integration.broadcast_swing_result("combat_defended", ROOM_ID, "c1", "Bob dodges Ghoul's attack.")
     return transport.events
 
 
@@ -551,6 +553,8 @@ INVENTORY: tuple[Emitter, ...] = (
                 "combat_participant_joined",
                 "combat_taunt",
                 "combat_protect",
+                "combat_miss",
+                "combat_defended",
             }
         ),
         _drive_combat_messaging,

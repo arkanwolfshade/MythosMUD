@@ -43,6 +43,7 @@ def _fields(player: PlayerSnapshot) -> dict[str, object]:
         "is_deleted": player.is_deleted,
         "deleted_at": player.deleted_at,
         "tutorial_instance_id": player.tutorial_instance_id,
+        "player_flags": player.player_flags,
         "stats": player.get_stats(),
         "inventory": player.get_inventory(),
         "equipped": player.get_equipped_items(),
@@ -53,7 +54,14 @@ def _fields(player: PlayerSnapshot) -> dict[str, object]:
     "overrides",
     [
         {},
-        {"is_admin": 1, "level": 4, "experience_points": 90, "profession_id": 3, "tutorial_instance_id": "tut-1"},
+        {
+            "is_admin": 1,
+            "level": 4,
+            "experience_points": 90,
+            "profession_id": 3,
+            "tutorial_instance_id": "tut-1",
+            "player_flags": 1,
+        },
         {"equipped_json": '{"head": {"item_id": "hat", "item_name": "Hat", "slot_type": "head", "quantity": 1}}'},
         {"created_at": WHEN, "last_active": WHEN, "is_deleted": True, "deleted_at": WHEN},
         {"respawn_room_id": None, "profession_id": None},

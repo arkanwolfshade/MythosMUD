@@ -34,6 +34,7 @@ from .alias_commands import (
     handle_aliases_command,
     handle_unalias_command,
 )
+from .auto_fight_back import handle_auto_fight_back_command
 from .bank_commands import handle_bank_command, handle_deposit_command, handle_withdraw_command
 from .catalog_commands import handle_catalog_command
 from .channel_commands import handle_channel_command
@@ -203,6 +204,7 @@ _COMMAND_HANDLERS: dict[str, CommandHandler] = {
     "taunt": handle_taunt_command,
     "assist": handle_assist_command,
     "protect": handle_protect_command,
+    "autofightback": handle_auto_fight_back_command,
     # corruption recovery rite
     "cleanse": handle_cleanse_command,
     "ground": handle_ground_command,
