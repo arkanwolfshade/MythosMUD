@@ -154506,14 +154506,6 @@
             {
                 "code": "reportPrivateUsage",
                 "range": {
-                    "startColumn": 35,
-                    "endColumn": 67,
-                    "lineCount": 1
-                }
-            },
-            {
-                "code": "reportPrivateUsage",
-                "range": {
                     "startColumn": 16,
                     "endColumn": 31,
                     "lineCount": 1

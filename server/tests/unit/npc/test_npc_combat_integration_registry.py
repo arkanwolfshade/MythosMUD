@@ -8,6 +8,7 @@ and publishes, not how it asks.
 from __future__ import annotations
 
 import uuid
+from types import SimpleNamespace
 from typing import cast
 from unittest.mock import AsyncMock, patch
 
@@ -171,7 +172,7 @@ async def test_a_direct_attack_on_a_player_publishes_its_dp_update_and_the_attac
         patch.object(
             integration, "_try_delegate_npc_attack_to_combat_service", new_callable=AsyncMock, return_value=None
         ),
-        patch.object(integration, "_is_target_in_login_grace_period", new_callable=AsyncMock, return_value=False),
+        patch.object(integration, "_is_target_in_login_grace_period", return_value=False),
         patch.object(integration, "apply_combat_effects", new_callable=AsyncMock, return_value=True),
         patch.object(integration, "_get_combat_event_publisher", return_value=publisher),
     ):
@@ -195,7 +196,7 @@ async def test_a_direct_attack_on_a_non_player_publishes_no_player_events() -> N
         patch.object(
             integration, "_try_delegate_npc_attack_to_combat_service", new_callable=AsyncMock, return_value=None
         ),
-        patch.object(integration, "_is_target_in_login_grace_period", new_callable=AsyncMock, return_value=False),
+        patch.object(integration, "_is_target_in_login_grace_period", return_value=False),
         patch.object(integration, "apply_combat_effects", new_callable=AsyncMock, return_value=True),
         patch.object(integration, "_get_combat_event_publisher", return_value=publisher),
     ):
@@ -253,3 +254,29 @@ async def test_combat_stats_are_empty_when_reading_the_player_fails() -> None:
 
     with patch.object(integration, "_player_view", new_callable=AsyncMock, side_effect=TypeError("bad")):
         assert await integration.get_combat_stats(str(uuid.uuid4())) == {}
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(("dp", "down"), [(1, False), (0, True), (-6, True)])
+async def test_is_player_off_limits_reads_only_loaded_players(dp: int, down: bool) -> None:
+    """#1068: the mob's synchronous room scan sees a loaded player's DP; an unloaded one counts as attackable."""
+    player_id, harness = _player(current_dp=dp)
+    integration, _bus = _integration(harness)
+
+    assert integration.is_player_off_limits(str(player_id)) is False  # not loaded yet
+    _ = await harness.registry.get(player_id)
+
+    assert integration.is_player_off_limits(str(player_id)) is down
+    assert integration.is_player_off_limits("not-a-uuid") is False
+
+
+def test_a_player_in_login_grace_period_is_off_limits() -> None:
+    """#1068: the room scan must pass over a warded player too, or the mob idles on the refused attack."""
+    warded, other = uuid.uuid4(), uuid.uuid4()
+    integration, _bus = _integration(_stranger())
+    manager = SimpleNamespace(login_grace_period_players={warded: None})
+    config = SimpleNamespace(_app_instance=SimpleNamespace(state=SimpleNamespace(connection_manager=manager)))
+
+    with patch("server.npc.combat_integration_base.get_config", return_value=config):
+        assert integration.is_player_off_limits(str(warded)) is True
+        assert integration.is_player_off_limits(str(other)) is False
