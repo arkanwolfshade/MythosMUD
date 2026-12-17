@@ -181,6 +181,14 @@ def _store_effect_outcome(player: PlayerAggregate, stored: EffectData, updated: 
     _ = player.effects.set_payload(stored.id, effect_payload(updated))
 
 
+def _revert_stat_changes(player: PlayerAggregate, ended: list[EffectData]) -> None:
+    """Give back what each ended timed stat effect changed; changes made to the stat in between stay (#1195)."""
+    for effect in ended:
+        for key, change in cast(dict[str, int], effect.payload.get("stat_changes", {})).items():
+            current = coerce_int(player.row.stats.get(key, 50), default=50)
+            player.row.set_stat(key, max(1, min(100, current - change)), sync=True)
+
+
 async def _process_player_status_effects(
     container: _TickContainer, registry: PlayerRegistry, player_id: uuid.UUID
 ) -> tuple[bool, list[tuple[str, str]]]:
@@ -200,7 +208,9 @@ async def _process_player_status_effects(
                 applied_any = applied_any or second.applied
                 after.append(second)
                 _store_effect_outcome(player, stored, second.effect)
-            expired = [(str(player_id), ended.effect_type) for ended in player.effects.advance_second()]
+            ended_effects = player.effects.advance_second()
+            _revert_stat_changes(player, ended_effects)
+            expired = [(str(player_id), ended.effect_type) for ended in ended_effects]
     except PlayerNotFoundError:
         return False, []  # deleted since the candidate query: nothing to run
     except _PLAYER_SECOND_ERRORS as e:
