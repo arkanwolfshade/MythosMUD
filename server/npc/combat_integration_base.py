@@ -58,6 +58,12 @@ def _resolve_npc_combat_service_raw(app: object) -> object | None:
     return service_raw
 
 
+def _is_down(player: PlayerView) -> bool:
+    """True at 0 DP or below (mortally wounded or dead)."""
+    current_dp = player.row.stats.get("current_dp")
+    return isinstance(current_dp, int) and current_dp <= 0
+
+
 class NPCCombatIntegrationBase(ABC):
     """
     Base implementation: damage, combat effects, and NPC attack orchestration.
@@ -343,7 +349,7 @@ class NPCCombatIntegrationBase(ABC):
         if delegated_result is not None:
             return delegated_result
 
-        if await self._is_target_in_login_grace_period(target_id):
+        if self._is_target_in_login_grace_period(target_id):
             logger.info(
                 "NPC attack blocked - target in login grace period",
                 npc_id=npc_id,
@@ -445,12 +451,26 @@ class NPCCombatIntegrationBase(ABC):
             player = await self._player_view(target_id)
         except ValueError, TypeError, AttributeError:
             return False
-        if player is None:
-            return False
-        current_dp = player.row.stats.get("current_dp")
-        return isinstance(current_dp, int) and current_dp <= 0
+        return player is not None and _is_down(player)
 
-    async def _is_target_in_login_grace_period(self, target_id: str) -> bool:
+    def is_player_off_limits(self, target_id: str) -> bool:
+        """
+        True if an attack on this player would be refused: downed, or in login grace period (#1068).
+
+        Synchronous, for the mob's room scan. Reads DP only from players already loaded in the registry; an
+        unloaded one counts as attackable, and the attack-time guards still have the final say.
+        """
+        if self._is_target_in_login_grace_period(target_id):
+            return True
+        if self._player_registry is None:
+            return False
+        try:
+            player = self._player_registry.peek(self._convert_target_id_to_uuid(target_id))
+        except ValueError:
+            return False
+        return player is not None and _is_down(player)
+
+    def _is_target_in_login_grace_period(self, target_id: str) -> bool:
         """
         Return True if the target player is currently in login grace period.
         """

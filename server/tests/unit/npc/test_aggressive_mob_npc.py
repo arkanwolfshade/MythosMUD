@@ -293,3 +293,38 @@ def test_flee_error_returns_false() -> None:
     npc = _make_aggro()
     with patch.object(npc, "speak", side_effect=AttributeError("mute")):
         assert npc.flee() is False
+
+
+class _OffLimitsPlayers:
+    """Stands in for the combat integration's synchronous off-limits check."""
+
+    def __init__(self, *down: str) -> None:
+        self._down: tuple[str, ...] = down
+
+    def is_player_off_limits(self, target_id: str) -> bool:
+        """Off limits means named at construction."""
+        return target_id in self._down
+
+
+@pytest.mark.parametrize(
+    ("down", "expected"),
+    [
+        (("downed",), (True, True, "healthy")),
+        (("downed", "healthy"), (False, False, None)),
+    ],
+)
+def test_room_scan_skips_downed_players(down: tuple[str, ...], expected: tuple[bool, bool, str | None]) -> None:
+    """#1068: a downed player listed first must not stop the mob from picking a healthy one."""
+    npc = _make_aggro()
+    npc.combat_integration = _OffLimitsPlayers(*down)
+    room = MagicMock()
+    room.get_players = MagicMock(return_value=["downed", "healthy"])
+    persistence = MagicMock()
+    persistence.get_room_by_id = MagicMock(return_value=room)
+    lifecycle_manager = MagicMock()
+    lifecycle_manager.persistence = persistence
+    service = MagicMock()
+    service.lifecycle_manager = lifecycle_manager
+
+    with patch("server.services.npc_instance_service.get_npc_instance_service", return_value=service):
+        assert npc._compute_player_context("room-1") == expected

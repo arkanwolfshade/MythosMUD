@@ -27,6 +27,14 @@ class _RoomPersistence(Protocol):
         """Return the room object for the given room_id, or None if not found."""
 
 
+class _TargetCheck(Protocol):
+    """The part of the combat integration the room scan needs."""
+
+    def is_player_off_limits(self, target_id: str) -> bool:
+        """Return True if an attack on this player would be refused."""
+        ...
+
+
 class AggressiveMobNPC(NPCBase):
     """Aggressive mob NPC type with hunting and territorial behaviors."""
 
@@ -112,11 +120,9 @@ class AggressiveMobNPC(NPCBase):
             get_players = getattr(room, "get_players", None)
             if callable(get_players):
                 players = cast(Sequence[str], get_players())
-        if players:
-            # ponytail: first player wins; incapacitated ones are refused at attack time (#1058), so a downed
-            # player listed first still idles the mob. Filter here once room occupants carry DP synchronously.
-            return (True, True, players[0])
-        return (False, False, None)
+        combat = cast(_TargetCheck | None, self.combat_integration)
+        target_id = next((p for p in players if combat is None or not combat.is_player_off_limits(p)), None)
+        return (target_id is not None, target_id is not None, target_id)
 
     def _log_context_enriched(self, context: dict[str, object], room_id: str, players_count: int) -> None:
         """Debug log for context enrichment (best-effort, must not fail)."""

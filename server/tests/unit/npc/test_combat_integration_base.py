@@ -49,11 +49,10 @@ def test_handle_unexpected_error_logs(integration: NPCCombatIntegration) -> None
     integration._handle_unexpected_error("t1", 1, "physical", RuntimeError("boom"))
 
 
-@pytest.mark.asyncio
-async def test_is_target_in_login_grace_period_false(integration: NPCCombatIntegration) -> None:
+def test_is_player_off_limits_false_without_an_app(integration: NPCCombatIntegration) -> None:
     with patch("server.npc.combat_integration_base.get_config") as mock_cfg:
         mock_cfg.return_value = MagicMock(_app_instance=None)
-        result = await integration._is_target_in_login_grace_period(str(uuid.uuid4()))
+        result = integration.is_player_off_limits(str(uuid.uuid4()))
     assert result is False
 
 
