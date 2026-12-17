@@ -15,7 +15,6 @@ from server.exceptions import DatabaseError
 from server.game.effect_store import SPELL_EFFECT_CATEGORY
 from server.game.items.item_factory import ItemFactoryError
 from server.game.items.item_giver import ItemGiver
-from server.game.magic.spell_effect_types import SpellEffectsEngineEffectPort
 from server.game.magic.spell_effects_stats import apply_stat_modifications
 from server.game.player_registry import PlayerNotFoundError
 from server.models.game import StatusEffectType
@@ -56,22 +55,6 @@ def _build_stat_modifications(spell: Spell) -> tuple[dict[str, Any] | None, dict
     return stat_modifications, None
 
 
-async def _add_buff_marker(
-    engine: SpellEffectsEngineEffectPort, target_id: uuid.UUID, duration: int, spell: Spell
-) -> None:
-    """A BUFF marker row for duration online game seconds (ADR-029 step 3b-i).
-
-    Nothing reverts the stat change when it runs out (pre-existing).
-    """
-    _ = await engine.player_service.persistence.add_player_effect(
-        target_id,
-        StatusEffectType.BUFF.value,
-        SPELL_EFFECT_CATEGORY,
-        duration,
-        {"intensity": 1, "source": f"spell:{spell.spell_id}"},
-    )
-
-
 async def _apply_stat_modify_to_player(
     engine: Any,
     spell: Spell,
@@ -80,7 +63,7 @@ async def _apply_stat_modify_to_player(
     stat_modifications: dict[str, Any],
     duration: int,
 ) -> dict[str, Any]:
-    """Apply stat modifications (and optional BUFF status) to a player."""
+    """Apply stat modifications to a player; a timed one adds a BUFF row that the game tick undoes (#1195)."""
     try:
         target_id = uuid.UUID(target.target_id)
         registry = cast("PlayerRegistry | None", engine.player_registry)
@@ -88,17 +71,29 @@ async def _apply_stat_modify_to_player(
             logger.error("No player registry; cannot modify stats", spell_id=spell.spell_id)
             return {"success": False, "message": "Failed to modify stats", "effect_applied": False}
         # One sync registry unit writing only the changed stats keys (ADR-029 step 8c-ii); it used to save the row.
+        source = f"spell:{spell.spell_id}"
         try:
             async with registry.mutate(target_id, sync=True) as player:  # pylint: disable=contextmanager-generator-missing-cleanup  # Reason: @asynccontextmanager always drives this generator to completion; pylint cannot see through the wrapper
+                if duration > 0 and any(effect.source == source for effect in player.effects.effects):
+                    message = f"{target.target_name} is already under {spell.name}."
+                    return {"success": False, "message": message, "effect_applied": False}
+                before = dict(player.row.stats)
                 stats, stat_changes, modified_stats = apply_stat_modifications(
-                    dict(player.row.stats), stat_modifications, mastery_modifier, spell.spell_id
+                    dict(before), stat_modifications, mastery_modifier, spell.spell_id
                 )
                 for key in stat_changes:
                     player.row.set_stat(key, stats[key], sync=True)
+                if duration > 0 and stat_changes:
+                    # What the clamp let through, which is what expiry has to give back.
+                    applied = {key: cast(int, stats[key]) - int(cast(int, before.get(key, 50))) for key in stat_changes}
+                    _ = player.effects.add(
+                        StatusEffectType.BUFF.value,
+                        SPELL_EFFECT_CATEGORY,
+                        remaining_seconds=duration,
+                        options={"intensity": 1, "source": source, "payload": {"stat_changes": applied}},
+                    )
         except PlayerNotFoundError:
             return {"success": False, "message": "Target player not found", "effect_applied": False}
-        if duration > 0:
-            await _add_buff_marker(cast(SpellEffectsEngineEffectPort, engine), target_id, duration, spell)
 
         stat_list = ", ".join(modified_stats)
         duration_text = f" for {duration} seconds" if duration > 0 else " permanently"
@@ -210,7 +205,8 @@ async def process_stat_modify_effect(
             amount = int(cast(float, stat_modifications[name]) * mastery_modifier)
             return await _apply_mp_modify(registry, spell, target, amount, caster_id)
 
-    duration = int(spell.effect_data.get("duration", 0))
+    effect_data = cast("dict[str, int]", spell.effect_data)
+    duration = int(effect_data.get("duration", effect_data.get("duration_seconds", 0)))
 
     return await _apply_stat_modify_to_player(
         engine,

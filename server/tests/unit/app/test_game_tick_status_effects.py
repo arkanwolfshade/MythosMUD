@@ -273,6 +273,19 @@ async def test_one_players_failure_does_not_stop_the_others() -> None:
 
 
 @pytest.mark.asyncio
+async def test_an_expiring_stat_effect_gives_back_only_what_it_took() -> None:
+    """#1195: the change is undone, not the old value restored, so a change made in between survives."""
+    rig = _rig(_effect("buff", 1, {"stat_changes": {"luck": -10}}))
+    async with rig.harness.registry.mutate(rig.pid) as player:  # pylint: disable=contextmanager-generator-missing-cleanup  # Reason: @asynccontextmanager always drives this generator to completion
+        player.row.set_stat("luck", 35, sync=True)  # cursed from 40 to 30, then raised by 5
+
+    await module.process_status_effects(rig.app, tick_count=SECOND)
+
+    assert rig.harness.stats(rig.pid)["luck"] == 45
+    assert rig.effects() == []
+
+
+@pytest.mark.asyncio
 async def test_an_expired_login_ward_ends_the_grace_period() -> None:
     rig = _rig(_effect("login_warded", 1))
 
