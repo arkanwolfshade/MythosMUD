@@ -213,6 +213,7 @@ def test_stop_command_no_fields():
 def test_teach_command_no_fields():
     """Test TeachCommand has no required fields; NPC/spell name parsing lives in the handler."""
     command = TeachCommand()
+    assert command.args == []
 
     # Reason: Testing str enum direct comparison - valid at runtime for str enums, but mypy sees as non-overlapping
     assert command.command_type == "teach"  # type: ignore[comparison-overlap]

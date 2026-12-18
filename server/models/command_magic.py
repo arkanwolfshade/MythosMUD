@@ -83,3 +83,4 @@ class TeachCommand(BaseCommand):
     """Command for learning a spell taught by an NPC teacher."""
 
     command_type: Literal[CommandType.TEACH] = CommandType.TEACH
+    args: list[str] = Field(default_factory=list, description="NPC name, then spell name")
