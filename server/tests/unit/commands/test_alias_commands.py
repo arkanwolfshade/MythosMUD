@@ -10,6 +10,7 @@ import pytest
 
 from server.alias_storage import AliasStorage
 from server.commands.alias_commands import handle_alias_command, handle_aliases_command, handle_unalias_command
+from server.commands.command_service import CommandService
 from server.models.alias import Alias
 
 
@@ -265,7 +266,7 @@ async def test_handle_unalias_command_no_storage():
 async def test_handle_unalias_command_no_args(mock_alias_storage):
     """Test handle_unalias_command with no arguments."""
     result = await handle_unalias_command(
-        command_data={"args": []},
+        command_data={},
         _current_user={},
         _request=MagicMock(),
         alias_storage=mock_alias_storage,
@@ -281,7 +282,7 @@ async def test_handle_unalias_command_alias_not_found(mock_alias_storage):
     mock_alias_storage.get_alias.return_value = None
 
     result = await handle_unalias_command(
-        command_data={"args": ["nonexistent"]},
+        command_data={"alias_name": "nonexistent"},
         _current_user={},
         _request=MagicMock(),
         alias_storage=mock_alias_storage,
@@ -297,7 +298,7 @@ async def test_handle_unalias_command_success(mock_alias_storage, mock_alias):
     mock_alias_storage.get_alias.return_value = mock_alias
 
     result = await handle_unalias_command(
-        command_data={"args": ["n"]},
+        command_data={"alias_name": "n"},
         _current_user={},
         _request=MagicMock(),
         alias_storage=mock_alias_storage,
@@ -315,7 +316,7 @@ async def test_handle_unalias_command_error(mock_alias_storage, mock_alias):
     mock_alias_storage.remove_alias.side_effect = Exception("Storage error")
 
     result = await handle_unalias_command(
-        command_data={"args": ["n"]},
+        command_data={"alias_name": "n"},
         _current_user={},
         _request=MagicMock(),
         alias_storage=mock_alias_storage,
@@ -395,13 +396,27 @@ async def test_handle_alias_command_create_rejected_reports_failure() -> None:
 
 
 @pytest.mark.asyncio
+async def test_unalias_typed_by_a_player_removes_the_alias() -> None:
+    """#1274: the parser puts the name in alias_name, not args; the full route must still remove it."""
+    storage = MagicMock(spec=AliasStorage)
+    storage.get_alias = AsyncMock(return_value=Alias(name="sweepa", command="look"))
+    remove_alias = AsyncMock(return_value=True)
+    storage.remove_alias = remove_alias
+
+    result = await CommandService().process_command("unalias Sweepa", {}, MagicMock(), storage, "TestPlayer")
+
+    assert result["result"] == "Alias 'sweepa' removed successfully."
+    remove_alias.assert_awaited_once_with("TestPlayer", "sweepa")
+
+
+@pytest.mark.asyncio
 async def test_handle_unalias_command_remove_failure() -> None:
     """remove_alias returning False must not report success."""
     storage = MagicMock(spec=AliasStorage)
     storage.get_alias = AsyncMock(return_value=Alias(name="n", command="go north"))
     storage.remove_alias = AsyncMock(return_value=False)
     result = await handle_unalias_command(
-        command_data={"args": ["n"]},
+        command_data={"alias_name": "n"},
         _current_user={},
         _request=MagicMock(),
         alias_storage=storage,
