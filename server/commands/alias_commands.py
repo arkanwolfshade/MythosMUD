@@ -194,20 +194,20 @@ async def handle_unalias_command(
     Returns:
         dict: Unalias command result
     """
-    # Extract args from command_data
-    args: list[Any] = command_data.get("args", [])
+    # The parser carries the name in alias_name (UnaliasCommand has no args).
+    raw_name = command_data.get("alias_name")
 
-    logger.debug("Processing unalias command", player_name=player_name, args=args)
+    logger.debug("Processing unalias command", player_name=player_name, alias_name=raw_name)
 
     if alias_storage is None:
         logger.error("Alias storage not available", player_name=player_name)
         return {"result": "Alias system is not available"}
 
-    if not args:
+    if not raw_name:
         logger.warning("Unalias command with no arguments", player_name=player_name)
         return command_error("Usage: unalias <name>")
 
-    alias_name = cast(str, args[0]).lower()
+    alias_name = cast(str, raw_name).lower()
     logger.debug("Removing alias", player_name=player_name, alias_name=alias_name)
 
     try:
