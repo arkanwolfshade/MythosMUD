@@ -326,6 +326,7 @@ def test_create_teach_command_no_args():
 
 
 def test_create_teach_command_with_args():
-    """Test create_teach_command() ignores args at the model level (handler parses command_data['args'])."""
+    """Test create_teach_command() keeps args on the model (#1275: the router reads them from there)."""
     command = UtilityCommandFactory.create_teach_command(["professor", "fireball"])
     assert command.command_type == "teach"  # type: ignore[comparison-overlap]  # Testing str enum comparison - valid at runtime
+    assert command.args == ["professor", "fireball"]

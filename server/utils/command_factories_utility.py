@@ -284,9 +284,8 @@ class UtilityCommandFactory:
     def create_teach_command(args: list[str]) -> TeachCommand:
         """Create TeachCommand from arguments.
 
-        NPC name/spell name parsing and the "usage" message for missing args
-        are handled by handle_teach_command itself, so this takes any args
-        (including none) and builds a bare command.
+        NPC name/spell name parsing and the "usage" message for missing args are handled by
+        handle_teach_command itself, which reads them from command_data["args"]; so the command
+        must carry the args (including none) through untouched.
         """
-        del args  # Reason: handle_teach_command parses args from command_data directly
-        return TeachCommand()
+        return TeachCommand(args=args or [])

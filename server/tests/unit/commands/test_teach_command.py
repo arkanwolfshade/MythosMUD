@@ -8,6 +8,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
+from server.commands.command_service import CommandService
 from server.commands.teach_command import handle_teach_command
 
 
@@ -198,3 +199,16 @@ async def test_handle_teach_command_success_with_corruption(mock_trs_cls):
         {"args": ["Sage", "heal"]}, {"username": "TestPlayer"}, mock_request, None, "TestPlayer"
     )
     assert "corruption" in result["result"]
+
+
+@pytest.mark.asyncio
+async def test_teach_typed_by_a_player_reaches_the_handler_with_its_arguments() -> None:
+    """#1275: the parsed command must carry the NPC and spell names to the handler, not an empty args list."""
+    handler = AsyncMock(return_value={"result": "ok"})
+    service = CommandService()
+    service.register_command_handler("teach", handler)
+
+    _ = await service.process_command("teach professor fireball", {}, MagicMock(), None, "TestPlayer")
+
+    assert handler.await_args is not None
+    assert handler.await_args.args[0]["args"] == ["professor", "fireball"]
