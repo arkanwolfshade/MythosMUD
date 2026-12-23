@@ -70,7 +70,7 @@ jobs:
       # A new tool or download host must be added here, or the job fails with a blocked-call annotation.
       - name: Harden the runner (block all but allowed outbound calls)
         if: ${{ !env.ACT }}
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: block
           # apt tries the runner's Azure mirror first (azure.archive.ubuntu.com:80). When that times out it falls back to
@@ -528,7 +528,7 @@ jobs:
       # GitHub API, which this job does not use.
       - name: Harden the runner (block all but allowed outbound calls)
         if: ${{ !env.ACT }}
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: block
           allowed-endpoints: >
